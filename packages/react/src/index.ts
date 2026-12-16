@@ -8,6 +8,8 @@ export { Radio, RadioGroup } from "./radio/radio";
 export type { RadioGroupProps, RadioProps } from "./radio/radio";
 export { Switch } from "./switch/switch";
 export type { SwitchProps } from "./switch/switch";
+export { Textarea } from "./textarea/textarea";
+export type { TextareaProps } from "./textarea/textarea";
 export {
   Dialog,
   DialogBody,

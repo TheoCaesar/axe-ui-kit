@@ -1,0 +1,183 @@
+/*
+ * Textarea styles. Class names come from @axe-ui/core (getTextareaClassName).
+ * Mirrors input.css so a form mixing both looks consistent.
+ */
+
+.axe-textarea,
+.axe-textarea *,
+.axe-textarea *::before,
+.axe-textarea *::after {
+  box-sizing: border-box;
+}
+
+.axe-textarea {
+  --_border: var(--axe-color-border);
+  --_border-hover: var(--axe-color-border-hover);
+  --_accent: var(--axe-color-primary);
+  --_bg: var(--axe-color-surface);
+  --_px: var(--axe-space-3);
+  --_py: var(--axe-space-2);
+  --_font-size: var(--axe-font-size-md);
+
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--axe-space-1);
+  min-width: 16rem;
+  font-family: var(--axe-font-family);
+  color: var(--axe-color-text);
+}
+
+.axe-textarea--full-width {
+  display: flex;
+  width: 100%;
+}
+
+.axe-textarea__label {
+  font-size: var(--axe-font-size-sm);
+  font-weight: var(--axe-font-weight-medium);
+}
+
+.axe-textarea__required {
+  margin-inline-start: 0.125rem;
+  color: var(--axe-color-danger);
+}
+
+.axe-textarea__control {
+  display: flex;
+  border: 1px solid var(--_border);
+  border-radius: var(--axe-radius-md);
+  background: var(--_bg);
+  font-size: var(--_font-size);
+  transition:
+    border-color var(--axe-motion-duration-fast) var(--axe-motion-easing),
+    box-shadow var(--axe-motion-duration-fast) var(--axe-motion-easing);
+}
+
+.axe-textarea__control:hover {
+  border-color: var(--_border-hover);
+}
+
+.axe-textarea__control:focus-within {
+  border-color: var(--_accent);
+  box-shadow: 0 0 0 1px var(--_accent);
+}
+
+.axe-textarea__native {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: var(--_py) var(--_px);
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: 1.5;
+  outline: none;
+}
+
+.axe-textarea__native::placeholder {
+  color: var(--axe-color-text-muted);
+  opacity: 1;
+}
+
+/* The drag handle */
+.axe-textarea--resize-none .axe-textarea__native {
+  resize: none;
+}
+.axe-textarea--resize-vertical .axe-textarea__native {
+  resize: vertical;
+}
+.axe-textarea--resize-horizontal .axe-textarea__native {
+  resize: horizontal;
+}
+.axe-textarea--resize-both .axe-textarea__native {
+  resize: both;
+}
+
+/* Auto-resize sets the height inline; the scrollbar appears only past maxRows. */
+.axe-textarea--auto-resize .axe-textarea__native {
+  overflow-y: hidden;
+}
+
+.axe-textarea__footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--axe-space-2);
+  font-size: var(--axe-font-size-xs);
+  color: var(--axe-color-text-muted);
+}
+
+.axe-textarea__helper,
+.axe-textarea__error {
+  margin: 0;
+}
+.axe-textarea__error {
+  color: var(--axe-color-danger);
+}
+
+.axe-textarea__count {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Variants */
+.axe-textarea--filled {
+  --_bg: var(--axe-color-surface-muted);
+  --_border: transparent;
+}
+
+.axe-textarea--underline .axe-textarea__control {
+  border-width: 0 0 1px;
+  border-radius: 0;
+  background: transparent;
+}
+.axe-textarea--underline {
+  --_px: 0;
+}
+.axe-textarea--underline .axe-textarea__control:focus-within {
+  box-shadow: 0 1px 0 0 var(--_accent);
+}
+
+/* Sizes */
+.axe-textarea--sm {
+  --_px: var(--axe-space-2);
+  --_py: var(--axe-space-1);
+  --_font-size: var(--axe-font-size-sm);
+}
+.axe-textarea--lg {
+  --_px: var(--axe-space-4);
+  --_py: var(--axe-space-3);
+  --_font-size: var(--axe-font-size-lg);
+}
+
+/* States */
+.axe-textarea--invalid {
+  --_border: var(--axe-color-danger);
+  --_border-hover: var(--axe-color-danger);
+  --_accent: var(--axe-color-danger);
+}
+
+.axe-textarea--readonly .axe-textarea__control {
+  background: var(--axe-color-surface-muted);
+}
+.axe-textarea--readonly .axe-textarea__control:focus-within {
+  box-shadow: none;
+}
+
+.axe-textarea--disabled {
+  opacity: 0.55;
+}
+.axe-textarea--disabled .axe-textarea__native {
+  cursor: not-allowed;
+}
+.axe-textarea--disabled .axe-textarea__control:hover {
+  border-color: var(--_border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .axe-textarea__control {
+    transition: none;
+  }
+}

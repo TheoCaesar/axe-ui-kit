@@ -5,6 +5,7 @@ export * from "./input/input";
 export * from "./radio/radio";
 export * from "./switch/switch";
 export * from "./tabs/tabs";
+export * from "./textarea/textarea";
 export { cx } from "./utils/cx";
 export {
   FOCUSABLE_SELECTOR,

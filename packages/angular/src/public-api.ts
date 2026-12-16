@@ -6,6 +6,7 @@ export { AxeCheckbox } from "./lib/checkbox/checkbox";
 export { AxeInput } from "./lib/input/input";
 export { AXE_RADIO, AxeRadio, AxeRadioGroup } from "./lib/radio/radio";
 export { AxeSwitch } from "./lib/switch/switch";
+export { AxeTextarea } from "./lib/textarea/textarea";
 export {
   AXE_DIALOG,
   AxeDialog,

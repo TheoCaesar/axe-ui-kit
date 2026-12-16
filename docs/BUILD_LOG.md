@@ -754,7 +754,7 @@ this with buttons and roving tabindex; we get it for free and keep real form sub
   `aria-invalid`, `aria-disabled`, `aria-readonly` as needed (all allowed on a radiogroup).
 - The group owns the selected value and a shared `name` (generated from the group's id when you don't give one).
   Each radio asks the core for its attributes with `getRadioInputAttributes(groupOptions, item, ids)`.
-- Read-only: natives radios have no `readonly`, so the click is cancelled, and `shouldBlockRadioKey()` cancels
+- Read-only: native radios have no `readonly`, so the click is cancelled, and `shouldBlockRadioKey()` cancels
   arrow keys and Space on the group (the browser would otherwise move the selection).
 - React: the group passes `options`, `name`, `value` and `select` to its radios through a context.
   Angular: `axe-radio` injects the parent `AxeRadioGroup` (Angular's dependency injection walks up the element
@@ -774,4 +774,50 @@ Result: 16 of 16 tasks successful.
 ```powershell
 git add -A ':!.vscode'
 git commit -m "Add Radio and RadioGroup components (core, tokens, React, Angular)"
+```
+
+---
+
+## Step 26. Textarea
+
+**What:** `@axe-ui/core` `src/textarea/textarea.ts`, `@axe-ui/tokens` `src/components/textarea.css`, React
+`src/textarea/textarea.tsx`, Angular `src/lib/textarea/textarea.ts`, each with tests and stories.
+
+Features: variants `outline | filled | underline` and sizes `sm | md | lg` (the same as Input, so forms look
+consistent), label, helper and error text, character counter (`maxLength` + `showCount`), `rows`, the drag handle
+(`resize`: `none | vertical | horizontal | both`), **auto-resize** between `rows` and `maxRows` (MUI's
+TextareaAutosize, Chakra's autoresize), disabled, readonly, required, invalid, full width.
+
+**How auto-resize works:**
+
+1. After every change of the text, set the textarea's height to `auto`. Its `scrollHeight` is then the height
+   the text needs (plus padding), also after deleting lines.
+2. Clamp that between `rows × line-height` and `maxRows × line-height`, add padding and border back (the CSS uses
+   `box-sizing: border-box`, so `height` includes them), and set it as an inline `height`.
+3. Once the text is taller than `maxRows`, switch `overflow-y` to `auto` so a scrollbar appears.
+
+Step 2 is pure arithmetic, `getTextareaAutoHeight()`, unit tested with plain numbers. Steps 1 and 3 are in
+`autoResizeTextarea(el, getComputedStyle(el), minRows, maxRows)`, which also lives in the core: it touches only
+`el.scrollHeight` and `el.style`, described as small interfaces (`AutoResizeTarget`, `AutoResizeStyle`), the same
+structural-typing trick as the focus helpers in Step 19. A real `<textarea>` and its computed style fit them.
+
+- React calls it in `useLayoutEffect` (runs before the browser paints, so you never see the old height).
+- Angular calls it in `afterRenderEffect()` (runs after Angular has written the new value into the DOM, and again
+  whenever a signal it read changes).
+- While auto-resizing the drag handle is turned off (`--resize-none`), because the two would fight.
+
+**Check:**
+
+```powershell
+pnpm exec prettier --write "packages/*/src/**"
+pnpm turbo run build test lint check-types
+```
+
+Result: 16 of 16 tasks successful.
+
+**Commit:**
+
+```powershell
+git add -A ':!.vscode'
+git commit -m "Add Textarea component (core, tokens, React, Angular)"
 ```
