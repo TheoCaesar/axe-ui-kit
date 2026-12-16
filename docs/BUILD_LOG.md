@@ -730,3 +730,48 @@ Result: 16 of 16 tasks successful (Storybook builds are checked once at the end 
 git add -A ':!.vscode'
 git commit -m "Add Switch component (core, tokens, React, Angular)"
 ```
+
+---
+
+## Step 25. Radio and RadioGroup
+
+**What:** `@axe-ui/core` `src/radio/radio.ts`, `@axe-ui/tokens` `src/components/radio.css`, React
+`src/radio/radio.tsx` (`RadioGroup`, `Radio`), Angular `src/lib/radio/radio.ts` (`axe-radio-group`, `axe-radio`,
+`AXE_RADIO` imports both), each with tests and stories.
+
+Features: variants `solid | outline`, sizes `sm | md | lg`, `orientation` vertical or horizontal, label after or
+before, a group label, a `description` per option (Chakra/Mantine style), helper and error text, required marker,
+disabled (whole group or one option), readonly, invalid.
+
+**Why native radios:** radios that share a `name` already follow the APG radio group pattern
+(https://www.w3.org/WAI/ARIA/apg/patterns/radio/) in every browser: Tab goes to the checked radio (or the first
+one), arrow keys move *and* select, disabled radios are skipped, and the form submits the value. Radix rebuilds
+this with buttons and roving tabindex; we get it for free and keep real form submission.
+
+**How it is wired:**
+
+- The group's root has `role="radiogroup"`, `aria-labelledby` pointing at its label, and `aria-required`,
+  `aria-invalid`, `aria-disabled`, `aria-readonly` as needed (all allowed on a radiogroup).
+- The group owns the selected value and a shared `name` (generated from the group's id when you don't give one).
+  Each radio asks the core for its attributes with `getRadioInputAttributes(groupOptions, item, ids)`.
+- Read-only: natives radios have no `readonly`, so the click is cancelled, and `shouldBlockRadioKey()` cancels
+  arrow keys and Space on the group (the browser would otherwise move the selection).
+- React: the group passes `options`, `name`, `value` and `select` to its radios through a context.
+  Angular: `axe-radio` injects the parent `AxeRadioGroup` (Angular's dependency injection walks up the element
+  tree), and only the group implements ControlValueAccessor. `(focusout)` on the group marks the control touched.
+
+**Check:**
+
+```powershell
+pnpm exec prettier --write "packages/*/src/**"
+pnpm turbo run build test lint check-types
+```
+
+Result: 16 of 16 tasks successful.
+
+**Commit:**
+
+```powershell
+git add -A ':!.vscode'
+git commit -m "Add Radio and RadioGroup components (core, tokens, React, Angular)"
+```

@@ -4,6 +4,8 @@ export { Checkbox } from "./checkbox/checkbox";
 export type { CheckboxProps } from "./checkbox/checkbox";
 export { Input } from "./input/input";
 export type { InputProps } from "./input/input";
+export { Radio, RadioGroup } from "./radio/radio";
+export type { RadioGroupProps, RadioProps } from "./radio/radio";
 export { Switch } from "./switch/switch";
 export type { SwitchProps } from "./switch/switch";
 export {
