@@ -1054,3 +1054,35 @@ bar with several segments, and skeleton presets for common layouts (card, list r
 git add -A ':!.vscode'
 git commit -m "Document batch A components in the README"
 ```
+
+---
+
+## Step 33. Dialog: close a nested stack at once (`closeAll`)
+
+**What:** a button in a nested dialog can now close the dialogs behind it too. Typical case: an "Edit profile"
+dialog whose Cancel opens "Discard changes?". "Keep editing" closes only the confirmation; "Discard" should
+close both. Closing only the top dialog stays the default (that is what Escape, the × and a plain close button
+do, as in every major kit); closing the stack is opt-in.
+
+- React: `<DialogClose closeAll>Discard</DialogClose>`, or from code `const dialog = useDialog(); dialog.closeAll();`
+  (`useDialog()` also gives `open` and `close()`). Each `<Dialog>` reads the context of the dialog it is
+  nested in (React context passes through portals) and its `closeAll` closes itself, then calls the parent's.
+  Every level's `onOpenChange(false)` fires, so controlled dialogs stay in sync.
+- Angular: `<button axeButton axeDialogClose="discard" closeAll>`, or `dialog.closeAll(result)`. Each
+  `<axe-dialog>` finds the one it is declared in with `inject(AxeDialog, { skipSelf: true, optional: true })`;
+  every level emits `(closed)` with the result.
+
+**A bug this uncovered, and the fix:** each dialog gives focus back to whatever opened it when it closes. When
+both close in one update, the inner dialog may focus *its* trigger, which sits inside the outer dialog that is
+being removed in the same update, so focus ended up on `<body>`. Now focus is restored at once as before, and
+again in a microtask (code that runs right after the current update finishes) if it was lost: the outer
+dialog's trigger is still in the page, so it gets focus. A test checks that focus lands on the first trigger.
+
+The Nested story (both Storybooks) now shows this "Discard changes?" flow.
+
+**Check:** `pnpm turbo run build test lint check-types build-storybook` → 18 of 18 tasks successful.
+
+```powershell
+git add packages/react/src/dialog packages/react/src/index.ts packages/angular/src/lib/dialog .changeset/dialog-close-all.md docs/BUILD_LOG.md
+git commit -m "Dialog: add closeAll for nested dialogs"
+```

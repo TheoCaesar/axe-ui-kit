@@ -123,27 +123,34 @@ export const AlertDialog: Story = {
   ),
 };
 
+/**
+ * A confirmation inside a dialog. "Keep editing" (and Escape) closes only the
+ * confirmation; "Discard" uses `closeAll` to close the editor behind it too.
+ */
 export const Nested: Story = {
   render: () => (
     <Dialog>
-      <DialogTrigger>Open settings</DialogTrigger>
+      <DialogTrigger>Edit profile</DialogTrigger>
       <DialogContent>
-        <DialogTitle>Settings</DialogTitle>
+        <DialogTitle>Edit profile</DialogTitle>
         <DialogBody>
-          <p>Escape closes only the top dialog. Focus returns to the button that opened it.</p>
+          <Input label="Name" defaultValue="Ada Lovelace" fullWidth />
         </DialogBody>
         <DialogFooter>
           <Dialog>
-            <DialogTrigger variant="danger">Reset all…</DialogTrigger>
-            <DialogContent size="sm" role="alertdialog">
-              <DialogTitle>Reset all settings?</DialogTitle>
+            <DialogTrigger variant="secondary">Cancel…</DialogTrigger>
+            <DialogContent size="sm" role="alertdialog" showCloseButton={false}>
+              <DialogTitle>Discard changes?</DialogTitle>
+              <DialogDescription>Your edits to the profile will be lost.</DialogDescription>
               <DialogFooter>
-                <DialogClose>Cancel</DialogClose>
-                <DialogClose variant="danger">Reset</DialogClose>
+                <DialogClose data-autofocus>Keep editing</DialogClose>
+                <DialogClose variant="danger" closeAll>
+                  Discard
+                </DialogClose>
               </DialogFooter>
             </DialogContent>
           </Dialog>
-          <DialogClose>Close</DialogClose>
+          <DialogClose variant="primary">Save</DialogClose>
         </DialogFooter>
       </DialogContent>
     </Dialog>

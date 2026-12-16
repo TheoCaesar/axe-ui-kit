@@ -106,23 +106,30 @@ export const AlertDialog: Story = {
   }),
 };
 
+/**
+ * A confirmation inside a dialog. "Keep editing" (and Escape) closes only the
+ * confirmation; "Discard" has `closeAll`, so the editor behind it closes too.
+ */
 export const Nested: Story = {
   render: () => ({
+    props: { last: "" },
     moduleMetadata: { imports },
     template: `
-      <button axeButton [axeDialogTrigger]="outer">Open settings</button>
-      <axe-dialog #outer>
-        <h2 axeDialogTitle>Settings</h2>
-        <div axeDialogBody><p>Escape closes only the top dialog. Focus returns to the button that opened it.</p></div>
+      <button axeButton [axeDialogTrigger]="outer">Edit profile</button>
+      <p>Last result: {{ last || "–" }}</p>
+      <axe-dialog #outer (closed)="last = $any($event) ?? 'dismissed'">
+        <h2 axeDialogTitle>Edit profile</h2>
+        <div axeDialogBody><axe-input label="Name" value="Ada Lovelace" fullWidth /></div>
         <div axeDialogFooter>
-          <button axeButton variant="danger" [axeDialogTrigger]="inner">Reset all…</button>
-          <button axeButton variant="secondary" axeDialogClose>Close</button>
+          <button axeButton variant="secondary" [axeDialogTrigger]="confirm">Cancel…</button>
+          <button axeButton axeDialogClose="save">Save</button>
         </div>
-        <axe-dialog #inner size="sm" dialogRole="alertdialog">
-          <h2 axeDialogTitle>Reset all settings?</h2>
+        <axe-dialog #confirm size="sm" dialogRole="alertdialog" [showCloseButton]="false">
+          <h2 axeDialogTitle>Discard changes?</h2>
+          <p axeDialogDescription>Your edits to the profile will be lost.</p>
           <div axeDialogFooter>
-            <button axeButton variant="secondary" axeDialogClose>Cancel</button>
-            <button axeButton variant="danger" axeDialogClose>Reset</button>
+            <button axeButton variant="secondary" axeDialogClose data-autofocus>Keep editing</button>
+            <button axeButton variant="danger" axeDialogClose="discard" closeAll>Discard</button>
           </div>
         </axe-dialog>
       </axe-dialog>`,

@@ -37,6 +37,8 @@ import { useControllableState } from "../utils/use-controllable-state";
 interface DialogContextValue {
   open: boolean;
   setOpen: (open: boolean) => void;
+  /** Closes this dialog and every dialog it is nested in. */
+  closeAll: () => void;
   ids: DialogIds;
   hasTitle: boolean;
   hasDescription: boolean;
@@ -92,6 +94,13 @@ export function Dialog({ open: openProp, defaultOpen = false, onOpenChange, chil
     onChange: onOpenChange,
   });
   const baseId = useId();
+  // The dialog this one is nested in, if any (context passes through portals).
+  const parent = useContext(DialogContext);
+  const parentCloseAll = parent?.closeAll;
+  const closeAll = useCallback(() => {
+    setOpen(false);
+    parentCloseAll?.();
+  }, [setOpen, parentCloseAll]);
   const [hasTitle, registerTitle] = useRegistry();
   const [hasDescription, registerDescription] = useRegistry();
 
@@ -99,13 +108,14 @@ export function Dialog({ open: openProp, defaultOpen = false, onOpenChange, chil
     () => ({
       open,
       setOpen,
+      closeAll,
       ids: getDialogIds(baseId),
       hasTitle,
       hasDescription,
       registerTitle,
       registerDescription,
     }),
-    [open, setOpen, baseId, hasTitle, hasDescription, registerTitle, registerDescription],
+    [open, setOpen, closeAll, baseId, hasTitle, hasDescription, registerTitle, registerDescription],
   );
   return <DialogContext.Provider value={value}>{children}</DialogContext.Provider>;
 }
@@ -149,6 +159,22 @@ export function DialogContent({ container, ...props }: DialogContentProps) {
   const { open } = useDialogContext("DialogContent");
   if (!open || typeof document === "undefined") return null;
   return createPortal(<DialogPanel {...props} />, container ?? document.body);
+}
+
+/**
+ * Gives focus back after a dialog closes. Normally that happens at once. When
+ * several nested dialogs close together (closeAll), an inner dialog may focus
+ * its trigger inside an outer dialog that is being removed in the same update,
+ * which leaves focus on <body>. A second try after the update (a microtask)
+ * repairs that: whichever dialog still has a connected target takes focus.
+ */
+function restoreFocus(target: HTMLElement | null | undefined): void {
+  if (target?.isConnected) target.focus();
+  queueMicrotask(() => {
+    const active = document.activeElement;
+    const lost = !active || active === document.body || !active.isConnected;
+    if (lost && target?.isConnected) target.focus();
+  });
 }
 
 /** Width of the page scrollbar, so locking scroll does not shift the layout. */
@@ -254,7 +280,7 @@ function DialogPanel({
       dialogStack.remove(id);
       unlock?.();
       const restoreTo = latest.current.finalFocus?.current ?? previouslyFocused;
-      if (restoreTo?.isConnected) restoreTo.focus();
+      restoreFocus(restoreTo);
     };
   }, [ctx.ids.content]);
 
@@ -318,19 +344,46 @@ export function DialogFooter({ className, ...props }: HTMLAttributes<HTMLDivElem
   return <div {...props} className={cx("axe-dialog__footer", className)} />;
 }
 
-export type DialogCloseProps = ButtonProps;
+export interface DialogCloseProps extends ButtonProps {
+  /**
+   * Also close every dialog this one is nested in, e.g. the "Discard" button of
+   * a "Discard changes?" confirmation that should close the editor behind it too.
+   * Default: only this dialog closes.
+   */
+  closeAll?: boolean;
+}
 
 /** A Button that closes the dialog (Cancel, Done…). Defaults to the secondary variant. */
-export function DialogClose({ onClick, variant = "secondary", ...props }: DialogCloseProps) {
-  const { setOpen } = useDialogContext("DialogClose");
+export function DialogClose({
+  onClick,
+  variant = "secondary",
+  closeAll = false,
+  ...props
+}: DialogCloseProps) {
+  const ctx = useDialogContext("DialogClose");
   return (
     <Button
       {...props}
       variant={variant}
       onClick={(event) => {
         onClick?.(event);
-        if (!event.defaultPrevented) setOpen(false);
+        if (event.defaultPrevented) return;
+        if (closeAll) ctx.closeAll();
+        else ctx.setOpen(false);
       }}
     />
   );
+}
+
+/**
+ * The surrounding dialog's state and actions, for closing it from your own
+ * code, e.g. after a form inside it was saved:
+ *
+ *   const dialog = useDialog();
+ *   await save();
+ *   dialog.closeAll();
+ */
+export function useDialog() {
+  const { open, setOpen, closeAll } = useDialogContext("useDialog");
+  return { open, close: () => setOpen(false), closeAll };
 }

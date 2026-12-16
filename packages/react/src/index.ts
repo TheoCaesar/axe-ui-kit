@@ -31,6 +31,7 @@ export {
   DialogFooter,
   DialogTitle,
   DialogTrigger,
+  useDialog,
 } from "./dialog/dialog";
 export type { DialogCloseProps, DialogContentProps, DialogProps, DialogTriggerProps } from "./dialog/dialog";
 export { Tabs, TabsList, TabsPanel, TabsTrigger } from "./tabs/tabs";

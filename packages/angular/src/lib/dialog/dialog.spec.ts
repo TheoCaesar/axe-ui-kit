@@ -17,6 +17,7 @@ import { AXE_DIALOG } from "./dialog";
         <axe-dialog #inner dialogRole="alertdialog">
           <h2 axeDialogTitle>Inner</h2>
           <button axeButton axeDialogClose="done">Done</button>
+          <button axeButton axeDialogClose="discard" closeAll>Discard all</button>
         </axe-dialog>
       </div>
       <div axeDialogFooter>
@@ -145,6 +146,24 @@ describe("AxeDialog", () => {
     await settle();
     expect(document.querySelector("[role=dialog]")).toBeNull();
     expect(document.body.style.overflow).toBe("");
+  });
+
+  it("closeAll closes the whole stack, emits the result and restores focus to the first trigger", async () => {
+    const { fixture, trigger, openDialog, settle } = await setup();
+    await openDialog();
+    const innerTrigger = button("Open inner");
+    innerTrigger.focus();
+    innerTrigger.click();
+    await settle();
+
+    button("Discard all").click();
+    await settle();
+    await Promise.resolve(); // the focus repair runs in a microtask
+    expect(document.querySelector("[role=dialog],[role=alertdialog]")).toBeNull();
+    expect(fixture.componentInstance.open()).toBe(false);
+    expect(fixture.componentInstance.results).toEqual(["discard"]);
+    expect(document.body.style.overflow).toBe("");
+    expect(document.activeElement).toBe(trigger);
   });
 
   it("cleans up when destroyed while open", async () => {

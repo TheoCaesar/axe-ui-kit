@@ -180,6 +180,44 @@ describe("<Dialog>", () => {
     expect(document.body.style.overflow).toBe("");
   });
 
+  it("closeAll closes the whole stack and returns focus to the first trigger", async () => {
+    const outerChange = vi.fn();
+    render(
+      <Dialog onOpenChange={outerChange}>
+        <DialogTrigger>Open</DialogTrigger>
+        <DialogContent>
+          <DialogTitle>Editor</DialogTitle>
+          <Dialog>
+            <DialogTrigger>Discard…</DialogTrigger>
+            <DialogContent role="alertdialog">
+              <DialogTitle>Discard changes?</DialogTitle>
+              <DialogClose>Keep editing</DialogClose>
+              <DialogClose closeAll>Discard</DialogClose>
+            </DialogContent>
+          </Dialog>
+        </DialogContent>
+      </Dialog>,
+    );
+    const { trigger } = openDialog();
+    const discard = screen.getByRole("button", { name: "Discard…" });
+    discard.focus();
+    fireEvent.click(discard);
+
+    // Default: only the child closes.
+    fireEvent.click(screen.getByRole("button", { name: "Keep editing" }));
+    expect(screen.getByRole("dialog", { name: "Editor" })).toBeTruthy();
+    expect(document.activeElement).toBe(discard);
+
+    fireEvent.click(discard);
+    fireEvent.click(screen.getByRole("button", { name: "Discard" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+    expect(outerChange).toHaveBeenLastCalledWith(false);
+    expect(document.body.style.overflow).toBe("");
+    await act(async () => {}); // let the focus repair (a microtask) run
+    expect(document.activeElement).toBe(trigger);
+  });
+
   it("works controlled, and alertdialog can refuse Escape", () => {
     function Controlled() {
       const [open, setOpen] = useState(true);

@@ -121,6 +121,8 @@ export class AxeDialog {
   private readonly titles = signal(0);
   private readonly descriptions = signal(0);
   private readonly document = inject(DOCUMENT);
+  /** The dialog this one is declared inside, if any. */
+  private readonly parent = inject(AxeDialog, { skipSelf: true, optional: true });
   private readonly overlay = viewChild<ElementRef<HTMLDivElement>>("overlay");
   private readonly panel = viewChild<ElementRef<HTMLDivElement>>("panel");
   private readonly closeButton = viewChild<ElementRef<HTMLButtonElement>>("closeButton");
@@ -169,6 +171,16 @@ export class AxeDialog {
   toggle(): void {
     if (this.open()) this.close();
     else this.show();
+  }
+
+  /**
+   * Closes this dialog and every dialog it is nested in, each emitting
+   * `(closed)` with `result`. For a confirmation that should also close the
+   * dialog behind it ("Discard changes?" → Discard).
+   */
+  closeAll(result?: unknown): void {
+    this.close(result);
+    this.parent?.closeAll(result);
   }
 
   /** @internal Used by AxeDialogTitle / AxeDialogDescription. */
@@ -243,7 +255,15 @@ export class AxeDialog {
       // On close Angular has already removed the overlay. But if the component is destroyed
       // while open (e.g. a route change), Angular only removes the host, not our moved node.
       overlay.remove();
+      // Give focus back. When nested dialogs close together (closeAll), an inner
+      // dialog's trigger may be removed with the outer dialog right after this,
+      // leaving focus on <body>; the microtask lets the outer dialog repair that.
       if (previouslyFocused?.isConnected) previouslyFocused.focus();
+      queueMicrotask(() => {
+        const active = doc.activeElement;
+        const lost = !active || active === doc.body || !active.isConnected;
+        if (lost && previouslyFocused?.isConnected) previouslyFocused.focus();
+      });
     };
   }
 }
@@ -265,14 +285,24 @@ export class AxeDialogTrigger {
   );
 }
 
-/** Closes the surrounding dialog on click. `axeDialogClose="value"` is emitted through `(closed)`. */
+/**
+ * Closes the surrounding dialog on click. `axeDialogClose="value"` is emitted
+ * through `(closed)`. Add `closeAll` to close the dialogs it is nested in too.
+ */
 @Directive({
   selector: "[axeDialogClose]",
-  host: { "(click)": "dialog.close(result())" },
+  host: { "(click)": "onClick()" },
 })
 export class AxeDialogClose {
   protected readonly dialog = inject(AxeDialog);
   readonly result = input<unknown>(undefined, { alias: "axeDialogClose" });
+  /** Also close every dialog this one is nested in. Default: only this dialog. */
+  readonly closeAll = input(false, { transform: booleanAttribute });
+
+  protected onClick(): void {
+    if (this.closeAll()) this.dialog.closeAll(this.result());
+    else this.dialog.close(this.result());
+  }
 }
 
 /** The dialog's heading; names the dialog (aria-labelledby). */
