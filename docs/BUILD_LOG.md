@@ -1027,3 +1027,30 @@ Features (MUI, Chakra and PrimeNG together):
 git add -A ':!.vscode'
 git commit -m "Add Skeleton component (core, tokens, React, Angular)"
 ```
+
+## Step 32. README table for batch A, and a full check
+
+**What:** the Components table in `README.md` now lists the nine components added in Steps 23–31 (Switch, Radio,
+Textarea, Badge, Alert, Avatar, Spinner, Progress, Skeleton) with their React and Angular names and main features.
+
+**Why:** the README is the first place to look for "what's in the kit and what is it called in my framework".
+
+**Check:** the whole pipeline including both Storybook builds, so every new story compiles:
+
+```powershell
+pnpm exec prettier --write README.md
+pnpm turbo run build test lint check-types build-storybook
+```
+
+→ 18 of 18 tasks successful.
+
+### Not built yet in batch A (ideas for later)
+
+A switch with text inside the track, radio "cards" (a whole card as the option), a rich-text or mention textarea,
+alert banners that stack as toasts (that is a separate Toast component), avatar image `srcset` helpers, a progress
+bar with several segments, and skeleton presets for common layouts (card, list row, table).
+
+```powershell
+git add -A ':!.vscode'
+git commit -m "Document batch A components in the README"
+```
