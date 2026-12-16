@@ -1,3 +1,5 @@
+export { Alert, AlertIcon } from "./alert/alert";
+export type { AlertProps } from "./alert/alert";
 export { Badge, BadgeAnchor } from "./badge/badge";
 export type { BadgeAnchorProps, BadgeProps } from "./badge/badge";
 export { Button } from "./button/button";

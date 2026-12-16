@@ -862,3 +862,41 @@ visible number gets `aria-hidden` and the label is rendered in a visually hidden
 git add -A ':!.vscode'
 git commit -m "Add Badge and BadgeAnchor components (core, tokens, React, Angular)"
 ```
+
+---
+
+## Step 28. Alert
+
+**What:** `@axe-ui/core` `src/alert/alert.ts`, `@axe-ui/tokens` `src/components/alert.css`, React
+`src/alert/alert.tsx` (`Alert`, `AlertIcon`), Angular `src/lib/alert/alert.ts` (`axe-alert` with the
+`axeAlertIcon` and `axeAlertAction` slots; `AXE_ALERT` imports all three), each with tests and stories.
+
+Features: statuses `info | success | warning | danger | neutral`, variants `subtle | solid | outline | accent`
+(accent is Chakra's "left-accent": a thick coloured bar at the start), title, status icon (replace it, or turn it
+off), an actions area for buttons such as "Undo" or "Retry", and a close button. Visibility is controlled
+(`open` + `onOpenChange` / `[(open)]`) or uncontrolled.
+
+**Accessibility, the part worth understanding:** an alert is a *live region*. Screen readers announce text that
+appears inside one without the user moving focus there. `role="alert"` is assertive (interrupts whatever is being
+read), `role="status"` is polite (waits for a pause). The core picks `alert` for danger and warning and `status`
+for the rest (`getDefaultAlertRole`), and `role: "none"` turns it off for static alerts that are simply part of
+the page. Live regions announce changes, not what was there on page load, so show the alert (`{shown && <Alert>}`,
+`@if (shown)`) when the event happens. The `AnnouncedOnSave` story does that.
+
+**How it is wired:**
+
+- The icons are SVG path strings in the core (`ALERT_ICON_PATHS`, `ALERT_CLOSE_ICON_PATH`). Strings are not DOM,
+  so they are allowed there, and both frameworks draw identical icons without an icon library.
+- CSS: each status sets `--_accent`, `--_solid-fg`, `--_subtle-bg`, `--_subtle-fg` from the status tokens; each
+  variant chooses background, text, border and icon colour from them. `.axe-alert[hidden] { display: none }` is
+  needed because the component's own `display: flex` would otherwise beat the browser's `[hidden]` rule.
+- Angular: the title input is `alertTitle`, not `title`. A static `title="…"` would also be copied onto the
+  `<axe-alert>` element and show a browser tooltip, the same reason Dialog uses `dialogRole`. A custom icon is
+  detected with `contentChild(AxeAlertIcon)`, and then the default icon is not drawn.
+
+**Check:** `pnpm turbo run build test lint check-types` → 16 of 16 tasks successful.
+
+```powershell
+git add -A ':!.vscode'
+git commit -m "Add Alert component (core, tokens, React, Angular)"
+```
