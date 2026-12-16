@@ -900,3 +900,42 @@ the page. Live regions announce changes, not what was there on page load, so sho
 git add -A ':!.vscode'
 git commit -m "Add Alert component (core, tokens, React, Angular)"
 ```
+
+---
+
+## Step 29. Avatar and AvatarGroup
+
+**What:** `@axe-ui/core` `src/avatar/avatar.ts`, `@axe-ui/tokens` `src/components/avatar.css`, React
+`src/avatar/avatar.tsx` (`Avatar`, `AvatarGroup`), Angular `src/lib/avatar/avatar.ts` (`axe-avatar`,
+`axe-avatar-group`, `[axeAvatarFallback]`; `AXE_AVATAR` imports all three), each with tests and stories.
+
+Features: an image (`src`) with fallbacks (initials from the `name`, then a person icon, or your own content),
+sizes `xs | sm | md | lg | xl`, `circle | square`, colour `auto` (each name always gets the same colour) or a fixed
+one, presence `status` (`online | away | busy | offline`), and AvatarGroup: overlapping avatars with `spacing`, a
+shared `size`/`shape`, and `max` with a "+N" avatar for the rest.
+
+**How it is wired:**
+
+- Image loading is a tiny state machine: `none` (no src) → `loading` → `loaded` or `error`.
+  `getAvatarView(name, state)` says what to show. While loading, the `<img>` is in the DOM but `hidden` (hidden
+  images still download), and the initials show; on `load` the image replaces them, on `error` the `<img>` is
+  removed. A new `src` starts over at `loading`: React keeps `{ src, state }` together in state and treats a
+  state that belongs to an older src as `loading`; Angular uses `linkedSignal(() => initialState(src()))`, a
+  writable signal that resets itself whenever `src` changes.
+- `getAvatarInitials()` takes the first letter of the first and last word and uses `Array.from` so letters
+  outside basic Latin ("É") are not cut in half. `getAvatarColor()` hashes the name (`hash * 31 + char`, the
+  Java `String.hashCode` recipe) into the palette, so the colour is random-looking but stable.
+- Accessibility: the root is one `role="img"` named after the person, plus the status ("Ada Lovelace, online").
+  The `<img>` inside has `alt=""` so the name is not read twice. Without a name the avatar is decorative
+  (`aria-hidden`).
+- `getAvatarGroupLayout(count, max)`: like MUI, `max` includes the "+N" avatar (6 people, max 4 → 3 avatars + "+3").
+  React slices its children with `Children.toArray`. Angular can't remove projected content, so the group finds
+  its avatars with `contentChildren` and each avatar hides itself (`[hidden]`) when the group says it is past
+  `max`. `forwardRef` is needed because the group class is declared before the avatar class it looks for.
+
+**Check:** `pnpm turbo run build test lint check-types` → 16 of 16 tasks successful.
+
+```powershell
+git add -A ':!.vscode'
+git commit -m "Add Avatar and AvatarGroup components (core, tokens, React, Angular)"
+```
