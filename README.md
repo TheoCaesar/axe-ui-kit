@@ -1,159 +1,89 @@
-# Turborepo starter
+# axe-ui
 
-This Turborepo starter is maintained by the Turborepo core team.
+A component library for **React** and **Angular**, built from one shared, framework-free core.
 
-## Using this example
+> The npm scope `@axe-ui` is a placeholder. To rename it, see [Renaming the npm scope](#renaming-the-npm-scope).
 
-Run the following command:
+## How it fits together
 
-```sh
-npx create-turbo@latest
+```
+   @axe-ui/core    (logic: options, class names, ARIA, behaviour)
+   @axe-ui/tokens  (look: CSS variables + component CSS)
+          │                         │
+          ├─────────────┬───────────┘
+          ▼             ▼
+   @axe-ui/react   @axe-ui/angular   (thin wrappers, one per framework)
 ```
 
-## What's inside?
+| Package                               | What it is                                                                         | Built with                             |
+| ------------------------------------- | ---------------------------------------------------------------------------------- | -------------------------------------- |
+| [`@axe-ui/core`](packages/core)       | Headless component logic. No DOM, no framework. Unit tested in plain Node.         | tsdown                                 |
+| [`@axe-ui/tokens`](packages/tokens)   | Design tokens as CSS custom properties (light and dark) plus each component's CSS. | tsdown + a small Node script           |
+| [`@axe-ui/react`](packages/react)     | React 19 components.                                                               | tsdown                                 |
+| [`@axe-ui/angular`](packages/angular) | Angular 22 standalone components, in the Angular Package Format.                   | Angular CLI (`@angular/build:library`) |
+| `@axe-ui/typescript-config` (private) | Shared `tsconfig` presets.                                                         |                                        |
+| `@axe-ui/eslint-config` (private)     | Shared ESLint rules.                                                               |                                        |
 
-This Turborepo includes the following packages/apps:
+Because all behaviour lives in the core, a fix there reaches both frameworks. If a component ever needs to go
+fully native in one framework, its wrapper can stop using the core without affecting the other.
 
-### Apps and Packages
+## Using the packages in an app
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `@next/eslint-plugin-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+React:
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
+```tsx
+import "@axe-ui/tokens/axe-ui.css"; // once, at the app root
+import { Button } from "@axe-ui/react";
 
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo build
+<Button variant="secondary" onClick={save}>
+  Save
+</Button>;
 ```
 
-Without global `turbo`, use your package manager:
+Angular:
 
-```sh
-cd my-turborepo
-npx turbo build
-pnpm exec turbo build
-pnpm exec turbo build
+```ts
+// angular.json → "styles": ["node_modules/@axe-ui/tokens/dist/axe-ui.css", ...]
+//   or in styles.css: @import "@axe-ui/tokens/axe-ui.css";
+import { AxeButton } from "@axe-ui/angular";
+
+@Component({
+  imports: [AxeButton],
+  template: `<button axeButton variant="secondary" (click)="save()">Save</button>`,
+})
+export class Toolbar {}
 ```
 
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+Dark theme: put `data-axe-theme="dark"` on `<html>` (or any container).
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
+## Working on the repo
 
-```sh
-turbo build --filter=docs
+Requirements: **pnpm 11** (`npm i -g pnpm`). You do not need to install Node 24 yourself: the root
+`package.json` asks pnpm to download Node 24 for this project only, so your global Node version doesn't matter.
+
+```powershell
+pnpm install
 ```
 
-Without global `turbo`:
+| Command                  | What it does                                                |
+| ------------------------ | ----------------------------------------------------------- |
+| `pnpm build`             | Builds every package (in dependency order, cached by Turbo) |
+| `pnpm test`              | Runs every package's unit tests (Vitest)                    |
+| `pnpm lint`              | ESLint on every package                                     |
+| `pnpm check-types`       | TypeScript type check on every package                      |
+| `pnpm storybook:react`   | React Storybook on http://localhost:6006                    |
+| `pnpm storybook:angular` | Angular Storybook on http://localhost:6007                  |
+| `pnpm format`            | Prettier on the whole repo                                  |
+| `pnpm changeset`         | Record a change for the next release                        |
 
-```sh
-npx turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-```
+Run a task for one package with a filter, e.g. `pnpm turbo run test --filter=@axe-ui/react`.
 
-### Develop
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a component and release, and
+[docs/BUILD_LOG.md](docs/BUILD_LOG.md) for a step-by-step record of how this repo was built (so you can rebuild
+it from scratch).
 
-To develop all apps and packages, run the following command:
+## Renaming the npm scope
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo dev
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo dev
-pnpm exec turbo dev
-pnpm exec turbo dev
-```
-
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo dev --filter=web
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-```
-
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo login
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo login
-pnpm exec turbo login
-pnpm exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo link
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo link
-pnpm exec turbo link
-pnpm exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+The scope appears only as text, so a project-wide find and replace of `@axe-ui/` with `@your-scope/` is enough,
+followed by `pnpm install` (to refresh the lockfile). Check with `git grep "@axe-ui"` that nothing is left.
+CSS class names (`axe-button`) and variables (`--axe-…`) are a separate prefix; keep or rename them as you like.

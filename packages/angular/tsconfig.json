@@ -1,0 +1,7 @@
+{
+  "extends": "@axe-ui/typescript-config/angular-library.json",
+  "compilerOptions": {
+    "outDir": "dist"
+  },
+  "include": ["src", ".storybook"]
+}

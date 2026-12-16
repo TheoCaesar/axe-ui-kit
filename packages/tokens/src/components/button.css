@@ -1,0 +1,107 @@
+/*
+ * Button styles, shared by @axe-ui/react and @axe-ui/angular.
+ * Class names come from @axe-ui/core (getButtonClassName).
+ * Every value is a token, so theming means overriding CSS variables.
+ */
+.axe-button {
+  --_bg: var(--axe-color-primary);
+  --_bg-hover: var(--axe-color-primary-hover);
+  --_fg: var(--axe-color-primary-contrast);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--axe-space-2);
+  border: 1px solid transparent;
+  border-radius: var(--axe-radius-md);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--axe-font-family);
+  font-weight: var(--axe-font-weight-semibold);
+  line-height: 1.25;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--axe-motion-duration-fast) var(--axe-motion-easing),
+    box-shadow var(--axe-motion-duration-fast) var(--axe-motion-easing);
+}
+
+.axe-button:hover:not(:disabled, [aria-disabled="true"]) {
+  background: var(--_bg-hover);
+}
+
+.axe-button:focus-visible {
+  outline: 2px solid var(--axe-color-focus);
+  outline-offset: 2px;
+}
+
+.axe-button:disabled,
+.axe-button[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Variants */
+.axe-button--secondary {
+  --_bg: var(--axe-color-secondary);
+  --_bg-hover: var(--axe-color-secondary-hover);
+  --_fg: var(--axe-color-secondary-contrast);
+}
+.axe-button--ghost {
+  --_bg: transparent;
+  --_bg-hover: var(--axe-color-secondary);
+  --_fg: var(--axe-color-text);
+}
+.axe-button--danger {
+  --_bg: var(--axe-color-danger);
+  --_bg-hover: var(--axe-color-danger-hover);
+  --_fg: var(--axe-color-danger-contrast);
+}
+
+/* Sizes */
+.axe-button--sm {
+  padding: var(--axe-space-1) var(--axe-space-3);
+  font-size: var(--axe-font-size-sm);
+}
+.axe-button--md {
+  padding: var(--axe-space-2) var(--axe-space-4);
+  font-size: var(--axe-font-size-md);
+}
+.axe-button--lg {
+  padding: var(--axe-space-3) var(--axe-space-6);
+  font-size: var(--axe-font-size-lg);
+}
+
+.axe-button--full-width {
+  display: flex;
+  width: 100%;
+}
+
+/* Loading: a spinner via ::before, the label stays readable. */
+.axe-button--loading {
+  cursor: progress;
+}
+.axe-button--loading::before {
+  content: "";
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--axe-radius-full);
+  animation: axe-spin 0.7s linear infinite;
+}
+
+@keyframes axe-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .axe-button {
+    transition: none;
+  }
+  .axe-button--loading::before {
+    animation-duration: 2s;
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "extends": "@axe-ui/typescript-config/library.json",
+  "compilerOptions": {
+    "outDir": "dist"
+  },
+  "include": ["src", "*.config.ts"]
+}

@@ -1,0 +1,345 @@
+# Build log: how this repo was made
+
+A step-by-step record of how the axe-ui monorepo was set up, so you can rebuild it from scratch. Each step says
+**what** was done, **why**, and **how** (exact commands and the important settings). The complete file contents
+are in the repo itself; this log points you to them and explains the choices.
+
+Built on 16 December 2026 on Windows 11 with pnpm 11.25.0. Versions below were the latest stable ones that day.
+
+---
+
+## Step 0. The goal and the architecture
+
+**What:** one repo that publishes a component library for React and Angular to npm.
+
+**Why this shape ("Option A"):** writing every component twice means fixing every bug twice. Instead:
+
+- `@axe-ui/core` holds what is the same in every framework: options, defaults, CSS class names, ARIA attributes,
+  behaviour. It is plain TypeScript with no DOM and no framework, so it can't accidentally depend on React or
+  Angular.
+- `@axe-ui/tokens` holds the look: design tokens as CSS custom properties, plus each component's CSS. Both
+  frameworks load the same stylesheet.
+- `@axe-ui/react` and `@axe-ui/angular` are thin wrappers that map the core onto each framework.
+
+If one component later needs to be fully native in one framework, that wrapper can stop using the core for it.
+Each package gets its own version number, so that is possible without forcing releases of the others.
+
+**How:** a pnpm workspace (several packages in one repo) driven by Turborepo (runs tasks in the right order and
+caches results).
+
+---
+
+## Step 1. Start from the Turborepo starter
+
+**What:** generated the base repo.
+
+```powershell
+npx create-turbo@latest
+# chose pnpm as the package manager
+```
+
+**Why:** it gives a working pnpm workspace, `turbo.json`, shared TypeScript and ESLint config packages, and git.
+
+It produced `apps/web`, `apps/docs` (two Next.js demo apps), `packages/ui` (demo React components),
+`packages/typescript-config` and `packages/eslint-config`.
+
+---
+
+## Step 2. Remove the starter demo code
+
+**What:** deleted `apps/web`, `apps/docs`, `packages/ui`, the Next.js tsconfig (`nextjs.json`) and ESLint config
+(`next.js`), and removed `"apps/*"` from `pnpm-workspace.yaml`.
+
+```powershell
+git rm -r apps packages/ui packages/typescript-config/nextjs.json packages/eslint-config/next.js packages/eslint-config/react-internal.js packages/eslint-config/README.md
+```
+
+**Why:** a library repo has no apps. Storybook (step 9) is where components are viewed instead. The shared config
+packages were kept and rewritten.
+
+---
+
+## Step 3. Pin Node 24 and TypeScript 6
+
+**What:** in the root `package.json`:
+
+```json
+"engines": { "node": "^24.15.0" },
+"devEngines": {
+  "runtime": { "name": "node", "version": "^24.15.0", "onFail": "download" }
+},
+"devDependencies": { "typescript": "6.0.3", ... }
+```
+
+**Why:**
+
+- Angular 22, Vitest 5, tsdown and Changesets all require Node 22 or 24+. The laptop had Node 20 (via nvm-windows).
+  `devEngines.runtime` makes **pnpm download Node 24 for this project only** and use it for every script, so the
+  global Node version doesn't matter and nothing on the machine changes. You can check it with
+  `pnpm exec node -v` (prints v24.x).
+- The starter came with TypeScript 7 (the new Go-based compiler). The Angular compiler only supports
+  TypeScript `>=6.0 <6.1` (see `npm view @angular/compiler-cli peerDependencies`), and typescript-eslint also
+  stops at `<6.1`. So the whole repo uses TypeScript 6.0.3. Revisit when Angular supports 7.
+
+**How to check versions yourself:**
+
+```powershell
+npm view @angular/compiler-cli peerDependencies
+npm view typescript-eslint peerDependencies
+```
+
+---
+
+## Step 4. Shared TypeScript config (`packages/typescript-config`)
+
+**What:** renamed to `@axe-ui/typescript-config` and created four presets:
+
+| File                   | Used by      | Key settings                                                                                  |
+| ---------------------- | ------------ | --------------------------------------------------------------------------------------------- |
+| `base.json`            | everything   | `strict`, `noUncheckedIndexedAccess`, `module: ESNext`, `moduleResolution: Bundler`, `ES2022` |
+| `library.json`         | core, tokens | `lib: ["ES2022"]` (**no DOM**), `types: []`                                                   |
+| `react-library.json`   | react        | `jsx: react-jsx`                                                                              |
+| `angular-library.json` | angular      | `experimentalDecorators`, `strictTemplates` and the other strict Angular compiler options     |
+
+**Why:** every package extends one preset, so compiler rules stay the same everywhere. `library.json` leaves out
+the DOM types on purpose: if someone writes `document` in the core, the type check fails. That is how the core
+stays framework- and DOM-free.
+
+`moduleResolution: Bundler` is used because every package is compiled by a bundler (tsdown or the Angular CLI),
+so source files can import without `.js` extensions.
+
+---
+
+## Step 5. Shared ESLint config (`packages/eslint-config`)
+
+**What:** renamed to `@axe-ui/eslint-config`, replaced the Babel parser with
+[typescript-eslint](https://typescript-eslint.io), and exposed two configs:
+
+- `base.js`: `@eslint/js` recommended + `typescript-eslint` recommended + `eslint-config-prettier` +
+  `eslint-plugin-turbo` + `only-warn`.
+- `react.js`: base + `eslint-plugin-react-hooks` (Rules of Hooks).
+
+Each package has a one-line `eslint.config.js` that imports one of them, and a `lint` script
+`eslint . --max-warnings 0`.
+
+**Why:** typescript-eslint understands TypeScript properly. `eslint-config-prettier` switches off style rules so
+ESLint and Prettier never fight. `only-warn` shows problems as warnings in the editor, while
+`--max-warnings 0` still fails the build on any warning.
+
+---
+
+## Step 6. `@axe-ui/core` (packages/core)
+
+**What:** the headless Button: `src/button/button.ts`.
+
+- `ButtonOptions` (`variant`, `size`, `type`, `disabled`, `loading`, `fullWidth`) and `BUTTON_DEFAULTS`.
+- `resolveButtonOptions()` fills in defaults.
+- `getButtonClassName()` → `"axe-button axe-button--primary axe-button--md"` (BEM class names).
+- `getButtonAttributes()` → `type`, `disabled`, `aria-busy`, `aria-disabled`, `data-variant`, `data-size`.
+- `isButtonInert()` and `createButtonClickHandler()`: a loading or disabled button ignores clicks.
+- `src/utils/cx.ts`: tiny class-name joiner.
+
+**Build:** [tsdown](https://tsdown.dev) (the successor of tsup, built on Rolldown) → `dist/index.js` (ESM) +
+`dist/index.d.ts`. Config in `tsdown.config.ts`; `fixedExtension: false` makes it emit `.js` instead of `.mjs`
+(the package is `"type": "module"`, so `.js` is already ESM).
+
+**Tests:** Vitest in the Node environment, `src/button/button.test.ts`.
+
+**package.json essentials:**
+
+```json
+"type": "module",
+"sideEffects": false,
+"exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+"files": ["dist"],
+"publishConfig": { "access": "public" },
+"scripts": {
+  "build": "tsdown", "dev": "tsdown --watch", "test": "vitest run",
+  "lint": "eslint . --max-warnings 0", "check-types": "tsc --noEmit"
+}
+```
+
+**Why ESM only:** in 2026 every current bundler and Node version reads ESM; shipping CommonJS too would double
+the output for no gain. `sideEffects: false` lets apps tree-shake unused components.
+
+---
+
+## Step 7. `@axe-ui/tokens` (packages/tokens)
+
+**What:**
+
+- `src/tokens.ts`: all design values (colours, spacing, radius, font, motion) as one typed object, plus
+  `darkTokens` overrides.
+- `src/css-vars.ts`: `toCssVariables()` turns them into `--axe-color-primary: #4f46e5;` lines, `cssVar()` gives
+  `var(--axe-color-primary)`.
+- `src/components/button.css`: Button styles, using only token variables.
+- `scripts/build-css.ts`: writes `dist/tokens.css` (`:root` + `[data-axe-theme="dark"]`), copies each component
+  CSS to `dist/components/`, and concatenates everything into `dist/axe-ui.css`.
+
+**Build:** `tsdown && node scripts/build-css.ts`. Node 24 runs `.ts` files directly (type stripping), so no extra
+tool is needed. The tsconfig has `allowImportingTsExtensions` because the script imports `../src/tokens.ts`.
+
+**Exports:** `.` (JS tokens), `./tokens.css`, `./axe-ui.css`, `./components/*.css`. `sideEffects: ["**/*.css"]`
+tells bundlers not to drop CSS imports.
+
+**Why CSS variables:** they work in every framework with no build step on the app side, and theming is just
+overriding variables (that is how the dark theme works).
+
+---
+
+## Step 8. `@axe-ui/react` (packages/react)
+
+**What:** `src/button/button.tsx`, a `Button` component that calls the core and spreads its class names and
+attributes onto a `<button>`. React 19 style: `ref` is a normal prop (no `forwardRef`).
+
+- Build: tsdown, with `deps: { neverBundle: [/^react/, /^@axe-ui\//] }` so React and our own packages are never
+  copied into the bundle (the app installs them once).
+- `react` and `react-dom` are **peerDependencies** (the app provides them) and also devDependencies (for tests
+  and Storybook). `@axe-ui/core` and `@axe-ui/tokens` are dependencies with `workspace:^`.
+- Tests: Vitest + jsdom (a fake browser DOM) + Testing Library, in `src/button/button.test.tsx`.
+  `vitest.config.ts` adds `@vitejs/plugin-react`.
+
+**Why `workspace:^`:** inside the repo it links to the local package; when publishing, pnpm replaces it with the
+real version range (e.g. `^0.1.0`).
+
+---
+
+## Step 9. `@axe-ui/angular` (packages/angular)
+
+**What:** `src/lib/button/button.ts`, an `AxeButton` component with selector `button[axeButton]` (used as an
+attribute on a native button, like Angular Material). Signal `input()`s feed a `computed()` that calls the core;
+host bindings set `class`, `type`, `disabled` and ARIA attributes. A capture-phase click listener stops the
+user's `(click)` handlers while the button is loading.
+
+**Build: the Angular CLI library builder, not standalone ng-packagr.** `ng-packagr` 22.3 is marked deprecated on
+npm with the message "Use the Angular CLI library builder (@angular/build:library) instead". So the package has
+its own small `angular.json` (mirroring what `ng generate library` creates):
+
+```json
+"build": {
+  "builder": "@angular/build:library",
+  "defaultConfiguration": "production",
+  "options": { "tsConfig": "tsconfig.lib.json", "outputPath": "dist", "allowedNonPeerDependencies": ["^@axe-ui/"] },
+  "configurations": { "production": {}, "development": { "compilationMode": "full", "declarationMap": true } }
+},
+"test": { "builder": "@angular/build:unit-test", "options": { "tsConfig": "tsconfig.spec.json" } }
+```
+
+- The builder reads the entry point from `package.json` → `"exports": { ".": "./src/public-api.ts" }` and writes a
+  ready-to-publish package (Angular Package Format) to `dist/`, including a rewritten `package.json`.
+- `tsconfig.lib.json` sets `compilationMode: "partial"`, which is required for libraries published to npm.
+- `allowedNonPeerDependencies` permits `@axe-ui/core` and `@axe-ui/tokens` as normal dependencies.
+- `publishConfig.directory: "dist"` makes pnpm (and so Changesets) publish the built folder.
+- Tests: `ng test` runs the official `@angular/build:unit-test` builder, which uses **Vitest** + jsdom.
+
+**Scripts:** `build: ng build`, `test: ng test --watch=false`, `check-types: tsc --noEmit -p tsconfig.spec.json`.
+
+**Install:**
+
+```powershell
+pnpm --filter @axe-ui/angular add -D @angular/cli @angular/build @angular/core @angular/common @angular/compiler @angular/compiler-cli @angular/platform-browser @angular/animations rxjs vitest jsdom typescript@6.0.3
+```
+
+`@angular/animations` is only needed by Storybook's Angular renderer.
+
+---
+
+## Step 10. Storybook
+
+**What:** a Storybook per framework, living inside each wrapper package in `.storybook/`.
+
+- React: framework `@storybook/react-vite`. Stories in `src/**/*.stories.tsx`. Port 6006.
+- Angular: framework `@analogjs/storybook-angular` (Vite-based, by the Analog team) with
+  `experimentalZoneless: true`. Stories in `src/**/*.stories.ts`. Port 6007.
+- Both `preview.ts` files import `@axe-ui/tokens/axe-ui.css`, exactly like a real app would.
+
+**Why two Storybooks:** each framework needs its own renderer. The official `@storybook/angular` framework still
+runs on webpack; Analog's runs on Vite like the React one, so both start fast. Angular 22 is zoneless by default,
+so zone.js isn't installed.
+
+**Run:** `pnpm storybook:react` / `pnpm storybook:angular`. Static builds: `pnpm turbo run build-storybook`.
+
+---
+
+## Step 11. Turborepo pipeline (`turbo.json`)
+
+```json
+"build":           { "dependsOn": ["^build"], "outputs": ["dist/**"], "inputs": ["$TURBO_DEFAULT$", "!**/*.stories.*", "!**/*.test.*", "!.storybook/**"] },
+"test":            { "dependsOn": ["^build"], "outputs": [] },
+"lint":            { "dependsOn": ["^build"] },
+"check-types":     { "dependsOn": ["^build"] },
+"dev":             { "dependsOn": ["^build"], "cache": false, "persistent": true },
+"storybook":       { "dependsOn": ["^build"], "cache": false, "persistent": true },
+"build-storybook": { "dependsOn": ["^build"], "outputs": ["storybook-static/**"] }
+```
+
+**Why:** `^build` means "build my dependencies first". The wrappers import `@axe-ui/core` from its `dist/`, so
+core must be built before react or angular can be tested or type-checked. Turbo caches each task's output, so
+re-running with no changes is instant. Changing a story or a test doesn't invalidate the library build.
+
+---
+
+## Step 12. Changesets (versioning and publishing)
+
+**What:** `pnpm add -Dw @changesets/cli`, then `.changeset/config.json` written by hand (the interactive
+`changeset init` prompt doesn't work in a non-interactive shell; the file is identical to what it writes, except
+`"access": "public"`).
+
+Root scripts:
+
+```json
+"changeset": "changeset",
+"version-packages": "changeset version",
+"release": "turbo run build lint test check-types && changeset publish"
+```
+
+**Why:** Changesets lets each change record which packages it affects and how (patch/minor/major). At release time
+it bumps versions, writes changelogs, and publishes only what changed, which is what "version packages
+independently" needs. `access: public` is required for scoped packages (`@axe-ui/...`) to be public on npm.
+
+Check what would be published: `pnpm exec changeset publish-plan`.
+
+---
+
+## Step 13. pnpm settings (`pnpm-workspace.yaml`)
+
+- `packages: ["packages/*"]`.
+- `allowBuilds`: pnpm 11 blocks dependency install scripts unless approved. `esbuild: true` (it downloads its
+  binary). `@parcel/watcher`, `lmdb` and `msgpackr-extract` are `false`: they ship prebuilt binaries, the build
+  works without their scripts.
+- `minimumReleaseAgeExclude`: pnpm 11 refuses package versions published very recently (a supply-chain safety
+  delay). Because we chose the newest versions, pnpm itself added these exceptions during install. Once the
+  versions are older than the delay, the entries can be removed.
+
+---
+
+## Step 14. Formatting and ignores
+
+- `.prettierrc.json` (`printWidth: 110`) and `.prettierignore` (lockfile, build output, `.vscode`, `AGENTS.md`).
+- `.gitignore` additions: `storybook-static`, `.angular` (Angular CLI cache), `*.tgz`, `*.tsbuildinfo`.
+
+---
+
+## Step 15. Verify
+
+```powershell
+pnpm install
+pnpm turbo run build test lint check-types build-storybook
+```
+
+Result on 16 Dec 2026: 18 of 18 tasks successful; both Storybooks built with 6 Button stories each.
+
+The Angular publish output was checked with `pnpm pack` in `packages/angular`: the tarball contains `fesm2022/`,
+`types/` and a `package.json` whose `workspace:^` ranges were replaced with `^0.0.0`.
+
+---
+
+## Rebuilding from scratch (short version)
+
+1. `npx create-turbo@latest` → pnpm.
+2. Delete the demo apps and `packages/ui` (step 2).
+3. Root `package.json`: `devEngines.runtime` Node 24, TypeScript 6.0.3, scripts (steps 3, 12).
+4. Write the tsconfig presets and ESLint config (steps 4, 5).
+5. Create `core`, `tokens`, `react`, `angular` with the files described in steps 6 to 9.
+6. Add Storybook config (step 10), `turbo.json` (step 11), `.changeset/config.json` (step 12).
+7. `pnpm install`, approve builds (step 13), run step 15.

@@ -1,20 +1,35 @@
 {
   "name": "axe-ui-kit",
   "private": true,
+  "description": "Monorepo for the @axe-ui component library (headless core + tokens + React and Angular wrappers).",
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
     "lint": "turbo run lint",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
-    "check-types": "turbo run check-types"
+    "test": "turbo run test",
+    "check-types": "turbo run check-types",
+    "storybook:react": "turbo run storybook --filter=@axe-ui/react",
+    "storybook:angular": "turbo run storybook --filter=@axe-ui/angular",
+    "format": "prettier --write \"**/*.{ts,tsx,js,mjs,json,md,css,html}\"",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "turbo run build lint test check-types && changeset publish"
   },
   "devDependencies": {
+    "@changesets/cli": "3.2.0",
     "prettier": "3.9.6",
     "turbo": "^2.11.15",
-    "typescript": "7.0.2"
+    "typescript": "6.0.3"
   },
   "packageManager": "pnpm@11.25.0",
   "engines": {
-    "node": ">=24"
+    "node": "^24.15.0"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^24.15.0",
+      "onFail": "download"
+    }
   }
 }

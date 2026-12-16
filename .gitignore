@@ -36,3 +36,13 @@ yarn-error.log*
 # Misc
 .DS_Store
 *.pem
+
+# Storybook static builds
+storybook-static
+
+# Angular CLI cache
+.angular
+
+# Packed tarballs (pnpm pack)
+*.tgz
+*.tsbuildinfo

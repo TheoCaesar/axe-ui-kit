@@ -1,0 +1,70 @@
+import { DestroyRef, ElementRef, Component, booleanAttribute, computed, inject, input } from "@angular/core";
+import {
+  getButtonAttributes,
+  getButtonClassName,
+  isButtonInert,
+  type ButtonOptions,
+  type ButtonSize,
+  type ButtonType,
+  type ButtonVariant,
+} from "@axe-ui/core";
+
+/**
+ * Angular wrapper around the headless button in @axe-ui/core.
+ *
+ * Used as an attribute on a native <button>, like Angular Material:
+ *   <button axeButton variant="secondary" (click)="save()">Save</button>
+ * Keeping the real <button> element means keyboard, focus and form behaviour
+ * come from the browser for free.
+ *
+ * Add "@axe-ui/tokens/axe-ui.css" to your app's global styles for the look.
+ */
+@Component({
+  selector: "button[axeButton]",
+  template: "<ng-content />",
+  host: {
+    "[class]": "className()",
+    "[attr.type]": "attrs().type",
+    "[disabled]": "attrs().disabled",
+    "[attr.aria-disabled]": "attrs()['aria-disabled'] ?? null",
+    "[attr.aria-busy]": "attrs()['aria-busy'] ?? null",
+    "[attr.data-variant]": "attrs()['data-variant']",
+    "[attr.data-size]": "attrs()['data-size']",
+  },
+})
+export class AxeButton {
+  readonly variant = input<ButtonVariant>();
+  readonly size = input<ButtonSize>();
+  readonly type = input<ButtonType>();
+  readonly disabled = input(false, { transform: booleanAttribute });
+  readonly loading = input(false, { transform: booleanAttribute });
+  readonly fullWidth = input(false, { transform: booleanAttribute });
+
+  /** Inputs gathered into the shape the core understands. */
+  protected readonly options = computed<ButtonOptions>(() => ({
+    variant: this.variant(),
+    size: this.size(),
+    type: this.type(),
+    disabled: this.disabled(),
+    loading: this.loading(),
+    fullWidth: this.fullWidth(),
+  }));
+
+  protected readonly className = computed(() => getButtonClassName(this.options()));
+  protected readonly attrs = computed(() => getButtonAttributes(this.options()));
+
+  constructor() {
+    // A loading button stays focusable, so the browser still fires "click".
+    // This capture-phase listener runs before the user's (click) handlers on
+    // the same element and stops them while the button is inert.
+    const element = inject<ElementRef<HTMLButtonElement>>(ElementRef).nativeElement;
+    const swallow = (event: Event) => {
+      if (isButtonInert(this.options())) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    };
+    element.addEventListener("click", swallow, { capture: true });
+    inject(DestroyRef).onDestroy(() => element.removeEventListener("click", swallow, { capture: true }));
+  }
+}

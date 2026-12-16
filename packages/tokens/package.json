@@ -1,0 +1,44 @@
+{
+  "name": "@axe-ui/tokens",
+  "version": "0.0.0",
+  "description": "Design tokens (CSS custom properties + typed JS) and shared component styles for axe-ui.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./axe-ui.css": "./dist/axe-ui.css",
+    "./components/*.css": "./dist/components/*.css",
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown && node scripts/build-css.ts",
+    "dev": "tsdown --watch",
+    "test": "vitest run",
+    "lint": "eslint . --max-warnings 0",
+    "check-types": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@axe-ui/eslint-config": "workspace:*",
+    "@axe-ui/typescript-config": "workspace:*",
+    "@types/node": "24.19.5",
+    "eslint": "10.9.1",
+    "tsdown": "0.23.10",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

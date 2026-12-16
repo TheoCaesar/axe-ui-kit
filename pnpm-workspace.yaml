@@ -1,6 +1,10 @@
 packages:
-  - "apps/*"
   - "packages/*"
+allowBuilds:
+  esbuild: true
+  "@parcel/watcher": false
+  lmdb: false
+  msgpackr-extract: false
 minimumReleaseAgeExclude:
   - '@turbo/darwin-64@2.11.15'
   - '@turbo/darwin-arm64@2.11.15'
@@ -9,3 +13,11 @@ minimumReleaseAgeExclude:
   - '@turbo/windows-64@2.11.15'
   - '@turbo/windows-arm64@2.11.15'
   - turbo@2.11.15
+  - '@storybook/builder-vite@11.0.6'
+  - '@storybook/react-vite@11.0.6'
+  - '@storybook/react@11.0.6'
+  - storybook@11.0.6
+  - vite@8.4.4
+  - '@storybook/angular@11.0.6'
+  - '@storybook/builder-webpack5@11.0.6'
+  - '@storybook/core-webpack@11.0.6'
