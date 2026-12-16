@@ -3,6 +3,19 @@
  * Class names come from @axe-ui/core (getButtonClassName).
  * Every value is a token, so theming means overriding CSS variables.
  */
+
+/*
+ * Sizes include padding and border (border-box), so width: 100% and fixed
+ * sizes never overflow their container. Set here instead of relying on a
+ * global CSS reset, because many apps (and Storybook) have none.
+ */
+.axe-button,
+.axe-button *,
+.axe-button *::before,
+.axe-button *::after {
+  box-sizing: border-box;
+}
+
 .axe-button {
   --_bg: var(--axe-color-primary);
   --_bg-hover: var(--axe-color-primary-hover);

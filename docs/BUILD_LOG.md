@@ -596,3 +596,39 @@ Things some big kits have that these components don't yet: a password show/hide 
 checkbox groups with a shared `name` (Checkbox), exit animations and a service API such as Material's
 `MatDialog.open(Component)` (Dialog), an animated sliding indicator, closable/reorderable tabs and lazy panels
 (Tabs).
+
+---
+
+## Step 22. Fix: dialogs showed an empty scrollbar
+
+**Symptom:** in Storybook, dialogs showed a vertical scrollbar in the body although there was nothing to scroll.
+
+**How it was found:** open the dialog, then in the browser's DevTools console compare the body's
+`scrollHeight` with its `clientHeight` (175 vs 174) and look for the child that sticks out:
+
+```js
+const body = document.querySelector(".axe-dialog__body");
+const bottom = body.getBoundingClientRect().bottom;
+[...body.querySelectorAll("*")].filter((el) => el.getBoundingClientRect().bottom > bottom);
+// → span.axe-checkbox__box
+```
+
+**Cause:** CSS's default `box-sizing: content-box` adds padding and border *on top of* `width`/`height`. The
+checkbox box is `height: 100%` (18px) with a 2px border, so it was really 22px tall and stuck 1px out of the
+dialog body. The body has `overflow-y: auto`, and any overflow, even 1px, makes the browser show a scrollbar.
+Most apps hide this kind of bug with a global CSS reset (`* { box-sizing: border-box }`), but Storybook and
+many apps don't have one. The same problem would have made `fullWidth` buttons and the dialog panel (`width: 100%`
+plus padding) wider than their container on small screens.
+
+**Fix:** every component stylesheet in `packages/tokens/src/components/` now sets `box-sizing: border-box` on its
+own root and everything inside it, so the components don't depend on the app having a reset. The dialog body also
+got `padding: var(--axe-space-1)` with an equal negative margin: the layout doesn't move, but focus rings of
+full-width fields are no longer cut off at the edges of a scrolling body.
+
+**Check:** `pnpm turbo run build test lint check-types build-storybook` → 18 of 18 tasks successful. In both
+Storybooks the default dialog now measures `scrollHeight === clientHeight` (178 = 178) and shows no scrollbar.
+
+```powershell
+git add -A ':!.vscode'
+git commit -m "Fix empty scrollbar in dialogs (box-sizing in component styles)"
+```

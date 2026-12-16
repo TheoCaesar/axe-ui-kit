@@ -3,6 +3,19 @@
  * The native <input> is stretched over the box with opacity 0, so clicks,
  * Space and focus all go to the real checkbox; the box mirrors its state.
  */
+
+/*
+ * Sizes include padding and border (border-box), so width: 100% and fixed
+ * sizes never overflow their container. Set here instead of relying on a
+ * global CSS reset, because many apps (and Storybook) have none.
+ */
+.axe-checkbox,
+.axe-checkbox *,
+.axe-checkbox *::before,
+.axe-checkbox *::after {
+  box-sizing: border-box;
+}
+
 .axe-checkbox {
   --_size: 1.125rem;
   --_accent: var(--axe-color-primary);

@@ -1,6 +1,19 @@
 /*
  * Tabs styles. Class names come from @axe-ui/core (getTabsClassName, getTabClassName).
  */
+
+/*
+ * Sizes include padding and border (border-box), so width: 100% and fixed
+ * sizes never overflow their container. Set here instead of relying on a
+ * global CSS reset, because many apps (and Storybook) have none.
+ */
+.axe-tabs,
+.axe-tabs *,
+.axe-tabs *::before,
+.axe-tabs *::after {
+  box-sizing: border-box;
+}
+
 .axe-tabs {
   --_accent: var(--axe-color-primary);
   --_tab-py: var(--axe-space-2);

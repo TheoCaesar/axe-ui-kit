@@ -3,6 +3,19 @@
  * Private custom properties (--_*) hold the per-variant/per-size values so the
  * rules below stay the same for every combination.
  */
+
+/*
+ * Sizes include padding and border (border-box), so width: 100% and fixed
+ * sizes never overflow their container. Set here instead of relying on a
+ * global CSS reset, because many apps (and Storybook) have none.
+ */
+.axe-input,
+.axe-input *,
+.axe-input *::before,
+.axe-input *::after {
+  box-sizing: border-box;
+}
+
 .axe-input {
   --_border: var(--axe-color-border);
   --_border-hover: var(--axe-color-border-hover);

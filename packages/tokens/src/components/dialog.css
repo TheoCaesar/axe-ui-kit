@@ -2,6 +2,19 @@
  * Dialog styles. Class names come from @axe-ui/core
  * (getDialogOverlayClassName, getDialogClassName).
  */
+
+/*
+ * Sizes include padding and border (border-box), so width: 100% and fixed
+ * sizes never overflow their container. Set here instead of relying on a
+ * global CSS reset, because many apps (and Storybook) have none.
+ */
+.axe-dialog-overlay,
+.axe-dialog-overlay *,
+.axe-dialog-overlay *::before,
+.axe-dialog-overlay *::after {
+  box-sizing: border-box;
+}
+
 .axe-dialog-overlay {
   position: fixed;
   inset: 0;
@@ -90,6 +103,13 @@
 
 .axe-dialog__body {
   flex: 1;
+  /*
+   * A little inner room, cancelled by a negative margin so the layout does not
+   * move. When the body scrolls (overflow: auto), focus rings of full-width
+   * fields stay visible instead of being cut off at the edges.
+   */
+  margin: calc(var(--axe-space-1) * -1);
+  padding: var(--axe-space-1);
 }
 
 .axe-dialog__footer {
