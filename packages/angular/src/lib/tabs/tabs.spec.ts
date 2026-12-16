@@ -120,3 +120,48 @@ describe("AxeTabs", () => {
     expect(document.activeElement).toBe(t.tab("Team"));
   });
 });
+
+@Component({
+  imports: [AXE_TABS],
+  template: `
+    <axe-tabs iconPosition="top">
+      <div axeTabList aria-label="Mail">
+        <button axeTab value="inbox">
+          <svg axeTabIcon></svg>Inbox<span axeTabBadge [count]="120"></span>
+        </button>
+        <button axeTab value="home" iconOnly aria-label="Home"><svg axeTabIcon></svg></button>
+        <button axeTab value="spam">Spam<span axeTabBadge [count]="0"></span></button>
+        <button axeTab value="news">News<span axeTabBadge>New</span></button>
+      </div>
+    </axe-tabs>
+  `,
+})
+class IconHost {}
+
+describe("AxeTab icons and badges", () => {
+  it("styles icons, caps counts, hides zero and marks icon-only tabs", () => {
+    const fixture = TestBed.createComponent(IconHost);
+    fixture.detectChanges();
+    const root: HTMLElement = fixture.nativeElement;
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>("[role=tab]")];
+    const [inbox, home, spam, news] = tabs as [
+      HTMLButtonElement,
+      HTMLButtonElement,
+      HTMLButtonElement,
+      HTMLButtonElement,
+    ];
+
+    expect(root.querySelector("axe-tabs")?.classList.contains("axe-tabs--icon-top")).toBe(true);
+    const icon = inbox.querySelector("svg");
+    expect(icon?.classList.contains("axe-tabs__icon")).toBe(true);
+    expect(icon?.getAttribute("aria-hidden")).toBe("true");
+    expect(inbox.textContent?.replace(/\s+/g, " ").trim()).toBe("Inbox 99+");
+
+    expect(home.classList.contains("axe-tabs__tab--icon-only")).toBe(true);
+    expect(home.getAttribute("aria-label")).toBe("Home");
+
+    expect(spam.querySelector<HTMLElement>(".axe-tabs__badge")?.hidden).toBe(true);
+    expect(news.querySelector<HTMLElement>(".axe-tabs__badge")?.hidden).toBe(false);
+    expect(news.querySelector(".axe-tabs__badge")?.textContent?.trim()).toBe("New");
+  });
+});

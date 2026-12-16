@@ -632,3 +632,55 @@ Storybooks the default dialog now measures `scrollHeight === clientHeight` (178 
 git add -A ':!.vscode'
 git commit -m "Fix empty scrollbar in dialogs (box-sizing in component styles)"
 ```
+
+---
+
+## Step 23. Tabs: icons and badges
+
+**What:** tabs can show an icon and a badge (a count such as "12", or a word such as "New"), like Material's and
+MUI's tabs. Changed files: `packages/core/src/tabs/tabs.ts`, `packages/tokens/src/components/tabs.css`, the React
+and Angular tabs, their tests and stories (new stories: WithIconsAndBadges, IconsOnTop, IconsWithPills, IconOnly).
+
+- `iconPosition` on the tabs root: `start` (default), `end`, `top` or `bottom`. `top` is the stacked look
+  of mobile bottom navigation and Material's icon tabs; there the badge moves to the icon's top-right shoulder.
+- Icon-only tabs: leave out the label and give the tab an `aria-label`. Icons are always `aria-hidden`, because
+  a picture of an envelope says nothing to a screen reader; the label or `aria-label` names the tab.
+- Badges: `getTabBadgeText(value, max = 99)` in the core shows numbers above `max` as "99+" and hides 0 (MUI's
+  Badge does the same). The badge text becomes part of the tab's name, e.g. "Inbox 12". A space is put before
+  the badge so screen readers don't read "Inbox12".
+
+**API:**
+
+```tsx
+// React
+<Tabs iconPosition="top">
+  <TabsList aria-label="Mail">
+    <TabsTrigger value="inbox" icon={<InboxIcon />} badge={12}>Inbox</TabsTrigger>
+    <TabsTrigger value="home" icon={<HomeIcon />} aria-label="Home" />
+  </TabsList>
+</Tabs>
+```
+
+```html
+<!-- Angular -->
+<axe-tabs iconPosition="top">
+  <div axeTabList aria-label="Mail">
+    <button axeTab value="inbox"><svg axeTabIcon>…</svg>Inbox<span axeTabBadge [count]="12"></span></button>
+    <button axeTab value="home" iconOnly aria-label="Home"><svg axeTabIcon>…</svg></button>
+  </div>
+</axe-tabs>
+```
+
+Angular can't detect "no label" in a directive on a `<button>` the way React can check `children`, so icon-only
+tabs say so with the `iconOnly` attribute. CSS `order` puts icon, label and badge in place, so in Angular the
+order you write them in doesn't matter.
+
+**Not included on purpose:** a numbered "1 → 2 → 3" look. That is a Stepper (progress through steps, with
+completed/active/error states and its own ARIA), a separate component, not a Tabs variant.
+
+**Check:** `pnpm turbo run build test lint check-types build-storybook` → 18 of 18 tasks successful.
+
+```powershell
+git add -A ':!.vscode'
+git commit -m "Tabs: add icons and badges"
+```

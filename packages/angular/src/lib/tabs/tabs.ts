@@ -14,6 +14,7 @@ import {
   getFocusableTabValue,
   getNextTabIndex,
   getTabAttributes,
+  getTabBadgeText,
   getTabClassName,
   getTabIds,
   getTabListAttributes,
@@ -22,6 +23,7 @@ import {
   getTabsKeyAction,
   resolveTabsOptions,
   type TabsActivationMode,
+  type TabsIconPosition,
   type TabsOptions,
   type TabsOrientation,
   type TabsSize,
@@ -57,6 +59,8 @@ export class AxeTabs {
   readonly orientation = input<TabsOrientation>();
   readonly activationMode = input<TabsActivationMode>();
   readonly fitted = input(false, { transform: booleanAttribute });
+  /** Where icons sit relative to labels: start, end, top or bottom. */
+  readonly iconPosition = input<TabsIconPosition>();
   readonly loop = input(true, { transform: booleanAttribute });
   readonly dir = input<TextDirection>();
 
@@ -79,6 +83,7 @@ export class AxeTabs {
     orientation: this.orientation(),
     activationMode: this.activationMode(),
     fitted: this.fitted(),
+    iconPosition: this.iconPosition(),
     loop: this.loop(),
     dir: this.dir(),
   }));
@@ -126,7 +131,12 @@ export class AxeTabList {
   protected readonly attrs = computed(() => getTabListAttributes(this.root.resolved()));
 }
 
-/** One tab, on a native <button>. Click, Enter or Space selects it. */
+/**
+ * One tab, on a native <button>. Click, Enter or Space selects it.
+ *
+ *   <button axeTab value="inbox"><svg axeTabIcon …></svg>Inbox<span axeTabBadge [count]="3"></span></button>
+ *   <button axeTab value="home" iconOnly aria-label="Home"><svg axeTabIcon …></svg></button>
+ */
 @Directive({
   selector: "button[axeTab]",
   host: {
@@ -145,6 +155,8 @@ export class AxeTabList {
 export class AxeTab {
   readonly value = input.required<string>();
   readonly disabled = input(false, { transform: booleanAttribute });
+  /** The tab shows only an icon. Give it an aria-label: the icon is hidden from screen readers. */
+  readonly iconOnly = input(false, { transform: booleanAttribute });
 
   /** @internal */
   readonly root = inject(AxeTabs);
@@ -155,6 +167,7 @@ export class AxeTab {
     selected: this.root.selected() === this.value(),
     disabled: this.disabled(),
     focusable: this.root.focusable() === this.value(),
+    iconOnly: this.iconOnly(),
   }));
   protected readonly className = computed(() => getTabClassName(this.state()));
   protected readonly attrs = computed(() =>
@@ -183,5 +196,32 @@ export class AxeTabPanel {
   );
 }
 
+/** Marks a tab's icon (any element, e.g. an <svg> or an icon component). Decorative: hidden from screen readers. */
+@Directive({
+  selector: "[axeTabIcon]",
+  host: { class: "axe-tabs__icon", "aria-hidden": "true" },
+})
+export class AxeTabIcon {}
+
+/**
+ * A count or status on a tab. Either project text, `<span axeTabBadge>New</span>`,
+ * or pass a number, `<span axeTabBadge [count]="128"></span>`, which shows "99+"
+ * above `max` and nothing for 0.
+ */
+@Component({
+  selector: "[axeTabBadge]",
+  host: {
+    class: "axe-tabs__badge",
+    "[hidden]": "count() !== undefined && text() === null",
+  },
+  // The leading space keeps the tab's accessible name readable ("Inbox 3", not "Inbox3").
+  template: ` {{ text() }}<ng-content />`,
+})
+export class AxeTabBadge {
+  readonly count = input<number | undefined>(undefined);
+  readonly max = input(99);
+  protected readonly text = computed(() => getTabBadgeText(this.count(), this.max()));
+}
+
 /** Everything needed for tabs, for one `imports` entry. */
-export const AXE_TABS = [AxeTabs, AxeTabList, AxeTab, AxeTabPanel] as const;
+export const AXE_TABS = [AxeTabs, AxeTabList, AxeTab, AxeTabPanel, AxeTabIcon, AxeTabBadge] as const;

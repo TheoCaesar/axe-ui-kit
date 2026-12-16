@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   getFocusableTabValue,
   getNextTabIndex,
+  getTabBadgeText,
   getTabAttributes,
   getTabClassName,
   getTabIds,
@@ -89,5 +90,27 @@ describe("getFocusableTabValue", () => {
     expect(getFocusableTabValue(tabs, "a")).toBe("b");
     expect(getFocusableTabValue(tabs, undefined)).toBe("b");
     expect(getFocusableTabValue([{ value: "x", disabled: true }], "x")).toBeNull();
+  });
+});
+
+describe("icons and badges", () => {
+  it("adds an icon-position class only when not the default", () => {
+    expect(getTabsClassName({ iconPosition: "start" })).toBe(
+      "axe-tabs axe-tabs--line axe-tabs--md axe-tabs--horizontal",
+    );
+    expect(getTabsClassName({ iconPosition: "top" })).toContain("axe-tabs--icon-top");
+    expect(getTabClassName({ selected: false, focusable: false, iconOnly: true })).toBe(
+      "axe-tabs__tab axe-tabs__tab--icon-only",
+    );
+  });
+
+  it("formats badge text", () => {
+    expect(getTabBadgeText(3)).toBe("3");
+    expect(getTabBadgeText(120)).toBe("99+");
+    expect(getTabBadgeText(1200, 999)).toBe("999+");
+    expect(getTabBadgeText(0)).toBeNull();
+    expect(getTabBadgeText(0, 99, true)).toBe("0");
+    expect(getTabBadgeText("New")).toBe("New");
+    expect(getTabBadgeText(undefined)).toBeNull();
   });
 });

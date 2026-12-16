@@ -11,6 +11,9 @@ import { resolveOptions } from "../utils/resolve";
  *   div.axe-tabs                       root, modifier classes
  *     div.axe-tabs__list               role="tablist"
  *       button.axe-tabs__tab           role="tab", one per tab
+ *         span.axe-tabs__icon          optional icon (decorative, aria-hidden)
+ *         span.axe-tabs__label         the text (may be left out for icon-only tabs)
+ *         span.axe-tabs__badge         optional count or status, e.g. "3" or "99+"
  *     div.axe-tabs__panel              role="tabpanel", one per tab
  *
  * Keyboard: only the active tab is in the Tab order ("roving tabindex").
@@ -24,11 +27,14 @@ export const TABS_VARIANTS = ["line", "enclosed", "pills"] as const;
 export const TABS_SIZES = ["sm", "md", "lg"] as const;
 export const TABS_ORIENTATIONS = ["horizontal", "vertical"] as const;
 export const TABS_ACTIVATION_MODES = ["automatic", "manual"] as const;
+export const TABS_ICON_POSITIONS = ["start", "end", "top", "bottom"] as const;
 
 export type TabsVariant = (typeof TABS_VARIANTS)[number];
 export type TabsSize = (typeof TABS_SIZES)[number];
 export type TabsOrientation = (typeof TABS_ORIENTATIONS)[number];
 export type TabsActivationMode = (typeof TABS_ACTIVATION_MODES)[number];
+/** Where a tab's icon sits relative to its label (MUI's iconPosition). */
+export type TabsIconPosition = (typeof TABS_ICON_POSITIONS)[number];
 export type TextDirection = "ltr" | "rtl";
 
 export interface TabsOptions {
@@ -39,6 +45,8 @@ export interface TabsOptions {
   activationMode?: TabsActivationMode;
   /** Tabs share the full width of the list. */
   fitted?: boolean;
+  /** Where icons sit relative to labels, for every tab. */
+  iconPosition?: TabsIconPosition;
   /** Arrow keys wrap around from the last tab to the first. */
   loop?: boolean;
   /** Reading direction; in "rtl", ArrowLeft means "next". */
@@ -53,6 +61,7 @@ export const TABS_DEFAULTS: ResolvedTabsOptions = {
   orientation: "horizontal",
   activationMode: "automatic",
   fitted: false,
+  iconPosition: "start",
   loop: true,
   dir: "ltr",
 };
@@ -71,6 +80,7 @@ export function getTabsClassName(options: TabsOptions = {}): string {
     `${TABS_CLASS}--${o.size}`,
     `${TABS_CLASS}--${o.orientation}`,
     o.fitted && `${TABS_CLASS}--fitted`,
+    o.iconPosition !== "start" && `${TABS_CLASS}--icon-${o.iconPosition}`,
   );
 }
 
@@ -104,6 +114,11 @@ export interface TabState {
   disabled?: boolean;
   /** True for the one tab that is in the page's Tab order. */
   focusable: boolean;
+  /**
+   * The tab shows only an icon. It then needs an aria-label, because the
+   * icon is decorative and the tab would otherwise have no name.
+   */
+  iconOnly?: boolean;
 }
 
 export function getTabClassName(state: TabState): string {
@@ -111,6 +126,7 @@ export function getTabClassName(state: TabState): string {
     `${TABS_CLASS}__tab`,
     state.selected && `${TABS_CLASS}__tab--selected`,
     state.disabled && `${TABS_CLASS}__tab--disabled`,
+    state.iconOnly && `${TABS_CLASS}__tab--icon-only`,
   );
 }
 
@@ -199,4 +215,20 @@ export function getFocusableTabValue(
 ): string | null {
   const selectedTab = tabs.find((t) => t.value === selected && !t.disabled);
   return selectedTab?.value ?? tabs.find((t) => !t.disabled)?.value ?? null;
+}
+
+/**
+ * Text for a tab badge. Numbers above `max` are capped ("99+"), like MUI's
+ * Badge; strings pass through. Returns null for nothing to show (null,
+ * undefined, or 0 when `showZero` is false).
+ */
+export function getTabBadgeText(
+  value: number | string | null | undefined,
+  max = 99,
+  showZero = false,
+): string | null {
+  if (value == null || value === "") return null;
+  if (typeof value === "string") return value;
+  if (value === 0 && !showZero) return null;
+  return value > max ? `${max}+` : String(value);
 }

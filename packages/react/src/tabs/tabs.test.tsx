@@ -115,3 +115,33 @@ describe("<Tabs>", () => {
     expect(screen.getByRole("status").textContent).toBe("account");
   });
 });
+
+describe("<TabsTrigger> icons and badges", () => {
+  const Icon = () => <svg data-testid="icon" />;
+
+  it("renders icon, label and capped badge, and names the tab from label + badge", () => {
+    render(
+      <Tabs iconPosition="top">
+        <TabsList aria-label="Mail">
+          <TabsTrigger value="inbox" icon={<Icon />} badge={120}>
+            Inbox
+          </TabsTrigger>
+          <TabsTrigger value="home" icon={<Icon />} aria-label="Home" />
+          <TabsTrigger value="spam" badge={0}>
+            Spam
+          </TabsTrigger>
+        </TabsList>
+      </Tabs>,
+    );
+    const inbox = screen.getByRole("tab", { name: "Inbox 99+" });
+    expect(inbox.querySelector(".axe-tabs__icon")?.getAttribute("aria-hidden")).toBe("true");
+    expect(inbox.querySelector(".axe-tabs__badge")?.textContent).toBe("99+");
+    expect(inbox.closest(".axe-tabs")?.classList.contains("axe-tabs--icon-top")).toBe(true);
+
+    const home = screen.getByRole("tab", { name: "Home" });
+    expect(home.classList.contains("axe-tabs__tab--icon-only")).toBe(true);
+    expect(home.querySelector(".axe-tabs__label")).toBeNull();
+
+    expect(screen.getByRole("tab", { name: "Spam" }).querySelector(".axe-tabs__badge")).toBeNull();
+  });
+});

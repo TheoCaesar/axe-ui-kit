@@ -3,6 +3,7 @@ import {
   getFocusableTabValue,
   getNextTabIndex,
   getTabAttributes,
+  getTabBadgeText,
   getTabClassName,
   getTabIds,
   getTabListAttributes,
@@ -22,6 +23,7 @@ import {
   type ButtonHTMLAttributes,
   type HTMLAttributes,
   type KeyboardEvent,
+  type ReactNode,
   type Ref,
 } from "react";
 import { mergeRefs } from "../utils/merge-refs";
@@ -84,6 +86,7 @@ export function Tabs({
   orientation,
   activationMode,
   fitted,
+  iconPosition,
   loop,
   dir,
   value: valueProp,
@@ -93,7 +96,16 @@ export function Tabs({
   ref,
   ...rest
 }: TabsProps) {
-  const options: TabsOptions = { variant, size, orientation, activationMode, fitted, loop, dir };
+  const options: TabsOptions = {
+    variant,
+    size,
+    orientation,
+    activationMode,
+    fitted,
+    iconPosition,
+    loop,
+    dir,
+  };
   const [value, setValue] = useControllableState<string | undefined>({
     value: valueProp,
     defaultValue,
@@ -166,13 +178,44 @@ export function TabsList({ className, onKeyDown, ...props }: TabsListProps) {
 
 export interface TabsTriggerProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "value" | "type"> {
   value: string;
+  /** An icon, placed by the Tabs' `iconPosition`. Decorative: hidden from screen readers. */
+  icon?: ReactNode;
+  /**
+   * A count or status after the label. Numbers above `badgeMax` show as "99+"; 0 is hidden.
+   * It becomes part of the tab's name ("Inbox 3"); pass an aria-label such as
+   * "Inbox, 3 unread" if you want it read differently.
+   */
+  badge?: number | string;
+  badgeMax?: number;
   ref?: Ref<HTMLButtonElement>;
 }
 
-/** One tab. Click, Enter or Space selects it. */
-export function TabsTrigger({ value, disabled, className, onClick, ...props }: TabsTriggerProps) {
+/**
+ * One tab. Click, Enter or Space selects it.
+ *
+ *   <TabsTrigger value="inbox" icon={<InboxIcon />} badge={3}>Inbox</TabsTrigger>
+ *   <TabsTrigger value="home" icon={<HomeIcon />} aria-label="Home" />   icon only: aria-label is required
+ */
+export function TabsTrigger({
+  value,
+  disabled,
+  icon,
+  badge,
+  badgeMax,
+  className,
+  onClick,
+  children,
+  ...props
+}: TabsTriggerProps) {
   const { baseId, selected, focusable, select } = useTabsContext("TabsTrigger");
-  const state = { selected: selected === value, disabled, focusable: focusable === value };
+  const hasLabel = children != null && children !== false && children !== "";
+  const state = {
+    selected: selected === value,
+    disabled,
+    focusable: focusable === value,
+    iconOnly: icon != null && !hasLabel,
+  };
+  const badgeText = getTabBadgeText(badge, badgeMax);
   return (
     <button
       {...props}
@@ -183,7 +226,21 @@ export function TabsTrigger({ value, disabled, className, onClick, ...props }: T
         onClick?.(event);
         if (!event.defaultPrevented) select(value);
       }}
-    />
+    >
+      {icon != null && (
+        <span className="axe-tabs__icon" aria-hidden="true">
+          {icon}
+        </span>
+      )}
+      {hasLabel && <span className="axe-tabs__label">{children}</span>}
+      {/* The space keeps the accessible name readable ("Inbox 3", not "Inbox3"); flex layout hides it. */}
+      {badgeText != null && (
+        <>
+          {" "}
+          <span className="axe-tabs__badge">{badgeText}</span>
+        </>
+      )}
+    </button>
   );
 }
 
