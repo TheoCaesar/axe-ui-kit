@@ -1,0 +1,65 @@
+import { PROGRESS_COLORS, PROGRESS_SIZES } from "@axe-ui/core";
+import type { Meta, StoryObj } from "@analogjs/storybook-angular";
+import { AxeCircularProgress, AxeProgress } from "./progress";
+
+type Args = {
+  label: string;
+  value: number | null;
+  max: number;
+  size: (typeof PROGRESS_SIZES)[number];
+  color: (typeof PROGRESS_COLORS)[number];
+  striped: boolean;
+  animated: boolean;
+  buffer: number | null;
+  showValue: boolean;
+};
+
+const meta: Meta<Args> = {
+  title: "Components/Progress",
+  args: {
+    label: "Uploading",
+    value: 40,
+    max: 100,
+    size: "md",
+    color: "primary",
+    striped: false,
+    animated: false,
+    buffer: null,
+    showValue: true,
+  },
+  argTypes: {
+    size: { control: "select", options: PROGRESS_SIZES },
+    color: { control: "select", options: PROGRESS_COLORS },
+    value: { control: { type: "range", min: 0, max: 100 } },
+  },
+  render: (args) => ({
+    props: args,
+    moduleMetadata: { imports: [AxeProgress] },
+    template: `<div style="width: 360px"><axe-progress [label]="label" [value]="value" [max]="max" [size]="size"
+      [color]="color" [striped]="striped" [animated]="animated" [buffer]="buffer" [showValue]="showValue" /></div>`,
+  }),
+};
+
+export default meta;
+type Story = StoryObj<Args>;
+
+export const Default: Story = {};
+export const Indeterminate: Story = { args: { value: null, label: "Loading", showValue: false } };
+export const Large: Story = { args: { size: "lg" } };
+export const Success: Story = { args: { color: "success", value: 100 } };
+export const StripedAndAnimated: Story = { args: { striped: true, animated: true, size: "lg" } };
+export const Buffer: Story = { args: { label: "Video", value: 30, buffer: 65 } };
+
+export const Circular: Story = {
+  render: () => ({
+    props: { sizes: PROGRESS_SIZES },
+    moduleMetadata: { imports: [AxeCircularProgress] },
+    template: `<div style="display: flex; gap: 24px; align-items: center">
+      @for (s of sizes; track s) {
+        <axe-circular-progress [size]="s" [value]="72" [showValue]="s === 'lg'" aria-label="Storage used" />
+      }
+      <axe-circular-progress aria-label="Loading" />
+      <axe-circular-progress aria-label="Loading" size="lg" color="success" />
+    </div>`,
+  }),
+};

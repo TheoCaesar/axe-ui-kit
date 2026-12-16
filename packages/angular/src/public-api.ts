@@ -7,7 +7,9 @@ export { AxeBadge, AxeBadgeAnchor } from "./lib/badge/badge";
 export { AxeButton } from "./lib/button/button";
 export { AxeCheckbox } from "./lib/checkbox/checkbox";
 export { AxeInput } from "./lib/input/input";
+export { AxeCircularProgress, AxeProgress } from "./lib/progress/progress";
 export { AXE_RADIO, AxeRadio, AxeRadioGroup } from "./lib/radio/radio";
+export { AxeSpinner } from "./lib/spinner/spinner";
 export { AxeSwitch } from "./lib/switch/switch";
 export { AxeTextarea } from "./lib/textarea/textarea";
 export {

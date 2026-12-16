@@ -939,3 +939,54 @@ shared `size`/`shape`, and `max` with a "+N" avatar for the rest.
 git add -A ':!.vscode'
 git commit -m "Add Avatar and AvatarGroup components (core, tokens, React, Angular)"
 ```
+
+---
+
+## Step 30. Spinner and Progress (linear and circular)
+
+**What:** `@axe-ui/core` `src/spinner/spinner.ts` and `src/progress/progress.ts`, `@axe-ui/tokens`
+`src/components/spinner.css` and `src/components/progress.css`, React `src/spinner/spinner.tsx` (`Spinner`) and
+`src/progress/progress.tsx` (`Progress`, `CircularProgress`), Angular `src/lib/spinner/spinner.ts`
+(`axe-spinner`) and `src/lib/progress/progress.ts` (`axe-progress`, `axe-circular-progress`), each with tests and
+stories.
+
+**Which one to use:** a Spinner says "busy, no idea for how long". A Progress says "this far along" (determinate)
+or, without a value, "working on it" (indeterminate), as a bar or a ring.
+
+Features:
+
+- Spinner: sizes `xs`–`xl`, colours (including `current` = the text colour around it, for use inside buttons),
+  `thickness` and `speed`. With a `label` (default "Loading") it is `role="status"`, a polite live region with
+  visually hidden text; `label={null}` / `[label]="null"` makes it decorative.
+- Progress (linear): `value`, `min`, `max`, sizes (bar thickness), six colours, a visible `label` and value,
+  `formatValue` for text such as "3 of 12 files", `striped`, `animated` stripes, and `buffer` (MUI's second,
+  lighter bar, e.g. how much of a video has downloaded).
+- CircularProgress: the same values and colours as a ring, with the value in the middle.
+
+**How it is wired:**
+
+- ARIA: `role="progressbar"` with `aria-valuemin`, `aria-valuemax`, `aria-valuenow` and `aria-valuetext` ("25%",
+  or your formatted text). Indeterminate bars leave out `aria-valuenow` (that is how screen readers tell) and set
+  `aria-busy`. The visible "25%" is `aria-hidden` because `aria-valuetext` already says it.
+- The linear bar is full width and slid left by the missing part, `transform: translateX(-75%)` for 25%
+  (`getLinearProgressTransform`). Transforms animate smoothly; `width` would make the browser re-layout on every
+  frame. Indeterminate: a 40%-wide bar slides across with a keyframe animation.
+- The ring is an SVG circle with `stroke-dasharray` = its circumference (one dash as long as the ring) and
+  `stroke-dashoffset` = the missing part. `getCircularProgressGeometry()` and `getCircularProgressDashOffset()` do
+  the maths (2πr); the SVG is rotated -90° so it starts at 12 o'clock. Indeterminate: the ring turns while the dash
+  grows and shrinks (the Material look).
+- Angular: both progress components share their inputs through an abstract base class marked `@Directive()`
+  (without it Angular doesn't see inputs declared in a base class).
+- `prefers-reduced-motion` slows the animations down instead of stopping them: a frozen spinner looks like a hang.
+
+**A TypeScript snag:** a Storybook `decorators: [(Story) => …]` entry in `meta` made `tsc` fail with TS2883
+("the inferred type of 'meta' cannot be named…"), because the inferred type pointed into Storybook's internal
+files. The story now uses `parameters: { layout: "padded" }` instead of a width decorator.
+
+**Check:** `pnpm turbo run build test lint check-types` → 16 of 16 tasks successful. (One run had an existing
+Dialog test time out at 5 s while all packages tested in parallel; it passed on the re-run, nothing changed in it.)
+
+```powershell
+git add -A ':!.vscode'
+git commit -m "Add Spinner and Progress components (core, tokens, React, Angular)"
+```

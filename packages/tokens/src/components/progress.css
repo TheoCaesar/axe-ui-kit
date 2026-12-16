@@ -1,0 +1,245 @@
+/*
+ * Progress styles, linear (.axe-progress) and circular (.axe-progress-circle).
+ * Class names come from @axe-ui/core (getProgressClassName, getCircularProgressClassName).
+ */
+
+.axe-progress,
+.axe-progress *,
+.axe-progress-circle,
+.axe-progress-circle * {
+  box-sizing: border-box;
+}
+
+/* ---------- Colours, shared ---------- */
+
+.axe-progress,
+.axe-progress-circle {
+  --_color: var(--axe-color-primary);
+  --_track: var(--axe-color-surface-muted);
+}
+.axe-progress--neutral,
+.axe-progress-circle--neutral {
+  --_color: var(--axe-color-text-muted);
+}
+.axe-progress--success,
+.axe-progress-circle--success {
+  --_color: var(--axe-color-success);
+}
+.axe-progress--warning,
+.axe-progress-circle--warning {
+  --_color: var(--axe-color-warning);
+}
+.axe-progress--danger,
+.axe-progress-circle--danger {
+  --_color: var(--axe-color-danger);
+}
+.axe-progress--info,
+.axe-progress-circle--info {
+  --_color: var(--axe-color-info);
+}
+
+/* ---------- Linear ---------- */
+
+.axe-progress {
+  --_height: 0.5rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--axe-space-1);
+  width: 100%;
+  font-family: var(--axe-font-family);
+  font-size: var(--axe-font-size-sm);
+  color: var(--axe-color-text);
+}
+
+.axe-progress__header {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--axe-space-2);
+}
+.axe-progress__label {
+  font-weight: var(--axe-font-weight-medium);
+}
+.axe-progress__value {
+  margin-inline-start: auto;
+  color: var(--axe-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.axe-progress__track {
+  position: relative;
+  height: var(--_height);
+  overflow: hidden;
+  border-radius: var(--axe-radius-full);
+  background: var(--_track);
+}
+
+.axe-progress__bar,
+.axe-progress__buffer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transition: transform var(--axe-motion-duration-normal) var(--axe-motion-easing);
+}
+.axe-progress__bar {
+  background-color: var(--_color);
+}
+.axe-progress__buffer {
+  background: color-mix(in srgb, var(--_color) 30%, transparent);
+}
+/* The bar slides in from the start edge, so it fills from the right in RTL. */
+[dir="rtl"] .axe-progress__bar,
+[dir="rtl"] .axe-progress__buffer {
+  scale: -1 1;
+}
+
+/* Sizes (bar thickness) */
+.axe-progress--sm {
+  --_height: 0.25rem;
+}
+.axe-progress--lg {
+  --_height: 0.875rem;
+}
+
+/* Stripes */
+.axe-progress--striped .axe-progress__bar {
+  background-image: linear-gradient(
+    45deg,
+    rgb(255 255 255 / 0.2) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgb(255 255 255 / 0.2) 50%,
+    rgb(255 255 255 / 0.2) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 1rem 1rem;
+}
+.axe-progress--animated .axe-progress__bar {
+  animation: axe-progress-stripes 1s linear infinite;
+}
+
+/* Indeterminate: a bar a third as wide slides across. The inline transform is overridden. */
+.axe-progress--indeterminate .axe-progress__bar {
+  inset-inline-end: auto;
+  width: 40%;
+  transform: none;
+  animation: axe-progress-slide 1.4s var(--axe-motion-easing) infinite;
+}
+
+@keyframes axe-progress-slide {
+  from {
+    translate: -100% 0;
+  }
+  to {
+    translate: 250% 0;
+  }
+}
+
+@keyframes axe-progress-stripes {
+  from {
+    background-position: 1rem 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+/* ---------- Circular ---------- */
+
+.axe-progress-circle {
+  --_size: 2.5rem;
+
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--_size);
+  height: var(--_size);
+  font-family: var(--axe-font-family);
+  color: var(--axe-color-text);
+  vertical-align: middle;
+}
+
+.axe-progress-circle > svg {
+  width: 100%;
+  height: 100%;
+  /* Start drawing at 12 o'clock instead of 3 o'clock. */
+  rotate: -90deg;
+}
+
+.axe-progress-circle__track {
+  fill: none;
+  stroke: var(--_track);
+}
+
+.axe-progress-circle__bar {
+  fill: none;
+  stroke: var(--_color);
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--axe-motion-duration-normal) var(--axe-motion-easing);
+}
+
+.axe-progress-circle__value {
+  position: absolute;
+  font-size: calc(var(--_size) * 0.26);
+  font-weight: var(--axe-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sizes */
+.axe-progress-circle--sm {
+  --_size: 1.75rem;
+}
+.axe-progress-circle--lg {
+  --_size: 4rem;
+}
+
+/* Indeterminate: the whole ring turns while the arc grows and shrinks (the Material look). */
+.axe-progress-circle--indeterminate > svg {
+  animation: axe-spin 1.4s linear infinite;
+}
+.axe-progress-circle--indeterminate .axe-progress-circle__bar {
+  stroke-dasharray: 80px 200px;
+  stroke-dashoffset: 0;
+  animation: axe-progress-dash 1.4s ease-in-out infinite;
+}
+
+@keyframes axe-progress-dash {
+  0% {
+    stroke-dasharray: 1px 200px;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 100px 200px;
+    stroke-dashoffset: -15px;
+  }
+  100% {
+    stroke-dasharray: 100px 200px;
+    stroke-dashoffset: -125px;
+  }
+}
+
+/* Also defined by other components; repeated so this file works on its own. */
+@keyframes axe-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .axe-progress__bar,
+  .axe-progress__buffer,
+  .axe-progress-circle__bar {
+    transition: none;
+  }
+  .axe-progress--animated .axe-progress__bar {
+    animation: none;
+  }
+  .axe-progress--indeterminate .axe-progress__bar,
+  .axe-progress-circle--indeterminate > svg,
+  .axe-progress-circle--indeterminate .axe-progress-circle__bar {
+    animation-duration: 3s;
+  }
+}
