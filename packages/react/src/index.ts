@@ -10,6 +10,8 @@ export { Checkbox } from "./checkbox/checkbox";
 export type { CheckboxProps } from "./checkbox/checkbox";
 export { Input } from "./input/input";
 export type { InputProps } from "./input/input";
+export { PasswordInput } from "./input/password-input";
+export type { PasswordInputProps } from "./input/password-input";
 export { CircularProgress, Progress } from "./progress/progress";
 export type { ProgressProps } from "./progress/progress";
 export { Radio, RadioGroup } from "./radio/radio";

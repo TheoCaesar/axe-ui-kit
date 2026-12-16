@@ -65,7 +65,7 @@ import {
         [readOnly]="nativeAttrs().readOnly"
         [required]="nativeAttrs().required"
         [attr.aria-invalid]="nativeAttrs()['aria-invalid'] ?? null"
-        [attr.aria-describedby]="nativeAttrs()['aria-describedby'] ?? null"
+        [attr.aria-describedby]="describedBy()"
         [attr.aria-busy]="nativeAttrs()['aria-busy'] ?? null"
         [attr.aria-label]="ariaLabel() ?? null"
         [attr.placeholder]="placeholder() ?? null"
@@ -73,6 +73,8 @@ import {
         [attr.autocomplete]="autocomplete() ?? null"
         [attr.inputmode]="inputMode() ?? null"
         [attr.maxlength]="maxLength() ?? null"
+        [attr.spellcheck]="spellcheck() ?? null"
+        [attr.autocapitalize]="autocapitalize() ?? null"
         (input)="onInput($event)"
         (keydown)="onKeyDown($event)"
         (blur)="onTouched()"
@@ -128,8 +130,14 @@ export class AxeInput implements ControlValueAccessor, DoCheck {
   readonly maxLength = input<number | undefined, unknown>(undefined, {
     transform: (v: unknown) => (v == null || v === "" ? undefined : numberAttribute(v)),
   });
+  readonly spellcheck = input<boolean | undefined, unknown>(undefined, {
+    transform: (v: unknown) => (v == null ? undefined : booleanAttribute(v)),
+  });
+  readonly autocapitalize = input<string>();
   /** Accessible name when there is no visible label. */
   readonly ariaLabel = input<string>();
+  /** Extra ids for aria-describedby, added after the helper/error/count ids. */
+  readonly ariaDescribedBy = input<string>();
   /**
    * Id for the native <input>; generated when not given. (Not called "id",
    * because a static id attribute would also land on the <axe-input> host.)
@@ -178,6 +186,9 @@ export class AxeInput implements ControlValueAccessor, DoCheck {
   protected readonly className = computed(() => getInputClassName(this.options()));
   protected readonly nativeAttrs = computed(() =>
     getInputNativeAttributes(this.options(), { ...this.ids, input: this.resolvedInputId() }, this.parts()),
+  );
+  protected readonly describedBy = computed(
+    () => [this.nativeAttrs()["aria-describedby"], this.ariaDescribedBy()].filter(Boolean).join(" ") || null,
   );
   protected readonly showError = computed(() => showsInputError(this.options(), this.parts()));
   protected readonly clearVisible = computed(() => isInputClearVisible(this.options(), this.value()));

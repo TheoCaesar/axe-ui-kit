@@ -1086,3 +1086,58 @@ The Nested story (both Storybooks) now shows this "Discard changes?" flow.
 git add packages/react/src/dialog packages/react/src/index.ts packages/angular/src/lib/dialog .changeset/dialog-close-all.md docs/BUILD_LOG.md
 git commit -m "Dialog: add closeAll for nested dialogs"
 ```
+
+## Step 35. Password input: show/hide toggle, requirements checklist, strength meter
+
+**What:** a password field in both frameworks, built on the Input, like PrimeNG's Password and MUI's password field.
+
+- **Show/hide toggle** in the Input's suffix slot. It is a toggle button (`aria-pressed`, fixed name "Show
+  password", `aria-controls` = the input), which is what the APG suggests for on/off buttons. `mousedown` is
+  prevented so focus and the caret stay in the field while you click it (MUI does the same).
+- **Requirements checklist** (optional): `rules` = `true` for the defaults (8+ characters, lowercase, uppercase,
+  number, symbol) or your own array. Each rule ticks green as you type. The list is linked to the input with
+  `aria-describedby`, so a screen reader reads the requirements when the field gets focus, and each item ends with a
+  hidden ": met" / ": not met".
+- **Live announcement:** a visually hidden `aria-live="polite"` region holds only "3 of 5 requirements met". Its text
+  changes only when the count changes, so screen readers speak at those moments and not on every key press.
+- **Strength meter** (optional, `showStrength`): 4 segments with `role="meter"` (`aria-valuenow` 0–4,
+  `aria-valuetext` "Good"), red/orange/blue/green. The score is a simple, explainable estimate (share of rules met,
+  plus a bonus for length). It is a hint for users, not a security check; for real checks use a library such as
+  zxcvbn and the server.
+- Browser hints: `autocomplete="new-password"` when there are rules (password managers then offer to generate
+  one), `current-password` otherwise; `spellcheck="false"` so the spell checker never gets the visible password.
+
+**How:**
+
+- Core `packages/core/src/input/password.ts`: `passwordRules.minLength(n) / lowercase() / uppercase() / number() /
+  symbol() / custom(id, label, test)`, `getDefaultPasswordRules`, `evaluatePasswordRules`, `arePasswordRulesMet`,
+  `getPasswordRulesSummary`, `getPasswordStrength`, plus attribute helpers for the toggle and the meter. Letters use
+  Unicode classes (`\p{Lu}`, `\p{Ll}`), so "É" counts as an uppercase letter.
+- CSS `packages/tokens/src/components/password.css` (toggle, meter segments by `data-level`, checklist,
+  `.axe-password__sr-only`).
+- React `PasswordInput` (`packages/react/src/input/password-input.tsx`) wraps `<Input>`; value and visibility are both
+  controlled or uncontrolled (`visible` / `defaultVisible` / `onVisibleChange`).
+- Angular `<axe-password-input>` (`packages/angular/src/lib/input/password-input.ts`) wraps `<axe-input>`, is a
+  ControlValueAccessor like it, and supports `[(value)]` and `[(visible)]`. `passwordRulesValidator(rules)` gives
+  reactive forms an error `{ passwordRules: { unmet: [...] } }` built from the same rules. `<axe-input>` gained
+  `ariaDescribedBy`, `spellcheck` and `autocapitalize` inputs for this.
+- Stories: Basic, WithRequirements, WithStrengthMeter, RequirementsAndStrength, CustomRules, Disabled, and a form
+  (React: controlled with `arePasswordRulesMet`; Angular: reactive form with the validator).
+
+**Check:**
+
+```powershell
+pnpm exec prettier --write "packages/*/src/**"
+```
+
+```powershell
+pnpm turbo run build test lint check-types build-storybook
+```
+
+Then in both Storybooks: typed in the field, watched the list and meter update, checked the toggle keeps focus in the
+input.
+
+```powershell
+git add packages/core/src packages/tokens/src/components/password.css packages/react/src packages/angular/src .changeset/password-input.md docs/BUILD_LOG.md
+git commit -m "Input: add password field with toggle, requirements checklist and strength meter"
+```
