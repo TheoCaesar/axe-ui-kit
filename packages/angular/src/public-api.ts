@@ -9,6 +9,7 @@ export { AxeCheckbox } from "./lib/checkbox/checkbox";
 export { AxeInput } from "./lib/input/input";
 export { AxeCircularProgress, AxeProgress } from "./lib/progress/progress";
 export { AXE_RADIO, AxeRadio, AxeRadioGroup } from "./lib/radio/radio";
+export { AxeSkeleton } from "./lib/skeleton/skeleton";
 export { AxeSpinner } from "./lib/spinner/spinner";
 export { AxeSwitch } from "./lib/switch/switch";
 export { AxeTextarea } from "./lib/textarea/textarea";

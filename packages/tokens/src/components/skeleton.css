@@ -1,0 +1,125 @@
+/*
+ * Skeleton styles. Class names come from @axe-ui/core (getSkeletonClassName).
+ */
+
+.axe-skeleton,
+.axe-skeleton-text {
+  box-sizing: border-box;
+}
+
+.axe-skeleton {
+  /* A see-through version of the text colour works on light and dark backgrounds. */
+  --_bg: color-mix(in srgb, var(--axe-color-text) 11%, transparent);
+
+  display: block;
+  height: 1.2em;
+  background-color: var(--_bg);
+}
+
+/*
+ * Text: as tall as a line of the surrounding font, squeezed to 60% so lines
+ * have gaps like real text (MUI's technique). The no-break space gives an
+ * empty skeleton the height of a line.
+ */
+.axe-skeleton--text {
+  height: auto;
+  margin: 0;
+  border-radius: var(--axe-radius-sm);
+  transform: scale(1, 0.6);
+  transform-origin: 0 55%;
+}
+.axe-skeleton--text:empty::before {
+  content: "\00a0";
+}
+
+.axe-skeleton--circular {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--axe-radius-full);
+}
+.axe-skeleton--rectangular {
+  border-radius: 0;
+}
+.axe-skeleton--rounded {
+  border-radius: var(--axe-radius-md);
+}
+
+/*
+ * Wrapping real content: take its size, hide it. React adds the class;
+ * Angular can't see its projected content, so :has(> *) covers it.
+ */
+.axe-skeleton--has-children,
+.axe-skeleton:has(> *) {
+  width: fit-content;
+  max-width: 100%;
+  height: auto;
+}
+.axe-skeleton--has-children > *,
+.axe-skeleton:has(> *) > * {
+  visibility: hidden;
+}
+
+.axe-skeleton-text {
+  display: block;
+  width: 100%;
+}
+
+/* Animations */
+.axe-skeleton--pulse {
+  animation: axe-skeleton-pulse 1.5s ease-in-out 0.5s infinite;
+}
+
+.axe-skeleton--wave {
+  position: relative;
+  overflow: hidden;
+  /* Safari: keeps the rounded corners while the highlight moves. */
+  isolation: isolate;
+}
+.axe-skeleton--wave::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--axe-color-surface) 55%, transparent),
+    transparent
+  );
+  transform: translateX(-100%);
+  animation: axe-skeleton-wave 1.6s linear 0.5s infinite;
+}
+[dir="rtl"] .axe-skeleton--wave::after {
+  animation-direction: reverse;
+}
+
+@keyframes axe-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes axe-skeleton-wave {
+  0% {
+    transform: translateX(-100%);
+  }
+  60%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .axe-skeleton--pulse,
+  .axe-skeleton--wave::after {
+    animation: none;
+  }
+}
+
+/* Angular: once loaded, the <axe-skeleton> element steps out of the layout. */
+.axe-skeleton-loaded {
+  display: contents;
+}

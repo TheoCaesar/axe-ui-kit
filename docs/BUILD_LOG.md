@@ -990,3 +990,40 @@ Dialog test time out at 5 s while all packages tested in parallel; it passed on 
 git add -A ':!.vscode'
 git commit -m "Add Spinner and Progress components (core, tokens, React, Angular)"
 ```
+
+## Step 31. Skeleton
+
+**What:** a grey placeholder in the shape of content that is still loading, so the page doesn't jump when the data
+arrives. Core in `packages/core/src/skeleton/`, styles in `packages/tokens/src/components/skeleton.css`, React
+`Skeleton` and Angular `axe-skeleton`.
+
+Features (MUI, Chakra and PrimeNG together):
+
+- Shapes: `text` (default), `circular`, `rectangular`, `rounded`.
+- Animations: `pulse` (default), `wave` (a highlight sweeps across) and `none`.
+- `width` and `height`: numbers are pixels, strings are CSS sizes. A circle given only one side stays round.
+- `lines`: a paragraph of text lines with a shorter last line (`lastLineWidth`, default 60%), like real text ends.
+- Wrapping real content: the skeleton takes the content's size and hides it (MUI's "infer dimensions from children").
+- `loading` (default true): set it false once the data is there and the content shows (Chakra's `isLoaded`).
+
+**How it is wired:**
+
+- Skeletons are `aria-hidden`: a screen reader hearing "blank, blank, blank" learns nothing. Put
+  `aria-busy="true"` on the region that is loading instead.
+- The background is `color-mix()` of the text colour at 11%, so one rule works on light and dark themes.
+- Text lines are as tall as a line of the surrounding font, squeezed to 60% with `transform: scale(1, 0.6)`,
+  which leaves gaps between lines like real text (MUI's trick). An empty line gets a no-break space so it has height.
+- Wrapped content gets `visibility: hidden`, which keeps its size but doesn't paint it. React knows it has children
+  and adds `axe-skeleton--has-children`. Angular can't see projected content without extra work, so the CSS also
+  matches `.axe-skeleton:has(> *)` (wrap plain text in an element).
+- Angular, once loaded: the `<axe-skeleton>` element gets `display: contents`, so it disappears from the layout and
+  the content sits as if it were never wrapped. React simply renders the children.
+- Template attributes are strings in Angular, so `width="40"` is read as 40px to match React's `width={40}`.
+- `prefers-reduced-motion` turns the animations off (a still grey block is fine here, unlike a spinner).
+
+**Check:** `pnpm turbo run build test lint check-types` → 16 of 16 tasks successful.
+
+```powershell
+git add -A ':!.vscode'
+git commit -m "Add Skeleton component (core, tokens, React, Angular)"
+```

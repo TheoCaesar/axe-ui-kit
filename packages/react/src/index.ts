@@ -14,6 +14,8 @@ export { CircularProgress, Progress } from "./progress/progress";
 export type { ProgressProps } from "./progress/progress";
 export { Radio, RadioGroup } from "./radio/radio";
 export type { RadioGroupProps, RadioProps } from "./radio/radio";
+export { Skeleton } from "./skeleton/skeleton";
+export type { SkeletonProps } from "./skeleton/skeleton";
 export { Spinner } from "./spinner/spinner";
 export type { SpinnerProps } from "./spinner/spinner";
 export { Switch } from "./switch/switch";

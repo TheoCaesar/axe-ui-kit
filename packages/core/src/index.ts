@@ -7,6 +7,7 @@ export * from "./dialog/dialog";
 export * from "./input/input";
 export * from "./progress/progress";
 export * from "./radio/radio";
+export * from "./skeleton/skeleton";
 export * from "./spinner/spinner";
 export * from "./switch/switch";
 export * from "./tabs/tabs";
