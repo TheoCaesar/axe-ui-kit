@@ -4,3 +4,14 @@ export { Checkbox } from "./checkbox/checkbox";
 export type { CheckboxProps } from "./checkbox/checkbox";
 export { Input } from "./input/input";
 export type { InputProps } from "./input/input";
+export {
+  Dialog,
+  DialogBody,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogTitle,
+  DialogTrigger,
+} from "./dialog/dialog";
+export type { DialogCloseProps, DialogContentProps, DialogProps, DialogTriggerProps } from "./dialog/dialog";

@@ -472,3 +472,66 @@ land on it and `:focus-visible` on it lights up the box.
 git add -A ':!.vscode'
 git commit -m "Add Checkbox component (core, tokens, React, Angular)"
 ```
+
+---
+
+## Step 19. Dialog
+
+**What:** `@axe-ui/core` `src/dialog/dialog.ts` plus two shared helpers, `src/utils/focus.ts` and
+`src/utils/scroll-lock.ts`; `@axe-ui/tokens` `src/components/dialog.css`; React `src/dialog/dialog.tsx`; Angular
+`src/lib/dialog/dialog.ts`; tests and stories for each.
+
+Features: modal and non-modal (`modal={false}`: no backdrop, no trap, page stays usable), `role` `dialog` or
+`alertdialog`, sizes `sm | md | lg | xl | full`, placement `center | top`, `scrollBehavior` `inside` (the body
+scrolls) or `outside` (the whole overlay scrolls), title and description wired to `aria-labelledby` /
+`aria-describedby`, close button, `closeOnEscape`, `closeOnBackdropClick`, initial focus (`data-autofocus`, else the
+first focusable element that is not the ×), focus returned to the trigger, scroll lock, nested dialogs, a short
+enter animation that respects `prefers-reduced-motion`.
+
+**How the behaviour works (APG dialog pattern):**
+
+- **Focus trap**: a `keydown` listener on `document` catches Tab. `getFocusTrapTarget(tabbables, active, shift,
+  panel)` says where focus must go when Tab would leave the dialog (last → first, first → last); otherwise the
+  browser moves focus normally. A `focusin` listener pulls focus back if it escapes some other way (a click on
+  the page behind).
+- **Scroll lock**: `lockScroll(document.body, scrollbarWidth)` sets `overflow: hidden` and pads the body by the
+  scrollbar's width so the page doesn't jump. It counts locks, so closing an inner dialog doesn't unlock the page
+  while the outer one is still open.
+- **Nested dialogs**: `dialogStack` lists open dialogs in order. Escape, Tab and the focus guard only act for
+  the topmost one.
+- **Backdrop click**: closes only if the press started *and* ended on the overlay, so selecting text inside and
+  releasing outside doesn't close it.
+- **Escape inside a field**: listeners skip events that were already handled (`event.defaultPrevented`), so
+  Escape in a clearable Input clears the field instead of closing the dialog.
+- **Portal**: the dialog is rendered into `document.body`, so a parent's `overflow: hidden` or `z-index` can't
+  clip it. React uses `createPortal`. Angular renders the overlay in place and then moves the node to `<body>`;
+  Angular still removes it on close (its renderer calls `node.remove()`), and the teardown removes it if the
+  component is destroyed while open.
+
+Why the core helpers take arrays instead of DOM elements: the core has no DOM types (see Step 0). The wrappers
+query the DOM (`panel.querySelectorAll(FOCUSABLE_SELECTOR)`) and pass plain arrays; the core decides. This also
+makes them testable with plain objects.
+
+**API:**
+
+- React (compound components, like Radix/shadcn): `<Dialog open onOpenChange defaultOpen>`, `<DialogTrigger>`,
+  `<DialogContent size placement scrollBehavior role modal closeOnEscape closeOnBackdropClick showCloseButton
+  initialFocus finalFocus onEscapeKeyDown container>`, `<DialogTitle>`, `<DialogDescription>`, `<DialogBody>`,
+  `<DialogFooter>`, `<DialogClose>`.
+- Angular: `<axe-dialog #dlg [(open)] (closed)>` with directives `[axeDialogTrigger]="dlg"`, `axeDialogTitle`,
+  `axeDialogDescription`, `axeDialogBody`, `axeDialogFooter`, `axeDialogClose="result"`. `(closed)` emits the
+  close button's value, like Angular Material's `afterClosed()`. Import them all at once with `AXE_DIALOG`.
+  The role input is called `dialogRole`: an input called `role` would also put `role="…"` on the `<axe-dialog>`
+  host element, because Angular sets static attributes on the host too.
+
+Angular detail: the open/close work runs in `afterRenderEffect`, which runs after Angular has updated the DOM, so
+the overlay element exists when focus is moved into it. Its cleanup function is the teardown.
+
+**Check:** `pnpm turbo run build test lint check-types build-storybook` → 18 of 18 tasks successful.
+
+**Commit:**
+
+```powershell
+git add -A ':!.vscode'
+git commit -m "Add Dialog component (core, tokens, React, Angular)"
+```

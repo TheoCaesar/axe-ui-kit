@@ -4,3 +4,13 @@
 export { AxeButton } from "./lib/button/button";
 export { AxeCheckbox } from "./lib/checkbox/checkbox";
 export { AxeInput } from "./lib/input/input";
+export {
+  AXE_DIALOG,
+  AxeDialog,
+  AxeDialogBody,
+  AxeDialogClose,
+  AxeDialogDescription,
+  AxeDialogFooter,
+  AxeDialogTitle,
+  AxeDialogTrigger,
+} from "./lib/dialog/dialog";

@@ -1,0 +1,167 @@
+import { Component, signal } from "@angular/core";
+import { TestBed } from "@angular/core/testing";
+import { AxeButton } from "../button/button";
+import { AxeInput } from "../input/input";
+import { AXE_DIALOG } from "./dialog";
+
+@Component({
+  imports: [AXE_DIALOG, AxeButton, AxeInput],
+  template: `
+    <button axeButton [axeDialogTrigger]="dlg">Open</button>
+    <axe-dialog #dlg [(open)]="open" [closeOnBackdropClick]="backdrop()" (closed)="results.push($event)">
+      <h2 axeDialogTitle>Edit profile</h2>
+      <p axeDialogDescription>Make changes here.</p>
+      <div axeDialogBody>
+        <axe-input label="Name" />
+        <button axeButton [axeDialogTrigger]="inner">Open inner</button>
+        <axe-dialog #inner dialogRole="alertdialog">
+          <h2 axeDialogTitle>Inner</h2>
+          <button axeButton axeDialogClose="done">Done</button>
+        </axe-dialog>
+      </div>
+      <div axeDialogFooter>
+        <button axeButton axeDialogClose="cancel">Cancel</button>
+      </div>
+    </axe-dialog>
+  `,
+})
+class Host {
+  readonly open = signal(false);
+  readonly backdrop = signal(true);
+  readonly results: unknown[] = [];
+}
+
+async function setup() {
+  const fixture = TestBed.createComponent(Host);
+  await fixture.whenStable();
+  const root: HTMLElement = fixture.nativeElement;
+  const trigger = root.querySelector<HTMLButtonElement>("button")!;
+  const settle = () => fixture.whenStable();
+  const openDialog = async () => {
+    trigger.focus();
+    trigger.click();
+    await settle();
+    return document.querySelector<HTMLElement>("[role=dialog]")!;
+  };
+  return { fixture, root, trigger, settle, openDialog };
+}
+
+const button = (name: string) =>
+  [...document.querySelectorAll<HTMLButtonElement>("button")].find(
+    (b) => b.textContent?.trim() === name || b.getAttribute("aria-label") === name,
+  )!;
+
+const press = (key: string, init: KeyboardEventInit = {}) =>
+  (document.activeElement ?? document.body).dispatchEvent(
+    new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...init }),
+  );
+
+describe("AxeDialog", () => {
+  afterEach(() => {
+    document.body.style.overflow = "";
+  });
+
+  it("opens from the trigger, is portalled to body and wired with ARIA", async () => {
+    const { trigger, openDialog } = await setup();
+    expect(trigger.getAttribute("aria-expanded")).toBe("false");
+    const dialog = await openDialog();
+    expect(dialog).not.toBeNull();
+    expect(dialog.parentElement?.parentElement).toBe(document.body);
+    expect(dialog.getAttribute("aria-modal")).toBe("true");
+    expect(document.getElementById(dialog.getAttribute("aria-labelledby")!)?.textContent).toBe(
+      "Edit profile",
+    );
+    expect(document.getElementById(dialog.getAttribute("aria-describedby")!)?.textContent).toBe(
+      "Make changes here.",
+    );
+    expect(trigger.getAttribute("aria-expanded")).toBe("true");
+    expect(trigger.getAttribute("aria-controls")).toBe(dialog.id);
+  });
+
+  it("focuses the first field, locks scroll, restores both on close and emits the result", async () => {
+    const { fixture, trigger, openDialog, settle } = await setup();
+    await openDialog();
+    expect(document.activeElement).toBe(document.querySelector("axe-input input"));
+    expect(document.body.style.overflow).toBe("hidden");
+
+    button("Cancel").click();
+    await settle();
+    expect(document.querySelector("[role=dialog]")).toBeNull();
+    expect(document.body.style.overflow).toBe("");
+    expect(document.activeElement).toBe(trigger);
+    expect(fixture.componentInstance.open()).toBe(false);
+    expect(fixture.componentInstance.results).toEqual(["cancel"]);
+  });
+
+  it("traps Tab", async () => {
+    const { openDialog } = await setup();
+    await openDialog();
+    button("Cancel").focus();
+    press("Tab");
+    expect(document.activeElement).toBe(button("Close"));
+    press("Tab", { shiftKey: true });
+    expect(document.activeElement).toBe(button("Cancel"));
+  });
+
+  it("closes on Escape and on backdrop click (when allowed)", async () => {
+    const { fixture, openDialog, settle } = await setup();
+    await openDialog();
+    press("Escape");
+    await settle();
+    expect(document.querySelector("[role=dialog]")).toBeNull();
+
+    let dialog = await openDialog();
+    dialog.parentElement!.dispatchEvent(new Event("pointerdown", { bubbles: true }));
+    dialog.parentElement!.click();
+    await settle();
+    expect(document.querySelector("[role=dialog]")).toBeNull();
+
+    fixture.componentInstance.backdrop.set(false);
+    dialog = await openDialog();
+    dialog.parentElement!.dispatchEvent(new Event("pointerdown", { bubbles: true }));
+    dialog.parentElement!.click();
+    await settle();
+    expect(document.querySelector("[role=dialog]")).not.toBeNull();
+  });
+
+  it("supports nested dialogs: Escape closes only the top one", async () => {
+    const { openDialog, settle } = await setup();
+    await openDialog();
+    const innerTrigger = button("Open inner");
+    innerTrigger.focus();
+    innerTrigger.click();
+    await settle();
+    expect(document.querySelector("[role=alertdialog]")).not.toBeNull();
+    expect(document.activeElement).toBe(button("Done"));
+
+    press("Escape");
+    await settle();
+    expect(document.querySelector("[role=alertdialog]")).toBeNull();
+    expect(document.querySelector("[role=dialog]")).not.toBeNull();
+    expect(document.activeElement).toBe(innerTrigger);
+    expect(document.body.style.overflow).toBe("hidden");
+
+    press("Escape");
+    await settle();
+    expect(document.querySelector("[role=dialog]")).toBeNull();
+    expect(document.body.style.overflow).toBe("");
+  });
+
+  it("cleans up when destroyed while open", async () => {
+    const { fixture, openDialog } = await setup();
+    await openDialog();
+    fixture.destroy();
+    expect(document.querySelector("[role=dialog]")).toBeNull();
+    expect(document.body.style.overflow).toBe("");
+  });
+
+  it("opens from [(open)]", async () => {
+    const { fixture, settle } = await setup();
+    fixture.componentInstance.open.set(true);
+    await settle();
+    expect(document.querySelector("[role=dialog]")).not.toBeNull();
+    fixture.componentInstance.open.set(false);
+    await settle();
+    expect(document.querySelector("[role=dialog]")).toBeNull();
+  });
+});

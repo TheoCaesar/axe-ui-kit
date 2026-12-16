@@ -1,0 +1,167 @@
+/*
+ * Dialog styles. Class names come from @axe-ui/core
+ * (getDialogOverlayClassName, getDialogClassName).
+ */
+.axe-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--axe-z-overlay);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--axe-space-6) var(--axe-space-4);
+  background: var(--axe-color-overlay);
+  animation: axe-dialog-fade var(--axe-motion-duration-normal) var(--axe-motion-easing);
+}
+
+.axe-dialog-overlay--top {
+  align-items: flex-start;
+  padding-top: 10vh;
+}
+
+/* "outside": the overlay scrolls and the panel grows with its content. */
+.axe-dialog-overlay--scroll-outside {
+  overflow-y: auto;
+  align-items: flex-start;
+}
+.axe-dialog-overlay--scroll-outside.axe-dialog-overlay--center > .axe-dialog {
+  margin-block: auto;
+}
+
+/* Non-modal: no backdrop and the page stays clickable. */
+.axe-dialog-overlay--modeless {
+  background: transparent;
+  pointer-events: none;
+}
+.axe-dialog-overlay--modeless > .axe-dialog {
+  pointer-events: auto;
+}
+
+.axe-dialog {
+  --_width: 32rem;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--axe-space-3);
+  width: 100%;
+  max-width: var(--_width);
+  padding: var(--axe-space-6);
+  border-radius: var(--axe-radius-lg);
+  background: var(--axe-color-surface-raised);
+  color: var(--axe-color-text);
+  box-shadow: var(--axe-shadow-lg);
+  font-family: var(--axe-font-family);
+  font-size: var(--axe-font-size-md);
+  animation: axe-dialog-in var(--axe-motion-duration-normal) var(--axe-motion-easing);
+}
+
+.axe-dialog:focus {
+  outline: none;
+}
+.axe-dialog:focus-visible {
+  outline: 2px solid var(--axe-color-focus);
+  outline-offset: 2px;
+}
+
+/* "inside": the panel never exceeds the viewport; the body scrolls. */
+.axe-dialog-overlay--scroll-inside > .axe-dialog {
+  max-height: 100%;
+}
+.axe-dialog-overlay--scroll-inside .axe-dialog__body {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.axe-dialog__title {
+  margin: 0;
+  /* Room for the close button. */
+  padding-inline-end: var(--axe-space-6);
+  font-size: var(--axe-font-size-lg);
+  font-weight: var(--axe-font-weight-semibold);
+  line-height: 1.3;
+}
+
+.axe-dialog__description {
+  margin: 0;
+  color: var(--axe-color-text-muted);
+  font-size: var(--axe-font-size-sm);
+}
+
+.axe-dialog__body {
+  flex: 1;
+}
+
+.axe-dialog__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--axe-space-2);
+  margin-top: var(--axe-space-2);
+}
+
+.axe-dialog__close {
+  position: absolute;
+  top: var(--axe-space-3);
+  right: var(--axe-space-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--axe-radius-full);
+  background: transparent;
+  color: var(--axe-color-text-muted);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.axe-dialog__close:hover {
+  background: var(--axe-color-secondary);
+  color: var(--axe-color-text);
+}
+.axe-dialog__close:focus-visible {
+  outline: 2px solid var(--axe-color-focus);
+  outline-offset: 2px;
+}
+
+/* Sizes */
+.axe-dialog--sm {
+  --_width: 24rem;
+}
+.axe-dialog--lg {
+  --_width: 44rem;
+}
+.axe-dialog--xl {
+  --_width: 60rem;
+}
+.axe-dialog--full {
+  --_width: none;
+  min-height: 100%;
+  border-radius: 0;
+}
+.axe-dialog-overlay:has(> .axe-dialog--full) {
+  padding: 0;
+}
+
+@keyframes axe-dialog-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes axe-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .axe-dialog-overlay,
+  .axe-dialog {
+    animation: none;
+  }
+}
