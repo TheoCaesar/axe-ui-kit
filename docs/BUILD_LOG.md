@@ -821,3 +821,44 @@ Result: 16 of 16 tasks successful.
 git add -A ':!.vscode'
 git commit -m "Add Textarea component (core, tokens, React, Angular)"
 ```
+
+---
+
+## Step 27. Badge
+
+**What:** `@axe-ui/core` `src/badge/badge.ts`, `@axe-ui/tokens` `src/components/badge.css`, React
+`src/badge/badge.tsx` (`Badge`, `BadgeAnchor`), Angular `src/lib/badge/badge.ts` (`span[axeBadge]`,
+`axe-badge-anchor`), each with tests and stories.
+
+The big kits mean two different things by "badge", so there are two pieces:
+
+- **Badge**, a small status label (Chakra's Badge): variants `solid | subtle | outline`, colours
+  `neutral | primary | success | warning | danger | info`, sizes `sm | md | lg`, `pill` for round ends.
+- **BadgeAnchor**, a count or dot on a corner of something else (MUI's Badge, Mantine's Indicator): `content`
+  (a number or short text), `max` (120 → "99+"), hidden at 0 unless `showZero`, `dot`, `invisible` (scales away
+  with an animation), `placement` on any of the four corners, `overlap="circular"` for round content such as
+  avatars (pulls the badge 14% inwards onto the circle's edge, the value MUI uses), and a screen-reader `label`.
+
+**Accessibility:** a bare "4" on an icon means nothing to a screen reader. With `label="4 unread messages"` the
+visible number gets `aria-hidden` and the label is rendered in a visually hidden span (the `sr-only` trick:
+1×1px, clipped). A dot without a label is decorative and hidden. Without a label the number is read as shown.
+
+**How it is wired:**
+
+- `getBadgeText(value, max, showZero)` moved from Tabs into the badge module; `getTabBadgeText` now calls it, so tab
+  badges and BadgeAnchor cap numbers the same way.
+- `getBadgeIndicator(options, content)` returns `{ text, visible, className }` for the floating badge, so the
+  wrappers only render it.
+- CSS: each colour sets four private variables (`--_solid-bg`, `--_solid-fg`, `--_subtle-bg`, `--_subtle-fg`)
+  from the status tokens added in Step 24, and each variant uses the two it needs. The floating badge is
+  `position: absolute` on a corner and shifted half its size outwards with
+  `transform: translate(...) scale(var(--_scale))`; `invisible` sets `--_scale: 0`, which animates. Under
+  `[dir="rtl"]` the horizontal shift flips.
+- Angular merges `[class]` host bindings as a set, so the spec compares class lists without order.
+
+**Check:** `pnpm turbo run build test lint check-types` → 16 of 16 tasks successful.
+
+```powershell
+git add -A ':!.vscode'
+git commit -m "Add Badge and BadgeAnchor components (core, tokens, React, Angular)"
+```

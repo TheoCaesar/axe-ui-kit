@@ -1,3 +1,5 @@
+export { Badge, BadgeAnchor } from "./badge/badge";
+export type { BadgeAnchorProps, BadgeProps } from "./badge/badge";
 export { Button } from "./button/button";
 export type { ButtonProps } from "./button/button";
 export { Checkbox } from "./checkbox/checkbox";

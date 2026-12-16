@@ -1,6 +1,7 @@
 /*
  * Public API of @axe-ui/angular. Anything not exported here is private.
  */
+export { AxeBadge, AxeBadgeAnchor } from "./lib/badge/badge";
 export { AxeButton } from "./lib/button/button";
 export { AxeCheckbox } from "./lib/checkbox/checkbox";
 export { AxeInput } from "./lib/input/input";

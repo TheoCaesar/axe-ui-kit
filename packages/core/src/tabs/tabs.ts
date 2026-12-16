@@ -1,3 +1,4 @@
+import { getBadgeText } from "../badge/badge";
 import { cx } from "../utils/cx";
 import { Keys } from "../utils/keys";
 import { resolveOptions } from "../utils/resolve";
@@ -227,8 +228,5 @@ export function getTabBadgeText(
   max = 99,
   showZero = false,
 ): string | null {
-  if (value == null || value === "") return null;
-  if (typeof value === "string") return value;
-  if (value === 0 && !showZero) return null;
-  return value > max ? `${max}+` : String(value);
+  return getBadgeText(value, max, showZero);
 }
