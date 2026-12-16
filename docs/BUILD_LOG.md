@@ -343,3 +343,94 @@ The Angular publish output was checked with `pnpm pack` in `packages/angular`: t
 5. Create `core`, `tokens`, `react`, `angular` with the files described in steps 6 to 9.
 6. Add Storybook config (step 10), `turbo.json` (step 11), `.changeset/config.json` (step 12).
 7. `pnpm install`, approve builds (step 13), run step 15.
+
+---
+
+# Part 2: components
+
+Every component follows the recipe in `CONTRIBUTING.md` (core → tokens → React → Angular). The feature lists were
+taken from the components of the big kits (Angular Material, MUI, Radix/shadcn, Chakra) and the keyboard rules
+from the WAI-ARIA Authoring Practices Guide (APG, https://www.w3.org/WAI/ARIA/apg/), the reference for how
+accessible widgets should behave.
+
+After each component, the same check runs from the repo root:
+
+```powershell
+pnpm exec prettier --write "packages/*/src"
+pnpm turbo run build test lint check-types build-storybook
+```
+
+---
+
+## Step 16. Shared pieces for the new components
+
+**What:**
+
+- `packages/core/src/utils/`: `resolve.ts` (`resolveOptions(defaults, options)`, the defaults-filling that Button
+  did by hand, now reusable), `id.ts` (`createId("axe-input")` → `"axe-input-1"`, unique ids for linking labels
+  and descriptions), `keys.ts` (named `KeyboardEvent.key` values).
+- `packages/react/src/utils/`: `useControllableState` (one hook that makes every component work both controlled
+  and uncontrolled) and `mergeRefs` (keep an internal ref and still forward the user's `ref`).
+- New tokens in `packages/tokens/src/tokens.ts`: border colours, `surface-muted`/`surface-raised`, `overlay`,
+  `success`, `font-size-xs`, `motion-duration-normal`, `shadow-sm`/`shadow-lg`, `z-overlay`, with dark-theme values.
+- `@angular/forms` added to the Angular package (dev dependency for building and tests, peer dependency for
+  apps, because the app must have exactly one copy):
+
+```powershell
+cd packages/angular
+pnpm add -D @angular/forms@22.3.3
+# then by hand in package.json → "peerDependencies": { "@angular/forms": "^22.0.0" }
+```
+
+**Why:** controlled vs uncontrolled: in React a form control is *controlled* when the parent passes `value` and
+updates it from `onValueChange`, and *uncontrolled* when you give a `defaultValue` and let the component keep its
+own state. Kits like MUI and Radix support both; doing it in one hook keeps every component consistent.
+
+`@angular/forms` contains `ControlValueAccessor` (CVA), the interface that lets `[formControl]`, `formControlName`
+and `[(ngModel)]` talk to a custom component: Angular calls `writeValue()` to push a value in, and the component
+calls the function given to `registerOnChange()` when the user changes it.
+
+---
+
+## Step 17. Input
+
+**What:** `@axe-ui/core` `src/input/input.ts`, `@axe-ui/tokens` `src/components/input.css`, React
+`src/input/input.tsx`, Angular `src/lib/input/input.ts`, each with tests and stories.
+
+Features: variants `outline | filled | underline`, sizes `sm | md | lg`, label, helper text, error text (replaces
+the helper while `invalid`), required marker, prefix and suffix slots, clear button (and Escape clears, like a
+search box), loading spinner (`aria-busy`), character counter (`maxLength` + `showCount`), disabled, readonly,
+full width.
+
+**How it is wired:**
+
+- The core computes the root class list, the ids of the parts (`getInputIds`) and the native input's attributes.
+  `aria-describedby` points at whichever of helper/error text is visible, plus the counter, so screen readers read
+  them after the label.
+- React: `<Input label="Email" value={v} onValueChange={setV} />` or `defaultValue="…"`. The internal `<input>` is
+  always rendered with a value from `useControllableState`, which is what lets the clear button work in both modes.
+  `ref` and unknown props (`type`, `name`, `autoComplete`, …) go to the native `<input>`.
+- Angular: `<axe-input label="Email" [formControl]="ctrl" />`, `[(ngModel)]` or `[(value)]`. Instead of providing
+  `NG_VALUE_ACCESSOR`, the component injects `NgControl` and sets `ngControl.valueAccessor = this` (the Angular
+  Material technique). That gives it the control, so in `ngDoCheck` it turns itself invalid once the control is
+  invalid and touched, and shows the required marker when the control has `Validators.required`.
+  Slots are any element with an `axePrefix` / `axeSuffix` attribute (`<ng-content select="[axePrefix]">`).
+
+**Check:**
+
+```powershell
+pnpm exec prettier --write "packages/*/src"
+pnpm turbo run build test lint check-types build-storybook
+```
+
+Result: 18 of 18 tasks successful.
+
+**Commit:**
+
+```powershell
+git add -A ':!.vscode'
+git commit -m "Add Input component (core, tokens, React, Angular)"
+```
+
+A changeset (`.changeset/add-input.md`) was written by hand instead of with `pnpm changeset`, which asks questions
+interactively. It is the same file the prompt would produce.

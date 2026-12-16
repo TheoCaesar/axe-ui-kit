@@ -16,7 +16,16 @@ export const tokens = {
     danger: "#dc2626",
     "danger-hover": "#b91c1c",
     "danger-contrast": "#ffffff",
+    success: "#16a34a",
     surface: "#ffffff",
+    /** Background of "filled" fields and subtle areas. */
+    "surface-muted": "#f1f5f9",
+    /** Background of floating things such as dialogs. */
+    "surface-raised": "#ffffff",
+    border: "#cbd5e1",
+    "border-hover": "#94a3b8",
+    /** The dimmed layer behind a modal dialog. */
+    overlay: "rgb(15 23 42 / 0.55)",
     text: "#0f172a",
     "text-muted": "#64748b",
     focus: "#6366f1",
@@ -25,13 +34,20 @@ export const tokens = {
   radius: { sm: "0.25rem", md: "0.5rem", lg: "0.75rem", full: "9999px" },
   font: {
     family: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+    "size-xs": "0.75rem",
     "size-sm": "0.875rem",
     "size-md": "1rem",
     "size-lg": "1.125rem",
     "weight-medium": "500",
     "weight-semibold": "600",
   },
-  motion: { "duration-fast": "120ms", easing: "cubic-bezier(0.2, 0, 0, 1)" },
+  motion: { "duration-fast": "120ms", "duration-normal": "200ms", easing: "cubic-bezier(0.2, 0, 0, 1)" },
+  shadow: {
+    sm: "0 1px 2px rgb(15 23 42 / 0.08)",
+    lg: "0 20px 40px -12px rgb(15 23 42 / 0.35)",
+  },
+  /** Stacking order. Dialogs sit above everything in normal page flow. */
+  z: { overlay: "1000" },
 } as const;
 
 /** Overrides applied under `[data-axe-theme="dark"]`. */
@@ -43,9 +59,21 @@ export const darkTokens = {
     secondary: "#334155",
     "secondary-hover": "#475569",
     "secondary-contrast": "#f1f5f9",
+    danger: "#f87171",
+    "danger-hover": "#fca5a5",
+    "danger-contrast": "#0f172a",
+    success: "#4ade80",
     surface: "#0f172a",
+    "surface-muted": "#1e293b",
+    "surface-raised": "#1e293b",
+    border: "#475569",
+    "border-hover": "#64748b",
+    overlay: "rgb(2 6 23 / 0.7)",
     text: "#f1f5f9",
     "text-muted": "#94a3b8",
+  },
+  shadow: {
+    lg: "0 20px 40px -12px rgb(0 0 0 / 0.6)",
   },
 } as const;
 
