@@ -1,4 +1,5 @@
 export * from "./button/button";
+export * from "./checkbox/checkbox";
 export * from "./input/input";
 export { cx } from "./utils/cx";
 export { createId } from "./utils/id";

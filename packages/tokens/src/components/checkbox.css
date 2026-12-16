@@ -1,0 +1,160 @@
+/*
+ * Checkbox styles. Class names come from @axe-ui/core (getCheckboxClassName).
+ * The native <input> is stretched over the box with opacity 0, so clicks,
+ * Space and focus all go to the real checkbox; the box mirrors its state.
+ */
+.axe-checkbox {
+  --_size: 1.125rem;
+  --_accent: var(--axe-color-primary);
+  --_accent-fg: var(--axe-color-primary-contrast);
+  --_border: var(--axe-color-border);
+  --_font-size: var(--axe-font-size-md);
+
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--axe-space-1);
+  font-family: var(--axe-font-family);
+  font-size: var(--_font-size);
+  color: var(--axe-color-text);
+}
+
+.axe-checkbox__main {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--axe-space-2);
+  cursor: pointer;
+}
+
+.axe-checkbox--label-start .axe-checkbox__main {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+.axe-checkbox__control {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  width: var(--_size);
+  height: var(--_size);
+}
+
+.axe-checkbox__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+  z-index: 1;
+}
+
+.axe-checkbox__box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--_border);
+  border-radius: var(--axe-radius-sm);
+  background: var(--axe-color-surface);
+  color: var(--_accent-fg);
+  transition:
+    background-color var(--axe-motion-duration-fast) var(--axe-motion-easing),
+    border-color var(--axe-motion-duration-fast) var(--axe-motion-easing);
+}
+
+.axe-checkbox__icon {
+  display: none;
+  width: 80%;
+  height: 80%;
+}
+
+.axe-checkbox__main:hover .axe-checkbox__box {
+  border-color: var(--axe-color-border-hover);
+}
+
+.axe-checkbox__input:focus-visible + .axe-checkbox__box {
+  outline: 2px solid var(--axe-color-focus);
+  outline-offset: 2px;
+}
+
+/* Checked and indeterminate */
+.axe-checkbox--checked .axe-checkbox__box,
+.axe-checkbox--indeterminate .axe-checkbox__box,
+.axe-checkbox--checked .axe-checkbox__main:hover .axe-checkbox__box,
+.axe-checkbox--indeterminate .axe-checkbox__main:hover .axe-checkbox__box {
+  border-color: var(--_accent);
+  background: var(--_accent);
+}
+.axe-checkbox--checked .axe-checkbox__icon--check,
+.axe-checkbox--indeterminate .axe-checkbox__icon--dash {
+  display: block;
+}
+
+/* Outline variant: the box stays empty, only the mark is coloured. */
+.axe-checkbox--outline {
+  --_accent-fg: var(--_accent);
+}
+.axe-checkbox--outline.axe-checkbox--checked .axe-checkbox__box,
+.axe-checkbox--outline.axe-checkbox--indeterminate .axe-checkbox__box {
+  background: var(--axe-color-surface);
+}
+
+.axe-checkbox__label:empty {
+  display: none;
+}
+
+.axe-checkbox__helper,
+.axe-checkbox__error {
+  margin: 0;
+  /* Line up with the label text, not the box. */
+  padding-inline-start: calc(var(--_size) + var(--axe-space-2));
+  font-size: var(--axe-font-size-xs);
+  color: var(--axe-color-text-muted);
+}
+.axe-checkbox__error {
+  color: var(--axe-color-danger);
+}
+
+.axe-checkbox__required {
+  margin-inline-start: 0.125rem;
+  color: var(--axe-color-danger);
+}
+
+/* Sizes */
+.axe-checkbox--sm {
+  --_size: 0.875rem;
+  --_font-size: var(--axe-font-size-sm);
+}
+.axe-checkbox--lg {
+  --_size: 1.375rem;
+  --_font-size: var(--axe-font-size-lg);
+}
+
+/* States */
+.axe-checkbox--invalid {
+  --_border: var(--axe-color-danger);
+  --_accent: var(--axe-color-danger);
+  --_accent-fg: var(--axe-color-danger-contrast);
+}
+.axe-checkbox--outline.axe-checkbox--invalid {
+  --_accent-fg: var(--axe-color-danger);
+}
+
+.axe-checkbox--readonly .axe-checkbox__main {
+  cursor: default;
+}
+
+.axe-checkbox--disabled {
+  opacity: 0.55;
+}
+.axe-checkbox--disabled .axe-checkbox__main {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .axe-checkbox__box {
+    transition: none;
+  }
+}

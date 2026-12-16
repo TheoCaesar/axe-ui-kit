@@ -1,0 +1,111 @@
+import { Component, signal } from "@angular/core";
+import { TestBed } from "@angular/core/testing";
+import { FormControl, ReactiveFormsModule, Validators } from "@angular/forms";
+import type { CheckedState } from "@axe-ui/core";
+import { AxeCheckbox } from "./checkbox";
+
+@Component({
+  imports: [AxeCheckbox],
+  template: `<axe-checkbox [(checked)]="checked" [readOnly]="readOnly()" helperText="Optional"
+    >Accept</axe-checkbox
+  >`,
+})
+class PlainHost {
+  readonly checked = signal<CheckedState>(false);
+  readonly readOnly = signal(false);
+}
+
+@Component({
+  imports: [AxeCheckbox, ReactiveFormsModule],
+  template: `<axe-checkbox [formControl]="control" errorText="Please accept">Terms</axe-checkbox>`,
+})
+class FormHost {
+  readonly control = new FormControl(false, { nonNullable: true, validators: [Validators.requiredTrue] });
+}
+
+function box(root: HTMLElement): HTMLInputElement {
+  const el = root.querySelector<HTMLInputElement>("input[type=checkbox]");
+  if (!el) throw new Error("no checkbox");
+  return el;
+}
+
+describe("AxeCheckbox", () => {
+  it("toggles through [(checked)] and reflects state in classes", () => {
+    const fixture = TestBed.createComponent(PlainHost);
+    fixture.detectChanges();
+    const root: HTMLElement = fixture.nativeElement;
+    const input = box(root);
+    expect(input.getAttribute("aria-describedby")).toBe(root.querySelector(".axe-checkbox__helper")?.id);
+
+    input.click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.checked()).toBe(true);
+    expect(root.querySelector("axe-checkbox")?.getAttribute("data-state")).toBe("checked");
+    expect(root.querySelector("axe-checkbox")?.classList.contains("axe-checkbox--checked")).toBe(true);
+  });
+
+  it("shows indeterminate and resolves it to checked on click", () => {
+    const fixture = TestBed.createComponent(PlainHost);
+    fixture.componentInstance.checked.set("indeterminate");
+    fixture.detectChanges();
+    const input = box(fixture.nativeElement);
+    expect(input.indeterminate).toBe(true);
+    expect(input.getAttribute("aria-checked")).toBe("mixed");
+
+    input.click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.checked()).toBe(true);
+    expect(input.indeterminate).toBe(false);
+    expect(input.checked).toBe(true);
+  });
+
+  it("ignores clicks when read-only", () => {
+    const fixture = TestBed.createComponent(PlainHost);
+    fixture.componentInstance.readOnly.set(true);
+    fixture.detectChanges();
+    const input = box(fixture.nativeElement);
+    input.click();
+    fixture.detectChanges();
+    expect(fixture.componentInstance.checked()).toBe(false);
+    expect(input.checked).toBe(false);
+    expect(input.getAttribute("aria-readonly")).toBe("true");
+  });
+
+  describe("with reactive forms (ControlValueAccessor)", () => {
+    it("syncs both ways", () => {
+      const fixture = TestBed.createComponent(FormHost);
+      fixture.detectChanges();
+      const { control } = fixture.componentInstance;
+      const input = box(fixture.nativeElement);
+
+      control.setValue(true);
+      fixture.detectChanges();
+      expect(input.checked).toBe(true);
+
+      input.click();
+      expect(control.value).toBe(false);
+    });
+
+    it("shows the error once touched and marks required", () => {
+      const fixture = TestBed.createComponent(FormHost);
+      fixture.detectChanges();
+      const root: HTMLElement = fixture.nativeElement;
+      const input = box(root);
+      expect(root.querySelector(".axe-checkbox__required")).not.toBeNull();
+      expect(root.querySelector(".axe-checkbox__error")).toBeNull();
+
+      input.dispatchEvent(new Event("blur"));
+      fixture.detectChanges();
+      expect(input.getAttribute("aria-invalid")).toBe("true");
+      expect(root.querySelector(".axe-checkbox__error")?.textContent).toContain("Please accept");
+    });
+
+    it("follows the control's disabled state", () => {
+      const fixture = TestBed.createComponent(FormHost);
+      fixture.detectChanges();
+      fixture.componentInstance.control.disable();
+      fixture.detectChanges();
+      expect(box(fixture.nativeElement).disabled).toBe(true);
+    });
+  });
+});

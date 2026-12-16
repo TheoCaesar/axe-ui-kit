@@ -356,7 +356,7 @@ accessible widgets should behave.
 After each component, the same check runs from the repo root:
 
 ```powershell
-pnpm exec prettier --write "packages/*/src"
+pnpm exec prettier --write "packages/*/src/**"
 pnpm turbo run build test lint check-types build-storybook
 ```
 
@@ -419,7 +419,7 @@ full width.
 **Check:**
 
 ```powershell
-pnpm exec prettier --write "packages/*/src"
+pnpm exec prettier --write "packages/*/src/**"
 pnpm turbo run build test lint check-types build-storybook
 ```
 
@@ -434,3 +434,41 @@ git commit -m "Add Input component (core, tokens, React, Angular)"
 
 A changeset (`.changeset/add-input.md`) was written by hand instead of with `pnpm changeset`, which asks questions
 interactively. It is the same file the prompt would produce.
+
+---
+
+## Step 18. Checkbox
+
+**What:** `@axe-ui/core` `src/checkbox/checkbox.ts`, `@axe-ui/tokens` `src/components/checkbox.css`, React
+`src/checkbox/checkbox.tsx`, Angular `src/lib/checkbox/checkbox.ts`, each with tests and stories.
+
+Features: checked, unchecked and **indeterminate** (`CheckedState = boolean | "indeterminate"`, the Radix
+convention), variants `solid | outline`, sizes `sm | md | lg`, label after or before the box (`labelPosition`),
+helper and error text, required marker, disabled, readonly, invalid, and `getGroupCheckedState([...])` for a
+"select all" parent (all → checked, none → unchecked, some → indeterminate; see the `SelectAll` story).
+
+**Why a real `<input type="checkbox">`:** the browser then handles Space, focus, form submission (`name`/`value`)
+and the screen-reader role for free. The input is stretched over a styled `<span>` with `opacity: 0`, so clicks
+land on it and `:focus-visible` on it lights up the box.
+
+**Details worth knowing:**
+
+- `indeterminate` is a DOM *property* with no HTML attribute. React sets it in a `useEffect` through a ref;
+  Angular binds the property directly with `[indeterminate]`. `aria-checked="mixed"` is added too.
+- Clicking an indeterminate checkbox makes it checked (the APG rule): `getNextCheckedState()`.
+- Read-only: native checkboxes have no `readonly`, so the click is cancelled (`preventDefault()` in Angular;
+  React ignores the change and puts the controlled value back) and `aria-readonly="true"` is set. Unlike
+  `disabled`, it stays focusable and is still submitted with the form.
+- The helper/error text sits outside the `<label>`, so it is not read as part of the name, only as the
+  description (`aria-describedby`).
+- Angular forms: the value is `true`/`false`. With `Validators.requiredTrue` the required marker appears and the
+  box turns red once touched.
+
+**Check:** `pnpm turbo run build test lint check-types build-storybook` → 18 of 18 tasks successful.
+
+**Commit:**
+
+```powershell
+git add -A ':!.vscode'
+git commit -m "Add Checkbox component (core, tokens, React, Angular)"
+```
