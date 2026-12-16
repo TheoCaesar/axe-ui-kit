@@ -684,3 +684,49 @@ completed/active/error states and its own ARIA), a separate component, not a Tab
 git add -A ':!.vscode'
 git commit -m "Tabs: add icons and badges"
 ```
+
+---
+
+## Step 24. Switch
+
+**What:** `@axe-ui/core` `src/switch/switch.ts`, `@axe-ui/tokens` `src/components/switch.css`, React
+`src/switch/switch.tsx`, Angular `src/lib/switch/switch.ts`, each with tests and stories. New status colour
+tokens in `packages/tokens/src/tokens.ts` (used by this and the next components).
+
+Features: sizes `sm | md | lg`, colours `primary | success | danger`, label after or before (`labelPosition`),
+check/cross icons in the thumb (`showIcons`, the Material 3 look), `loading` (spinner in the thumb, toggling
+blocked; for settings saved to a server), helper and error text, required marker, disabled, readonly, invalid.
+
+**Why a switch is not just a checkbox:** a switch means "this takes effect now" (Wi-Fi on/off), a checkbox
+means "this is part of a form you submit". Screen readers say "switch, on" instead of "checkbox, checked". The
+APG pattern (https://www.w3.org/WAI/ARIA/apg/patterns/switch/) only needs `role="switch"` and a checked state.
+
+**How it is wired:**
+
+- The element is `<input type="checkbox" role="switch">`, so Space, focus, `name`/`value` form submission and
+  `required` come from the browser. The core adds `aria-checked` (some older screen readers only read that on
+  `role="switch"`) and `getSwitchKeyAction("Enter") → "toggle"`, because the APG allows Enter as well.
+- `isSwitchLocked()` is true while disabled, readonly or loading. A locked switch stays focusable (except
+  disabled) but cancels the click, the same trick as the readonly checkbox.
+- The thumb slides with `transform: translateX(...)` computed from CSS variables (`--_track-w`, `--_thumb`,
+  `--_pad`), so each size only sets three numbers. Under `[dir="rtl"]` it slides the other way.
+
+**New tokens:** `success-contrast`, `warning`, `warning-contrast`, `info`, `info-contrast`, and for each of
+primary/success/warning/danger/info a `-subtle` (soft background) and a `-text` (readable text on that
+background) colour, with dark-theme values. This is the "solid vs subtle" colour scheme of Chakra and Radix.
+
+**Check:**
+
+```powershell
+pnpm exec prettier --write "packages/*/src/**"
+pnpm turbo run build test lint check-types
+```
+
+Result: 16 of 16 tasks successful (Storybook builds are checked once at the end of the batch, Step 32).
+
+**Commit:**
+
+```powershell
+git add -A ':!.vscode'
+git commit -m "Add Switch component (core, tokens, React, Angular)"
+```

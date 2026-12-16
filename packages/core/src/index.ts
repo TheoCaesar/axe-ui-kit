@@ -2,6 +2,7 @@ export * from "./button/button";
 export * from "./checkbox/checkbox";
 export * from "./dialog/dialog";
 export * from "./input/input";
+export * from "./switch/switch";
 export * from "./tabs/tabs";
 export { cx } from "./utils/cx";
 export {

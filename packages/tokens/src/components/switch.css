@@ -1,0 +1,221 @@
+/*
+ * Switch styles. Class names come from @axe-ui/core (getSwitchClassName).
+ * Like the checkbox, the native <input> is stretched over the track with
+ * opacity 0, so clicks, Space and focus all go to the real control.
+ */
+
+.axe-switch,
+.axe-switch *,
+.axe-switch *::before,
+.axe-switch *::after {
+  box-sizing: border-box;
+}
+
+.axe-switch {
+  --_track-w: 2.25rem;
+  --_track-h: 1.25rem;
+  --_pad: 0.125rem;
+  --_thumb: calc(var(--_track-h) - 2 * var(--_pad));
+  --_accent: var(--axe-color-primary);
+  --_accent-fg: var(--axe-color-primary-contrast);
+  --_track-off: var(--axe-color-border);
+  --_font-size: var(--axe-font-size-md);
+
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--axe-space-1);
+  font-family: var(--axe-font-family);
+  font-size: var(--_font-size);
+  color: var(--axe-color-text);
+}
+
+.axe-switch__main {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--axe-space-2);
+  cursor: pointer;
+}
+
+.axe-switch--label-start .axe-switch__main {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+.axe-switch__control {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  width: var(--_track-w);
+  height: var(--_track-h);
+}
+
+.axe-switch__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+  z-index: 1;
+}
+
+.axe-switch__track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: var(--_pad);
+  border-radius: var(--axe-radius-full);
+  background: var(--_track-off);
+  transition: background-color var(--axe-motion-duration-normal) var(--axe-motion-easing);
+}
+
+.axe-switch__thumb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--_thumb);
+  height: var(--_thumb);
+  border-radius: var(--axe-radius-full);
+  background: var(--axe-color-surface);
+  box-shadow: var(--axe-shadow-sm);
+  color: var(--axe-color-text-muted);
+  transition: transform var(--axe-motion-duration-normal) var(--axe-motion-easing);
+}
+
+.axe-switch__icon {
+  display: none;
+  width: 70%;
+  height: 70%;
+}
+
+.axe-switch__spinner {
+  display: none;
+  width: 70%;
+  height: 70%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--axe-radius-full);
+  animation: axe-spin 0.7s linear infinite;
+}
+
+.axe-switch__main:hover .axe-switch__track {
+  filter: brightness(0.95);
+}
+
+.axe-switch__input:focus-visible + .axe-switch__track {
+  outline: 2px solid var(--axe-color-focus);
+  outline-offset: 2px;
+}
+
+/* On */
+.axe-switch--checked .axe-switch__track {
+  background: var(--_accent);
+}
+.axe-switch--checked .axe-switch__thumb {
+  transform: translateX(calc(var(--_track-w) - var(--_thumb) - 2 * var(--_pad)));
+  color: var(--_accent);
+}
+/* Right-to-left: the thumb travels the other way. */
+[dir="rtl"] .axe-switch--checked .axe-switch__thumb {
+  transform: translateX(calc(-1 * (var(--_track-w) - var(--_thumb) - 2 * var(--_pad))));
+}
+
+/* Icons inside the thumb */
+.axe-switch--icons:not(.axe-switch--loading) .axe-switch__icon--off,
+.axe-switch--icons.axe-switch--checked:not(.axe-switch--loading) .axe-switch__icon--on {
+  display: block;
+}
+.axe-switch--icons.axe-switch--checked .axe-switch__icon--off {
+  display: none;
+}
+.axe-switch--loading .axe-switch__spinner {
+  display: block;
+}
+
+.axe-switch__label:empty {
+  display: none;
+}
+
+.axe-switch__helper,
+.axe-switch__error {
+  margin: 0;
+  padding-inline-start: calc(var(--_track-w) + var(--axe-space-2));
+  font-size: var(--axe-font-size-xs);
+  color: var(--axe-color-text-muted);
+}
+.axe-switch--label-start .axe-switch__helper,
+.axe-switch--label-start .axe-switch__error {
+  padding-inline-start: 0;
+}
+.axe-switch__error {
+  color: var(--axe-color-danger);
+}
+
+.axe-switch__required {
+  margin-inline-start: 0.125rem;
+  color: var(--axe-color-danger);
+}
+
+/* Colours */
+.axe-switch--success {
+  --_accent: var(--axe-color-success);
+  --_accent-fg: var(--axe-color-success-contrast);
+}
+.axe-switch--danger {
+  --_accent: var(--axe-color-danger);
+  --_accent-fg: var(--axe-color-danger-contrast);
+}
+
+/* Sizes */
+.axe-switch--sm {
+  --_track-w: 1.75rem;
+  --_track-h: 1rem;
+  --_font-size: var(--axe-font-size-sm);
+}
+.axe-switch--lg {
+  --_track-w: 3rem;
+  --_track-h: 1.625rem;
+  --_pad: 0.1875rem;
+  --_font-size: var(--axe-font-size-lg);
+}
+
+/* States */
+.axe-switch--invalid {
+  --_track-off: var(--axe-color-danger);
+  --_accent: var(--axe-color-danger);
+}
+
+.axe-switch--readonly .axe-switch__main,
+.axe-switch--loading .axe-switch__main {
+  cursor: default;
+}
+
+.axe-switch--disabled {
+  opacity: 0.55;
+}
+.axe-switch--disabled .axe-switch__main {
+  cursor: not-allowed;
+}
+.axe-switch--disabled .axe-switch__main:hover .axe-switch__track {
+  filter: none;
+}
+
+/* Also defined by other components; repeated so this file works on its own. */
+@keyframes axe-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .axe-switch__track,
+  .axe-switch__thumb {
+    transition: none;
+  }
+  .axe-switch__spinner {
+    animation-duration: 2s;
+  }
+}

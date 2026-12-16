@@ -4,6 +4,7 @@
 export { AxeButton } from "./lib/button/button";
 export { AxeCheckbox } from "./lib/checkbox/checkbox";
 export { AxeInput } from "./lib/input/input";
+export { AxeSwitch } from "./lib/switch/switch";
 export {
   AXE_DIALOG,
   AxeDialog,
