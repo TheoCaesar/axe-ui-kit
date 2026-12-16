@@ -27,6 +27,21 @@ A component library for **React** and **Angular**, built from one shared, framew
 Because all behaviour lives in the core, a fix there reaches both frameworks. If a component ever needs to go
 fully native in one framework, its wrapper can stop using the core without affecting the other.
 
+## Components
+
+| Component | React                                                                                                                       | Angular                                                                                                                           | Highlights                                                                                                                      |
+| --------- | --------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Button    | `Button`                                                                                                                    | `button[axeButton]`                                                                                                               | 4 variants, 3 sizes, loading, full width                                                                                        |
+| Input     | `Input`                                                                                                                     | `axe-input` (ControlValueAccessor)                                                                                                | outline/filled/underline, label, helper/error text, prefix/suffix, clearable, counter, loading, readonly                        |
+| Checkbox  | `Checkbox`                                                                                                                  | `axe-checkbox` (ControlValueAccessor)                                                                                             | indeterminate, solid/outline, label position, helper/error text, readonly, select-all helper                                    |
+| Dialog    | `Dialog`, `DialogTrigger`, `DialogContent`, `DialogTitle`, `DialogDescription`, `DialogBody`, `DialogFooter`, `DialogClose` | `axe-dialog` + `axeDialogTrigger`, `axeDialogTitle`, `axeDialogDescription`, `axeDialogBody`, `axeDialogFooter`, `axeDialogClose` | modal/non-modal, alertdialog, 5 sizes, focus trap, scroll lock, Escape/backdrop close, nested dialogs, inside/outside scrolling |
+| Tabs      | `Tabs`, `TabsList`, `TabsTrigger`, `TabsPanel`                                                                              | `axe-tabs` + `axeTabList`, `button[axeTab]`, `axeTabPanel`                                                                        | line/enclosed/pills, horizontal/vertical, automatic/manual activation, RTL, disabled tabs                                       |
+
+React form components work controlled (`value` + `onValueChange`) and uncontrolled (`defaultValue`). Angular form
+components work with `[formControl]`, `formControlName`, `[(ngModel)]` and plain `[(value)]`/`[(checked)]`.
+Keyboard behaviour follows the [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/). Every option is
+shown in Storybook (`pnpm storybook:react`, `pnpm storybook:angular`).
+
 ## Using the packages in an app
 
 React:

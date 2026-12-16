@@ -577,3 +577,22 @@ The wrappers find the current tab, focus the next one and, in automatic mode, se
 git add -A ':!.vscode'
 git commit -m "Add Tabs component (core, tokens, React, Angular)"
 ```
+
+---
+
+## Step 21. Document the components
+
+**What:** a "Components" table in `README.md` listing each component's React and Angular names and features.
+
+```powershell
+pnpm exec prettier --write README.md
+git add README.md docs/BUILD_LOG.md
+git commit -m "Document the component set in the README"
+```
+
+### Not built yet (ideas for later)
+
+Things some big kits have that these components don't yet: a password show/hide toggle and input masks (Input),
+checkbox groups with a shared `name` (Checkbox), exit animations and a service API such as Material's
+`MatDialog.open(Component)` (Dialog), an animated sliding indicator, closable/reorderable tabs and lazy panels
+(Tabs).
