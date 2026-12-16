@@ -535,3 +535,45 @@ the overlay element exists when focus is moved into it. Its cleanup function is 
 git add -A ':!.vscode'
 git commit -m "Add Dialog component (core, tokens, React, Angular)"
 ```
+
+---
+
+## Step 20. Tabs
+
+**What:** `@axe-ui/core` `src/tabs/tabs.ts`, `@axe-ui/tokens` `src/components/tabs.css`, React `src/tabs/tabs.tsx`,
+Angular `src/lib/tabs/tabs.ts`, with tests and stories.
+
+Features: variants `line | enclosed | pills`, sizes `sm | md | lg`, `orientation` `horizontal | vertical`,
+`activationMode` `automatic | manual`, `fitted` (tabs share the width), disabled tabs, `loop`, `dir="rtl"`,
+first enabled tab selected by default, panels stay mounted (hidden) so their state survives switching.
+
+**Keyboard (APG tabs pattern):**
+
+- Only one tab is in the page's Tab order: the selected one (or the first enabled one). This is called a
+  *roving tabindex*: that tab has `tabindex="0"`, the others `-1`. Tab moves from the tab list straight to the panel.
+- Left/Right (Up/Down when vertical) move between tabs, skipping disabled ones and wrapping around unless
+  `loop` is off; Home/End jump to the ends. In RTL, Left means "next".
+- **Automatic activation** selects a tab as soon as it gets focus (fine when panels are cheap to show).
+  **Manual activation** only moves focus; Enter or Space selects (useful when showing a panel is slow, e.g. it
+  loads data). Enter/Space need no code: the tabs are `<button>`s, so the browser turns them into clicks.
+
+The core turns a key into an action (`getTabsKeyAction`) and an action into the next index (`getNextTabIndex`).
+The wrappers find the current tab, focus the next one and, in automatic mode, select it.
+
+**API:**
+
+- React: `<Tabs value defaultValue onValueChange …options>`, `<TabsList aria-label>`, `<TabsTrigger value
+  disabled>`, `<TabsPanel value>`. Which tabs exist is read from the DOM after render (`useLayoutEffect`), which is
+  how Tabs knows the first enabled tab without making you pass a list.
+- Angular: `<axe-tabs [(value)] …options>`, `axeTabList`, `button[axeTab] value`, `axeTabPanel value`
+  (`AXE_TABS` imports all four). The root finds its tabs with `contentChildren(AxeTab, { descendants: true })`
+  and ignores tabs that belong to a nested `<axe-tabs>`.
+
+**Check:** `pnpm turbo run build test lint check-types build-storybook` → 18 of 18 tasks successful.
+
+**Commit:**
+
+```powershell
+git add -A ':!.vscode'
+git commit -m "Add Tabs component (core, tokens, React, Angular)"
+```

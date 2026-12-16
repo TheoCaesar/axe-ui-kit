@@ -14,3 +14,4 @@ export {
   AxeDialogTitle,
   AxeDialogTrigger,
 } from "./lib/dialog/dialog";
+export { AXE_TABS, AxeTab, AxeTabList, AxeTabPanel, AxeTabs } from "./lib/tabs/tabs";

@@ -1,0 +1,175 @@
+/*
+ * Tabs styles. Class names come from @axe-ui/core (getTabsClassName, getTabClassName).
+ */
+.axe-tabs {
+  --_accent: var(--axe-color-primary);
+  --_tab-py: var(--axe-space-2);
+  --_tab-px: var(--axe-space-4);
+  --_font-size: var(--axe-font-size-md);
+
+  display: flex;
+  flex-direction: column;
+  font-family: var(--axe-font-family);
+  color: var(--axe-color-text);
+}
+
+.axe-tabs--vertical {
+  flex-direction: row;
+}
+
+.axe-tabs__list {
+  display: flex;
+  gap: var(--axe-space-1);
+}
+
+.axe-tabs--vertical .axe-tabs__list {
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.axe-tabs__tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--axe-space-2);
+  padding: var(--_tab-py) var(--_tab-px);
+  border: 0;
+  background: transparent;
+  color: var(--axe-color-text-muted);
+  font: inherit;
+  font-size: var(--_font-size);
+  font-weight: var(--axe-font-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--axe-motion-duration-fast) var(--axe-motion-easing),
+    background-color var(--axe-motion-duration-fast) var(--axe-motion-easing),
+    border-color var(--axe-motion-duration-fast) var(--axe-motion-easing);
+}
+
+.axe-tabs__tab:hover:not(:disabled) {
+  color: var(--axe-color-text);
+}
+
+.axe-tabs__tab:focus-visible {
+  outline: 2px solid var(--axe-color-focus);
+  outline-offset: -2px;
+}
+
+.axe-tabs__tab--selected,
+.axe-tabs__tab--selected:hover:not(:disabled) {
+  color: var(--_accent);
+}
+
+.axe-tabs__tab:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.axe-tabs__panel {
+  padding: var(--axe-space-4) 0;
+}
+.axe-tabs--vertical .axe-tabs__panel {
+  flex: 1;
+  padding: 0 var(--axe-space-4);
+}
+
+.axe-tabs__panel:focus-visible {
+  outline: 2px solid var(--axe-color-focus);
+  outline-offset: 2px;
+}
+
+.axe-tabs--fitted .axe-tabs__tab {
+  flex: 1;
+}
+
+/* Line: an underline marks the selected tab. */
+.axe-tabs--line .axe-tabs__list {
+  gap: 0;
+  border-bottom: 1px solid var(--axe-color-border);
+}
+.axe-tabs--line .axe-tabs__tab {
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+}
+.axe-tabs--line .axe-tabs__tab--selected {
+  border-bottom-color: var(--_accent);
+}
+.axe-tabs--line.axe-tabs--vertical .axe-tabs__list {
+  border-bottom: 0;
+  border-inline-end: 1px solid var(--axe-color-border);
+}
+.axe-tabs--line.axe-tabs--vertical .axe-tabs__tab {
+  justify-content: flex-start;
+  margin-bottom: 0;
+  margin-inline-end: -1px;
+  border-bottom: 0;
+  border-inline-end: 2px solid transparent;
+}
+.axe-tabs--line.axe-tabs--vertical .axe-tabs__tab--selected {
+  border-inline-end-color: var(--_accent);
+}
+
+/* Enclosed: folder-style tabs joined to the panel. */
+.axe-tabs--enclosed .axe-tabs__list {
+  gap: 0;
+  border-bottom: 1px solid var(--axe-color-border);
+}
+.axe-tabs--enclosed .axe-tabs__tab {
+  margin-bottom: -1px;
+  border: 1px solid transparent;
+  border-radius: var(--axe-radius-md) var(--axe-radius-md) 0 0;
+}
+.axe-tabs--enclosed .axe-tabs__tab--selected {
+  border-color: var(--axe-color-border);
+  border-bottom-color: var(--axe-color-surface);
+  background: var(--axe-color-surface);
+}
+.axe-tabs--enclosed.axe-tabs--vertical .axe-tabs__list {
+  border-bottom: 0;
+  border-inline-end: 1px solid var(--axe-color-border);
+}
+.axe-tabs--enclosed.axe-tabs--vertical .axe-tabs__tab {
+  justify-content: flex-start;
+  margin-bottom: 0;
+  margin-inline-end: -1px;
+  border-radius: var(--axe-radius-md) 0 0 var(--axe-radius-md);
+}
+.axe-tabs--enclosed.axe-tabs--vertical .axe-tabs__tab--selected {
+  border-bottom-color: var(--axe-color-border);
+  border-inline-end-color: var(--axe-color-surface);
+}
+
+/* Pills: the selected tab gets a filled, rounded background. */
+.axe-tabs--pills .axe-tabs__tab {
+  border-radius: var(--axe-radius-full);
+}
+.axe-tabs--pills .axe-tabs__tab:hover:not(:disabled) {
+  background: var(--axe-color-surface-muted);
+}
+.axe-tabs--pills .axe-tabs__tab--selected,
+.axe-tabs--pills .axe-tabs__tab--selected:hover:not(:disabled) {
+  background: var(--_accent);
+  color: var(--axe-color-primary-contrast);
+}
+.axe-tabs--pills.axe-tabs--vertical .axe-tabs__tab {
+  justify-content: flex-start;
+}
+
+/* Sizes */
+.axe-tabs--sm {
+  --_tab-py: var(--axe-space-1);
+  --_tab-px: var(--axe-space-3);
+  --_font-size: var(--axe-font-size-sm);
+}
+.axe-tabs--lg {
+  --_tab-py: var(--axe-space-3);
+  --_tab-px: var(--axe-space-5);
+  --_font-size: var(--axe-font-size-lg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .axe-tabs__tab {
+    transition: none;
+  }
+}
