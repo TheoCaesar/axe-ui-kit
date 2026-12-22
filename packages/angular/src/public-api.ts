@@ -49,3 +49,5 @@ export {
   AxeMenuTrigger,
 } from "./lib/menu/menu";
 export { AXE_DRAWER, AxeDrawer, AxeDrawerClose, AxeDrawerTrigger } from "./lib/drawer/drawer";
+export { AxeToast, AxeToaster } from "./lib/toast/toast";
+export type { AxeToastContent } from "./lib/toast/toast";

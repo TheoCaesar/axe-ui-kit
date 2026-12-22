@@ -1380,3 +1380,32 @@ close, drag handle for bottom sheets.
 git add packages/core/src packages/tokens/src/components/drawer.css packages/react/src packages/angular/src .changeset/add-drawer.md docs/BUILD_LOG.md
 git commit -m "Add Drawer component (core, tokens, React, Angular)"
 ```
+
+## Step 41. Toast
+
+**What:** short messages in a corner that leave by themselves. You show them from code:
+
+- React: put `<Toaster />` once in the app, then `toast.success("Saved")` from anywhere.
+- Angular: put `<axe-toaster />` once in the app, then `inject(AxeToast).success("Saved")`.
+
+**Features:** info/success/warning/error/loading, surface/subtle/solid, 6 placements, title and description, action
+button, time-left bar, `promise()` (loading, then success or error), update and dismiss by id, persistent toasts, at
+most 4 at a time by default (the rest wait), swipe to dismiss.
+
+**How and why:**
+
+- The list lives in a small store in core, `createToaster()`: an object with functions that change the list and a
+  `subscribe` to hear about changes. React reads it with `useSyncExternalStore`, the hook made for outside state;
+  Angular copies it into a signal. That is why a toast can be shown from a plain function outside any component.
+- The timer stops while the mouse or focus is on the toasts and while the browser tab is hidden, so nobody misses one.
+- The region is `aria-live="polite"`: a screen reader reads new toasts when it is done speaking. Errors use
+  `role="alert"`, which interrupts. F8 moves focus to the toasts for keyboard users.
+- Toasts belong to no layer (`data-axe-layer-exempt`): clicking one doesn't close an open dialog or menu.
+
+**Files:** `packages/core/src/toast/`, `packages/tokens/src/components/toast.css`, `packages/react/src/toast/`,
+`packages/angular/src/lib/toast/`.
+
+```powershell
+git add packages/core/src packages/tokens/src/components/toast.css packages/react/src packages/angular/src .changeset/add-toast.md docs/BUILD_LOG.md
+git commit -m "Add Toast component (core, tokens, React, Angular)"
+```

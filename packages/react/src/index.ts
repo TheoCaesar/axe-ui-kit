@@ -95,3 +95,5 @@ export {
   useDrawer,
 } from "./drawer/drawer";
 export type { DrawerCloseProps, DrawerContentProps, DrawerProps, DrawerTriggerProps } from "./drawer/drawer";
+export { Toaster, toast } from "./toast/toast";
+export type { ToasterProps } from "./toast/toast";
