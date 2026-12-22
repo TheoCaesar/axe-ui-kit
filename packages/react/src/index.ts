@@ -111,3 +111,7 @@ export {
   useStepper,
 } from "./stepper/stepper";
 export type { StepperPanelProps, StepperProps, StepProps } from "./stepper/stepper";
+export { Select } from "./select/select";
+export type { SelectProps } from "./select/select";
+export { Combobox } from "./combobox/combobox";
+export type { ComboboxProps } from "./combobox/combobox";

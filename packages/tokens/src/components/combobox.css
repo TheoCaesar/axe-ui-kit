@@ -1,0 +1,76 @@
+/*
+ * Combobox styles. The field is styled by input.css, the × and chevron by
+ * select.css and the open list by listbox.css; only the differences are here.
+ */
+
+.axe-combobox .axe-input__control {
+  cursor: text;
+}
+.axe-combobox button.axe-select__chevron {
+  cursor: pointer;
+}
+
+.axe-combobox__values {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--axe-space-1);
+  min-width: 0;
+}
+.axe-combobox--multiple .axe-combobox__values {
+  padding-block: var(--axe-space-1);
+}
+/* The text field takes the rest of the line, or a new line when there is no room. */
+.axe-combobox--multiple .axe-input__native {
+  min-width: 4rem;
+  padding-block: 0.125rem;
+}
+.axe-combobox .axe-input__native {
+  text-overflow: ellipsis;
+}
+
+.axe-combobox__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  max-width: 100%;
+  padding-inline: var(--axe-space-2) var(--axe-space-1);
+  border-radius: var(--axe-radius-sm);
+  background: var(--axe-color-secondary);
+  color: var(--axe-color-secondary-contrast);
+  font-size: 0.875em;
+  line-height: 1.7;
+  cursor: default;
+}
+.axe-combobox__chip-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.axe-combobox__chip-remove {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.25em;
+  height: 1.25em;
+  padding: 0;
+  border: 0;
+  border-radius: var(--axe-radius-sm);
+  background: transparent;
+  color: inherit;
+  opacity: 0.7;
+  cursor: pointer;
+}
+.axe-combobox__chip-remove:hover {
+  background: var(--axe-color-secondary-hover);
+  opacity: 1;
+}
+.axe-combobox__chip-remove > svg {
+  width: 80%;
+  height: 80%;
+}
+.axe-input--disabled .axe-combobox__chip-remove {
+  cursor: not-allowed;
+}

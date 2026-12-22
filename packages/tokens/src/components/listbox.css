@@ -1,0 +1,142 @@
+/*
+ * The list of options opened by Select and Combobox. Class names come from
+ * @axe-ui/core (getListboxClassName). Focus stays in the field, so the
+ * highlighted option is marked with data-active instead of :focus.
+ */
+
+.axe-listbox,
+.axe-listbox *,
+.axe-listbox *::before,
+.axe-listbox *::after {
+  box-sizing: border-box;
+}
+
+.axe-listbox {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: var(--axe-z-overlay);
+  width: max-content;
+  min-width: 8rem;
+  max-width: var(--axe-available-width, 100vw);
+  max-height: min(20rem, var(--axe-available-height, 100vh));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--axe-space-1);
+  border: 1px solid var(--axe-color-border);
+  border-radius: var(--axe-radius-md);
+  background: var(--axe-color-surface-raised);
+  color: var(--axe-color-text);
+  box-shadow: var(--axe-shadow-md);
+  font-family: var(--axe-font-family);
+  font-size: var(--axe-font-size-md);
+  line-height: 1.4;
+  animation: axe-listbox-in var(--axe-motion-duration-fast) var(--axe-motion-easing);
+}
+/* As wide as the field; long labels wrap. */
+.axe-listbox--match-trigger {
+  width: var(--axe-anchor-width);
+}
+
+.axe-listbox__option {
+  display: flex;
+  align-items: center;
+  gap: var(--axe-space-2);
+  padding: var(--axe-space-2);
+  border-radius: var(--axe-radius-sm);
+  cursor: pointer;
+  user-select: none;
+}
+.axe-listbox__option[data-active] {
+  background: var(--axe-color-surface-muted);
+}
+/* The raised surface equals surface-muted in the dark theme, so mix a visible step. */
+[data-axe-theme="dark"] .axe-listbox__option[data-active] {
+  background: color-mix(in srgb, var(--axe-color-text) 12%, transparent);
+}
+.axe-listbox__option[aria-selected="true"] {
+  font-weight: var(--axe-font-weight-medium);
+}
+.axe-listbox__option[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+/* Windows high contrast mode drops backgrounds; an outline stays visible. */
+@media (forced-colors: active) {
+  .axe-listbox__option[data-active] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
+.axe-listbox__option-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.axe-listbox__option-description {
+  display: block;
+  color: var(--axe-color-text-muted);
+  font-size: var(--axe-font-size-xs);
+  font-weight: 400;
+}
+.axe-listbox__match {
+  background: transparent;
+  color: var(--axe-color-primary);
+  font-weight: var(--axe-font-weight-semibold);
+}
+.axe-listbox__check {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  color: var(--axe-color-primary);
+}
+.axe-listbox__check > svg {
+  width: 100%;
+  height: 100%;
+}
+
+.axe-listbox__group + .axe-listbox__group {
+  margin-top: var(--axe-space-1);
+  padding-top: var(--axe-space-1);
+  border-top: 1px solid var(--axe-color-border);
+}
+.axe-listbox__group-label {
+  padding: var(--axe-space-2) var(--axe-space-2) var(--axe-space-1);
+  color: var(--axe-color-text-muted);
+  font-size: var(--axe-font-size-xs);
+  font-weight: var(--axe-font-weight-semibold);
+}
+
+.axe-listbox__status {
+  padding: var(--axe-space-2);
+  color: var(--axe-color-text-muted);
+}
+.axe-listbox__status:empty {
+  display: none;
+}
+
+/* Sizes follow the field. */
+.axe-listbox--sm {
+  font-size: var(--axe-font-size-sm);
+}
+.axe-listbox--sm .axe-listbox__option {
+  padding-block: var(--axe-space-1);
+}
+.axe-listbox--lg {
+  font-size: var(--axe-font-size-lg);
+}
+
+@keyframes axe-listbox-in {
+  from {
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .axe-listbox {
+    animation: none;
+  }
+}

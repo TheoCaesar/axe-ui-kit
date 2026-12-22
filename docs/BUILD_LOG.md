@@ -1540,3 +1540,69 @@ vertical step, a "complete" panel for after the last step.
 git add packages/core/src packages/tokens/src/components/stepper.css packages/react/src packages/angular/src .changeset/add-stepper.md docs/BUILD_LOG.md
 git commit -m "Add Stepper component (core, tokens, React, Angular)"
 ```
+
+## Step 46. Select, and the list it shares with Combobox
+
+**What:** pick one or more options from a list.
+
+- React: `<Select label="Fruit" options={options} />`. Angular: `<axe-select label="Fruit" [options]="options">`, which
+  works with `[(value)]`, `ngModel` and reactive forms.
+- An option is `{ value, label, description?, disabled?, group? }`.
+
+**Features:** single or multiple, groups, descriptions, disabled options, clear button, loading and empty texts, "Apple,
+Banana +1" when many are chosen, your own drawing of options and of the chosen value, and everything Input has: 3
+variants, 3 sizes, label, helper and error text, required, read-only.
+
+**How and why:**
+
+- Why not the browser's `<select>`? Its list can hardly be styled, and it can't show descriptions or avatars. Where that
+  doesn't matter, the native one is still a fine choice: Pagination uses it for the rows per page.
+- Options are data, not child elements. The component must know all labels while the list is closed: to show the chosen
+  one and to jump when you type.
+- **Focus never moves into the list.** It stays on the field, and `aria-activedescendant` holds the id of the
+  highlighted option, which the screen reader then reads. This is the "select-only combobox" of the ARIA Authoring
+  Practices, the W3C's guide for accessible widgets.
+- Keyboard: arrows, Enter and Space open. In the list: arrows, Home/End, PageUp/PageDown, or type the first letters.
+  Enter chooses, Tab chooses and moves on, Escape closes only the list and not a dialog around it.
+- With a `name`, hidden inputs are added, so a normal HTML form sends the value.
+- The list itself (`listbox`) is shared with Combobox. It isn't exported from React or Angular as a component.
+
+**A bug found in the browser:** in a low window, a long list opened without showing the chosen option. The list scrolled
+to it first and was made smaller after that, when the positioning found out how much room there was. `positionFloating`
+now has `onFirstPosition`, and the list scrolls once more at that moment. jsdom has no layout, so unit tests can't see
+this.
+
+**Files:** `packages/core/src/select/`, `packages/core/src/listbox/`, `packages/core/src/utils/floating.ts`,
+`packages/tokens/src/components/select.css` and `listbox.css`, `packages/react/src/select/` and `listbox/`,
+`packages/angular/src/lib/select/` and `listbox/`. The commit is in the next step, because the shared list and Combobox
+use each other's code.
+
+## Step 47. Combobox
+
+**What:** a text field that searches its options. Also called autocomplete.
+
+- React: `<Combobox label="Country" options={countries} />`. Angular: `<axe-combobox>`, with the same options and form
+  support as `axe-select`.
+
+**Features:** everything Select has, plus: search anywhere in the text or only at the start, or your own function; extra
+`keywords` ("Holland" finds Netherlands); the matching letters highlighted; several values as chips with a ×; a maximum;
+hiding what is already chosen; creating new options; options from a server; `limit` for very long lists.
+
+**How and why:**
+
+- What you type and what is chosen are two things. Typing only searches. Leaving the field without choosing puts the
+  chosen text back, so the field never shows something that isn't a value.
+- Accents don't matter: `normalizeSearch` splits "ô" into "o" and a separate accent (`normalize("NFD")`) and drops the
+  accent, so "cote" finds "Côte d’Ivoire".
+- Options from a server: set `filter={false}`, load on `onInputChange` / `(inputChange)` and pass new `options`. The
+  component remembers the labels of chosen options, so they stay visible when the next search doesn't return them.
+- Escape first closes the list, and only then clears. Backspace in an empty field removes the last chip.
+- Drawing 5,000 rows is slow, finding them isn't. `limit={50}` searches all of them and draws the first 50.
+
+**Files:** `packages/core/src/combobox/`, `packages/tokens/src/components/combobox.css`,
+`packages/react/src/combobox/`, `packages/angular/src/lib/combobox/`.
+
+```powershell
+git add packages/core/src packages/tokens/src/components packages/react/src packages/angular/src .changeset/add-select.md .changeset/add-combobox.md docs/BUILD_LOG.md
+git commit -m "Add Select and Combobox components (core, tokens, React, Angular)"
+```

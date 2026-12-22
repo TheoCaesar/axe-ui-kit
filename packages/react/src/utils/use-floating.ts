@@ -11,6 +11,8 @@ export interface UseFloatingConfig extends FloatingOptions {
   /** Change this to measure again, e.g. when the reference point moved. */
   revision?: unknown;
   mirrorInRtl?: boolean;
+  /** Called once after the first positioning. Keep it stable (`useCallback`): a new function positions again. */
+  onFirstPosition?: () => void;
 }
 
 /** Keeps a floating element next to its reference while it is on screen. */
@@ -21,6 +23,7 @@ export function useFloating({
   enabled = true,
   revision,
   mirrorInRtl,
+  onFirstPosition,
   placement,
   offset,
   crossOffset,
@@ -38,6 +41,7 @@ export function useFloating({
       floating,
       arrow: arrowRef?.current,
       mirrorInRtl,
+      onFirstPosition,
       options: { placement, offset, crossOffset, flip, shift, collisionPadding, strategy },
     });
   }, [
@@ -47,6 +51,7 @@ export function useFloating({
     enabled,
     revision,
     mirrorInRtl,
+    onFirstPosition,
     placement,
     offset,
     crossOffset,

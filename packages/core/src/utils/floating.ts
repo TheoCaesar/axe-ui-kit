@@ -120,6 +120,8 @@ export interface PositionFloatingConfig {
   options?: FloatingOptions;
   /** Swap left and right in right-to-left pages. For submenus, which open in reading direction. */
   mirrorInRtl?: boolean;
+  /** Called once, when the element has its first position and its available size. */
+  onFirstPosition?: () => void;
 }
 
 /**
@@ -137,6 +139,7 @@ export function positionFloating(config: PositionFloatingConfig): () => void {
   const o = resolveOptions(FLOATING_DEFAULTS, config.options);
   const padding = o.collisionPadding;
   let active = true;
+  let positioned = false;
 
   floating.style.setProperty("position", o.strategy);
   const mirror = config.mirrorInRtl === true && platform.isRTL?.(floating as never) === true;
@@ -173,6 +176,10 @@ export function positionFloating(config: PositionFloatingConfig): () => void {
         const { x: arrowX, y: arrowY } = middlewareData.arrow;
         arrow.style.setProperty("left", arrowX == null ? "" : `${arrowX}px`);
         arrow.style.setProperty("top", arrowY == null ? "" : `${arrowY}px`);
+      }
+      if (!positioned) {
+        positioned = true;
+        config.onFirstPosition?.();
       }
     });
   };
