@@ -382,8 +382,8 @@ pnpm add -D @angular/forms@22.3.3
 # then by hand in package.json → "peerDependencies": { "@angular/forms": "^22.0.0" }
 ```
 
-**Why:** controlled vs uncontrolled: in React a form control is *controlled* when the parent passes `value` and
-updates it from `onValueChange`, and *uncontrolled* when you give a `defaultValue` and let the component keep its
+**Why:** controlled vs uncontrolled: in React a form control is _controlled_ when the parent passes `value` and
+updates it from `onValueChange`, and _uncontrolled_ when you give a `defaultValue` and let the component keep its
 own state. Kits like MUI and Radix support both; doing it in one hook keeps every component consistent.
 
 `@angular/forms` contains `ControlValueAccessor` (CVA), the interface that lets `[formControl]`, `formControlName`
@@ -453,7 +453,7 @@ land on it and `:focus-visible` on it lights up the box.
 
 **Details worth knowing:**
 
-- `indeterminate` is a DOM *property* with no HTML attribute. React sets it in a `useEffect` through a ref;
+- `indeterminate` is a DOM _property_ with no HTML attribute. React sets it in a `useEffect` through a ref;
   Angular binds the property directly with `[indeterminate]`. `aria-checked="mixed"` is added too.
 - Clicking an indeterminate checkbox makes it checked (the APG rule): `getNextCheckedState()`.
 - Read-only: native checkboxes have no `readonly`, so the click is cancelled (`preventDefault()` in Angular;
@@ -491,7 +491,7 @@ enter animation that respects `prefers-reduced-motion`.
 **How the behaviour works (APG dialog pattern):**
 
 - **Focus trap**: a `keydown` listener on `document` catches Tab. `getFocusTrapTarget(tabbables, active, shift,
-  panel)` says where focus must go when Tab would leave the dialog (last → first, first → last); otherwise the
+panel)` says where focus must go when Tab would leave the dialog (last → first, first → last); otherwise the
   browser moves focus normally. A `focusin` listener pulls focus back if it escapes some other way (a click on
   the page behind).
 - **Scroll lock**: `lockScroll(document.body, scrollbarWidth)` sets `overflow: hidden` and pads the body by the
@@ -499,7 +499,7 @@ enter animation that respects `prefers-reduced-motion`.
   while the outer one is still open.
 - **Nested dialogs**: `dialogStack` lists open dialogs in order. Escape, Tab and the focus guard only act for
   the topmost one.
-- **Backdrop click**: closes only if the press started *and* ended on the overlay, so selecting text inside and
+- **Backdrop click**: closes only if the press started _and_ ended on the overlay, so selecting text inside and
   releasing outside doesn't close it.
 - **Escape inside a field**: listeners skip events that were already handled (`event.defaultPrevented`), so
   Escape in a clearable Input clears the field instead of closing the dialog.
@@ -516,7 +516,7 @@ makes them testable with plain objects.
 
 - React (compound components, like Radix/shadcn): `<Dialog open onOpenChange defaultOpen>`, `<DialogTrigger>`,
   `<DialogContent size placement scrollBehavior role modal closeOnEscape closeOnBackdropClick showCloseButton
-  initialFocus finalFocus onEscapeKeyDown container>`, `<DialogTitle>`, `<DialogDescription>`, `<DialogBody>`,
+initialFocus finalFocus onEscapeKeyDown container>`, `<DialogTitle>`, `<DialogDescription>`, `<DialogBody>`,
   `<DialogFooter>`, `<DialogClose>`.
 - Angular: `<axe-dialog #dlg [(open)] (closed)>` with directives `[axeDialogTrigger]="dlg"`, `axeDialogTitle`,
   `axeDialogDescription`, `axeDialogBody`, `axeDialogFooter`, `axeDialogClose="result"`. `(closed)` emits the
@@ -550,7 +550,7 @@ first enabled tab selected by default, panels stay mounted (hidden) so their sta
 **Keyboard (APG tabs pattern):**
 
 - Only one tab is in the page's Tab order: the selected one (or the first enabled one). This is called a
-  *roving tabindex*: that tab has `tabindex="0"`, the others `-1`. Tab moves from the tab list straight to the panel.
+  _roving tabindex_: that tab has `tabindex="0"`, the others `-1`. Tab moves from the tab list straight to the panel.
 - Left/Right (Up/Down when vertical) move between tabs, skipping disabled ones and wrapping around unless
   `loop` is off; Home/End jump to the ends. In RTL, Left means "next".
 - **Automatic activation** selects a tab as soon as it gets focus (fine when panels are cheap to show).
@@ -563,7 +563,7 @@ The wrappers find the current tab, focus the next one and, in automatic mode, se
 **API:**
 
 - React: `<Tabs value defaultValue onValueChange …options>`, `<TabsList aria-label>`, `<TabsTrigger value
-  disabled>`, `<TabsPanel value>`. Which tabs exist is read from the DOM after render (`useLayoutEffect`), which is
+disabled>`, `<TabsPanel value>`. Which tabs exist is read from the DOM after render (`useLayoutEffect`), which is
   how Tabs knows the first enabled tab without making you pass a list.
 - Angular: `<axe-tabs [(value)] …options>`, `axeTabList`, `button[axeTab] value`, `axeTabPanel value`
   (`AXE_TABS` imports all four). The root finds its tabs with `contentChildren(AxeTab, { descendants: true })`
@@ -613,7 +613,7 @@ const bottom = body.getBoundingClientRect().bottom;
 // → span.axe-checkbox__box
 ```
 
-**Cause:** CSS's default `box-sizing: content-box` adds padding and border *on top of* `width`/`height`. The
+**Cause:** CSS's default `box-sizing: content-box` adds padding and border _on top of_ `width`/`height`. The
 checkbox box is `height: 100%` (18px) with a 2px border, so it was really 22px tall and stuck 1px out of the
 dialog body. The body has `overflow-y: auto`, and any overflow, even 1px, makes the browser show a scrollbar.
 Most apps hide this kind of bug with a global CSS reset (`* { box-sizing: border-box }`), but Storybook and
@@ -655,7 +655,9 @@ and Angular tabs, their tests and stories (new stories: WithIconsAndBadges, Icon
 // React
 <Tabs iconPosition="top">
   <TabsList aria-label="Mail">
-    <TabsTrigger value="inbox" icon={<InboxIcon />} badge={12}>Inbox</TabsTrigger>
+    <TabsTrigger value="inbox" icon={<InboxIcon />} badge={12}>
+      Inbox
+    </TabsTrigger>
     <TabsTrigger value="home" icon={<HomeIcon />} aria-label="Home" />
   </TabsList>
 </Tabs>
@@ -745,7 +747,7 @@ disabled (whole group or one option), readonly, invalid.
 
 **Why native radios:** radios that share a `name` already follow the APG radio group pattern
 (https://www.w3.org/WAI/ARIA/apg/patterns/radio/) in every browser: Tab goes to the checked radio (or the first
-one), arrow keys move *and* select, disabled radios are skipped, and the form submits the value. Radix rebuilds
+one), arrow keys move _and_ select, disabled radios are skipped, and the form submits the value. Radix rebuilds
 this with buttons and roving tabindex; we get it for free and keep real form submission.
 
 **How it is wired:**
@@ -876,7 +878,7 @@ Features: statuses `info | success | warning | danger | neutral`, variants `subt
 off), an actions area for buttons such as "Undo" or "Retry", and a close button. Visibility is controlled
 (`open` + `onOpenChange` / `[(open)]`) or uncontrolled.
 
-**Accessibility, the part worth understanding:** an alert is a *live region*. Screen readers announce text that
+**Accessibility, the part worth understanding:** an alert is a _live region_. Screen readers announce text that
 appears inside one without the user moving focus there. `role="alert"` is assertive (interrupts whatever is being
 read), `role="status"` is polite (waits for a pause). The core picks `alert` for danger and warning and `status`
 for the rest (`getDefaultAlertRole`), and `role: "none"` turns it off for static alerts that are simply part of
@@ -1073,7 +1075,7 @@ do, as in every major kit); closing the stack is opt-in.
   every level emits `(closed)` with the result.
 
 **A bug this uncovered, and the fix:** each dialog gives focus back to whatever opened it when it closes. When
-both close in one update, the inner dialog may focus *its* trigger, which sits inside the outer dialog that is
+both close in one update, the inner dialog may focus _its_ trigger, which sits inside the outer dialog that is
 being removed in the same update, so focus ended up on `<body>`. Now focus is restored at once as before, and
 again in a microtask (code that runs right after the current update finishes) if it was lost: the outer
 dialog's trigger is still in the page, so it gets focus. A test checks that focus lands on the first trigger.
@@ -1153,7 +1155,7 @@ git commit -m "Storybook: read core and component CSS from source"
 **How:**
 
 - Core `packages/core/src/input/password.ts`: `passwordRules.minLength(n) / lowercase() / uppercase() / number() /
-  symbol() / custom(id, label, test)`, `getDefaultPasswordRules`, `evaluatePasswordRules`, `arePasswordRulesMet`,
+symbol() / custom(id, label, test)`, `getDefaultPasswordRules`, `evaluatePasswordRules`, `arePasswordRulesMet`,
   `getPasswordRulesSummary`, `getPasswordStrength`, plus attribute helpers for the toggle and the meter. Letters use
   Unicode classes (`\p{Lu}`, `\p{Ll}`), so "É" counts as an uppercase letter.
 - CSS `packages/tokens/src/components/password.css` (toggle, meter segments by `data-level`, checklist,
@@ -1605,4 +1607,35 @@ hiding what is already chosen; creating new options; options from a server; `lim
 ```powershell
 git add packages/core/src packages/tokens/src/components packages/react/src packages/angular/src .changeset/add-select.md .changeset/add-combobox.md docs/BUILD_LOG.md
 git commit -m "Add Select and Combobox components (core, tokens, React, Angular)"
+```
+
+## Step 48. README rows, and a full check in real browsers
+
+**What:** the Components table in `README.md` lists the five new components.
+
+**Check 1, the pipeline:**
+
+```powershell
+pnpm turbo run build test lint check-types build-storybook --concurrency=3
+```
+
+→ 18 of 18 tasks successful, 421 unit tests.
+
+`--concurrency=3` lets Turbo run three tasks at a time instead of ten. With ten, both Storybook builds and the tests
+fought over the processor, and seven React tests failed because they took longer than 5 seconds. Run alone they all pass.
+So when a test fails with "timed out", run it again by itself before looking for a bug.
+
+**Check 2, a real browser.** All 133 new stories were opened in both Storybooks with a throwaway Playwright script, without
+error screens or console errors. It then used them for real: opening and closing, arrow keys, typing to jump, searching,
+chips, creating, options from a server, a select inside a dialog, a low window and the dark theme. That is how the
+scrolling bug in Step 46 was found.
+
+### Not built yet in batch C (ideas for later)
+
+Drawing only the visible rows of a very long list (virtual scrolling), loading more options while scrolling, a "select
+all" row, dragging accordion items, and a stepper for phones that shows only "Step 2 of 4".
+
+```powershell
+git add README.md docs/BUILD_LOG.md
+git commit -m "Document batch C components in the README"
 ```
