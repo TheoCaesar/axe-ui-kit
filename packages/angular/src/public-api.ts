@@ -73,3 +73,4 @@ export {
 export { AxeOption } from "./lib/listbox/listbox";
 export { AxeSelect, AxeSelectValue } from "./lib/select/select";
 export { AxeCombobox } from "./lib/combobox/combobox";
+export { AxeSlider } from "./lib/slider/slider";

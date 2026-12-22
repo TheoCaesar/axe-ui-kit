@@ -1639,3 +1639,39 @@ all" row, dragging accordion items, and a stepper for phones that shows only "St
 git add README.md docs/BUILD_LOG.md
 git commit -m "Document batch C components in the README"
 ```
+
+## Step 49. Slider
+
+**What:** choose a number, or a range, by dragging.
+
+- React: `<Slider label="Volume" defaultValue={40} />`. Angular: `<axe-slider label="Volume" [(value)]="volume" />`, which
+  also works with `ngModel` and reactive forms.
+- A number gives one thumb. A list, such as `[20, 60]`, gives a thumb for each number.
+
+**Features:** min, max, step, marks with or without text (or only the marks can be chosen), a minimum distance between
+thumbs, horizontal or vertical, reversed, the filled part normal/inverted/none or starting from any value ("Balance"), a
+bubble with the value, your own number format, 3 sizes, colours, label, helper and error text, read-only.
+
+**How and why:**
+
+- Why not `<input type="range">`? It has one thumb only, and every browser needs different CSS for it.
+- There are two events. `onValueChange` / `(valueChange)` runs all the time while dragging: use it to show the number.
+  `onValueCommit` / `(valueCommit)` runs once, when you let go: use it to load data.
+- Every thumb has `role="slider"` with its value, so a screen reader says "Minimum, €20". Keys: arrows, PageUp and
+  PageDown for bigger steps, Home and End.
+- Dragging uses **pointer events**: one set of events for mouse, finger and pen. `setPointerCapture` keeps sending them
+  to the slider when the pointer leaves it.
+- When two thumbs are on the same spot, the direction you drag in decides which one moves. Otherwise they could get stuck
+  at the end of the rail.
+- `0.1 + 0.2` is `0.30000000000000004` in JavaScript, so values are rounded to the number of decimals in `step`.
+- Angular: what every form field repeats (disabled, invalid, touched) is now in one base class, `AxeFormControl`. The
+  older components can move to it later.
+
+**Files:** `packages/core/src/slider/`, `packages/tokens/src/components/slider.css`, `packages/react/src/slider/`,
+`packages/angular/src/lib/slider/`, `packages/angular/src/lib/utils/form-control.ts`.
+
+```powershell
+git add packages/core/src/slider packages/tokens/src/components/slider.css packages/react/src/slider packages/angular/src/lib/slider packages/angular/src/lib/utils/form-control.ts .changeset/add-slider.md
+git add packages/core/src/index.ts packages/react/src/index.ts packages/angular/src/public-api.ts
+git commit -m "Add Slider component (core, tokens, React, Angular)"
+```

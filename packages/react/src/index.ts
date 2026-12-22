@@ -115,3 +115,5 @@ export { Select } from "./select/select";
 export type { SelectProps } from "./select/select";
 export { Combobox } from "./combobox/combobox";
 export type { ComboboxProps } from "./combobox/combobox";
+export { Slider } from "./slider/slider";
+export type { SliderChange, SliderProps } from "./slider/slider";

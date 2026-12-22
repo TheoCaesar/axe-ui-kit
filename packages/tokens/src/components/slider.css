@@ -1,0 +1,370 @@
+/*
+ * Slider styles. Class names come from @axe-ui/core (getSliderClassName).
+ * Positions come in as percentages: --axe-slider-position for thumbs and
+ * marks, --axe-slider-start and --axe-slider-length for the filled part.
+ */
+
+.axe-slider,
+.axe-slider *,
+.axe-slider *::before,
+.axe-slider *::after {
+  box-sizing: border-box;
+}
+
+.axe-slider {
+  --_color: var(--axe-color-primary);
+  --_track-color: var(--axe-color-secondary);
+  --_thumb: 1.25rem;
+  --_track: 0.375rem;
+  --_mark: 0.25rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--axe-space-2);
+  width: 100%;
+  min-width: 8rem;
+  font-family: var(--axe-font-family);
+  font-size: var(--axe-font-size-sm);
+  color: var(--axe-color-text);
+}
+
+/* Sizes */
+.axe-slider--sm {
+  --_thumb: 1rem;
+  --_track: 0.25rem;
+}
+.axe-slider--lg {
+  --_thumb: 1.5rem;
+  --_track: 0.625rem;
+  --_mark: 0.375rem;
+}
+
+/* Colours */
+.axe-slider--neutral {
+  --_color: var(--axe-color-text-muted);
+}
+.axe-slider--success {
+  --_color: var(--axe-color-success);
+}
+.axe-slider--warning {
+  --_color: var(--axe-color-warning);
+}
+.axe-slider--danger,
+.axe-slider--invalid {
+  --_color: var(--axe-color-danger);
+}
+
+.axe-slider__header,
+.axe-slider__row {
+  display: flex;
+  align-items: center;
+  gap: var(--axe-space-3);
+}
+.axe-slider__header {
+  justify-content: space-between;
+}
+.axe-slider__label {
+  font-weight: var(--axe-font-weight-medium);
+}
+.axe-slider__value {
+  margin-inline-start: auto;
+  color: var(--axe-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.axe-slider__prefix,
+.axe-slider__suffix {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--axe-color-text-muted);
+}
+.axe-slider__prefix:empty,
+.axe-slider__suffix:empty {
+  display: none;
+}
+
+/* The padding keeps the thumb inside the box at both ends. */
+.axe-slider__control {
+  flex: 1;
+  min-width: 0;
+  padding-inline: calc(var(--_thumb) / 2);
+  cursor: pointer;
+  user-select: none;
+  /* Dragging sideways moves the thumb; up and down still scrolls the page. */
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.axe-slider__rail {
+  position: relative;
+  height: var(--_thumb);
+}
+.axe-slider--labelled .axe-slider__rail {
+  margin-bottom: 1.5rem;
+}
+
+.axe-slider__track,
+.axe-slider__range {
+  position: absolute;
+  top: calc(50% - var(--_track) / 2);
+  height: var(--_track);
+  border-radius: var(--axe-radius-full);
+}
+.axe-slider__track {
+  inset-inline: calc(var(--_thumb) / -2);
+  background: var(--_track-color);
+}
+.axe-slider__range {
+  inset-inline-start: var(--axe-slider-start);
+  width: var(--axe-slider-length);
+  background: var(--_color);
+}
+/* Touches an end: cover the padding there too. */
+.axe-slider__range[data-edge-start] {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+.axe-slider__range[data-edge-end] {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.axe-slider__range[data-edge-start]::before,
+.axe-slider__range[data-edge-end]::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: calc(var(--_thumb) / 2);
+  background: inherit;
+}
+.axe-slider__range[data-edge-start]::before {
+  inset-inline-end: 100%;
+  border-start-start-radius: var(--axe-radius-full);
+  border-end-start-radius: var(--axe-radius-full);
+}
+.axe-slider__range[data-edge-end]::after {
+  inset-inline-start: 100%;
+  border-start-end-radius: var(--axe-radius-full);
+  border-end-end-radius: var(--axe-radius-full);
+}
+.axe-slider__track[data-inverted] {
+  background: var(--_color);
+}
+.axe-slider__range[data-inverted] {
+  background: var(--_track-color);
+}
+
+.axe-slider__mark {
+  position: absolute;
+  top: calc(50% - var(--_mark) / 2);
+  inset-inline-start: calc(var(--axe-slider-position) - var(--_mark) / 2);
+  width: var(--_mark);
+  height: var(--_mark);
+  border-radius: var(--axe-radius-full);
+  background: var(--axe-color-text-muted);
+}
+.axe-slider__mark[data-active] {
+  background: var(--axe-color-surface);
+}
+.axe-slider__mark-label {
+  position: absolute;
+  top: calc(50% + var(--_thumb) / 2 + var(--axe-space-1));
+  left: 50%;
+  translate: -50% 0;
+  color: var(--axe-color-text-muted);
+  font-size: var(--axe-font-size-xs);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.axe-slider__thumb {
+  position: absolute;
+  top: 0;
+  inset-inline-start: calc(var(--axe-slider-position) - var(--_thumb) / 2);
+  width: var(--_thumb);
+  height: var(--_thumb);
+  border: 2px solid var(--_color);
+  border-radius: var(--axe-radius-full);
+  background: var(--axe-color-surface);
+  box-shadow: var(--axe-shadow-sm);
+  outline: none;
+  transition: box-shadow var(--axe-motion-duration-fast) var(--axe-motion-easing);
+}
+/* A larger target for fingers. */
+.axe-slider__thumb::before {
+  content: "";
+  position: absolute;
+  inset: -0.625rem;
+  border-radius: inherit;
+}
+.axe-slider__thumb:hover,
+.axe-slider__thumb[data-dragging] {
+  box-shadow: 0 0 0 0.375rem color-mix(in srgb, var(--_color) 20%, transparent);
+}
+.axe-slider__thumb:focus-visible {
+  outline: 2px solid var(--axe-color-focus);
+  outline-offset: 2px;
+}
+/* The one in use is on top of its neighbours. */
+.axe-slider__thumb:focus,
+.axe-slider__thumb[data-dragging] {
+  z-index: 1;
+}
+
+.axe-slider__bubble {
+  position: absolute;
+  bottom: calc(100% + var(--axe-space-2));
+  left: 50%;
+  translate: -50% 0;
+  padding: 0.125rem var(--axe-space-2);
+  border-radius: var(--axe-radius-sm);
+  background: var(--axe-color-text);
+  color: var(--axe-color-surface);
+  font-size: var(--axe-font-size-xs);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--axe-motion-duration-fast) var(--axe-motion-easing);
+}
+.axe-slider--bubble-always .axe-slider__bubble,
+.axe-slider__thumb:hover .axe-slider__bubble,
+.axe-slider__thumb:focus-visible .axe-slider__bubble,
+.axe-slider__thumb[data-dragging] .axe-slider__bubble {
+  opacity: 1;
+}
+/* Room for a bubble that is always there. */
+.axe-slider--bubble-always:not(.axe-slider--vertical) .axe-slider__row {
+  padding-top: 1.5rem;
+}
+
+.axe-slider__footer {
+  font-size: var(--axe-font-size-xs);
+  color: var(--axe-color-text-muted);
+}
+.axe-slider__helper,
+.axe-slider__error {
+  margin: 0;
+}
+.axe-slider__error {
+  color: var(--axe-color-danger);
+}
+
+/* Vertical: the start is at the bottom. Set a height on the slider to change its length. */
+.axe-slider--vertical {
+  align-items: center;
+  width: max-content;
+  min-width: 0;
+  height: 12rem;
+}
+.axe-slider--vertical .axe-slider__row {
+  flex: 1;
+  flex-direction: column-reverse;
+  min-height: 0;
+}
+.axe-slider--vertical .axe-slider__control {
+  padding: calc(var(--_thumb) / 2) 0;
+  touch-action: pan-x;
+}
+.axe-slider--vertical .axe-slider__rail {
+  width: var(--_thumb);
+  height: 100%;
+  margin: 0;
+}
+.axe-slider--vertical .axe-slider__track,
+.axe-slider--vertical .axe-slider__range {
+  inset-inline: auto;
+  left: calc(50% - var(--_track) / 2);
+  width: var(--_track);
+}
+.axe-slider--vertical .axe-slider__track {
+  top: calc(var(--_thumb) / -2);
+  bottom: calc(var(--_thumb) / -2);
+  height: auto;
+}
+.axe-slider--vertical .axe-slider__range {
+  top: auto;
+  bottom: var(--axe-slider-start);
+  height: var(--axe-slider-length);
+}
+.axe-slider--vertical .axe-slider__range[data-edge-start],
+.axe-slider--vertical .axe-slider__range[data-edge-end] {
+  border-radius: var(--axe-radius-full);
+}
+.axe-slider--vertical .axe-slider__range[data-edge-start] {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.axe-slider--vertical .axe-slider__range[data-edge-end] {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+.axe-slider--vertical .axe-slider__range[data-edge-start]::before,
+.axe-slider--vertical .axe-slider__range[data-edge-end]::after {
+  width: auto;
+  height: calc(var(--_thumb) / 2);
+}
+.axe-slider--vertical .axe-slider__range[data-edge-start]::before {
+  inset: 100% 0 auto;
+  border-radius: 0 0 var(--axe-radius-full) var(--axe-radius-full);
+}
+.axe-slider--vertical .axe-slider__range[data-edge-end]::after {
+  inset: auto 0 100%;
+  border-radius: var(--axe-radius-full) var(--axe-radius-full) 0 0;
+}
+.axe-slider--vertical .axe-slider__mark {
+  top: auto;
+  bottom: calc(var(--axe-slider-position) - var(--_mark) / 2);
+  left: calc(50% - var(--_mark) / 2);
+}
+.axe-slider--vertical .axe-slider__mark-label {
+  top: 50%;
+  left: calc(50% + var(--_thumb) / 2 + var(--axe-space-2));
+  translate: 0 -50%;
+}
+.axe-slider--vertical .axe-slider__thumb {
+  top: auto;
+  inset-inline-start: 0;
+  bottom: calc(var(--axe-slider-position) - var(--_thumb) / 2);
+}
+.axe-slider--vertical .axe-slider__bubble {
+  top: 50%;
+  right: calc(100% + var(--axe-space-2));
+  bottom: auto;
+  left: auto;
+  translate: 0 -50%;
+}
+
+/* States */
+.axe-slider--disabled {
+  opacity: 0.55;
+}
+.axe-slider--disabled .axe-slider__control {
+  cursor: not-allowed;
+}
+.axe-slider--readonly .axe-slider__control {
+  cursor: default;
+}
+.axe-slider--disabled .axe-slider__thumb:hover,
+.axe-slider--readonly .axe-slider__thumb:hover {
+  box-shadow: var(--axe-shadow-sm);
+}
+
+/* Windows high contrast mode drops backgrounds; borders and outlines stay visible. */
+@media (forced-colors: active) {
+  .axe-slider__track {
+    border: 1px solid CanvasText;
+  }
+  .axe-slider__range:not([data-inverted]) {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+  .axe-slider__bubble {
+    border: 1px solid CanvasText;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .axe-slider__thumb,
+  .axe-slider__bubble {
+    transition: none;
+  }
+}
