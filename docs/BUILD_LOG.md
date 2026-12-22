@@ -1511,3 +1511,32 @@ every text can be translated (`labels`).
 git add packages/core/src packages/tokens/src/components/pagination.css packages/react/src packages/angular/src .changeset/add-pagination.md docs/BUILD_LOG.md
 git commit -m "Add Pagination component (core, tokens, React, Angular)"
 ```
+
+## Step 45. Stepper
+
+**What:** shows where you are in a process with several steps, such as a checkout.
+
+- React: `Stepper`, `StepperList`, `Step`, `StepperPanel`, `StepperNext`, `StepperPrevious`, `useStepper`.
+- Angular: `<axe-stepper [(value)]="step">` with `<ol axeStepperList>`, `<li axeStep label="…">`,
+  `<div [axeStepperPanel]="0">`, `<button axeStepperNext>` and `<button axeStepperPrevious>`.
+
+**Features:** horizontal or vertical, solid/outline/dot, 3 sizes, labels beside or below, descriptions, optional, error,
+loading and disabled steps, own icons, clickable steps (all of them, or only up to where you are), content under a
+vertical step, a "complete" panel for after the last step.
+
+**How and why:**
+
+- The value is the index of the current step, counted from 0. When it equals the number of steps, all is done.
+- The steps are an ordered list (`<ol>`) and the current one has `aria-current="step"`. "Completed" and "Error" are also
+  there as hidden text, because a colour or a check mark says nothing to a screen reader.
+- Panels of other steps are hidden, not removed, so going back shows what was typed.
+- **To check a form before moving on,** use your own button instead of the ready-made one: check first, then call
+  `next()` from `useStepper()` (React) or from `<axe-stepper #s="axeStepper">` (Angular).
+
+**Files:** `packages/core/src/stepper/`, `packages/tokens/src/components/stepper.css`, `packages/react/src/stepper/`,
+`packages/angular/src/lib/stepper/`.
+
+```powershell
+git add packages/core/src packages/tokens/src/components/stepper.css packages/react/src packages/angular/src .changeset/add-stepper.md docs/BUILD_LOG.md
+git commit -m "Add Stepper component (core, tokens, React, Angular)"
+```

@@ -1,0 +1,303 @@
+/*
+ * Stepper styles. Class names come from @axe-ui/core (getStepperClassName,
+ * getStepClassName).
+ */
+
+.axe-stepper,
+.axe-stepper *,
+.axe-stepper *::before,
+.axe-stepper *::after {
+  box-sizing: border-box;
+}
+
+.axe-stepper {
+  --_size: 2rem;
+  --_font-size: var(--axe-font-size-sm);
+  --_gap: var(--axe-space-2);
+  --_line: 2px;
+
+  width: 100%;
+  color: var(--axe-color-text);
+  font-family: var(--axe-font-family);
+  font-size: var(--_font-size);
+}
+
+.axe-stepper__list {
+  display: flex;
+  gap: var(--axe-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.axe-stepper__step {
+  --_accent: var(--axe-color-primary);
+  --_ring: var(--axe-color-border);
+  --_fill: var(--axe-color-surface);
+  --_ink: var(--axe-color-text-muted);
+
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--axe-space-3);
+  min-width: 0;
+}
+.axe-stepper__step:last-child {
+  flex: 0 0 auto;
+}
+
+.axe-stepper__header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--_gap);
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--axe-radius-md);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+button.axe-stepper__header {
+  cursor: pointer;
+}
+button.axe-stepper__header:hover .axe-stepper__label {
+  text-decoration: underline;
+}
+.axe-stepper__header:focus-visible {
+  outline: 2px solid var(--axe-color-focus);
+  outline-offset: 4px;
+}
+
+.axe-stepper__indicator {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--_size);
+  height: var(--_size);
+  border: 2px solid var(--_ring);
+  border-radius: var(--axe-radius-full);
+  background: var(--_fill);
+  color: var(--_ink);
+  font-weight: var(--axe-font-weight-semibold);
+  line-height: 1;
+  transition:
+    background-color var(--axe-motion-duration-normal) var(--axe-motion-easing),
+    border-color var(--axe-motion-duration-normal) var(--axe-motion-easing);
+}
+.axe-stepper__indicator > svg {
+  width: 55%;
+  height: 55%;
+}
+.axe-stepper__spinner {
+  width: 50%;
+  height: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--axe-radius-full);
+  animation: axe-stepper-spin 0.7s linear infinite;
+}
+
+.axe-stepper__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.35;
+}
+.axe-stepper__label {
+  font-weight: var(--axe-font-weight-medium);
+}
+.axe-stepper__step--upcoming .axe-stepper__label {
+  color: var(--axe-color-text-muted);
+}
+.axe-stepper__description,
+.axe-stepper__optional {
+  color: var(--axe-color-text-muted);
+  font-size: var(--axe-font-size-xs);
+}
+/* Read by screen readers, invisible on screen. */
+.axe-stepper__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.axe-stepper__separator {
+  flex: 1;
+  min-width: var(--axe-space-4);
+  height: var(--_line);
+  border-radius: var(--axe-radius-full);
+  background: var(--axe-color-border);
+  transition: background-color var(--axe-motion-duration-normal) var(--axe-motion-easing);
+}
+.axe-stepper__step:last-child > .axe-stepper__separator {
+  display: none;
+}
+.axe-stepper__step--complete > .axe-stepper__separator {
+  background: var(--axe-color-primary);
+}
+
+/* States */
+.axe-stepper__step--complete,
+.axe-stepper__step--current {
+  --_ring: var(--_accent);
+  --_fill: var(--_accent);
+  --_ink: var(--axe-color-primary-contrast);
+}
+.axe-stepper__step--error {
+  --_accent: var(--axe-color-danger);
+  --_ring: var(--axe-color-danger);
+  --_fill: var(--axe-color-danger);
+  --_ink: var(--axe-color-danger-contrast);
+}
+.axe-stepper__step--error .axe-stepper__label,
+.axe-stepper__step--error .axe-stepper__description {
+  color: var(--axe-color-danger);
+}
+.axe-stepper__step--disabled {
+  opacity: 0.55;
+}
+
+/* Outline: circles stay empty, a finished step gets a soft background. */
+.axe-stepper--outline .axe-stepper__step--current,
+.axe-stepper--outline .axe-stepper__step--error {
+  --_fill: var(--axe-color-surface);
+  --_ink: var(--_accent);
+}
+.axe-stepper--outline .axe-stepper__step--complete:not(.axe-stepper__step--error) {
+  --_fill: var(--axe-color-primary-subtle);
+  --_ink: var(--axe-color-primary-text);
+}
+
+/* Dot: a small dot without a number. */
+.axe-stepper--dot {
+  --_size: 0.75rem;
+}
+.axe-stepper--dot .axe-stepper__indicator > * {
+  display: none;
+}
+.axe-stepper--dot .axe-stepper__indicator {
+  font-size: 0;
+}
+.axe-stepper--dot .axe-stepper__step--current .axe-stepper__indicator {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--_accent) 25%, transparent);
+}
+
+/* Text under the circle: the line runs from circle to circle, behind the text's row. */
+.axe-stepper--label-bottom .axe-stepper__list {
+  gap: 0;
+}
+.axe-stepper--label-bottom .axe-stepper__step {
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+}
+.axe-stepper--label-bottom .axe-stepper__header {
+  flex-direction: column;
+  padding-inline: var(--axe-space-1);
+  text-align: center;
+}
+.axe-stepper--label-bottom .axe-stepper__separator {
+  position: absolute;
+  top: calc((var(--_size) - var(--_line)) / 2);
+  inset-inline-start: calc(50% + var(--_size) / 2 + var(--axe-space-2));
+  width: calc(100% - var(--_size) - var(--axe-space-2) * 2);
+}
+
+/* Vertical */
+.axe-stepper--vertical .axe-stepper__list {
+  flex-direction: column;
+  gap: 0;
+}
+.axe-stepper--vertical .axe-stepper__step {
+  flex: none;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding-bottom: var(--axe-space-6);
+}
+.axe-stepper--vertical .axe-stepper__step:last-child {
+  padding-bottom: 0;
+}
+.axe-stepper--vertical .axe-stepper__header {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+.axe-stepper--vertical .axe-stepper__text {
+  justify-content: center;
+  min-height: var(--_size);
+}
+.axe-stepper--vertical .axe-stepper__separator {
+  position: absolute;
+  top: calc(var(--_size) + var(--axe-space-1));
+  bottom: var(--axe-space-1);
+  inset-inline-start: calc((var(--_size) - var(--_line)) / 2);
+  width: var(--_line);
+  min-width: 0;
+  height: auto;
+}
+.axe-stepper--vertical.axe-stepper--dot .axe-stepper__indicator {
+  /* Lines the dot up with the first line of text. */
+  margin-top: 0.2em;
+}
+.axe-stepper--vertical.axe-stepper--dot .axe-stepper__separator {
+  top: calc(var(--_size) + var(--axe-space-2));
+  bottom: 0;
+}
+.axe-stepper__inline {
+  padding-top: var(--axe-space-3);
+}
+.axe-stepper--vertical .axe-stepper__inline {
+  padding-inline-start: calc(var(--_size) + var(--_gap));
+}
+.axe-stepper__inline:empty {
+  display: none;
+}
+
+.axe-stepper__panel {
+  padding-top: var(--axe-space-5);
+}
+.axe-stepper__panel[hidden] {
+  display: none;
+}
+
+/* Sizes */
+.axe-stepper--sm {
+  --_size: 1.5rem;
+  --_font-size: var(--axe-font-size-xs);
+}
+.axe-stepper--lg {
+  --_size: 2.5rem;
+  --_font-size: var(--axe-font-size-md);
+  --_gap: var(--axe-space-3);
+}
+.axe-stepper--dot.axe-stepper--sm {
+  --_size: 0.625rem;
+}
+.axe-stepper--dot.axe-stepper--lg {
+  --_size: 1rem;
+}
+
+@keyframes axe-stepper-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .axe-stepper__indicator,
+  .axe-stepper__separator {
+    transition: none;
+  }
+  .axe-stepper__spinner {
+    animation-duration: 2s;
+  }
+}

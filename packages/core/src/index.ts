@@ -15,6 +15,7 @@ export * from "./progress/progress";
 export * from "./radio/radio";
 export * from "./skeleton/skeleton";
 export * from "./spinner/spinner";
+export * from "./stepper/stepper";
 export * from "./switch/switch";
 export * from "./tabs/tabs";
 export * from "./textarea/textarea";

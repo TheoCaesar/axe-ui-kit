@@ -101,3 +101,13 @@ export { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./
 export type { AccordionItemProps, AccordionProps, AccordionTriggerProps } from "./accordion/accordion";
 export { Pagination } from "./pagination/pagination";
 export type { PaginationProps } from "./pagination/pagination";
+export {
+  Step,
+  Stepper,
+  StepperList,
+  StepperNext,
+  StepperPanel,
+  StepperPrevious,
+  useStepper,
+} from "./stepper/stepper";
+export type { StepperPanelProps, StepperProps, StepProps } from "./stepper/stepper";

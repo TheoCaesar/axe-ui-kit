@@ -60,3 +60,13 @@ export {
   AxeAccordionItem,
 } from "./lib/accordion/accordion";
 export { AxePagination } from "./lib/pagination/pagination";
+export {
+  AXE_STEPPER,
+  AxeStep,
+  AxeStepIcon,
+  AxeStepper,
+  AxeStepperList,
+  AxeStepperNext,
+  AxeStepperPanel,
+  AxeStepperPrevious,
+} from "./lib/stepper/stepper";
