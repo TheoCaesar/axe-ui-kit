@@ -1112,7 +1112,14 @@ browser untranspiled. Analog's Angular Vite plugin compiles only the files in it
 source wasn't in it. Fix: `packages/angular/.storybook/tsconfig.json` now includes `../../core/src/**/*.ts`
 (tests excluded). Changing a tsconfig needs a Storybook restart.
 
-**Check:** opened every story of both Storybooks in a browser and looked for Storybook's error screen, then:
+**Third error, Angular Tabs stories:** "Cannot access 'AxeTab' before initialization". `AxeTabs` queries its tabs
+with `contentChildren(AxeTab)`, but `AxeTab` is declared further down the same file. Storybook's dev compile reads
+that reference while the file is still loading, before the class exists. Fix: `contentChildren(forwardRef(() =>
+AxeTab), …)` in `packages/angular/src/lib/tabs/tabs.ts`, the same pattern `AxeAvatarGroup` already uses.
+`forwardRef` wraps the reference in a function, so it is only read when it is needed.
+
+**Check:** opened one story from every stories file in both Storybooks (and every Tabs story) in a browser and
+looked for Storybook's error screen, then:
 
 ```powershell
 pnpm turbo run build test lint check-types build-storybook
