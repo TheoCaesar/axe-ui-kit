@@ -1717,3 +1717,31 @@ running one new components have no styling.
 git add packages/core/src packages/tokens/src/components packages/react/src packages/angular/src .changeset/add-date-picker.md
 git commit -m "Add Calendar and DatePicker components (core, tokens, React, Angular)"
 ```
+
+## Step 51. README rows, and a full check in a real browser
+
+**What:** the Components table in `README.md` lists Slider, Calendar and DatePicker.
+
+**Check 1, the pipeline:**
+
+```powershell
+pnpm turbo run build test lint check-types build-storybook --concurrency=3
+```
+
+→ 18 of 18 tasks successful, 489 unit tests.
+
+**Check 2, a real browser.** A throwaway Playwright script used the new components in both Storybooks: dragging with mouse
+and finger, a range whose thumbs can't pass each other, vertical, typing dates, picking with the keyboard, periods,
+Escape inside a dialog (closes only the calendar), and clicks outside. Dark theme and right-to-left were checked on
+screenshots. That showed two flaws that unit tests can't see: the field for a period cut off "MM/DD/YYYY", and the
+Arabic day names ran into each other, because Arabic has no short ones. Those now use one letter.
+
+### Not built yet in batch D (ideas for later)
+
+A time picker, date and time in one field, picking only a month or a year, other calendars than the Gregorian one, and a
+full-screen calendar on phones.
+
+```powershell
+git add README.md docs/BUILD_LOG.md
+git commit -m "Document batch D components in the README"
+```
