@@ -14,7 +14,7 @@ Before you push: `pnpm lint`, `pnpm check-types`, `pnpm test`.
 
 ```
 packages/
-  core/                 @axe-ui/core      headless logic (no DOM, no framework)
+  core/                 @axe-ui/core      headless logic (no framework, no global document/window)
   tokens/               @axe-ui/tokens    design tokens + component CSS
   react/                @axe-ui/react     React wrappers (+ Storybook in .storybook/)
   angular/              @axe-ui/angular   Angular wrappers (+ Storybook in .storybook/)
@@ -33,7 +33,9 @@ Use Button as the reference: every new component touches the same four places.
    - Options type and defaults, a `get<Name>ClassName()`, a `get<Name>Attributes()` and any behaviour
      (keyboard handling, state machines) as plain functions.
    - No `document`, `window`, React or Angular imports. The core's tsconfig has no DOM types, so the type
-     checker will complain if you try.
+     checker will complain if you try. Behaviour that needs an element (like `attachMenu`) takes it as an
+     argument typed with a small interface of just the parts it uses, and returns a cleanup function.
+   - Something that pops up? Reuse `positionFloating`, `openLayer`, `createHoverIntent` and `attachSwipe`.
    - Tests next to it in `<name>.test.ts`, export it from `src/index.ts`.
 2. **Tokens** – `packages/tokens/src/components/<name>.css`
    - Style the class names the core produces, using only `var(--axe-…)` tokens. Add new tokens to

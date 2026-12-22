@@ -1409,3 +1409,47 @@ most 4 at a time by default (the rest wait), swipe to dismiss.
 git add packages/core/src packages/tokens/src/components/toast.css packages/react/src packages/angular/src .changeset/add-toast.md docs/BUILD_LOG.md
 git commit -m "Add Toast component (core, tokens, React, Angular)"
 ```
+
+## Step 42. README rows, and a full check in real browsers
+
+**What:** the Components table in `README.md` lists the five new components, and the descriptions of core now mention
+that it can position and wire up elements it is given.
+
+**Check 1, the pipeline:**
+
+```powershell
+pnpm turbo run build test lint check-types build-storybook
+```
+
+→ 18 of 18 tasks successful.
+
+**Check 2, a real browser.** Unit tests run in jsdom, a pretend browser without layout: every element is 0×0 at
+position 0,0. So jsdom can't tell whether a popup is in the right place, whether an animation runs, or where focus
+really goes. All 81 new stories were opened in both Storybooks with a small throwaway Playwright script (Playwright
+drives a real Chromium from code), looking for error screens and console errors. It then used the components for real:
+hover and diagonal moves into submenus, arrow keys, typeahead, right-click, Escape in nested layers, popups near the
+edge of the window, swipe, toast timing, focus return and the dark theme. That is how the hover card bug in Step 38 was
+found.
+
+To try them yourself, run each in its own terminal:
+
+```powershell
+pnpm storybook:react
+```
+
+```powershell
+pnpm storybook:angular
+```
+
+React opens on http://localhost:6006 and Angular on http://localhost:6007.
+
+### Not built yet in batch B (ideas for later)
+
+A menubar (File / Edit / View), tooltips that follow the mouse, drawers with snap points (half open, fully open),
+resizable drawers, toasts that stack like cards and expand on hover, and keeping the browser checks above as a
+permanent test suite.
+
+```powershell
+git add README.md CONTRIBUTING.md packages/core/README.md docs/BUILD_LOG.md
+git commit -m "Document batch B components in the README"
+```
