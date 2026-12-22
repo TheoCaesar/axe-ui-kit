@@ -24,7 +24,15 @@ class SingleHost {
 @Component({
   imports: [AxeSelect, AxeOption],
   template: `
-    <axe-select ariaLabel="Sizes" name="size" multiple maxShown="1" [options]="sizes" [(value)]="value">
+    <axe-select
+      ariaLabel="Sizes"
+      name="size"
+      multiple
+      maxShown="1"
+      [moreText]="moreText()"
+      [options]="sizes"
+      [(value)]="value"
+    >
       <ng-template axeOption let-option let-selected="selected"
         >{{ option.label }}{{ selected ? "!" : "" }}</ng-template
       >
@@ -34,6 +42,7 @@ class SingleHost {
 class MultipleHost {
   readonly sizes = sizes;
   readonly value = signal<string[]>(["s"]);
+  readonly moreText = signal<((count: number) => string) | undefined>(undefined);
 }
 
 @Component({
@@ -120,12 +129,15 @@ describe("AxeSelect", () => {
   });
 
   it("chooses several, with a custom option template", async () => {
-    const { host, field, click, options, text } = await setup(MultipleHost);
+    const { fixture, host, field, click, options, text } = await setup(MultipleHost);
     await click(field());
     expect(options()[0]!.textContent!.trim()).toBe("Small!");
     await click(options()[1]!);
     expect(host.value()).toEqual(["s", "m"]);
-    expect(text()).toBe("Small +1");
+    expect(text()).toBe("Small & 1 more");
+    host.moreText.set((count) => `en nog ${count}`);
+    await fixture.whenStable();
+    expect(text()).toBe("Small en nog 1");
     expect(options().length).toBe(4);
     const inputs = [...document.querySelectorAll<HTMLInputElement>("input[name=size]")];
     expect(inputs.map((i) => i.value)).toEqual(["s", "m"]);

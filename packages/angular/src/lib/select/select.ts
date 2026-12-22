@@ -153,8 +153,10 @@ export class AxeSelectValue {
 })
 export class AxeSelect extends AxeListboxField {
   readonly placeholder = input("Select…");
-  /** With `multiple`: name at most this many in the field, then "+2". */
+  /** With `multiple`: name at most this many in the field, then "& 2 more". */
   readonly maxShown = input(undefined, { transform: optionalNumber });
+  /** Text for the ones that aren't named, e.g. to translate it. Default: "& 2 more". */
+  readonly moreText = input<(count: number) => string>();
   /** Shown when there are no options. */
   readonly emptyText = input("No options");
 
@@ -172,6 +174,7 @@ export class AxeSelect extends AxeListboxField {
     getSelectText(
       this.selected().map((option) => option.label),
       this.maxShown(),
+      this.moreText(),
     ),
   );
   protected readonly className = computed(() => getSelectClassName(this.field()));

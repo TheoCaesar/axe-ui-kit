@@ -130,10 +130,16 @@ export function getSelectTriggerAttributes(
   };
 }
 
-/** "Red, Green +2": the chosen labels, cut off after `max`. */
-export function getSelectText(labels: readonly string[], max = Infinity): string {
+/** The default text for what isn't named in the field. */
+export function getMoreText(count: number): string {
+  return `& ${count} more`;
+}
+
+/** "Red, Green & 2 more": the chosen labels, cut off after `max`. */
+export function getSelectText(labels: readonly string[], max = Infinity, more = getMoreText): string {
+  const named = labels.slice(0, max).join(", ");
   const hidden = labels.length - max;
-  return hidden > 0 ? `${labels.slice(0, max).join(", ")} +${hidden}` : labels.join(", ");
+  return hidden > 0 ? `${named} ${more(hidden)}`.trim() : named;
 }
 
 export type SelectKeyAction =

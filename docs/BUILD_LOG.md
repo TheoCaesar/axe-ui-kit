@@ -1756,11 +1756,13 @@ git commit -m "Document batch D components in the README"
   React, `[labels]` in Angular. It is a function, because the number isn't in the same place in every language.
 - The field is a bit wider in this mode. Otherwise the end of the text, the part that says there is more, is cut off
   first.
-- Select still shows "+1".
+- Select said "+1" too and got the same text in a second commit. Its texts are separate props, so there it is
+  `moreText={(count) => "en nog " + count}`.
 
-**Files:** `date-picker` in core, tokens, React and Angular.
+**Files:** `date-picker` in core, tokens, React and Angular, and `select` in core, React and Angular.
 
 ```powershell
 git add packages docs/BUILD_LOG.md
 git commit -m "Say how many more dates are chosen in DatePicker"
+git commit -m "Say how many more options are chosen in Select" -- packages docs/BUILD_LOG.md
 ```

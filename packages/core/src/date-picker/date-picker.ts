@@ -9,6 +9,7 @@ import {
   type CalendarValue,
 } from "../calendar/calendar";
 import { formatDate, getToday, parseDate, type ISODate } from "../calendar/dates";
+import { getMoreText, getSelectText } from "../select/select";
 import { cx } from "../utils/cx";
 import { Keys } from "../utils/keys";
 
@@ -70,7 +71,7 @@ export const DATE_PICKER_LABELS: DatePickerLabels = {
   start: "Start date",
   end: "End date",
   presets: "Quick choices",
-  more: (count) => `& ${count} more`,
+  more: getMoreText,
 };
 
 export const DATE_PICKER_CLASS = "axe-date-picker";
@@ -102,11 +103,7 @@ export function getDatePickerTexts(
   more = DATE_PICKER_LABELS.more,
 ): string[] {
   const texts = dates.map((date) => (date ? formatDate(date, locale, format) : ""));
-  if (mode === "multiple") {
-    const named = texts.slice(0, maxShown).join(", ");
-    const hidden = texts.length - maxShown;
-    return [hidden > 0 ? `${named} ${more(hidden)}`.trim() : named];
-  }
+  if (mode === "multiple") return [getSelectText(texts, maxShown, more)];
   return mode === "range" ? [texts[0] ?? "", texts[1] ?? ""] : [texts[0] ?? ""];
 }
 

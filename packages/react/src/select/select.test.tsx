@@ -82,11 +82,24 @@ describe("<Select>", () => {
     for (const name of ["Small", "Medium", "Extra large"]) fireEvent.click(option(name));
     expect(onValueChange).toHaveBeenLastCalledWith(["s", "m"]);
     expect(list()).toBeTruthy();
-    expect(field().textContent).toBe("Small +1");
+    expect(field().textContent).toBe("Small & 1 more");
     expect([...container.querySelectorAll<HTMLInputElement>("[name=size]")].map((i) => i.value)).toEqual([
       "s",
       "m",
     ]);
+  });
+
+  it("translates the text for the rest", () => {
+    render(
+      <Select
+        multiple
+        options={options}
+        maxShown={1}
+        moreText={(count) => `en nog ${count}`}
+        defaultValue={["s", "m"]}
+      />,
+    );
+    expect(field().textContent).toBe("Small en nog 1");
   });
 
   it("shows errors and doesn't open while disabled or read-only", () => {

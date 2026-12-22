@@ -59,8 +59,10 @@ export type SelectProps<T extends ListboxOption = ListboxOption> = Omit<
     renderOption?: RenderOption<T>;
     /** Draws the chosen options in the field your own way. */
     renderValue?: (selected: T[]) => ReactNode;
-    /** With `multiple`: name at most this many in the field, then "+2". */
+    /** With `multiple`: name at most this many in the field, then "& 2 more". */
     maxShown?: number;
+    /** Text for the ones that aren't named, e.g. to translate it. Default: "& 2 more". */
+    moreText?: (count: number) => string;
     /** With `multiple`: no more than this many can be chosen. */
     maxSelected?: number;
     /** Close the list after a choice. Default: true for one value, false with `multiple`. */
@@ -120,6 +122,7 @@ export function Select<T extends ListboxOption = ListboxOption>({
   emptyText = "No options",
   loadingText = "Loading…",
   clearLabel = "Clear",
+  moreText,
   open: openProp,
   defaultOpen = false,
   onOpenChange,
@@ -217,6 +220,7 @@ export function Select<T extends ListboxOption = ListboxOption>({
   const text = getSelectText(
     selected.map((option) => option.label),
     maxShown,
+    moreText,
   );
   return (
     <FieldShell

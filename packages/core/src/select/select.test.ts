@@ -58,7 +58,8 @@ describe("select field", () => {
     expect(off.tabIndex).toBeUndefined();
   });
   it("has text, clear button and classes", () => {
-    expect(getSelectText(["Red", "Green", "Blue"], 2)).toBe("Red, Green +1");
+    expect(getSelectText(["Red", "Green", "Blue"], 2)).toBe("Red, Green & 1 more");
+    expect(getSelectText(["Red", "Green", "Blue"], 1, (count) => `en nog ${count}`)).toBe("Red en nog 2");
     expect(getSelectText(["Red", "Green"], 2)).toBe("Red, Green");
     expect(isSelectClearVisible({ clearable: true }, ["a"])).toBe(true);
     expect(isSelectClearVisible({ clearable: true, readOnly: true }, ["a"])).toBe(false);
