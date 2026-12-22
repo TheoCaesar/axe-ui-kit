@@ -1453,3 +1453,32 @@ permanent test suite.
 git add README.md CONTRIBUTING.md packages/core/README.md docs/BUILD_LOG.md
 git commit -m "Document batch B components in the README"
 ```
+
+## Step 43. Accordion
+
+**What:** headings that show and hide the text below them: FAQs, settings, filters.
+
+- React: `Accordion`, `AccordionItem`, `AccordionTrigger`, `AccordionContent`.
+- Angular: `<axe-accordion [(value)]="open">` with `<axe-accordion-item value="a" heading="…">`, and
+  `axeAccordionIcon`, `axeAccordionHeading`, `axeAccordionChevron` to replace parts.
+
+**Features:** one or several open at a time, always one open (`collapsible` off), 4 variants (line, contained,
+separated, plain), 3 sizes, descriptions, icons, chevron on either side, disabled items, controlled or not.
+
+**How and why:**
+
+- Each title is a real `<button>` inside a `role="heading"`. Screen reader users jump from heading to heading, so
+  `headingLevel` must fit the page. Up/Down/Home/End move between titles.
+- CSS can't animate to `height: auto`. The panel is a grid with one row, and a row _can_ animate from `0fr` to `1fr`,
+  so no JavaScript has to measure anything.
+- Closed panels stay in the page, so text typed in them survives. The `inert` attribute keeps Tab and screen readers
+  out while they are closed.
+- The value is always a list, also when only one can be open. One shape is easier to work with than two.
+
+**Files:** `packages/core/src/accordion/`, `packages/tokens/src/components/accordion.css`,
+`packages/react/src/accordion/`, `packages/angular/src/lib/accordion/`.
+
+```powershell
+git add packages/core/src packages/tokens/src/components/accordion.css packages/react/src packages/angular/src .changeset/add-accordion.md docs/BUILD_LOG.md
+git commit -m "Add Accordion component (core, tokens, React, Angular)"
+```

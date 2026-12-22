@@ -51,3 +51,11 @@ export {
 export { AXE_DRAWER, AxeDrawer, AxeDrawerClose, AxeDrawerTrigger } from "./lib/drawer/drawer";
 export { AxeToast, AxeToaster } from "./lib/toast/toast";
 export type { AxeToastContent } from "./lib/toast/toast";
+export {
+  AXE_ACCORDION,
+  AxeAccordion,
+  AxeAccordionChevron,
+  AxeAccordionHeading,
+  AxeAccordionIcon,
+  AxeAccordionItem,
+} from "./lib/accordion/accordion";

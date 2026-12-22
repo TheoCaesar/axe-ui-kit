@@ -97,3 +97,5 @@ export {
 export type { DrawerCloseProps, DrawerContentProps, DrawerProps, DrawerTriggerProps } from "./drawer/drawer";
 export { Toaster, toast } from "./toast/toast";
 export type { ToasterProps } from "./toast/toast";
+export { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./accordion/accordion";
+export type { AccordionItemProps, AccordionProps, AccordionTriggerProps } from "./accordion/accordion";
