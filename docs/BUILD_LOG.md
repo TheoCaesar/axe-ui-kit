@@ -1283,3 +1283,36 @@ content (React nodes, or an Angular `<ng-template>`), controlled open state, dis
 git add packages/core/src packages/tokens/src/components/tooltip.css packages/react/src packages/angular/src .changeset/add-tooltip.md docs/BUILD_LOG.md
 git commit -m "Add Tooltip component (core, tokens, React, Angular)"
 ```
+
+## Step 38. Popover
+
+**What:** a small panel next to its trigger with content you can use: filters, a short form, a preview card.
+
+- React: `Popover`, `PopoverTrigger`, `PopoverAnchor`, `PopoverContent`, `PopoverTitle`, `PopoverDescription`,
+  `PopoverBody`, `PopoverClose`, `usePopover`.
+- Angular: `<button [axePopoverTrigger]="pop">` and `<axe-popover #pop>` with `axePopoverTitle`,
+  `axePopoverDescription`, `axePopoverBody`, `axePopoverClose`; `[(open)]` for two-way binding.
+
+**Features:** 12 placements, 4 sizes, arrow, × button, as wide as the trigger, another element as the anchor, modal
+(Tab stays inside), `triggerMode="hover"` for preview cards, controlled open state.
+
+**How and why:**
+
+- `role="dialog"`, named by its title, or by the trigger when there is no title.
+- The panel is moved to `<body>`, so a parent with `overflow: hidden` can't cut it off. The keyboard then needs help:
+  pressing Tab at the end of the panel would leave the page, so `handlePopoverTab` in core sends focus to whatever
+  comes after the trigger, as if the panel were right there.
+- Focus moves in on open and back to the trigger on close, except in hover mode, where it stays where it was.
+
+**A bug found in the browser:** the hover card closed when the mouse left and opened again straight away. Closing gave
+focus to the link, and keyboard focus opens a hover card. The unit test had missed it because it never checked where
+focus went. Now a hover card only gives focus back if focus had been moved inside it, and does so through
+`intent.withoutFocus(…)`, which ignores that one focus event. Tests for both cases were added.
+
+**Files:** `packages/core/src/popover/`, `packages/tokens/src/components/popover.css`, `packages/react/src/popover/`,
+`packages/angular/src/lib/popover/`.
+
+```powershell
+git add packages/core/src packages/tokens/src/components/popover.css packages/react/src packages/angular/src .changeset/add-popover.md docs/BUILD_LOG.md
+git commit -m "Add Popover component (core, tokens, React, Angular)"
+```

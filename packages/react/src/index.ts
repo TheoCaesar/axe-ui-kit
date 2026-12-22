@@ -40,3 +40,20 @@ export { Tabs, TabsList, TabsPanel, TabsTrigger } from "./tabs/tabs";
 export type { TabsListProps, TabsPanelProps, TabsProps, TabsTriggerProps } from "./tabs/tabs";
 export { Tooltip } from "./tooltip/tooltip";
 export type { TooltipProps } from "./tooltip/tooltip";
+export {
+  Popover,
+  PopoverAnchor,
+  PopoverBody,
+  PopoverClose,
+  PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
+  PopoverTrigger,
+  usePopover,
+} from "./popover/popover";
+export type {
+  PopoverCloseProps,
+  PopoverContentProps,
+  PopoverProps,
+  PopoverTriggerProps,
+} from "./popover/popover";

@@ -26,3 +26,12 @@ export {
 } from "./lib/dialog/dialog";
 export { AXE_TABS, AxeTab, AxeTabBadge, AxeTabIcon, AxeTabList, AxeTabPanel, AxeTabs } from "./lib/tabs/tabs";
 export { AxeTooltip } from "./lib/tooltip/tooltip";
+export {
+  AXE_POPOVER,
+  AxePopover,
+  AxePopoverBody,
+  AxePopoverClose,
+  AxePopoverDescription,
+  AxePopoverTitle,
+  AxePopoverTrigger,
+} from "./lib/popover/popover";

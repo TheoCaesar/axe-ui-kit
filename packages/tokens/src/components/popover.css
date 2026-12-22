@@ -1,0 +1,127 @@
+/*
+ * Popover styles. Class names come from @axe-ui/core (getPopoverClassName).
+ * The arrow (.axe-floating-arrow) is styled in tooltip.css.
+ */
+
+.axe-popover,
+.axe-popover *,
+.axe-popover *::before,
+.axe-popover *::after {
+  box-sizing: border-box;
+}
+
+.axe-popover {
+  --_bg: var(--axe-color-surface-raised);
+  --_border: var(--axe-color-border);
+  --_width: 20rem;
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: var(--axe-z-overlay);
+  width: var(--_width);
+  max-width: min(var(--_width), var(--axe-available-width, 100vw));
+  padding: var(--axe-space-4);
+  border: 1px solid var(--_border);
+  border-radius: var(--axe-radius-md);
+  background: var(--_bg);
+  color: var(--axe-color-text);
+  box-shadow: var(--axe-shadow-md);
+  font-family: var(--axe-font-family);
+  font-size: var(--axe-font-size-sm);
+  line-height: 1.5;
+  animation: axe-popover-in var(--axe-motion-duration-fast) var(--axe-motion-easing);
+}
+
+.axe-popover:focus {
+  outline: none;
+}
+.axe-popover:focus-visible {
+  outline: 2px solid var(--axe-color-focus);
+  outline-offset: 2px;
+}
+
+/* Sizes */
+.axe-popover--auto {
+  width: max-content;
+  max-width: var(--axe-available-width, 100vw);
+}
+.axe-popover--sm {
+  --_width: 14rem;
+
+  padding: var(--axe-space-3);
+}
+.axe-popover--lg {
+  --_width: 28rem;
+
+  padding: var(--axe-space-5);
+}
+.axe-popover--match-trigger {
+  min-width: var(--axe-anchor-width);
+}
+
+.axe-popover__title {
+  margin: 0;
+  font-size: var(--axe-font-size-md);
+  font-weight: var(--axe-font-weight-semibold);
+  line-height: 1.3;
+}
+.axe-popover--closable .axe-popover__title {
+  padding-inline-end: var(--axe-space-6);
+}
+
+.axe-popover__description {
+  margin: var(--axe-space-1) 0 0;
+  color: var(--axe-color-text-muted);
+}
+
+/* Scrolls when the content is taller than the free space. */
+.axe-popover__body {
+  max-height: calc(var(--axe-available-height, 100vh) - 6rem);
+  margin: var(--axe-space-3) calc(var(--axe-space-1) * -1) calc(var(--axe-space-1) * -1);
+  /* Room for focus rings, see dialog.css. */
+  padding: var(--axe-space-1);
+  overflow-y: auto;
+}
+
+.axe-popover__close {
+  position: absolute;
+  top: var(--axe-space-2);
+  inset-inline-end: var(--axe-space-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--axe-radius-sm);
+  background: transparent;
+  color: var(--axe-color-text-muted);
+  cursor: pointer;
+}
+.axe-popover__close > svg {
+  width: 1rem;
+  height: 1rem;
+}
+.axe-popover__close:hover {
+  background: var(--axe-color-secondary);
+  color: var(--axe-color-text);
+}
+.axe-popover__close:focus-visible {
+  outline: 2px solid var(--axe-color-focus);
+  outline-offset: 1px;
+}
+
+@keyframes axe-popover-in {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .axe-popover {
+    animation: none;
+  }
+}
