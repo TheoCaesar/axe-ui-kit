@@ -10,6 +10,8 @@ import {
   getDialogTriggerAttributes,
   getFocusTrapTarget,
   getInitialFocusTarget,
+  isLayerDismissPress,
+  isLayerExempt,
   lockScroll,
   shouldCloseOnBackdrop,
   shouldCloseOnEscape,
@@ -24,15 +26,17 @@ import {
   useLayoutEffect,
   useMemo,
   useRef,
-  useState,
   type HTMLAttributes,
   type MouseEvent,
   type ReactNode,
+  type Ref,
   type RefObject,
 } from "react";
 import { createPortal } from "react-dom";
 import { Button, type ButtonProps } from "../button/button";
+import { mergeRefs } from "../utils/merge-refs";
 import { useControllableState } from "../utils/use-controllable-state";
+import { useRegistry } from "../utils/use-registry";
 
 interface DialogContextValue {
   open: boolean;
@@ -48,20 +52,11 @@ interface DialogContextValue {
 
 const DialogContext = createContext<DialogContextValue | null>(null);
 
-function useDialogContext(component: string): DialogContextValue {
+/** Internal: also used by the Drawer. */
+export function useDialogContext(component: string): DialogContextValue {
   const ctx = useContext(DialogContext);
   if (!ctx) throw new Error(`<${component}> must be used inside <Dialog>.`);
   return ctx;
-}
-
-/** Counts mounted children of one kind (title, description), so ARIA ids only point at real elements. */
-function useRegistry(): [boolean, () => () => void] {
-  const [count, setCount] = useState(0);
-  const register = useCallback(() => {
-    setCount((c) => c + 1);
-    return () => setCount((c) => c - 1);
-  }, []);
-  return [count > 0, register];
 }
 
 export interface DialogProps {
@@ -184,8 +179,19 @@ function getScrollbarWidth(): number {
   return clientWidth > 0 ? Math.max(0, window.innerWidth - clientWidth) : 0;
 }
 
+/** What the Drawer changes about the panel. Internal, not part of the public API. */
+export interface DialogPanelInternals {
+  overlayClass?: string;
+  panelClass?: string;
+  panelRef?: Ref<HTMLDivElement>;
+  /** Rendered first inside the panel, e.g. a grab handle. */
+  before?: ReactNode;
+  /** The dialog has closed (no focus trap, no scroll lock) but stays visible for its exit animation. */
+  closing?: boolean;
+}
+
 /** Lives only while the dialog is open, so mount = open and unmount = close. */
-function DialogPanel({
+export function DialogPanel({
   size,
   placement,
   scrollBehavior,
@@ -201,8 +207,13 @@ function DialogPanel({
   overlayClassName,
   className,
   children,
+  overlayClass,
+  panelClass,
+  panelRef: outerPanelRef,
+  before,
+  closing = false,
   ...rest
-}: Omit<DialogContentProps, "container">) {
+}: Omit<DialogContentProps, "container"> & DialogPanelInternals) {
   const ctx = useDialogContext("DialogContent");
   const options: DialogOptions = {
     size,
@@ -215,8 +226,10 @@ function DialogPanel({
   };
   const overlayRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const mergedPanelRef = useMemo(() => mergeRefs(panelRef, outerPanelRef), [outerPanelRef]);
   const closeRef = useRef<HTMLButtonElement>(null);
   const pointerDownTarget = useRef<EventTarget | null>(null);
+  const returnFocusTo = useRef<HTMLElement | null>(null);
 
   // The document listeners below are added once; they read the latest props through this ref.
   const latest = useRef({
@@ -233,6 +246,12 @@ function DialogPanel({
   useLayoutEffect(() => {
     const panel = panelRef.current;
     if (!panel) return;
+    if (closing) {
+      // React puts focus back where it was before an update when that element still exists (here: in
+      // the closing panel), which undoes the restoreFocus below. So do it once more after the update.
+      restoreFocus(returnFocusTo.current);
+      return;
+    }
     const id = ctx.ids.content;
     const { options: opts } = latest.current;
     const modalDialog = opts.modal !== false;
@@ -240,7 +259,7 @@ function DialogPanel({
     const tabbables = () =>
       filterTabbable(Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)));
 
-    dialogStack.push(id);
+    dialogStack.push(id, overlayRef.current);
     const unlock = modalDialog ? lockScroll(document.body, getScrollbarWidth()) : undefined;
 
     getInitialFocusTarget<HTMLElement>({
@@ -268,7 +287,7 @@ function DialogPanel({
     };
     // Safety net: if focus lands outside the top modal (e.g. a click on the page), bring it back.
     const onFocusIn = (event: FocusEvent) => {
-      if (!modalDialog || !dialogStack.isTopmost(id)) return;
+      if (!modalDialog || !dialogStack.isTopmost(id) || isLayerExempt(event.target)) return;
       if (event.target instanceof Node && !panel.contains(event.target)) (tabbables()[0] ?? panel).focus();
     };
     document.addEventListener("keydown", onKeyDown);
@@ -280,9 +299,10 @@ function DialogPanel({
       dialogStack.remove(id);
       unlock?.();
       const restoreTo = latest.current.finalFocus?.current ?? previouslyFocused;
+      returnFocusTo.current = restoreTo;
       restoreFocus(restoreTo);
     };
-  }, [ctx.ids.content]);
+  }, [ctx.ids.content, closing]);
 
   const handleOverlayClick = (event: MouseEvent<HTMLDivElement>) => {
     if (shouldCloseOnBackdrop(options, overlayRef.current, pointerDownTarget.current, event.target)) {
@@ -293,16 +313,21 @@ function DialogPanel({
   return (
     <div
       ref={overlayRef}
-      className={cx(getDialogOverlayClassName(options), overlayClassName)}
-      onPointerDown={(event) => (pointerDownTarget.current = event.target)}
+      className={cx(overlayClass ?? getDialogOverlayClassName(options), overlayClassName)}
+      inert={closing}
+      onPointerDown={(event) => {
+        // A press that just closed a menu or popover above this dialog must not close the dialog too.
+        pointerDownTarget.current = isLayerDismissPress(event.nativeEvent) ? null : event.target;
+      }}
       onClick={handleOverlayClick}
     >
       <div
         {...rest}
         {...getDialogAttributes(options, ctx.ids, { title: ctx.hasTitle, description: ctx.hasDescription })}
-        ref={panelRef}
-        className={cx(getDialogClassName(options), className)}
+        ref={mergedPanelRef}
+        className={cx(panelClass ?? getDialogClassName(options), className)}
       >
+        {before}
         {showCloseButton && (
           <button
             ref={closeRef}

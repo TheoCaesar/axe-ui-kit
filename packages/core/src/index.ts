@@ -17,12 +17,22 @@ export { cx } from "./utils/cx";
 export {
   FOCUSABLE_SELECTOR,
   filterTabbable,
+  focusAfterTabOut,
   getFocusTrapTarget,
   getInitialFocusTarget,
+  getTabbables,
+  shouldRestoreFocus,
   type FocusCandidate,
+  type FocusContainer,
+  type FocusDocument,
+  type FocusableElement,
   type InitialFocusOptions,
 } from "./utils/focus";
+export * from "./utils/floating";
+export * from "./utils/hover-intent";
 export { createId } from "./utils/id";
 export { Keys } from "./utils/keys";
+export * from "./utils/layer";
 export { resolveOptions } from "./utils/resolve";
 export { getScrollLockCount, lockScroll, type ScrollLockTarget } from "./utils/scroll-lock";
+export * from "./utils/swipe";

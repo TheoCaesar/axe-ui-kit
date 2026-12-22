@@ -1,5 +1,6 @@
 import { cx } from "../utils/cx";
 import { Keys } from "../utils/keys";
+import { layerStack } from "../utils/layer";
 import { resolveOptions } from "../utils/resolve";
 
 /**
@@ -148,26 +149,9 @@ export function shouldCloseOnBackdrop<T>(
   return o.modal && o.closeOnBackdropClick && pointerDownTarget === overlay && clickTarget === overlay;
 }
 
-const stack: string[] = [];
-
 /**
- * The open dialogs, in opening order. Shared by every dialog on the page, so
- * with nested dialogs only the top one handles Escape and traps focus.
+ * The open dialogs, in opening order, so with nested dialogs only the top one
+ * handles Escape and traps focus. It is the stack of every layer on the page
+ * (see utils/layer.ts): a menu open above a dialog gets Escape first.
  */
-export const dialogStack = {
-  push(id: string): void {
-    const index = stack.indexOf(id);
-    if (index !== -1) stack.splice(index, 1);
-    stack.push(id);
-  },
-  remove(id: string): void {
-    const index = stack.indexOf(id);
-    if (index !== -1) stack.splice(index, 1);
-  },
-  isTopmost(id: string): boolean {
-    return stack[stack.length - 1] === id;
-  },
-  get size(): number {
-    return stack.length;
-  },
-};
+export const dialogStack = layerStack;

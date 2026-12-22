@@ -1184,3 +1184,73 @@ input.
 git add packages/core/src packages/tokens/src/components/password.css packages/react/src packages/angular/src .changeset/password-input.md docs/BUILD_LOG.md
 git commit -m "Input: add password field with toggle, requirements checklist and strength meter"
 ```
+
+---
+
+## Step 36. Shared foundation for popups (Floating UI, layers, hover, swipe)
+
+Tooltip, Popover, Menu, Drawer and Toast need the same few hard things: staying next to a trigger, closing in the
+right order, opening on hover, being swiped away. They are written once in core, and both frameworks call them.
+
+**What Floating UI is:** a small library that calculates where a popup should go. You give it two elements (the
+trigger and the popup) and it returns `x` and `y`. Its "middleware" are steps that adjust the answer: `offset` leaves
+a gap, `flip` uses the other side when there is no room, `shift` slides the popup to stay on screen, `size` tells how
+much space is free, `arrow` keeps the arrow on the trigger. Its `autoUpdate` runs this again on scroll and resize.
+It has no styles and no components; Radix, Mantine and many others use it too.
+
+**Install it**, in core only:
+
+```powershell
+pnpm --filter @axe-ui/core add "@floating-ui/dom@^1.8.1"
+```
+
+`--filter @axe-ui/core` means "run this in that package". `add` writes the dependency into
+`packages/core/package.json` and pins the exact version in `pnpm-lock.yaml`. `@floating-ui/dom` is the version for
+plain browser code, so React and Angular can share it (there are framework versions, but then the logic would be
+written twice).
+
+**New core files (`packages/core/src/utils/`):**
+
+- `floating.ts`: `positionFloating({ reference, floating, arrow, options })` starts positioning and returns a function
+  that stops it. It is the only file that imports Floating UI, so it can be replaced in one place. It writes `left` and
+  `top` straight to the element, so moving a popup never re-renders a component. It also sets `data-placement` (the
+  side really used, for the arrow and animation in CSS) and `--axe-available-height`, `--axe-anchor-width`.
+- `layer.ts`: one list of everything that is open, in opening order. Escape closes only the top one. A press outside
+  closes a layer, unless it lands in a layer above it. That is why a menu inside a popover inside a dialog works.
+- `hover-intent.ts`: the timers for opening and closing on hover, long press on touch, and "the next tooltip opens at
+  once while you move along a toolbar".
+- `swipe.ts`: follow a finger and decide on release: far enough (40% of the size) or fast enough closes.
+- `focus.ts` gained `getTabbables`, `focusAfterTabOut` and `shouldRestoreFocus`; `timer.ts` and `events.ts` are tiny
+  helpers.
+
+**How can core touch elements if it has no DOM types?** The functions accept small interfaces that describe only what
+they use, e.g. "something with `style.setProperty` and `setAttribute`". A real element fits (TypeScript compares
+shapes, not names: "structural typing"), and a plain object fits in a test. Core still never reaches for `document` or
+`window` itself; the wrapper passes the elements in.
+
+**Shared pieces in the wrappers:**
+
+- React (`packages/react/src/utils/`): `Slot` gives its props, handlers and ref to its only child (this is what makes
+  `asChild` work), `useFloating` calls `positionFloating` while something is open, `useLatest` lets an event listener
+  that is added once read the newest props.
+- Angular (`packages/angular/src/lib/utils/`): `AxeFloatingInputs` is a base class with the `placement`, `offset`,
+  `flip`… inputs, so Popover and Menu don't repeat them.
+
+**Dialog changes that came with this:**
+
+- It uses the shared layer list, so Escape in a popover inside a dialog closes only the popover, and the focus trap
+  waits while something is open above the dialog.
+- Its panel (React `DialogPanel`) and its behaviour (Angular `AxeDialogBase`) are now separate pieces, which Drawer
+  reuses. Dialog's own API did not change.
+
+**Tokens:** `shadow.md` for floating panels, and `z.toast` (1100) and `z.tooltip` (1200). Dialogs, drawers, popovers and
+menus share `z.overlay` (1000): they are all children of `<body>`, so the one opened last is on top. Restart a running
+Storybook after a token change.
+
+```powershell
+git add packages/core packages/tokens/src/tokens.ts packages/react/src/utils packages/react/src/dialog packages/angular/src/lib/utils packages/angular/src/lib/dialog pnpm-lock.yaml docs/BUILD_LOG.md
+git commit -m "Add shared popup foundation: Floating UI positioning, layers, hover and swipe"
+```
+
+(This and the next five steps were built together and committed one by one. If you build them in order, only the files
+of that step exist yet, so `git add packages/core` is enough.)

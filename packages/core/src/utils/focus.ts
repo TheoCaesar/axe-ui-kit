@@ -83,3 +83,59 @@ export function getInitialFocusTarget<T>(options: InitialFocusOptions<T>): T {
   const { explicit, autofocus, tabbables, avoid, fallback } = options;
   return explicit ?? autofocus ?? tabbables.find((el) => el !== avoid) ?? tabbables[0] ?? fallback;
 }
+
+/** The parts of an HTMLElement that are used to move focus. */
+export interface FocusableElement extends FocusCandidate {
+  focus(options?: { preventScroll?: boolean }): void;
+}
+
+/** An element that holds focusable elements. */
+export interface FocusContainer extends FocusableElement {
+  contains(node: never): boolean;
+  querySelectorAll(selector: string): ArrayLike<unknown>;
+}
+
+/** `document`, described by what is used here. */
+export interface FocusDocument {
+  readonly activeElement: unknown;
+  querySelectorAll(selector: string): ArrayLike<unknown>;
+}
+
+/** The elements inside a container that Tab can reach, in DOM order. */
+export function getTabbables(container: Pick<FocusContainer, "querySelectorAll">): FocusableElement[] {
+  return filterTabbable(Array.from(container.querySelectorAll(FOCUSABLE_SELECTOR)) as FocusableElement[]);
+}
+
+/**
+ * Moves focus on when the user tabs out of a floating panel. The panel sits at
+ * the end of <body>, so the browser's own "next element" would be wrong: this
+ * continues from the trigger, as if the panel were right behind it.
+ */
+export function focusAfterTabOut(
+  doc: FocusDocument,
+  panel: Pick<FocusContainer, "contains">,
+  trigger: FocusableElement,
+  shiftKey: boolean,
+): void {
+  if (!shiftKey) {
+    const outside = getTabbables(doc).filter((el) => !panel.contains(el as never));
+    const index = outside.indexOf(trigger);
+    if (index !== -1) {
+      for (const el of outside.slice(index + 1)) {
+        el.focus();
+        // Elements hidden by CSS don't take focus; try the next one.
+        if (doc.activeElement === el) return;
+      }
+    }
+  }
+  trigger.focus();
+}
+
+/** Did focus get lost (or stay in the panel that is closing)? Then it should go back to the trigger. */
+export function shouldRestoreFocus(
+  doc: { readonly activeElement: unknown; readonly body: unknown },
+  panel: Pick<FocusContainer, "contains">,
+): boolean {
+  const active = doc.activeElement;
+  return !active || active === doc.body || panel.contains(active as never);
+}

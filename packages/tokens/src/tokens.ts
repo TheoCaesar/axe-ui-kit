@@ -63,10 +63,15 @@ export const tokens = {
   motion: { "duration-fast": "120ms", "duration-normal": "200ms", easing: "cubic-bezier(0.2, 0, 0, 1)" },
   shadow: {
     sm: "0 1px 2px rgb(15 23 42 / 0.08)",
+    /** Floating panels: popovers, menus, toasts. */
+    md: "0 8px 24px -6px rgb(15 23 42 / 0.22), 0 2px 6px rgb(15 23 42 / 0.08)",
     lg: "0 20px 40px -12px rgb(15 23 42 / 0.35)",
   },
-  /** Stacking order. Dialogs sit above everything in normal page flow. */
-  z: { overlay: "1000" },
+  /**
+   * Stacking order. Dialogs, drawers, popovers and menus share "overlay": they
+   * are all children of <body>, so the one opened last is on top.
+   */
+  z: { overlay: "1000", toast: "1100", tooltip: "1200" },
 } as const;
 
 /** Overrides applied under `[data-axe-theme="dark"]`. */
@@ -107,6 +112,7 @@ export const darkTokens = {
     "text-muted": "#94a3b8",
   },
   shadow: {
+    md: "0 8px 24px -6px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.3)",
     lg: "0 20px 40px -12px rgb(0 0 0 / 0.6)",
   },
 } as const;

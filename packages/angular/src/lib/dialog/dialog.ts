@@ -4,9 +4,11 @@ import {
   DestroyRef,
   Directive,
   type ElementRef,
+  type Signal,
   afterRenderEffect,
   booleanAttribute,
   computed,
+  forwardRef,
   inject,
   input,
   model,
@@ -27,6 +29,8 @@ import {
   getDialogTriggerAttributes,
   getFocusTrapTarget,
   getInitialFocusTarget,
+  isLayerDismissPress,
+  isLayerExempt,
   lockScroll,
   shouldCloseOnBackdrop,
   shouldCloseOnEscape,
@@ -38,68 +42,11 @@ import {
 } from "@axe-ui/core";
 
 /**
- * Modal (or non-modal) dialog. Declared in the template where it is used and
- * moved to <body> while open, so no parent's overflow or z-index can clip it.
- *
- *   <button axeButton [axeDialogTrigger]="profile">Edit profile</button>
- *   <axe-dialog #profile [(open)]="isOpen" (closed)="onClosed($event)">
- *     <h2 axeDialogTitle>Edit profile</h2>
- *     <p axeDialogDescription>Changes are saved when you click Save.</p>
- *     <div axeDialogBody>…</div>
- *     <div axeDialogFooter>
- *       <button axeButton variant="secondary" axeDialogClose>Cancel</button>
- *       <button axeButton axeDialogClose="save">Save</button>
- *     </div>
- *   </axe-dialog>
- *
- * Focus moves into the dialog on open (an element with `data-autofocus`, else
- * the first focusable one) and back to where it was on close; Tab is trapped;
- * the page can't scroll; Escape and backdrop clicks close; with nested dialogs
- * only the topmost one reacts.
+ * Everything a dialog does, without its looks: open state, focus, scroll
+ * lock, Escape, backdrop and nesting. AxeDialog and AxeDrawer extend it.
  */
-@Component({
-  selector: "axe-dialog",
-  template: `
-    @if (open()) {
-      <div
-        #overlay
-        [class]="overlayClassName()"
-        (pointerdown)="pointerDownTarget = $event.target"
-        (click)="onOverlayClick($event)"
-      >
-        <div
-          #panel
-          [class]="panelClassName()"
-          [id]="attrs().id"
-          [attr.role]="attrs().role"
-          [attr.tabindex]="attrs().tabIndex"
-          [attr.aria-modal]="attrs()['aria-modal'] ?? null"
-          [attr.aria-labelledby]="attrs()['aria-labelledby'] ?? null"
-          [attr.aria-describedby]="attrs()['aria-describedby'] ?? null"
-          [attr.aria-label]="ariaLabel() ?? null"
-          [attr.data-state]="attrs()['data-state']"
-        >
-          @if (showCloseButton()) {
-            <button
-              #closeButton
-              type="button"
-              class="axe-dialog__close"
-              [attr.aria-label]="closeLabel()"
-              (click)="close()"
-            >
-              <span aria-hidden="true">×</span>
-            </button>
-          }
-          <ng-content />
-        </div>
-      </div>
-    }
-  `,
-})
-export class AxeDialog {
-  readonly size = input<DialogSize>();
-  readonly placement = input<DialogPlacement>();
-  readonly scrollBehavior = input<DialogScrollBehavior>();
+@Directive()
+export abstract class AxeDialogBase {
   /** "alertdialog" for confirmations. (Not called "role": a static role attribute would also land on the host.) */
   readonly dialogRole = input<DialogRole>();
   readonly modal = input(true, { transform: booleanAttribute });
@@ -122,23 +69,17 @@ export class AxeDialog {
   private readonly descriptions = signal(0);
   private readonly document = inject(DOCUMENT);
   /** The dialog this one is declared inside, if any. */
-  private readonly parent = inject(AxeDialog, { skipSelf: true, optional: true });
+  private readonly parent = inject(AxeDialogBase, { skipSelf: true, optional: true });
   private readonly overlay = viewChild<ElementRef<HTMLDivElement>>("overlay");
   private readonly panel = viewChild<ElementRef<HTMLDivElement>>("panel");
   private readonly closeButton = viewChild<ElementRef<HTMLButtonElement>>("closeButton");
-  protected pointerDownTarget: EventTarget | null = null;
+  private pointerDownTarget: EventTarget | null = null;
+  private movedOverlay: HTMLElement | null = null;
 
-  protected readonly options = computed<DialogOptions>(() => ({
-    size: this.size(),
-    placement: this.placement(),
-    scrollBehavior: this.scrollBehavior(),
-    role: this.dialogRole(),
-    modal: this.modal(),
-    closeOnEscape: this.closeOnEscape(),
-    closeOnBackdropClick: this.closeOnBackdropClick(),
-  }));
-  protected readonly overlayClassName = computed(() => getDialogOverlayClassName(this.options()));
-  protected readonly panelClassName = computed(() => getDialogClassName(this.options()));
+  /** What the kind of dialog decides; see AxeDialog and AxeDrawer. */
+  protected abstract readonly options: Signal<DialogOptions>;
+  protected abstract readonly overlayClassName: Signal<string>;
+  protected abstract readonly panelClassName: Signal<string>;
   protected readonly attrs = computed(() =>
     getDialogAttributes(this.options(), this.ids, {
       title: this.titles() > 0,
@@ -153,8 +94,18 @@ export class AxeDialog {
       const overlay = this.overlay()?.nativeElement;
       const panel = this.panel()?.nativeElement;
       if (!overlay || !panel) return;
-      untracked(() => onCleanup(this.activate(overlay, panel)));
+      untracked(() => {
+        const teardown = this.activate(overlay, panel);
+        const extra = this.onActivate?.(panel);
+        onCleanup(() => {
+          extra?.();
+          teardown();
+        });
+      });
     });
+    // On close Angular removes the overlay itself (after its exit animation, if it has one). But if
+    // the component is destroyed while open (e.g. a route change), Angular only removes the host.
+    inject(DestroyRef).onDestroy(() => this.movedOverlay?.remove());
   }
 
   show(): void {
@@ -190,6 +141,14 @@ export class AxeDialog {
     return () => counter.update((n) => n - 1);
   }
 
+  /** Extra setup for an opened dialog; may return its teardown. */
+  protected onActivate?(panel: HTMLElement): () => void;
+
+  protected onOverlayPointerDown(event: PointerEvent): void {
+    // A press that just closed a menu or popover above this dialog must not close the dialog too.
+    this.pointerDownTarget = isLayerDismissPress(event) ? null : event.target;
+  }
+
   protected onOverlayClick(event: MouseEvent): void {
     if (
       shouldCloseOnBackdrop(
@@ -215,7 +174,8 @@ export class AxeDialog {
 
     // "Portal": move the overlay to <body>. Angular still owns the node and removes it on close.
     doc.body.appendChild(overlay);
-    dialogStack.push(id);
+    this.movedOverlay = overlay;
+    dialogStack.push(id, overlay);
     const { clientWidth } = doc.documentElement;
     const scrollbar = view && clientWidth > 0 ? Math.max(0, view.innerWidth - clientWidth) : 0;
     const unlock = modal ? lockScroll(doc.body, scrollbar) : undefined;
@@ -241,7 +201,7 @@ export class AxeDialog {
       }
     };
     const onFocusIn = (event: FocusEvent) => {
-      if (!modal || !dialogStack.isTopmost(id)) return;
+      if (!modal || !dialogStack.isTopmost(id) || isLayerExempt(event.target)) return;
       if (event.target instanceof Node && !panel.contains(event.target)) (tabbables()[0] ?? panel).focus();
     };
     doc.addEventListener("keydown", onKeyDown);
@@ -252,9 +212,8 @@ export class AxeDialog {
       doc.removeEventListener("focusin", onFocusIn);
       dialogStack.remove(id);
       unlock?.();
-      // On close Angular has already removed the overlay. But if the component is destroyed
-      // while open (e.g. a route change), Angular only removes the host, not our moved node.
-      overlay.remove();
+      // While an exit animation plays, the overlay is only a picture.
+      overlay.inert = true;
       // Give focus back. When nested dialogs close together (closeAll), an inner
       // dialog's trigger may be removed with the outer dialog right after this,
       // leaving focus on <body>; the microtask lets the outer dialog repair that.
@@ -268,6 +227,84 @@ export class AxeDialog {
   }
 }
 
+/**
+ * Modal (or non-modal) dialog. Declared in the template where it is used and
+ * moved to <body> while open, so no parent's overflow or z-index can clip it.
+ *
+ *   <button axeButton [axeDialogTrigger]="profile">Edit profile</button>
+ *   <axe-dialog #profile [(open)]="isOpen" (closed)="onClosed($event)">
+ *     <h2 axeDialogTitle>Edit profile</h2>
+ *     <p axeDialogDescription>Changes are saved when you click Save.</p>
+ *     <div axeDialogBody>…</div>
+ *     <div axeDialogFooter>
+ *       <button axeButton variant="secondary" axeDialogClose>Cancel</button>
+ *       <button axeButton axeDialogClose="save">Save</button>
+ *     </div>
+ *   </axe-dialog>
+ *
+ * Focus moves into the dialog on open (an element with `data-autofocus`, else
+ * the first focusable one) and back to where it was on close; Tab is trapped;
+ * the page can't scroll; Escape and backdrop clicks close; with nested dialogs
+ * only the topmost one reacts.
+ */
+@Component({
+  selector: "axe-dialog",
+  providers: [{ provide: AxeDialogBase, useExisting: forwardRef(() => AxeDialog) }],
+  template: `
+    @if (open()) {
+      <div
+        #overlay
+        [class]="overlayClassName()"
+        (pointerdown)="onOverlayPointerDown($event)"
+        (click)="onOverlayClick($event)"
+      >
+        <div
+          #panel
+          [class]="panelClassName()"
+          [id]="attrs().id"
+          [attr.role]="attrs().role"
+          [attr.tabindex]="attrs().tabIndex"
+          [attr.aria-modal]="attrs()['aria-modal'] ?? null"
+          [attr.aria-labelledby]="attrs()['aria-labelledby'] ?? null"
+          [attr.aria-describedby]="attrs()['aria-describedby'] ?? null"
+          [attr.aria-label]="ariaLabel() ?? null"
+          [attr.data-state]="attrs()['data-state']"
+        >
+          @if (showCloseButton()) {
+            <button
+              #closeButton
+              type="button"
+              class="axe-dialog__close"
+              [attr.aria-label]="closeLabel()"
+              (click)="close()"
+            >
+              <span aria-hidden="true">×</span>
+            </button>
+          }
+          <ng-content />
+        </div>
+      </div>
+    }
+  `,
+})
+export class AxeDialog extends AxeDialogBase {
+  readonly size = input<DialogSize>();
+  readonly placement = input<DialogPlacement>();
+  readonly scrollBehavior = input<DialogScrollBehavior>();
+
+  protected readonly options = computed<DialogOptions>(() => ({
+    size: this.size(),
+    placement: this.placement(),
+    scrollBehavior: this.scrollBehavior(),
+    role: this.dialogRole(),
+    modal: this.modal(),
+    closeOnEscape: this.closeOnEscape(),
+    closeOnBackdropClick: this.closeOnBackdropClick(),
+  }));
+  protected readonly overlayClassName = computed(() => getDialogOverlayClassName(this.options()));
+  protected readonly panelClassName = computed(() => getDialogClassName(this.options()));
+}
+
 /** Opens/closes the given dialog on click: `<button axeButton [axeDialogTrigger]="dlg">`. */
 @Directive({
   selector: "[axeDialogTrigger]",
@@ -279,7 +316,7 @@ export class AxeDialog {
   },
 })
 export class AxeDialogTrigger {
-  readonly dialog = input.required<AxeDialog>({ alias: "axeDialogTrigger" });
+  readonly dialog = input.required<AxeDialogBase>({ alias: "axeDialogTrigger" });
   protected readonly attrs = computed(() =>
     getDialogTriggerAttributes(this.dialog().open(), this.dialog().ids),
   );
@@ -294,7 +331,7 @@ export class AxeDialogTrigger {
   host: { "(click)": "onClick()" },
 })
 export class AxeDialogClose {
-  protected readonly dialog = inject(AxeDialog);
+  protected readonly dialog = inject(AxeDialogBase);
   readonly result = input<unknown>(undefined, { alias: "axeDialogClose" });
   /** Also close every dialog this one is nested in. Default: only this dialog. */
   readonly closeAll = input(false, { transform: booleanAttribute });
@@ -307,11 +344,11 @@ export class AxeDialogClose {
 
 /** The dialog's heading; names the dialog (aria-labelledby). */
 @Directive({
-  selector: "[axeDialogTitle]",
+  selector: "[axeDialogTitle], [axeDrawerTitle]",
   host: { class: "axe-dialog__title", "[id]": "dialog.ids.title" },
 })
 export class AxeDialogTitle {
-  protected readonly dialog = inject(AxeDialog);
+  protected readonly dialog = inject(AxeDialogBase);
   constructor() {
     inject(DestroyRef).onDestroy(this.dialog.register("title"));
   }
@@ -319,22 +356,22 @@ export class AxeDialogTitle {
 
 /** Supporting text; describes the dialog (aria-describedby). */
 @Directive({
-  selector: "[axeDialogDescription]",
+  selector: "[axeDialogDescription], [axeDrawerDescription]",
   host: { class: "axe-dialog__description", "[id]": "dialog.ids.description" },
 })
 export class AxeDialogDescription {
-  protected readonly dialog = inject(AxeDialog);
+  protected readonly dialog = inject(AxeDialogBase);
   constructor() {
     inject(DestroyRef).onDestroy(this.dialog.register("description"));
   }
 }
 
 /** The main content; scrolls when the dialog is taller than the screen. */
-@Directive({ selector: "[axeDialogBody]", host: { class: "axe-dialog__body" } })
+@Directive({ selector: "[axeDialogBody], [axeDrawerBody]", host: { class: "axe-dialog__body" } })
 export class AxeDialogBody {}
 
 /** Row of actions at the bottom. */
-@Directive({ selector: "[axeDialogFooter]", host: { class: "axe-dialog__footer" } })
+@Directive({ selector: "[axeDialogFooter], [axeDrawerFooter]", host: { class: "axe-dialog__footer" } })
 export class AxeDialogFooter {}
 
 /** Everything needed for dialogs, for one `imports` entry. */
