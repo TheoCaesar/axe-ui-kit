@@ -13,6 +13,7 @@ export * from "./spinner/spinner";
 export * from "./switch/switch";
 export * from "./tabs/tabs";
 export * from "./textarea/textarea";
+export * from "./tooltip/tooltip";
 export { cx } from "./utils/cx";
 export {
   FOCUSABLE_SELECTOR,

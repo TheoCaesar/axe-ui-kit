@@ -1254,3 +1254,32 @@ git commit -m "Add shared popup foundation: Floating UI positioning, layers, hov
 
 (This and the next five steps were built together and committed one by one. If you build them in order, only the files
 of that step exist yet, so `git add packages/core` is enough.)
+
+## Step 37. Tooltip
+
+**What:** a short hint on hover, keyboard focus or long press.
+
+- React: `<Tooltip content="Saves your work"><Button>Save</Button></Tooltip>`
+- Angular: `<button axeButton axeTooltip="Saves your work">Save</button>`
+
+**Features:** 12 placements with flip and shift, inverse/surface look, 2 sizes, arrow, open and close delays, rich
+content (React nodes, or an Angular `<ng-template>`), controlled open state, disabled.
+
+**How and why:**
+
+- It is linked with `aria-describedby`, so a screen reader reads the button's name first and then the hint. For an
+  icon-only button use `relationship="label"` (Angular `tooltipRelationship="label"`): then the tooltip _is_ the name.
+- WCAG 1.4.13 has three rules for hover content, and all are covered: Escape hides it, the mouse can move onto it, and
+  it stays until you leave.
+- Hover waits 500 ms so that crossing a toolbar doesn't flash every tooltip. Keyboard focus opens it at once.
+- A disabled button sends no mouse events. Put the tooltip on a focusable `<span>` around it (see the OnDisabledButton
+  story).
+- A tooltip is not for things people click. That is a Popover.
+
+**Files:** `packages/core/src/tooltip/`, `packages/tokens/src/components/tooltip.css` (also the shared arrow),
+`packages/react/src/tooltip/`, `packages/angular/src/lib/tooltip/`.
+
+```powershell
+git add packages/core/src packages/tokens/src/components/tooltip.css packages/react/src packages/angular/src .changeset/add-tooltip.md docs/BUILD_LOG.md
+git commit -m "Add Tooltip component (core, tokens, React, Angular)"
+```

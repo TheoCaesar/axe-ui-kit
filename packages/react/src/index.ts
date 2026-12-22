@@ -38,3 +38,5 @@ export {
 export type { DialogCloseProps, DialogContentProps, DialogProps, DialogTriggerProps } from "./dialog/dialog";
 export { Tabs, TabsList, TabsPanel, TabsTrigger } from "./tabs/tabs";
 export type { TabsListProps, TabsPanelProps, TabsProps, TabsTriggerProps } from "./tabs/tabs";
+export { Tooltip } from "./tooltip/tooltip";
+export type { TooltipProps } from "./tooltip/tooltip";
