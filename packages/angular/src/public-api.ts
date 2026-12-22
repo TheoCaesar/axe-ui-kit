@@ -59,3 +59,4 @@ export {
   AxeAccordionIcon,
   AxeAccordionItem,
 } from "./lib/accordion/accordion";
+export { AxePagination } from "./lib/pagination/pagination";

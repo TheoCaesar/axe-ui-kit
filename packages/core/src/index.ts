@@ -9,6 +9,7 @@ export * from "./drawer/drawer";
 export * from "./input/input";
 export * from "./input/password";
 export * from "./menu/menu";
+export * from "./pagination/pagination";
 export * from "./popover/popover";
 export * from "./progress/progress";
 export * from "./radio/radio";

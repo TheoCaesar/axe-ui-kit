@@ -1,0 +1,151 @@
+/*
+ * Pagination styles. Class names come from @axe-ui/core (getPaginationClassName).
+ */
+
+.axe-pagination,
+.axe-pagination *,
+.axe-pagination *::before,
+.axe-pagination *::after {
+  box-sizing: border-box;
+}
+
+.axe-pagination {
+  --_size: 2.25rem;
+  --_font-size: var(--axe-font-size-sm);
+  --_radius: var(--axe-radius-md);
+  --_border: transparent;
+  --_bg: transparent;
+
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--axe-space-2) var(--axe-space-4);
+  color: var(--axe-color-text);
+  font-family: var(--axe-font-family);
+  font-size: var(--_font-size);
+  font-variant-numeric: tabular-nums;
+}
+
+.axe-pagination__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--axe-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.axe-pagination__item,
+.axe-pagination__ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--_size);
+  height: var(--_size);
+  padding: 0 var(--axe-space-2);
+}
+.axe-pagination__item {
+  margin: 0;
+  border: 1px solid var(--_border);
+  border-radius: var(--_radius);
+  background: var(--_bg);
+  color: inherit;
+  font: inherit;
+  font-weight: var(--axe-font-weight-medium);
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--axe-motion-duration-fast) var(--axe-motion-easing);
+}
+.axe-pagination__item:hover:not([aria-disabled="true"], .axe-pagination__item--current) {
+  background: var(--axe-color-secondary);
+}
+.axe-pagination__item:focus-visible {
+  outline: 2px solid var(--axe-color-focus);
+  outline-offset: 2px;
+}
+.axe-pagination__item--current {
+  border-color: var(--axe-color-primary);
+  background: var(--axe-color-primary);
+  color: var(--axe-color-primary-contrast);
+}
+.axe-pagination__item[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.axe-pagination__item--control {
+  padding: 0;
+}
+.axe-pagination__item > svg {
+  width: 1.125em;
+  height: 1.125em;
+}
+[dir="rtl"] .axe-pagination__item > svg {
+  transform: scaleX(-1);
+}
+
+.axe-pagination__ellipsis,
+.axe-pagination__range,
+.axe-pagination__size,
+.axe-pagination__jump {
+  color: var(--axe-color-text-muted);
+}
+.axe-pagination__status {
+  padding-inline: var(--axe-space-2);
+  white-space: nowrap;
+}
+
+.axe-pagination__size,
+.axe-pagination__jump {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--axe-space-2);
+  white-space: nowrap;
+}
+.axe-pagination__select,
+.axe-pagination__input {
+  height: var(--_size);
+  padding: 0 var(--axe-space-2);
+  border: 1px solid var(--axe-color-border);
+  border-radius: var(--axe-radius-md);
+  background: var(--axe-color-surface);
+  color: var(--axe-color-text);
+  font: inherit;
+}
+.axe-pagination__input {
+  width: 4.5em;
+  text-align: center;
+}
+.axe-pagination__select:focus-visible,
+.axe-pagination__input:focus-visible {
+  outline: 2px solid var(--axe-color-focus);
+  outline-offset: 1px;
+}
+
+/* Variants */
+.axe-pagination--outline {
+  --_border: var(--axe-color-border);
+}
+.axe-pagination--subtle {
+  --_bg: var(--axe-color-surface-muted);
+}
+.axe-pagination--circle {
+  --_radius: var(--axe-radius-full);
+}
+
+/* Sizes */
+.axe-pagination--sm {
+  --_size: 1.75rem;
+  --_font-size: var(--axe-font-size-xs);
+}
+.axe-pagination--lg {
+  --_size: 2.75rem;
+  --_font-size: var(--axe-font-size-md);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .axe-pagination__item {
+    transition: none;
+  }
+}

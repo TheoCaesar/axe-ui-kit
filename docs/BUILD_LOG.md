@@ -1482,3 +1482,32 @@ separated, plain), 3 sizes, descriptions, icons, chevron on either side, disable
 git add packages/core/src packages/tokens/src/components/accordion.css packages/react/src packages/angular/src .changeset/add-accordion.md docs/BUILD_LOG.md
 git commit -m "Add Accordion component (core, tokens, React, Angular)"
 ```
+
+## Step 44. Pagination
+
+**What:** buttons to the pages of a long list, plus everything a table footer needs.
+
+- React: `<Pagination count={12} />` or `<Pagination total={243} pageSize={10} />`. Angular: `<axe-pagination>` with
+  `[(page)]` and `[(pageSize)]`.
+
+**Features:** 3 variants, 3 sizes, round or square, how many pages to show around the current one and at the ends,
+first/last buttons, a compact "Page 6 of 12", real links (`getHref`), "11–20 of 243", rows per page, go to page, and
+every text can be translated (`labels`).
+
+**How and why:**
+
+- `getPaginationItems` in core decides which numbers and "…" to show. It always gives the same number of items, so the
+  Next button stays under the mouse while you click through. A gap of one page shows that page instead of "…".
+- At the last page, Next gets `aria-disabled` and not `disabled`. A button that becomes `disabled` loses the keyboard
+  focus, and the user has to start again at the top of the page.
+- Changing the rows per page keeps the first visible row on screen: row 41 stays in view, whatever its page is now.
+- With `getHref` every page is a real link: open in a new tab works, and so do search engines. Ctrl+click is left to the
+  browser.
+
+**Files:** `packages/core/src/pagination/`, `packages/tokens/src/components/pagination.css`,
+`packages/react/src/pagination/`, `packages/angular/src/lib/pagination/`.
+
+```powershell
+git add packages/core/src packages/tokens/src/components/pagination.css packages/react/src packages/angular/src .changeset/add-pagination.md docs/BUILD_LOG.md
+git commit -m "Add Pagination component (core, tokens, React, Angular)"
+```
