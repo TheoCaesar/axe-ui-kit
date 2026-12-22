@@ -1,6 +1,10 @@
+/// <reference types="vite/client" />
 import type { Preview } from "@storybook/react-vite";
-// The shared styles, exactly as an app would import them.
-import "@axe-ui/tokens/axe-ui.css";
+// The design tokens (CSS variables generated from tokens.ts at build time)…
+import "@axe-ui/tokens/tokens.css";
+// …and every component stylesheet straight from its source, the same files in
+// the same order as the bundled axe-ui.css. Edits show up live, new files too.
+import.meta.glob("../../tokens/src/components/*.css", { eager: true });
 
 const preview: Preview = {
   parameters: { layout: "centered" },

@@ -1087,6 +1087,42 @@ git add packages/react/src/dialog packages/react/src/index.ts packages/angular/s
 git commit -m "Dialog: add closeAll for nested dialogs"
 ```
 
+## Step 34. Fix: Storybook showed an old build of core
+
+**Symptom:** a story failed with "does not provide an export named 'getSwitchClassName'". Storybook was loading
+`packages/core/dist/index.js` from before the new components were added. `pnpm storybook:*` builds the
+dependencies when it starts (`dependsOn: ["^build"]` in `turbo.json`), but a Storybook that is already running
+keeps whatever `dist/` it had, and a rebuild that lands while it runs (tsdown empties `dist/` first) can leave it
+holding a half-written or old copy.
+
+**Fix:** Storybook no longer reads core's build at all.
+
+- `.storybook/main.ts` (React and Angular) adds a Vite alias in `viteFinal`: the import `@axe-ui/core` points at
+  `packages/core/src/index.ts`. Storybook now always shows the core code on disk, and edits to core reload live.
+  Apps that install the package still get `dist/`, so this only changes Storybook.
+- `.storybook/preview.ts` loads each component stylesheet from `packages/tokens/src/components/*.css` with
+  `import.meta.glob(…, { eager: true })` (same files, same alphabetical order as the bundled `axe-ui.css`), so CSS
+  edits and new component stylesheets show up live too. Only `tokens.css` still comes from `dist/`, because it is
+  generated from `tokens.ts`; after changing a token value, restart Storybook.
+- `/// <reference types="vite/client" />` at the top of `preview.ts` tells TypeScript about `import.meta.glob`.
+
+**Second error, Angular only:** after the alias, the Angular Storybook failed with
+"SyntaxError: Unexpected identifier 'FocusCandidate'". That is TypeScript (`type FocusCandidate`) arriving in the
+browser untranspiled. Analog's Angular Vite plugin compiles only the files in its TypeScript program, and core's
+source wasn't in it. Fix: `packages/angular/.storybook/tsconfig.json` now includes `../../core/src/**/*.ts`
+(tests excluded). Changing a tsconfig needs a Storybook restart.
+
+**Check:** opened every story of both Storybooks in a browser and looked for Storybook's error screen, then:
+
+```powershell
+pnpm turbo run build test lint check-types build-storybook
+```
+
+```powershell
+git add packages/react/.storybook packages/angular/.storybook docs/BUILD_LOG.md
+git commit -m "Storybook: read core and component CSS from source"
+```
+
 ## Step 35. Password input: show/hide toggle, requirements checklist, strength meter
 
 **What:** a password field in both frameworks, built on the Input, like PrimeNG's Password and MUI's password field.

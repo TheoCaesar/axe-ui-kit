@@ -5,6 +5,7 @@ import {
   booleanAttribute,
   computed,
   contentChildren,
+  forwardRef,
   inject,
   input,
   model,
@@ -70,7 +71,9 @@ export class AxeTabs {
   /** @internal */
   readonly baseId = createId("axe-tabs");
 
-  private readonly allTabs = contentChildren(AxeTab, { descendants: true });
+  // forwardRef: AxeTab is declared further down this file. Without it, a dev
+  // build (Storybook) reads AxeTab before the class exists and throws.
+  private readonly allTabs = contentChildren(forwardRef(() => AxeTab), { descendants: true });
   /** This component's tabs, in order (nested <axe-tabs> have their own). */
   private readonly tabs = computed(() => this.allTabs().filter((tab) => tab.root === this));
   private readonly tabInfo = computed(() =>

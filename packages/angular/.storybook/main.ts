@@ -1,4 +1,6 @@
 import type { StorybookConfig } from "@analogjs/storybook-angular";
+import { fileURLToPath } from "node:url";
+import { mergeConfig } from "vite";
 
 // Storybook for Angular, powered by Vite through Analog's integration
 // (the official @storybook/angular framework still runs on webpack).
@@ -12,6 +14,19 @@ const config: StorybookConfig = {
       experimentalZoneless: true,
     },
   },
+  // Read @axe-ui/core from its source, not its dist/ build, so Storybook can
+  // never show an older core than the code on disk, and core edits reload live.
+  viteFinal: (viteConfig) =>
+    mergeConfig(viteConfig, {
+      resolve: {
+        alias: [
+          {
+            find: /^@axe-ui\/core$/,
+            replacement: fileURLToPath(new URL("../../core/src/index.ts", import.meta.url)),
+          },
+        ],
+      },
+    }),
 };
 
 export default config;
