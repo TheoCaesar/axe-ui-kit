@@ -51,6 +51,15 @@ class RangeHost {
 }
 
 @Component({
+  imports: [AxeDatePicker],
+  template: `<axe-date-picker label="Days" mode="multiple" [labels]="labels()" [value]="value" />`,
+})
+class MultipleHost {
+  readonly value = ["2026-12-24", "2026-12-25", "2026-12-28"];
+  readonly labels = signal<{ more?: (count: number) => string }>({});
+}
+
+@Component({
   imports: [AxeDatePicker, ...AXE_DIALOG],
   template: `
     <axe-dialog [(open)]="open">
@@ -201,6 +210,14 @@ describe("AxeDatePicker", () => {
     host.control.disable();
     await fixture.whenStable();
     expect(toggle().disabled).toBe(true);
+  });
+
+  it("says how many dates it doesn't name, translatable", async () => {
+    const { fixture, host, fields } = await setup(MultipleHost);
+    expect(fields()[0]!.value).toBe("12/24/2026, 12/25/2026 & 1 more");
+    host.labels.set({ more: (count) => `en nog ${count}` });
+    await fixture.whenStable();
+    expect(fields()[0]!.value).toBe("12/24/2026, 12/25/2026 en nog 1");
   });
 
   it("closes only itself inside a dialog", async () => {

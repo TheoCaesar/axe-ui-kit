@@ -1745,3 +1745,22 @@ full-screen calendar on phones.
 git add README.md docs/BUILD_LOG.md
 git commit -m "Document batch D components in the README"
 ```
+
+## Step 52. Clearer text for the dates that don't fit
+
+**What:** with `mode="multiple"` the DatePicker showed "Dec 22, Dec 23 +1". It now says "Dec 22, Dec 23 & 1 more".
+
+**How and why:**
+
+- The text is a label like the others, so it can be translated: `labels={{ more: (count) => "en nog " + count }}` in
+  React, `[labels]` in Angular. It is a function, because the number isn't in the same place in every language.
+- The field is a bit wider in this mode. Otherwise the end of the text, the part that says there is more, is cut off
+  first.
+- Select still shows "+1".
+
+**Files:** `date-picker` in core, tokens, React and Angular.
+
+```powershell
+git add packages docs/BUILD_LOG.md
+git commit -m "Say how many more dates are chosen in DatePicker"
+```

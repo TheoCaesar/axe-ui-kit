@@ -151,7 +151,7 @@ export const DutchTranslation: Story = {
         label="Geboortedatum"
         locale="nl-NL"
         placeholder="DD-MM-JJJJ"
-        labels={{ open: "Kies een datum", clear: "Wissen" }}
+        labels={{ open: "Kies een datum", clear: "Wissen", more: (count: number) => `en nog ${count}` }}
         calendarLabels={{
           calendar: "Kalender",
           previousMonth: "Vorige maand",

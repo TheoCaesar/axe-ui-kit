@@ -81,7 +81,7 @@ export type DatePickerProps = NativeProps &
     presets?: readonly DatePreset[];
     /** With mode "range": form name of the end date. Default: `name` + "End". */
     endName?: string;
-    /** With mode "multiple": name at most this many dates in the field, then "+2". */
+    /** With mode "multiple": name at most this many dates in the field, then "& 2 more". */
     maxShown?: number;
     /** Content before the text, inside the box. */
     prefix?: ReactNode;
@@ -234,7 +234,7 @@ export function DatePicker({
   const parts = { helperText: helperText != null, errorText: errorText != null };
   const native = getInputNativeAttributes(field, ids, parts);
   const fields = partial ?? dates;
-  const shown = getDatePickerTexts(mode, fields, locale, format, maxShown);
+  const shown = getDatePickerTexts(mode, fields, locale, format, maxShown, texts.more);
   const form = getDatePickerFormValues(mode, dates);
 
   const change = (next: readonly ISODate[]) => {

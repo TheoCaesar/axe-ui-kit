@@ -170,7 +170,7 @@ export const Multiple: Story = {
 export const DutchTranslation: Story = {
   render: () => ({
     props: {
-      labels: { open: "Kies een datum", clear: "Wissen" },
+      labels: { open: "Kies een datum", clear: "Wissen", more: (count: number) => `en nog ${count}` },
       calendarLabels: {
         calendar: "Kalender",
         previousMonth: "Vorige maand",

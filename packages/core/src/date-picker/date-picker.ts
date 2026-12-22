@@ -9,7 +9,6 @@ import {
   type CalendarValue,
 } from "../calendar/calendar";
 import { formatDate, getToday, parseDate, type ISODate } from "../calendar/dates";
-import { getSelectText } from "../select/select";
 import { cx } from "../utils/cx";
 import { Keys } from "../utils/keys";
 
@@ -61,6 +60,8 @@ export interface DatePickerLabels {
   start: string;
   end: string;
   presets: string;
+  /** With mode "multiple": the dates that aren't named in the field. */
+  more: (count: number) => string;
 }
 
 export const DATE_PICKER_LABELS: DatePickerLabels = {
@@ -69,6 +70,7 @@ export const DATE_PICKER_LABELS: DatePickerLabels = {
   start: "Start date",
   end: "End date",
   presets: "Quick choices",
+  more: (count) => `& ${count} more`,
 };
 
 export const DATE_PICKER_CLASS = "axe-date-picker";
@@ -97,9 +99,14 @@ export function getDatePickerTexts(
   locale: string,
   format?: Intl.DateTimeFormatOptions,
   maxShown = 2,
+  more = DATE_PICKER_LABELS.more,
 ): string[] {
   const texts = dates.map((date) => (date ? formatDate(date, locale, format) : ""));
-  if (mode === "multiple") return [getSelectText(texts, maxShown)];
+  if (mode === "multiple") {
+    const named = texts.slice(0, maxShown).join(", ");
+    const hidden = texts.length - maxShown;
+    return [hidden > 0 ? `${named} ${more(hidden)}`.trim() : named];
+  }
   return mode === "range" ? [texts[0] ?? "", texts[1] ?? ""] : [texts[0] ?? ""];
 }
 

@@ -135,6 +135,17 @@ describe("<DatePicker>", () => {
     rerender(<DatePicker label="Date" today={today} mode="multiple" value={["2026-12-24", "2026-12-25"]} />);
     expect(field().readOnly).toBe(true);
     expect(field().value).toBe("12/24/2026, 12/25/2026");
+    rerender(
+      <DatePicker
+        label="Date"
+        today={today}
+        mode="multiple"
+        maxShown={1}
+        labels={{ more: (count) => `en nog ${count}` }}
+        value={["2026-12-24", "2026-12-25"]}
+      />,
+    );
+    expect(field().value).toBe("12/24/2026 en nog 1");
     fireEvent.click(field());
     expect(document.activeElement).toBe(day("December 24"));
   });

@@ -13,6 +13,13 @@
 .axe-date-picker--range .axe-input__native {
   width: 6.5rem;
 }
+/* Room for "MM/DD/YYYY, MM/DD/YYYY & 2 more". */
+.axe-date-picker.axe-date-picker--multiple {
+  min-width: min(22rem, 100%);
+}
+.axe-date-picker--multiple .axe-input__native {
+  width: 16rem;
+}
 .axe-date-picker--pick-only .axe-input__native {
   cursor: pointer;
 }

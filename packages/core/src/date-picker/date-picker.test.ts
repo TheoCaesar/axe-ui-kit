@@ -22,8 +22,13 @@ describe("date picker", () => {
     expect(getDatePickerTexts("range", ["2026-12-22", null], "en-GB")).toEqual(["22/12/2026", ""]);
     const three = ["2026-12-22", "2026-12-23", "2026-12-24"];
     expect(getDatePickerTexts("multiple", three, "en-US", { month: "short", day: "numeric" })).toEqual([
-      "Dec 22, Dec 23 +1",
+      "Dec 22, Dec 23 & 1 more",
     ]);
+    const more = (count: number) => `en nog ${count}`;
+    expect(getDatePickerTexts("multiple", three, "nl-NL", { day: "numeric" }, 1, more)).toEqual([
+      "22 en nog 2",
+    ]);
+    expect(getDatePickerTexts("multiple", three, "en-US", { day: "numeric" }, 3)).toEqual(["22, 23, 24"]);
   });
 
   it("reads one date", () => {

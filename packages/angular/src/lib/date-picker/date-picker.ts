@@ -244,7 +244,7 @@ export class AxeDatePicker extends AxeCalendarInputs {
   readonly closeOnSelect = input<boolean>();
   /** Ready-made choices next to the calendar. */
   readonly presets = input<readonly DatePreset[]>([]);
-  /** With mode "multiple": name at most this many dates in the field, then "+2". */
+  /** With mode "multiple": name at most this many dates in the field, then "& 2 more". */
   readonly maxShown = input(undefined, { transform: optionalNumber });
   /** Texts of the field. */
   readonly labels = input<Partial<DatePickerLabels>>();
@@ -330,6 +330,7 @@ export class AxeDatePicker extends AxeCalendarInputs {
       this.usedLocale(),
       this.format(),
       this.maxShown(),
+      this.texts().more,
     ).map((text, index) => {
       const id = index === 0 ? firstId : `${this.baseId}-end`;
       // Two fields share one label: "Stay Start date".
