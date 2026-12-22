@@ -1,0 +1,124 @@
+/*
+ * DatePicker styles. The field is styled by input.css, the calendar by
+ * calendar.css and the panel around it by popover.css.
+ */
+
+/* Room for "MM/DD/YYYY – MM/DD/YYYY". Two classes, to win from input.css. */
+.axe-date-picker.axe-date-picker--range {
+  min-width: min(20rem, 100%);
+}
+.axe-date-picker .axe-input__native {
+  text-overflow: ellipsis;
+}
+.axe-date-picker--range .axe-input__native {
+  width: 6.5rem;
+}
+.axe-date-picker--pick-only .axe-input__native {
+  cursor: pointer;
+}
+.axe-date-picker__separator {
+  color: var(--axe-color-text-muted);
+}
+
+.axe-date-picker__clear,
+.axe-date-picker__toggle {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.75em;
+  height: 1.75em;
+  padding: 0;
+  border: 0;
+  border-radius: var(--axe-radius-sm);
+  background: transparent;
+  color: var(--axe-color-text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+.axe-date-picker__toggle {
+  margin-inline-end: -0.25em;
+}
+.axe-date-picker__clear > svg {
+  width: 1em;
+  height: 1em;
+}
+.axe-date-picker__toggle > svg {
+  width: 1.125em;
+  height: 1.125em;
+}
+.axe-date-picker__clear:hover,
+.axe-date-picker__toggle:hover:not(:disabled) {
+  background: var(--axe-color-secondary);
+  color: var(--axe-color-text);
+}
+.axe-date-picker__clear:focus-visible,
+.axe-date-picker__toggle:focus-visible {
+  outline: 2px solid var(--axe-color-focus);
+  outline-offset: 1px;
+}
+.axe-date-picker__toggle:disabled {
+  cursor: not-allowed;
+}
+
+/* Scrolls when the screen is too small. */
+.axe-date-picker__popover {
+  max-height: var(--axe-available-height, 100vh);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.axe-date-picker__panel {
+  display: flex;
+  gap: var(--axe-space-4);
+}
+.axe-date-picker__presets {
+  display: flex;
+  flex-direction: column;
+  gap: var(--axe-space-1);
+  padding-inline-end: var(--axe-space-4);
+  border-inline-end: 1px solid var(--axe-color-border);
+}
+.axe-date-picker__preset {
+  padding: var(--axe-space-2) var(--axe-space-3);
+  border: 0;
+  border-radius: var(--axe-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.axe-date-picker__preset:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--axe-color-text) 8%, transparent);
+}
+.axe-date-picker__preset[aria-pressed="true"] {
+  background: var(--axe-color-primary-subtle);
+  color: var(--axe-color-primary-text);
+  font-weight: var(--axe-font-weight-medium);
+}
+.axe-date-picker__preset:focus-visible {
+  outline: 2px solid var(--axe-color-focus);
+  outline-offset: 1px;
+}
+.axe-date-picker__preset:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Phones: the ready-made choices go above the calendar. */
+@media (max-width: 40rem) {
+  .axe-date-picker__panel {
+    flex-direction: column;
+  }
+  .axe-date-picker__presets {
+    flex-flow: row wrap;
+    max-width: 16rem;
+    padding: 0 0 var(--axe-space-3);
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--axe-color-border);
+  }
+  .axe-date-picker__popover .axe-calendar__months {
+    flex-direction: column;
+  }
+}

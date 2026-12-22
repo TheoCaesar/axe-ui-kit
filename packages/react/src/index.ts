@@ -117,3 +117,7 @@ export { Combobox } from "./combobox/combobox";
 export type { ComboboxProps } from "./combobox/combobox";
 export { Slider } from "./slider/slider";
 export type { SliderChange, SliderProps } from "./slider/slider";
+export { Calendar } from "./calendar/calendar";
+export type { CalendarProps } from "./calendar/calendar";
+export { DatePicker } from "./date-picker/date-picker";
+export type { DatePickerProps } from "./date-picker/date-picker";

@@ -23,6 +23,7 @@ import {
   POPOVER_OPEN_DELAY,
   createHoverIntent,
   createId,
+  cx,
   getInitialFocusTarget,
   getPopoverAttributes,
   getPopoverClassName,
@@ -123,6 +124,13 @@ export class AxePopover extends AxeFloatingInputs {
   /** Position next to this element instead of the trigger. */
   readonly anchor = input<HTMLElement | ElementRef<HTMLElement>>();
 
+  /** Element to focus on close. Default: the trigger. */
+  readonly finalFocus = input<HTMLElement | null>(null);
+  /** Elements outside the popover that may be pressed without closing it, such as the field it belongs to. */
+  readonly insideElements = input<readonly HTMLElement[]>([]);
+  /** Extra class for the panel, which is moved out of this element. */
+  readonly panelClass = input<string>();
+
   /** Supports `[(open)]`. */
   readonly open = model(false);
   /** Emitted every time the popover closes. */
@@ -153,7 +161,7 @@ export class AxePopover extends AxeFloatingInputs {
     matchTriggerWidth: this.matchTriggerWidth(),
     showCloseButton: this.showCloseButton(),
   }));
-  protected readonly className = computed(() => getPopoverClassName(this.options()));
+  protected readonly className = computed(() => cx(getPopoverClassName(this.options()), this.panelClass()));
   protected readonly attrs = computed(() =>
     getPopoverAttributes(this.options(), this.ids, {
       title: this.titles() > 0,
@@ -228,6 +236,7 @@ export class AxePopover extends AxeFloatingInputs {
     const doc = this.document;
     const previouslyFocused = doc.activeElement as HTMLElement | null;
     const getTrigger = () => this.trigger() ?? previouslyFocused;
+    const getFinalFocus = () => this.finalFocus() ?? getTrigger();
     const close = () => {
       this.intent.close();
       this.close();
@@ -238,7 +247,7 @@ export class AxePopover extends AxeFloatingInputs {
     const closeLayer = openLayer(doc, {
       id: this.ids.content,
       element: panel,
-      getInsideElements: () => [this.trigger()],
+      getInsideElements: () => [this.trigger(), ...this.insideElements()],
       onEscape: () => this.closeOnEscape() && close(),
       onOutsidePress: () => this.closeOnOutsidePress() && close(),
     });
@@ -272,11 +281,11 @@ export class AxePopover extends AxeFloatingInputs {
       panel.remove();
       if (!restore) return;
       if (hover) {
-        this.intent.withoutFocus(() => getTrigger()?.focus({ preventScroll: true }));
+        this.intent.withoutFocus(() => getFinalFocus()?.focus({ preventScroll: true }));
         return;
       }
-      getTrigger()?.focus({ preventScroll: true });
-      repairFocus(doc, getTrigger());
+      getFinalFocus()?.focus({ preventScroll: true });
+      repairFocus(doc, getFinalFocus());
     };
   }
 }

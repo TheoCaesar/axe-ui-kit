@@ -74,3 +74,5 @@ export { AxeOption } from "./lib/listbox/listbox";
 export { AxeSelect, AxeSelectValue } from "./lib/select/select";
 export { AxeCombobox } from "./lib/combobox/combobox";
 export { AxeSlider } from "./lib/slider/slider";
+export { AxeCalendar, AxeCalendarDay } from "./lib/calendar/calendar";
+export { AxeDatePicker } from "./lib/date-picker/date-picker";

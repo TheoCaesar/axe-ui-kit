@@ -1675,3 +1675,45 @@ git add packages/core/src/slider packages/tokens/src/components/slider.css packa
 git add packages/core/src/index.ts packages/react/src/index.ts packages/angular/src/public-api.ts
 git commit -m "Add Slider component (core, tokens, React, Angular)"
 ```
+
+## Step 50. Calendar and DatePicker
+
+**What:** a text field for a date with a calendar to pick it from, and the calendar by itself.
+
+- React: `<DatePicker label="Birthday" />` and `<Calendar />`. Angular: `<axe-date-picker>` and `<axe-calendar>`, with
+  `[(value)]`, `ngModel` and reactive forms.
+- `mode` decides the shape of the value: `"2026-12-22"` (single), a list of dates (multiple), or `{ start, end }` (range).
+
+**Features:** typing in many ways ("12/24", "24 dec", "3 jan 2027"), first and last date, disabled days, shortest and
+longest period, several months next to each other, week numbers, a today button, presets ("Last 7 days"), your own
+drawing of a day (prices), any language, right-to-left, the looks and sizes of Input.
+
+**How and why:**
+
+- **A date is text, not a `Date`.** A JavaScript `Date` is a moment in time, with a time zone. The 22nd at midnight in
+  Amsterdam is still the 21st in London, which is how birthdays end up a day off. `"2026-12-22"` is the same everywhere,
+  is what `<input type="date">` and most APIs use, and sorts correctly with `<`.
+- Names of months and days come from `Intl.DateTimeFormat`, which is built into the browser. So there is no date library,
+  and `locale="nl-NL"` is enough to get Dutch names, Monday first and DD-MM-YYYY.
+- What you type becomes the value on Enter or when you leave the field. Something that isn't an allowed date is put back,
+  so the field never shows a date that isn't the value.
+- A period is only a value when both ends are there. Until then it is `null`.
+- The calendar is a `grid`, as the ARIA Authoring Practices advise: Tab goes to one day, the arrows move from there,
+  PageUp/PageDown change the month and with Shift the year. A click on the title goes to months, and again to years.
+- Disabled days can be reached with the arrows but not chosen. Skipping them would make the arrows jump around.
+- In core, the calendar is a set of functions that take a state and give back a new one (`navigateCalendar`,
+  `chooseCalendarDate`). They know nothing of React or Angular, which makes them easy to test.
+- The calendar opens in the existing Popover. Popover closes when you press outside it, but the text field is outside
+  too. Its new `insideRefs` (React) and `insideElements` (Angular) list what may be pressed without closing.
+
+**After adding a CSS file, restart Storybook.** The list of component stylesheets is made when Storybook starts, so in a
+running one new components have no styling.
+
+**Files:** `packages/core/src/calendar/` and `date-picker/`, `packages/tokens/src/components/calendar.css` and
+`date-picker.css`, `packages/react/src/calendar/` and `date-picker/`, `packages/angular/src/lib/calendar/` and
+`date-picker/`, and Popover in React and Angular.
+
+```powershell
+git add packages/core/src packages/tokens/src/components packages/react/src packages/angular/src .changeset/add-date-picker.md
+git commit -m "Add Calendar and DatePicker components (core, tokens, React, Angular)"
+```

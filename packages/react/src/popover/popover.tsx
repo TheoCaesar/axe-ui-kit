@@ -240,6 +240,8 @@ export interface PopoverContentProps
   initialFocus?: RefObject<HTMLElement | null>;
   /** Element to focus on close. Default: the trigger. */
   finalFocus?: RefObject<HTMLElement | null>;
+  /** Elements outside the popover that may be pressed without closing it, such as the field it belongs to. */
+  insideRefs?: ReadonlyArray<RefObject<HTMLElement | null>>;
   /** Where to render. Default: document.body. */
   container?: HTMLElement | null;
 }
@@ -271,6 +273,7 @@ function PopoverPanel({
   autoFocus,
   initialFocus,
   finalFocus,
+  insideRefs,
   className,
   children,
   ...rest
@@ -291,7 +294,14 @@ function PopoverPanel({
   const closeRef = useRef<HTMLButtonElement>(null);
 
   // The listeners below are added once; they read the latest props through this ref.
-  const latest = useLatest({ options, autoFocus, initialFocus, finalFocus, close: () => ctx.setOpen(false) });
+  const latest = useLatest({
+    options,
+    autoFocus,
+    initialFocus,
+    finalFocus,
+    insideRefs,
+    close: () => ctx.setOpen(false),
+  });
 
   useLayoutEffect(() => {
     const panel = panelRef.current;
@@ -307,7 +317,10 @@ function PopoverPanel({
     const closeLayer = openLayer(document, {
       id: ctx.ids.content,
       element: panel,
-      getInsideElements: () => [triggerRef.current],
+      getInsideElements: () => [
+        triggerRef.current,
+        ...(latest.current.insideRefs ?? []).map((inside) => inside.current),
+      ],
       onEscape: () => latest.current.options.closeOnEscape && close(),
       onOutsidePress: () => latest.current.options.closeOnOutsidePress && close(),
     });
