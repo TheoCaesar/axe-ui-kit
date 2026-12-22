@@ -1349,3 +1349,34 @@ submenus to any depth, context menu, 2 sizes, long lists scroll.
 git add packages/core/src packages/tokens/src/components/menu.css packages/react/src packages/angular/src .changeset/add-menu.md docs/BUILD_LOG.md
 git commit -m "Add Menu component (core, tokens, React, Angular)"
 ```
+
+## Step 40. Drawer
+
+**What:** a dialog attached to an edge of the screen (also called a sheet).
+
+- React: `Drawer`, `DrawerTrigger`, `DrawerContent`, `DrawerTitle`, `DrawerDescription`, `DrawerBody`, `DrawerFooter`,
+  `DrawerClose`, `useDrawer`.
+- Angular: `<button [axeDrawerTrigger]="drawer">` and `<axe-drawer #drawer>` with `axeDrawerTitle`, `axeDrawerBody`,
+  `axeDrawerFooter`, `axeDrawerClose`.
+
+**Features:** start/end/left/right/top/bottom, 6 sizes including full screen, modal or not, slides in and out, swipe to
+close, drag handle for bottom sheets.
+
+**How and why:**
+
+- It is the Dialog with other CSS, so the focus trap, scroll lock, Escape and `closeAll` are the same code.
+- `start` and `end` follow the reading direction (they swap in right-to-left pages); `left` and `right` never do.
+- **Exit animation:** normally a closed component disappears at once, so there is nothing left to animate. React keeps
+  the panel mounted with a "closing" class until the CSS animation ends. Angular does this itself with
+  `animate.leave="…class…"`. While it slides out the panel is `inert` (can't be clicked or focused).
+- **A bug fixed on the way (React):** after closing, focus was not on the trigger. React puts focus back where it was
+  before the update, which was inside the panel that is sliding out. Focus is now restored once more after the update.
+- In a bottom sheet only the handle starts a swipe, because dragging the content should scroll it.
+
+**Files:** `packages/core/src/drawer/`, `packages/tokens/src/components/drawer.css`, `packages/react/src/drawer/`,
+`packages/angular/src/lib/drawer/`.
+
+```powershell
+git add packages/core/src packages/tokens/src/components/drawer.css packages/react/src packages/angular/src .changeset/add-drawer.md docs/BUILD_LOG.md
+git commit -m "Add Drawer component (core, tokens, React, Angular)"
+```

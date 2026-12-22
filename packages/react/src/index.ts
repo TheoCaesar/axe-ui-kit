@@ -83,3 +83,15 @@ export type {
   MenuSubTriggerProps,
   MenuTriggerProps,
 } from "./menu/menu";
+export {
+  Drawer,
+  DrawerBody,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerTitle,
+  DrawerTrigger,
+  useDrawer,
+} from "./drawer/drawer";
+export type { DrawerCloseProps, DrawerContentProps, DrawerProps, DrawerTriggerProps } from "./drawer/drawer";

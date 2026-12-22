@@ -1,0 +1,187 @@
+/*
+ * Drawer styles. A drawer is a dialog on an edge of the screen: its elements
+ * also have the dialog classes, so colours, title, body, footer and the close
+ * button come from dialog.css. This file adds the edge, the sizes, the slide
+ * and the swipe.
+ */
+
+.axe-drawer-overlay.axe-dialog-overlay {
+  padding: 0;
+  overflow: hidden;
+}
+.axe-drawer-overlay--left {
+  align-items: stretch;
+  /* A physical side on purpose: getDrawerSide has already applied the reading direction. */
+  justify-content: left;
+}
+.axe-drawer-overlay--right {
+  align-items: stretch;
+  justify-content: right;
+}
+.axe-drawer-overlay--top {
+  align-items: flex-start;
+}
+.axe-drawer-overlay--bottom {
+  align-items: flex-end;
+}
+
+.axe-drawer.axe-dialog {
+  --_size: 24rem;
+  /* Where the panel is when it is off screen; the keyframes slide from and to it. */
+  --_away: translateX(100%);
+
+  border-radius: 0;
+  animation: axe-drawer-in var(--axe-motion-duration-normal) var(--axe-motion-easing);
+  transition: transform var(--axe-motion-duration-normal) var(--axe-motion-easing);
+}
+
+.axe-drawer--left.axe-dialog,
+.axe-drawer--right.axe-dialog {
+  width: min(var(--_size), 100vw);
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  /* Vertical drags scroll, horizontal ones swipe the drawer. */
+  touch-action: pan-y;
+}
+.axe-drawer--left.axe-dialog {
+  --_away: translateX(-100%);
+
+  transform: translateX(calc(var(--axe-swipe, 0px) * -1));
+}
+.axe-drawer--right.axe-dialog {
+  transform: translateX(var(--axe-swipe, 0px));
+}
+
+.axe-drawer--top.axe-dialog,
+.axe-drawer--bottom.axe-dialog {
+  width: 100%;
+  max-width: none;
+  max-height: min(var(--_size), 100dvh);
+}
+.axe-drawer--top.axe-dialog {
+  --_away: translateY(-100%);
+
+  transform: translateY(calc(var(--axe-swipe, 0px) * -1));
+}
+.axe-drawer--bottom.axe-dialog {
+  --_away: translateY(100%);
+
+  border-radius: var(--axe-radius-lg) var(--axe-radius-lg) 0 0;
+  transform: translateY(var(--axe-swipe, 0px));
+}
+
+/* Follow the finger without lag. */
+.axe-drawer.axe-dialog[data-swiping] {
+  transition: none;
+  user-select: none;
+}
+
+/* Sizes: the width of side drawers… */
+.axe-drawer--xs.axe-dialog {
+  --_size: 16rem;
+}
+.axe-drawer--sm.axe-dialog {
+  --_size: 20rem;
+}
+.axe-drawer--lg.axe-dialog {
+  --_size: 36rem;
+}
+.axe-drawer--xl.axe-dialog {
+  --_size: 48rem;
+}
+.axe-drawer--full.axe-dialog {
+  --_size: 100vw;
+}
+/* …and the largest height of top and bottom ones. */
+.axe-drawer--top.axe-drawer--full.axe-dialog,
+.axe-drawer--bottom.axe-drawer--full.axe-dialog {
+  --_size: 100dvh;
+
+  height: 100dvh;
+  border-radius: 0;
+}
+
+.axe-drawer .axe-dialog__body {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.axe-drawer__handle {
+  flex-shrink: 0;
+  align-self: center;
+  /* A big invisible area around a small bar, so it is easy to grab. */
+  width: 6rem;
+  margin: calc(var(--axe-space-6) * -1) 0 calc(var(--axe-space-2) * -1);
+  padding: var(--axe-space-3) 1.75rem;
+  cursor: grab;
+  touch-action: none;
+}
+.axe-drawer__handle::before {
+  content: "";
+  display: block;
+  height: 0.25rem;
+  border-radius: var(--axe-radius-full);
+  background: var(--axe-color-border-hover);
+}
+
+/* Side drawers: the bar stands upright on the inner edge. */
+.axe-drawer--left > .axe-drawer__handle,
+.axe-drawer--right > .axe-drawer__handle {
+  position: absolute;
+  top: 50%;
+  width: auto;
+  height: 6rem;
+  margin: -3rem 0 0;
+  padding: 1.75rem 0.375rem;
+}
+.axe-drawer--left > .axe-drawer__handle {
+  right: 0;
+}
+.axe-drawer--right > .axe-drawer__handle {
+  left: 0;
+}
+.axe-drawer--left > .axe-drawer__handle::before,
+.axe-drawer--right > .axe-drawer__handle::before {
+  width: 0.25rem;
+  height: 100%;
+}
+/* Top drawers: the bar sits at the bottom edge. */
+.axe-drawer--top > .axe-drawer__handle {
+  order: 1;
+  margin: calc(var(--axe-space-2) * -1) 0 calc(var(--axe-space-6) * -1);
+}
+
+/* Closing: the element stays until these animations end. */
+.axe-drawer-overlay--closing.axe-dialog-overlay {
+  pointer-events: none;
+  animation: axe-drawer-fade-out var(--axe-motion-duration-normal) var(--axe-motion-easing) forwards;
+}
+.axe-drawer-overlay--closing > .axe-drawer.axe-dialog {
+  animation: axe-drawer-out var(--axe-motion-duration-normal) var(--axe-motion-easing) forwards;
+}
+
+@keyframes axe-drawer-in {
+  from {
+    transform: var(--_away);
+  }
+}
+@keyframes axe-drawer-out {
+  to {
+    transform: var(--_away);
+  }
+}
+@keyframes axe-drawer-fade-out {
+  to {
+    background: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .axe-drawer.axe-dialog,
+  .axe-drawer-overlay--closing.axe-dialog-overlay,
+  .axe-drawer-overlay--closing > .axe-drawer.axe-dialog {
+    animation: none;
+    transition: none;
+  }
+}

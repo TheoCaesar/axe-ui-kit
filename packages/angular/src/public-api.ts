@@ -48,3 +48,4 @@ export {
   AxeMenuSeparator,
   AxeMenuTrigger,
 } from "./lib/menu/menu";
+export { AXE_DRAWER, AxeDrawer, AxeDrawerClose, AxeDrawerTrigger } from "./lib/drawer/drawer";

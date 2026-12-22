@@ -4,6 +4,7 @@ export * from "./badge/badge";
 export * from "./button/button";
 export * from "./checkbox/checkbox";
 export * from "./dialog/dialog";
+export * from "./drawer/drawer";
 export * from "./input/input";
 export * from "./input/password";
 export * from "./menu/menu";
