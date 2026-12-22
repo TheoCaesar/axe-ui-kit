@@ -35,3 +35,16 @@ export {
   AxePopoverTitle,
   AxePopoverTrigger,
 } from "./lib/popover/popover";
+export {
+  AXE_MENU,
+  AxeContextMenuTrigger,
+  AxeMenu,
+  AxeMenuCheckboxItem,
+  AxeMenuGroup,
+  AxeMenuIcon,
+  AxeMenuItem,
+  AxeMenuRadioGroup,
+  AxeMenuRadioItem,
+  AxeMenuSeparator,
+  AxeMenuTrigger,
+} from "./lib/menu/menu";

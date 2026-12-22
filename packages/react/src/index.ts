@@ -57,3 +57,29 @@ export type {
   PopoverProps,
   PopoverTriggerProps,
 } from "./popover/popover";
+export {
+  ContextMenuTrigger,
+  Menu,
+  MenuCheckboxItem,
+  MenuContent,
+  MenuGroup,
+  MenuItem,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuSub,
+  MenuSubContent,
+  MenuSubTrigger,
+  MenuTrigger,
+} from "./menu/menu";
+export type {
+  MenuCheckboxItemProps,
+  MenuContentProps,
+  MenuGroupProps,
+  MenuItemProps,
+  MenuProps,
+  MenuRadioGroupProps,
+  MenuRadioItemProps,
+  MenuSubTriggerProps,
+  MenuTriggerProps,
+} from "./menu/menu";

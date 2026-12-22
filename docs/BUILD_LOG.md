@@ -1316,3 +1316,36 @@ focus went. Now a hover card only gives focus back if focus had been moved insid
 git add packages/core/src packages/tokens/src/components/popover.css packages/react/src packages/angular/src .changeset/add-popover.md docs/BUILD_LOG.md
 git commit -m "Add Popover component (core, tokens, React, Angular)"
 ```
+
+## Step 39. Menu
+
+**What:** a list of actions that opens from a button, or on right-click.
+
+- React: `Menu`, `MenuTrigger`, `MenuContent`, `MenuItem`, `MenuCheckboxItem`, `MenuRadioGroup`, `MenuRadioItem`,
+  `MenuGroup`, `MenuSeparator`, `MenuSub`, `MenuSubTrigger`, `MenuSubContent`, `ContextMenuTrigger`.
+- Angular: `<button [axeMenuTrigger]="menu">` and `<axe-menu #menu>` with `button[axeMenuItem]`,
+  `button[axeMenuCheckboxItem]`, `[axeMenuRadioGroup]` + `button[axeMenuRadioItem]`, `axe-menu-group`,
+  `axe-menu-separator`, `axeMenuIcon`, `[axeContextMenuTrigger]`. A trigger inside a menu makes a submenu.
+
+**Features:** icons, shortcut hints, danger and disabled items, links, groups with labels, checkbox and radio items,
+submenus to any depth, context menu, 2 sizes, long lists scroll.
+
+**How and why:**
+
+- `attachMenu` in core adds all keyboard and mouse behaviour to the menu element, so React and Angular act the same:
+  Up/Down (wraps), Home/End, typing jumps to the item that starts with those letters ("typeahead"), Right/Left open and
+  close a submenu, Escape closes one level, Tab closes everything.
+- The item under the mouse gets real focus. Mouse and keyboard then share one highlight.
+- **Safe triangle:** to reach a submenu you move diagonally, across other items, which would normally close it. Core
+  draws an imaginary triangle from the point where you left the item to the submenu's edge. While the pointer is inside
+  it, the submenu stays open.
+- `MenuItem` closes the menu after a click; checkbox and radio items keep it open (`closeOnSelect` changes both).
+- For picking a form value use a select, not a menu: screen readers announce them differently.
+
+**Files:** `packages/core/src/menu/`, `packages/tokens/src/components/menu.css`, `packages/react/src/menu/`,
+`packages/angular/src/lib/menu/`.
+
+```powershell
+git add packages/core/src packages/tokens/src/components/menu.css packages/react/src packages/angular/src .changeset/add-menu.md docs/BUILD_LOG.md
+git commit -m "Add Menu component (core, tokens, React, Angular)"
+```

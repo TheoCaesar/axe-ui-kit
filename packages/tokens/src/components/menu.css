@@ -1,0 +1,172 @@
+/*
+ * Menu styles. Class names come from @axe-ui/core (getMenuClassName,
+ * getMenuItemClassName). The item under the mouse has focus (see attachMenu),
+ * so :focus is the only highlight.
+ */
+
+.axe-menu,
+.axe-menu *,
+.axe-menu *::before,
+.axe-menu *::after {
+  box-sizing: border-box;
+}
+
+.axe-menu {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: var(--axe-z-overlay);
+  width: max-content;
+  min-width: 10rem;
+  max-width: min(22rem, var(--axe-available-width, 100vw));
+  /* Long menus scroll instead of leaving the screen. */
+  max-height: var(--axe-available-height, 100vh);
+  overflow-y: auto;
+  padding: var(--axe-space-1);
+  border: 1px solid var(--axe-color-border);
+  border-radius: var(--axe-radius-md);
+  background: var(--axe-color-surface-raised);
+  color: var(--axe-color-text);
+  box-shadow: var(--axe-shadow-md);
+  font-family: var(--axe-font-family);
+  font-size: var(--axe-font-size-sm);
+  line-height: 1.4;
+  animation: axe-menu-in var(--axe-motion-duration-fast) var(--axe-motion-easing);
+}
+.axe-menu:focus {
+  outline: none;
+}
+.axe-menu--match-trigger {
+  min-width: var(--axe-anchor-width);
+}
+
+.axe-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--axe-space-2);
+  width: 100%;
+  margin: 0;
+  padding: var(--axe-space-2);
+  border: 0;
+  border-radius: var(--axe-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+}
+.axe-menu__item:focus,
+.axe-menu__item[data-state="open"] {
+  outline: none;
+  background: var(--axe-color-surface-muted);
+}
+.axe-menu__item[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+/* The raised surface equals surface-muted in the dark theme, so mix a visible step. */
+[data-axe-theme="dark"] .axe-menu__item:focus,
+[data-axe-theme="dark"] .axe-menu__item[data-state="open"] {
+  background: color-mix(in srgb, var(--axe-color-text) 12%, transparent);
+}
+/* Windows high contrast mode drops backgrounds; an outline stays visible. */
+@media (forced-colors: active) {
+  .axe-menu__item:focus {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
+.axe-menu__item--danger {
+  color: var(--axe-color-danger);
+}
+.axe-menu__item--danger:focus {
+  background: var(--axe-color-danger-subtle);
+  color: var(--axe-color-danger-text);
+}
+
+/* Lines up with items that have an icon or a check mark. */
+.axe-menu__item--inset {
+  padding-inline-start: calc(var(--axe-space-2) * 2 + 1rem);
+}
+
+.axe-menu__item-icon,
+.axe-menu__item-indicator,
+.axe-menu__item-chevron {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+}
+.axe-menu__item-icon > svg,
+.axe-menu__item-indicator > svg,
+.axe-menu__item-chevron > svg {
+  width: 100%;
+  height: 100%;
+}
+.axe-menu__item-icon:empty {
+  display: none;
+}
+.axe-menu__item-indicator {
+  color: var(--axe-color-primary);
+}
+.axe-menu__item-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--axe-radius-full);
+  background: currentColor;
+}
+.axe-menu__item-label {
+  flex: 1;
+  min-width: 0;
+}
+.axe-menu__item-shortcut {
+  margin-inline-start: var(--axe-space-5);
+  color: var(--axe-color-text-muted);
+  font-size: var(--axe-font-size-xs);
+}
+.axe-menu__item-chevron {
+  margin-inline-end: -0.25rem;
+  color: var(--axe-color-text-muted);
+}
+[dir="rtl"] .axe-menu__item-chevron {
+  transform: scaleX(-1);
+}
+
+.axe-menu__group-label {
+  padding: var(--axe-space-2) var(--axe-space-2) var(--axe-space-1);
+  color: var(--axe-color-text-muted);
+  font-size: var(--axe-font-size-xs);
+  font-weight: var(--axe-font-weight-semibold);
+}
+
+.axe-menu__separator {
+  height: 1px;
+  margin: var(--axe-space-1) calc(var(--axe-space-1) * -1);
+  background: var(--axe-color-border);
+}
+
+.axe-menu--sm {
+  min-width: 8rem;
+  font-size: var(--axe-font-size-xs);
+}
+.axe-menu--sm .axe-menu__item {
+  padding-block: var(--axe-space-1);
+}
+
+@keyframes axe-menu-in {
+  from {
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .axe-menu {
+    animation: none;
+  }
+}
