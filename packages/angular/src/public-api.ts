@@ -76,3 +76,13 @@ export { AxeCombobox } from "./lib/combobox/combobox";
 export { AxeSlider } from "./lib/slider/slider";
 export { AxeCalendar, AxeCalendarDay } from "./lib/calendar/calendar";
 export { AxeDatePicker } from "./lib/date-picker/date-picker";
+export { AXE_DATA_TABLE, AxeDataTable } from "./lib/data-table/data-table";
+export {
+  AxeTableBulkActions,
+  AxeTableCell,
+  AxeTableDetail,
+  AxeTableEmpty,
+  AxeTableFooter,
+  AxeTableHeader,
+  AxeTableToolbar,
+} from "./lib/data-table/data-table-parts";

@@ -1,0 +1,378 @@
+import { DATA_TABLE_SIZES, DATA_TABLE_VARIANTS, type DataTableState } from "@axe-ui/core";
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useEffect, useMemo, useState } from "react";
+import { Avatar } from "../avatar/avatar";
+import { Badge } from "../badge/badge";
+import { Button } from "../button/button";
+import { DataTable, type DataTableColumnDef, type DataTableProps } from "./data-table";
+
+interface Person {
+  id: string;
+  name: string;
+  email: string;
+  team: string;
+  city: string;
+  status: "active" | "invited" | "blocked";
+  salary: number;
+  started: string;
+}
+
+const FIRST = [
+  "Zoë",
+  "Noah",
+  "Amina",
+  "Liam",
+  "Yuki",
+  "Priya",
+  "Tomás",
+  "Ingrid",
+  "Kwame",
+  "Sofia",
+  "Omar",
+  "Chloé",
+];
+const LAST = ["Jansen", "Okafor", "Silva", "Müller", "Tanaka", "Patel", "Larsen", "Rossi", "Haddad", "Novak"];
+const TEAMS = ["Design", "Engineering", "Marketing", "Sales", "Support"];
+const CITIES = ["Amsterdam", "Lagos", "Lisbon", "Berlin", "Osaka", "Mumbai"];
+const STATUSES = ["active", "active", "active", "invited", "blocked"] as const;
+
+function makePeople(count: number): Person[] {
+  return Array.from({ length: count }, (_, i) => {
+    const first = FIRST[i % FIRST.length]!;
+    const last = LAST[(i * 7) % LAST.length]!;
+    return {
+      id: `${i + 1}`,
+      name: `${first} ${last}`,
+      email: `${first}.${last}${i}@example.com`.toLowerCase(),
+      team: TEAMS[(i * 3) % TEAMS.length]!,
+      city: CITIES[(i * 5) % CITIES.length]!,
+      status: STATUSES[(i * 2) % STATUSES.length]!,
+      salary: 38_000 + ((i * 7919) % 60) * 1000,
+      started: `20${15 + (i % 11)}-${String((i % 12) + 1).padStart(2, "0")}-${String((i % 28) + 1).padStart(2, "0")}`,
+    };
+  });
+}
+const people = makePeople(57);
+
+const euro = new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+const statusColors = { active: "success", invited: "info", blocked: "danger" } as const;
+
+const columns: DataTableColumnDef<Person>[] = [
+  { id: "name", header: "Name", filter: "text" },
+  { id: "team", header: "Team", filter: "select" },
+  { id: "city", header: "City", filter: "select" },
+  {
+    id: "status",
+    header: "Status",
+    filter: "select",
+    cell: (row) => (
+      <Badge variant="subtle" color={statusColors[row.status]}>
+        {row.status}
+      </Badge>
+    ),
+  },
+  { id: "started", header: "Started", filter: "date" },
+  {
+    id: "salary",
+    header: "Salary",
+    align: "end",
+    filter: "number",
+    aggregate: "sum",
+    sortDescFirst: true,
+    format: (value) => euro.format(value),
+  },
+];
+/** Without filters, for the simple stories. */
+const plainColumns = columns.map((column) => ({ ...column, filter: undefined }));
+
+const meta = {
+  title: "Components/DataTable",
+  component: DataTable<Person>,
+  parameters: { layout: "padded" },
+  args: {
+    "aria-label": "People",
+    columns: plainColumns,
+    data: people,
+    variant: "outline",
+    size: "md",
+    striped: false,
+    gridLines: false,
+    hover: true,
+    sortable: true,
+    pagination: true,
+    loading: false,
+  },
+  argTypes: {
+    variant: { control: "inline-radio", options: DATA_TABLE_VARIANTS },
+    size: { control: "inline-radio", options: DATA_TABLE_SIZES },
+    selection: { control: "inline-radio", options: ["none", "single", "multiple"] },
+    columns: { control: false },
+    data: { control: false },
+  },
+} satisfies Meta<DataTableProps<Person>>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Basic: Story = {};
+export const Plain: Story = { args: { variant: "plain" } };
+export const Striped: Story = { args: { striped: true } };
+export const GridLines: Story = { args: { gridLines: true } };
+export const Compact: Story = { args: { size: "sm" } };
+export const Roomy: Story = { args: { size: "lg" } };
+export const Caption: Story = { args: { caption: "Everybody who works here" } };
+
+/** Everything at once. Shift+click on a header sorts on a second column. */
+export const Everything: Story = {
+  args: {
+    columns,
+    selection: "multiple",
+    showSearch: true,
+    showColumns: true,
+    showDensity: true,
+    showExport: true,
+    showTotals: true,
+    columnMenu: true,
+    resizable: true,
+    reorderable: true,
+    pinnable: true,
+    groupable: true,
+    maxHeight: 480,
+    getRowLabel: (row) => row.name,
+    toolbar: <Button size="sm">Invite</Button>,
+    bulkActions: ({ ids }) => (
+      <Button size="sm" variant="danger">
+        Remove {ids.length}
+      </Button>
+    ),
+  },
+};
+
+export const Filters: Story = { args: { columns, showSearch: true } };
+export const FilterRow: Story = { args: { columns, filterDisplay: "row", showSearch: true } };
+
+export const SelectRows: Story = {
+  args: {
+    selection: "multiple",
+    getRowLabel: (row) => row.name,
+    isRowSelectable: (row) => row.status !== "blocked",
+    bulkActions: ({ rows }) => <Button size="sm">Mail {rows[0]?.name}…</Button>,
+  },
+};
+export const SelectOne: Story = { args: { selection: "single", getRowLabel: (row) => row.name } };
+
+export const Details: Story = {
+  args: {
+    renderDetail: (row) => (
+      <p style={{ margin: 0 }}>
+        {row.name} works in {row.city} and can be reached at <a href={`mailto:${row.email}`}>{row.email}</a>.
+      </p>
+    ),
+    hasDetail: (row) => row.status !== "blocked",
+  },
+};
+
+export const Grouped: Story = {
+  args: {
+    groupable: true,
+    columnMenu: true,
+    showTotals: true,
+    selection: "multiple",
+    defaultState: { groupBy: ["team"], sort: [{ id: "salary", direction: "desc" }] },
+  },
+};
+
+interface FileRow {
+  id: string;
+  name: string;
+  size: number;
+  children?: FileRow[];
+}
+const files: FileRow[] = [
+  {
+    id: "src",
+    name: "src",
+    size: 96,
+    children: [
+      {
+        id: "src/app",
+        name: "app",
+        size: 64,
+        children: [{ id: "src/app/main.ts", name: "main.ts", size: 64 }],
+      },
+      { id: "src/index.html", name: "index.html", size: 32 },
+    ],
+  },
+  { id: "docs", name: "docs", size: 12, children: [{ id: "docs/intro.md", name: "intro.md", size: 12 }] },
+  { id: "README.md", name: "README.md", size: 4 },
+];
+const fileColumns: DataTableColumnDef<FileRow>[] = [
+  { id: "name", header: "Name" },
+  { id: "size", header: "Size", align: "end", format: (size) => `${size} kB` },
+];
+export const Tree: Story = {
+  render: () => (
+    <DataTable
+      aria-label="Files"
+      columns={fileColumns}
+      data={files}
+      getSubRows={(row) => row.children}
+      defaultState={{ expanded: ["src"] }}
+      pagination={false}
+      showSearch
+    />
+  ),
+};
+
+/** Scroll sideways: the first and the last column stay. */
+export const PinnedColumns: Story = {
+  args: {
+    pinnable: true,
+    columnMenu: true,
+    selection: "multiple",
+    columns: plainColumns.map((column) => ({ ...column, minWidth: 220 })),
+    defaultState: { pinned: { start: ["name"], end: ["salary"] } },
+  },
+  decorators: [
+    (Story) => (
+      <div style={{ maxWidth: "44rem" }}>
+        <Story />
+      </div>
+    ),
+  ],
+};
+
+/** Drag the line between two headers, or use the arrow keys on it. Drag a header to move the column. */
+export const ResizeAndReorder: Story = { args: { resizable: true, reorderable: true, columnMenu: true } };
+
+export const HeaderGroups: Story = {
+  args: {
+    columns: plainColumns.map((column) => ({
+      ...column,
+      headerGroup: {
+        team: "Work",
+        city: "Work",
+        status: "Contract",
+        started: "Contract",
+        salary: "Contract",
+      }[column.id],
+    })),
+    gridLines: true,
+  },
+};
+
+const thousands = makePeople(10_000);
+/** 10,000 rows, of which only the ones in view are drawn. */
+export const TenThousandRows: Story = {
+  args: { data: thousands, columns, virtual: true, pagination: false, maxHeight: 480, showSearch: true },
+};
+
+export const CustomCells: Story = {
+  args: {
+    columns: [
+      {
+        id: "name",
+        header: "Name",
+        cell: (row) => (
+          <span style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+            <Avatar name={row.name} size="sm" />
+            {row.name}
+          </span>
+        ),
+      },
+      ...plainColumns.slice(1, 4),
+      {
+        id: "actions",
+        header: "Actions",
+        align: "end",
+        sortable: false,
+        searchable: false,
+        cell: () => (
+          <Button size="sm" variant="ghost">
+            Edit
+          </Button>
+        ),
+      },
+    ],
+  },
+};
+
+export const Loading: Story = { args: { loading: true, data: [] } };
+export const LoadingMore: Story = { args: { loading: true } };
+export const Empty: Story = { args: { data: [], empty: "Nobody here yet. Invite your first colleague." } };
+export const Failed: Story = { args: { data: [], error: "Could not load the people." } };
+
+/** The server sorts, searches and pages. Here a timer plays the server. */
+export const FromServer: Story = {
+  render: () => <ServerTable />,
+};
+function ServerTable() {
+  const [state, setState] = useState<Partial<DataTableState>>({ page: 1, pageSize: 10 });
+  const [answer, setAnswer] = useState<{ rows: Person[]; total: number; for: object } | null>(null);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const query = (state.search ?? "").toLowerCase();
+      const found = people.filter((row) => row.name.toLowerCase().includes(query));
+      const sort = state.sort?.[0];
+      const key = sort?.id as keyof Person | undefined;
+      if (key) found.sort((a, b) => (a[key] < b[key] ? -1 : 1) * (sort?.direction === "desc" ? -1 : 1));
+      const from = ((state.page ?? 1) - 1) * (state.pageSize ?? 10);
+      setAnswer({ rows: found.slice(from, from + (state.pageSize ?? 10)), total: found.length, for: state });
+    }, 600);
+    return () => clearTimeout(timer);
+  }, [state]);
+  const rows = useMemo(() => answer?.rows ?? [], [answer]);
+  return (
+    <DataTable
+      aria-label="People"
+      columns={plainColumns}
+      data={rows}
+      manual
+      rowCount={answer?.total ?? 0}
+      loading={answer?.for !== state}
+      state={state}
+      onStateChange={setState}
+      showSearch
+    />
+  );
+}
+
+/** Dutch. */
+export const TranslatedDutch: Story = {
+  args: {
+    "aria-label": "Mensen",
+    columns: columns.map((column) => ({
+      ...column,
+      header: {
+        name: "Naam",
+        team: "Team",
+        city: "Stad",
+        status: "Status",
+        started: "Begonnen",
+        salary: "Salaris",
+      }[column.id]!,
+    })),
+    showSearch: true,
+    showColumns: true,
+    selection: "multiple",
+    locale: "nl-NL",
+    labels: {
+      search: "Zoeken",
+      columns: "Kolommen",
+      noResults: "Niets gevonden",
+      clearFilters: "Filters wissen",
+      clearFilter: "Wissen",
+      filter: (column) => `Filter op ${column}`,
+      filterFrom: "Vanaf",
+      filterTo: "Tot en met",
+      selected: (count) => `${count} geselecteerd`,
+      selectAllMatching: (count) => `Alle ${count} selecteren`,
+      clearSelection: "Selectie wissen",
+      results: (count) => `${count} resultaten`,
+      pagination: {
+        pageSize: "Rijen per pagina",
+        range: (from, to, total) => `${from} t/m ${to} van ${total}`,
+      },
+    },
+  },
+};

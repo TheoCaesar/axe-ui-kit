@@ -7,6 +7,20 @@ export * from "./calendar/calendar";
 export * from "./calendar/dates";
 export * from "./checkbox/checkbox";
 export * from "./combobox/combobox";
+export * from "./data-table/attach";
+export * from "./data-table/data-table";
+export {
+  createDataTableEngine,
+  isManual,
+  type DataTableEngine,
+  type DataTableEngineInput,
+  type DataTableEngineResult,
+  type DataTableEngineRow,
+  type DataTableRecord,
+} from "./data-table/engine";
+export * from "./data-table/labels";
+export * from "./data-table/types";
+export * from "./data-table/values";
 export * from "./date-picker/date-picker";
 export * from "./dialog/dialog";
 export * from "./drawer/drawer";

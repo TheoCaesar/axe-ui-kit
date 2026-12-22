@@ -1,0 +1,474 @@
+/*
+ * DataTable styles. Class names come from @axe-ui/core (getDataTableClassName,
+ * getCellClassName). attachDataTable sets the --axe-pin-… variables and the
+ * data attributes for scrolling, dragging and resizing.
+ */
+
+.axe-data-table,
+.axe-data-table *,
+.axe-data-table *::before,
+.axe-data-table *::after {
+  box-sizing: border-box;
+}
+
+.axe-data-table {
+  --_row-height: 3rem;
+  --_px: var(--axe-space-4);
+  --_font-size: var(--axe-font-size-sm);
+  --_bg: var(--axe-color-surface);
+  --_line: var(--axe-color-border);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--axe-space-3);
+  width: 100%;
+  min-width: 0;
+  color: var(--axe-color-text);
+  font-family: var(--axe-font-family);
+  font-size: var(--_font-size);
+  line-height: 1.4;
+}
+
+/* Sizes */
+.axe-data-table--sm {
+  --_row-height: 2.25rem;
+  --_px: var(--axe-space-2);
+}
+.axe-data-table--lg {
+  --_row-height: 4rem;
+  --_px: var(--axe-space-5);
+}
+
+/* Toolbar */
+.axe-data-table__toolbar,
+.axe-data-table__bulk,
+.axe-data-table__groups {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--axe-space-2);
+}
+.axe-data-table__search {
+  width: 16rem;
+  max-width: 100%;
+}
+.axe-data-table__spacer {
+  flex: 1;
+}
+.axe-data-table__toolbar svg,
+.axe-data-table__chip svg {
+  width: 1.125em;
+  height: 1.125em;
+  flex-shrink: 0;
+}
+.axe-data-table__bulk {
+  padding: var(--axe-space-2) var(--axe-space-3);
+  border-radius: var(--axe-radius-md);
+  background: var(--axe-color-primary-subtle);
+  color: var(--axe-color-primary-text);
+}
+.axe-data-table__count {
+  font-weight: var(--axe-font-weight-medium);
+}
+.axe-data-table__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--axe-space-1);
+  margin: 0;
+  padding: var(--axe-space-1) var(--axe-space-2);
+  border: 1px solid var(--axe-color-border);
+  border-radius: var(--axe-radius-full);
+  background: var(--axe-color-surface-muted);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.axe-data-table__chip:hover {
+  border-color: var(--axe-color-border-hover);
+}
+
+/* The box around the table */
+.axe-data-table__frame {
+  position: relative;
+  min-width: 0;
+}
+.axe-data-table--outline .axe-data-table__frame {
+  overflow: hidden;
+  border: 1px solid var(--_line);
+  border-radius: var(--axe-radius-lg);
+}
+.axe-data-table__scroller {
+  overflow: auto;
+  background: var(--_bg);
+}
+.axe-data-table__scroller:focus-visible {
+  outline: 2px solid var(--axe-color-focus);
+  outline-offset: -2px;
+}
+.axe-data-table__scroller[data-busy] {
+  cursor: grabbing;
+  user-select: none;
+}
+.axe-data-table__scroller[data-busy]:has([data-resize]:active) {
+  cursor: col-resize;
+}
+.axe-data-table__progress {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 5;
+}
+
+.axe-data-table__table {
+  width: 100%;
+  /* Not "collapse": borders of sticky cells would scroll away. */
+  border-collapse: separate;
+  border-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.axe-data-table--fixed .axe-data-table__table {
+  table-layout: fixed;
+}
+.axe-data-table__caption {
+  padding: var(--axe-space-3) var(--_px);
+  color: var(--axe-color-text-muted);
+  text-align: start;
+}
+
+/* Cells */
+.axe-data-table__head,
+.axe-data-table__cell {
+  height: var(--_row-height);
+  padding: var(--axe-space-1) var(--_px);
+  border: 0;
+  border-bottom: 1px solid var(--_line);
+  background: var(--_cell-bg, var(--_bg));
+  text-align: start;
+  vertical-align: middle;
+}
+.axe-data-table__cell {
+  overflow-wrap: break-word;
+}
+.axe-data-table__cell--center {
+  text-align: center;
+}
+.axe-data-table__cell--end {
+  text-align: end;
+}
+.axe-data-table__body > :last-child > .axe-data-table__cell {
+  border-bottom: 0;
+}
+.axe-data-table--grid-lines :is(.axe-data-table__head, .axe-data-table__cell):not(:last-child) {
+  border-inline-end: 1px solid var(--_line);
+}
+.axe-data-table__control {
+  width: 3rem;
+  padding-inline: var(--axe-space-2);
+  text-align: center;
+}
+/* Centres the box itself, not the line of text it would be on. */
+.axe-data-table__control .axe-checkbox {
+  vertical-align: middle;
+}
+.axe-data-table--truncate .axe-data-table__cell {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.axe-data-table--truncate:not(.axe-data-table--fixed) .axe-data-table__cell {
+  max-width: 20rem;
+}
+.axe-data-table--virtual .axe-data-table__cell {
+  padding-block: 0;
+}
+.axe-data-table__spacer-row > td {
+  padding: 0;
+  border: 0;
+}
+
+/* Header */
+.axe-data-table__head {
+  position: relative;
+  --_cell-bg: var(--axe-color-surface-muted);
+
+  color: var(--axe-color-text-muted);
+  font-weight: var(--axe-font-weight-semibold);
+  white-space: nowrap;
+}
+.axe-data-table--sticky-header .axe-data-table__header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+.axe-data-table__head-group {
+  text-align: center;
+}
+.axe-data-table__head-content {
+  display: flex;
+  align-items: center;
+  gap: var(--axe-space-1);
+  min-width: 0;
+}
+.axe-data-table__cell--end .axe-data-table__head-content {
+  justify-content: flex-end;
+}
+.axe-data-table__cell--center .axe-data-table__head-content {
+  justify-content: center;
+}
+.axe-data-table__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.axe-data-table__sort,
+.axe-data-table__icon-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--axe-space-1);
+  min-width: 0;
+  margin: 0;
+  padding: var(--axe-space-1);
+  border: 0;
+  border-radius: var(--axe-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.axe-data-table__sort {
+  margin-inline: calc(-1 * var(--axe-space-1));
+}
+.axe-data-table__sort:hover,
+.axe-data-table__icon-button:hover {
+  color: var(--axe-color-text);
+}
+.axe-data-table__icon-button:hover {
+  background: var(--axe-color-secondary);
+}
+:is(.axe-data-table__sort, .axe-data-table__icon-button, .axe-data-table__chip):focus-visible {
+  outline: 2px solid var(--axe-color-focus);
+  outline-offset: 0;
+}
+.axe-data-table__sort > svg,
+.axe-data-table__icon-button > svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+/* The hint that a column can be sorted only shows when you are there. */
+.axe-data-table__sort > svg {
+  opacity: 0;
+}
+.axe-data-table__sort:is(:hover, :focus-visible) > svg {
+  opacity: 0.6;
+}
+.axe-data-table__sort[data-sorted] {
+  color: var(--axe-color-text);
+}
+.axe-data-table__sort[data-sorted] > svg {
+  opacity: 1;
+}
+@media (hover: none) {
+  .axe-data-table__sort > svg {
+    opacity: 0.6;
+  }
+}
+.axe-data-table__sort-order {
+  font-size: var(--axe-font-size-xs);
+}
+.axe-data-table__icon-button[data-active] {
+  color: var(--axe-color-primary);
+}
+
+/* Filters */
+.axe-data-table__filter-row > .axe-data-table__head {
+  padding-block: var(--axe-space-2);
+  font-weight: normal;
+}
+.axe-data-table__filter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--axe-space-3);
+}
+.axe-data-table__range {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--axe-space-2);
+}
+.axe-data-table__range > * {
+  flex: 1 1 5rem;
+  min-width: 0;
+}
+.axe-data-table__options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--axe-space-2);
+  max-height: 14rem;
+  margin: 0;
+  padding: 2px;
+  border: 0;
+  overflow-y: auto;
+}
+
+/* Resizing and moving columns */
+.axe-data-table__resize {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  z-index: 1;
+  width: 0.75rem;
+  cursor: col-resize;
+  touch-action: none;
+}
+.axe-data-table__resize::after {
+  content: "";
+  position: absolute;
+  inset-block: 25%;
+  inset-inline-end: 0;
+  width: 2px;
+  background: var(--_line);
+}
+.axe-data-table__resize:is(:hover, :active, :focus-visible)::after {
+  inset-block: 0;
+  background: var(--axe-color-primary);
+}
+.axe-data-table__resize:focus-visible {
+  outline: none;
+}
+.axe-data-table__head[data-dragging] {
+  opacity: 0.5;
+}
+.axe-data-table__head[data-drop]::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  z-index: 2;
+  width: 3px;
+  background: var(--axe-color-primary);
+}
+.axe-data-table__head[data-drop="before"]::before {
+  inset-inline-start: 0;
+}
+.axe-data-table__head[data-drop="after"]::before {
+  inset-inline-end: 0;
+}
+
+/* Pinned columns */
+.axe-data-table__cell--pinned {
+  position: sticky;
+  z-index: 1;
+}
+.axe-data-table__head.axe-data-table__cell--pinned {
+  z-index: 2;
+}
+.axe-data-table__cell--edge-start,
+.axe-data-table__cell--edge-end {
+  transition: box-shadow var(--axe-motion-duration-fast) var(--axe-motion-easing);
+}
+[data-scrolled-start] .axe-data-table__cell--edge-start {
+  box-shadow: 6px 0 8px -6px rgb(15 23 42 / 0.3);
+}
+[data-scrolled-end] .axe-data-table__cell--edge-end {
+  box-shadow: -6px 0 8px -6px rgb(15 23 42 / 0.3);
+}
+[dir="rtl"] [data-scrolled-start] .axe-data-table__cell--edge-start {
+  box-shadow: -6px 0 8px -6px rgb(15 23 42 / 0.3);
+}
+[dir="rtl"] [data-scrolled-end] .axe-data-table__cell--edge-end {
+  box-shadow: 6px 0 8px -6px rgb(15 23 42 / 0.3);
+}
+
+/*
+ * Rows. The colour is mixed with the background instead of transparent:
+ * other cells pass under the pinned ones.
+ */
+.axe-data-table--striped .axe-data-table__row[data-odd] {
+  --_cell-bg: color-mix(in srgb, var(--axe-color-surface-muted) 60%, var(--_bg));
+}
+.axe-data-table__row--group {
+  --_cell-bg: color-mix(in srgb, var(--axe-color-surface-muted) 60%, var(--_bg));
+
+  font-weight: var(--axe-font-weight-medium);
+}
+.axe-data-table--hover .axe-data-table__row:hover {
+  --_cell-bg: var(--axe-color-surface-muted);
+}
+.axe-data-table__row[data-selected] {
+  --_cell-bg: color-mix(in srgb, var(--axe-color-primary) 10%, var(--_bg));
+}
+.axe-data-table--hover .axe-data-table__row[data-selected]:hover {
+  --_cell-bg: color-mix(in srgb, var(--axe-color-primary) 16%, var(--_bg));
+}
+.axe-data-table__row[data-clickable] {
+  cursor: pointer;
+}
+.axe-data-table__lead {
+  display: flex;
+  align-items: center;
+  min-height: 1.5rem;
+  gap: var(--axe-space-1);
+  max-width: 100%;
+  padding-inline-start: calc(var(--_depth, 0) * var(--axe-space-5));
+}
+/* Keeps the text of rows without children under that of their neighbours. */
+.axe-data-table__lead-space {
+  width: 1.5rem;
+  flex-shrink: 0;
+}
+.axe-data-table__lead-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.axe-data-table__toggle > svg {
+  transition: transform var(--axe-motion-duration-fast) var(--axe-motion-easing);
+}
+[dir="rtl"] .axe-data-table__toggle > svg {
+  transform: scaleX(-1);
+}
+.axe-data-table__toggle[aria-expanded="true"] > svg {
+  transform: rotate(90deg);
+}
+.axe-data-table__detail > .axe-data-table__cell {
+  --_cell-bg: color-mix(in srgb, var(--axe-color-surface-muted) 40%, var(--_bg));
+
+  padding: var(--_px);
+}
+
+/* Totals */
+.axe-data-table__totals .axe-data-table__cell {
+  --_cell-bg: var(--axe-color-surface-muted);
+
+  border-top: 1px solid var(--_line);
+  border-bottom: 0;
+  font-weight: var(--axe-font-weight-semibold);
+}
+.axe-data-table--sticky-header .axe-data-table__totals {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+}
+
+.axe-data-table__message {
+  padding: var(--axe-space-6);
+  color: var(--axe-color-text-muted);
+  text-align: center;
+}
+.axe-data-table__message--error {
+  color: var(--axe-color-danger-text);
+}
+.axe-data-table__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .axe-data-table__toggle > svg,
+  .axe-data-table__cell--edge-start,
+  .axe-data-table__cell--edge-end {
+    transition: none;
+  }
+}

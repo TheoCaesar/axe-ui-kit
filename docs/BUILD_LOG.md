@@ -1766,3 +1766,102 @@ git add packages docs/BUILD_LOG.md
 git commit -m "Say how many more dates are chosen in DatePicker"
 git commit -m "Say how many more options are chosen in Select" -- packages docs/BUILD_LOG.md
 ```
+
+## Step 53. DataTable, on TanStack Table for now
+
+**What:** the last component of version 1. A table that sorts (Shift+click for a second column), searches, filters per
+column, pages, selects, opens details, shows trees, groups with totals, resizes, moves, pins and hides columns, draws only
+the rows in view, and exports CSV.
+
+**The tool:** [TanStack Table](https://tanstack.com/table) is a table _engine_ without any HTML: rows and settings go in,
+the rows to show come out. Its core package works without a framework, so React and Angular share it.
+
+```powershell
+pnpm --filter @axe-ui/core add @tanstack/table-core@^9.3.1
+```
+
+Not the newest version, on purpose. 9.3.6 came out the same day, and pnpm's `minimumReleaseAge` guard holds back brand-new
+packages, because a hacked release is usually found within days. pnpm offered to add an exception to
+`pnpm-workspace.yaml`. A slightly older version is the safer choice.
+
+**How and why:**
+
+- **TanStack is hidden.** Only `packages/core/src/data-table/engine.ts` imports it, and none of its types are in our API.
+  Apps only see our `DataTableColumn` and `DataTableState`. That makes it replaceable, see below.
+- **TanStack does the rows, we do the rest.** It filters, groups, sorts, opens and pages. What a value is, how values
+  compare, when a filter matches, totals, selecting, and the order and width of columns are our own code.
+- **One state object** holds all that the user can change: `{ sort, search, filters, page, selected, … }`. Every action is
+  a small function from one state to the next, such as `toggleSort(state, column)`. Easy to test and to save.
+  React: `state`, `defaultState`, `onStateChange`. Angular: `[(state)]`. You may give only a part of it.
+- **A real `<table>`**, not `role="grid"`. Screen readers already know tables, and a grid takes over the arrow keys.
+- **The mouse part is shared.** `attachDataTable` in core does resizing, dragging, the places of pinned columns and
+  scrolling, for both frameworks. All of it also works by keyboard or from the menu of a column.
+- **Your own content:** in React a function per column (`cell: (row) => …`), in Angular a template
+  (`<ng-template axeTableCell="name" let-row>`).
+- **CSV export** puts a `'` before text that starts with `=`, `+`, `-` or `@`. Otherwise Excel would run it as a formula.
+- `virtual` needs rows of one height, so it doesn't go together with details below a row.
+
+**Bugs worth remembering:**
+
+- Groups didn't sort by their total. TanStack puts `undefined` values last before it asks our compare function, and a
+  group row has no value of its own. `sortUndefined: false` turns that off.
+- Changing the page size sends two changes in a row, and the second undid the first. Both now start from the newest state.
+- In Angular, `(click)="shift = $event.shiftKey"` made checkboxes stop working: when a listener gives `false`, Angular
+  cancels the click. It is a method now, which gives nothing.
+- `<axe-data-table manual>` did nothing, because a bare attribute is `""`, and that counts as false. The input now turns
+  `""` into `true`.
+- Icons were invisible and titles of right-aligned columns stood left in Angular only. Its components add an element of
+  their own, so CSS with `>` (direct child) didn't match. The icon is now the `<svg>` itself.
+
+**Files:** `packages/core/src/data-table/`, `packages/tokens/src/components/data-table.css`,
+`packages/react/src/data-table/`, `packages/angular/src/lib/data-table/`, and `utils/download.ts` in both.
+
+**Check 1, the pipeline:**
+
+```powershell
+pnpm turbo run build test lint check-types build-storybook --concurrency=3
+```
+
+→ 18 of 18 tasks successful, 561 unit tests. The first run failed: three other Storybooks were busy rebuilding, so the test
+workers of Angular could not start in time. Close Storybooks you do not use, or lower `--concurrency`.
+
+**Check 2, a real browser.** A throwaway Playwright script used both Storybooks: resizing and dragging with the mouse,
+Shift to select a range, a date picker inside a filter, pinned columns (also right-to-left), 10,000 rows, export, and a
+pretend server. Dark theme was checked on screenshots.
+
+```powershell
+git add packages/core packages/tokens/src packages/react/src packages/angular/src pnpm-lock.yaml .changeset/add-data-table.md README.md docs/BUILD_LOG.md
+git commit -m "Add DataTable component (core, tokens, React, Angular)" -- packages pnpm-lock.yaml .changeset README.md docs
+```
+
+### Later: our own engine instead of TanStack
+
+**Why:** one dependency less for everybody who installs the kit, and no waiting for, or being broken by, another project's
+releases. TanStack was chosen for version 1 to save time. Apps should not notice the switch.
+
+**How:**
+
+1. Rewrite `packages/core/src/data-table/engine.ts` only. Keep what it exports: `createDataTableEngine()`, whose
+   `compute({ data, columns, state, … })` returns `{ rows, matching, total, page, pageCount }`, and `isManual`.
+2. `engine.test.ts` describes what it must do. It never mentions TanStack, so it has to pass unchanged. So do the tests
+   and stories of React and Angular.
+3. Remove the package: `pnpm --filter @axe-ui/core remove @tanstack/table-core`.
+4. Compare the speed in the story "Ten Thousand Rows", and add a changeset.
+
+**What the engine has to do itself:**
+
+| Part     | What to look out for                                                                                      |
+| -------- | --------------------------------------------------------------------------------------------------------- |
+| Filter   | In a tree, a parent stays when a child matches. `matchesFilter` is already ours.                          |
+| Group    | Several levels, ids that stay the same when the data changes, and totals per group.                       |
+| Sort     | Several columns, equal rows keep their order, groups sort by total, each level of a tree sorts by itself. |
+| Open     | Rows of closed groups and parents are left out. `"all"` opens everything.                                 |
+| Page     | Count groups or rows as now, correct a page that no longer exists, and skip steps that the server does.   |
+| Remember | Do again only what changed: a new page must not sort 10,000 rows again. TanStack does this for us now.    |
+
+The last row is the most work to get right. The rest are short functions, as comparing, filtering and totals are done.
+
+### Not built yet in DataTable (ideas for later)
+
+Editing cells, dragging rows, filters with a choice of "contains" or "is not", rows of different heights with `virtual`,
+rows as cards on phones, opening a tree by itself to show what a search found, and copying a range of cells.

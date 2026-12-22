@@ -121,3 +121,5 @@ export { Calendar } from "./calendar/calendar";
 export type { CalendarProps } from "./calendar/calendar";
 export { DatePicker } from "./date-picker/date-picker";
 export type { DatePickerProps } from "./date-picker/date-picker";
+export { DataTable } from "./data-table/data-table";
+export type { DataTableColumnDef, DataTableProps } from "./data-table/data-table";
