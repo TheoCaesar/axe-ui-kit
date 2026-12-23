@@ -1,0 +1,38 @@
+---
+title: List
+description: Rows of text with room for a picture, a second line and buttons.
+group: Display
+react: [List, ListItem, ListGroup]
+angular: [NEXA_LIST]
+angularApi: [NexaList, NexaListItem, NexaListGroup]
+keywords: [items, rows, contacts, inbox, bullets, numbered]
+wide: true
+---
+
+## Examples
+
+### Rows to press
+
+<Example name="list/folders" />
+
+### A button per row
+
+The row is a link, and the button does something else.
+
+<Example name="list/action" wide />
+
+### Ticks and numbers
+
+<Example name="list/markers" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves to the next row that can be pressed, or to its button |
+| <kbd>Enter</kbd> or <kbd>Space</kbd> | Presses the row, or opens and closes a group |
+
+## Accessibility
+
+- Screen readers say how many rows there are, and which one is selected.
+- For columns, sorting or very many rows, use a Data table. For a list of commands, use a Menu.

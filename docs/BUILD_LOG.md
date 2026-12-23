@@ -2209,3 +2209,77 @@ $env:SITE_URL = "https://theocaesar.github.io"; $env:SITE_BASE = "/axe-ui-kit"; 
 git add .github/workflows/docs.yml apps/docs/astro.config.ts docs/HOSTING.md docs/BUILD_LOG.md README.md CONTRIBUTING.md
 git commit -m "Put the docs site online with GitHub Pages"
 ```
+
+## Step 62. Seven components for layout and display
+
+**What:** Card, Divider, Chip (or tag), List, Empty state, Stat and Timeline, for React and Angular, each with stories, tests
+and a docs page. This is batch 1 of 4 on the way to more components. It is on the branch `dev`, so the live docs site stays
+as it is until `dev` is merged into `main`.
+
+**Why a branch:** a push to `main` updates the website and prepares a release. On `dev` you can collect all batches first,
+and look at them together.
+
+| Component  | React                                    | Angular                                      |
+| ---------- | ---------------------------------------- | -------------------------------------------- |
+| Card       | `<Card>` with `<CardHeader>`, …          | `<nexa-card>` with `<nexa-card-header>`, …   |
+| Divider    | `<Divider>or</Divider>`                  | `<nexa-divider label="or" />`                |
+| Chip       | `<Chip onRemove={…}>`, `<ChipGroup>`     | `<nexa-chip removable>`, `<nexa-chip-group>` |
+| List       | `<List>`, `<ListItem>`, `<ListGroup>`    | `<ul nexaList>`, `<li nexaListItem>`         |
+| EmptyState | `<EmptyState title="…" action={…}>`      | `<nexa-empty-state emptyTitle="…">`          |
+| Stat       | `<Stat label="…" value={…} change={…}/>` | `<nexa-stat label="…" [value]="…" />`        |
+| Timeline   | `<Timeline>`, `<TimelineItem>`           | `<ol nexaTimeline>`, `<li nexaTimelineItem>` |
+
+**How and why:**
+
+- **A clickable card is not a big link.** A screen reader would read everything in the card as the name of that link, and a
+  button inside a link isn't allowed. So the link is only the title, and an invisible layer of it (`::after`) covers the card.
+  The other buttons lie on top of that layer, so they keep working.
+- **A divider with a word has no role.** `role="separator"` hides what is in it from screen readers, so "or" would be lost.
+- **A chip never has a button in a button.** The × is next to the main button. Its name points at the text of the chip
+  (`aria-labelledby`), so it is "Remove design" without you writing that.
+- **Focus after removing a chip.** When the focused button disappears, the browser forgets where you were, and Tab starts at
+  the top of the page. `attachChipGroup` in core watches the group with a `MutationObserver` and moves focus to the next chip.
+  A `MutationObserver` calls you when the page changes, so it also works when the app removes the chip a second later.
+- **Lists have `role="list"`**, which looks double on a `<ul>`. Safari doesn't call a list without bullets a list otherwise.
+- **`<nexa-list-group>` is not an `<li>`.** HTML ends an `<li>` as soon as the next `<li>` starts, and Angular's templates do
+  the same. The rows would have ended up next to the group in place of in it.
+- **Up isn't always good.** `goodWhen="down"` on a Stat makes lower costs green. The arrow still points down.
+- **Numbers with `Intl.NumberFormat`**, which is built into the browser: 12,480 in English is 12.480 in German.
+- **A horizontal timeline uses `subgrid`:** all events share the same three rows (time, line, text), so the line stays straight
+  when one text is longer.
+- **Names in Angular:** `emptyTitle` and `itemTitle`, not `title`, as the browser shows a `title` as a tooltip.
+
+**Files, per component:** `packages/core/src/<name>/`, `packages/tokens/src/components/<name>.css`, `packages/react/src/<name>/`,
+`packages/angular/src/lib/<name>/`, `.changeset/add-<name>.md`. For the docs, everything in `apps/docs/src/` with that name.
+
+**Notes for the next release:** there is one file per component in `.changeset/`, all "minor". They wait there until `dev` is
+merged into `main`. Then GitHub opens the "Version Packages" pull request with them.
+
+**Check:** 639 tests, lint, types and all builds. In a real browser, in React and Angular: every story in light and dark, with
+text contrast of at least 4.5, on a 320 px wide screen and from right to left. Also clicking a card and the button in it,
+choosing a card, where focus goes after removing chips, and closing a group. The eight docs pages (the overview and one per
+component) loaded without errors in both frameworks. Found that way: Angular showed "184 ms" and React "184ms". Both now have a
+real space, so that it is also read out and copied well.
+
+```powershell
+pnpm turbo run build test lint check-types build-storybook --concurrency=3
+```
+
+Look at them yourself, on the docs site or in Storybook:
+
+```powershell
+pnpm docs:dev
+```
+
+There is one commit per component and one for the docs. For example:
+
+```powershell
+git add .changeset/add-card.md packages/core/src/card packages/tokens/src/components/card.css packages/react/src/card packages/angular/src/lib/card
+git commit -m "Add Card"
+```
+
+The first push of a new branch needs `-u`, which remembers where it goes. After that, `git push` is enough.
+
+```powershell
+git push -u origin dev
+```

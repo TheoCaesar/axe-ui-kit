@@ -1,0 +1,29 @@
+---
+title: Empty state
+description: Says why there is nothing to see, and what to do about it.
+group: Feedback
+react: [EmptyState]
+angular: [NEXA_EMPTY_STATE]
+angularApi: [NexaEmptyState]
+keywords: [no data, no results, blank, placeholder, nothing found, error]
+wide: true
+---
+
+## Examples
+
+### Nothing found
+
+It is read out by screen readers when it appears, because of `announce`.
+
+<Example name="empty-state/search" />
+
+### Something went wrong
+
+<Example name="empty-state/error" wide />
+
+## Accessibility
+
+- The title is a heading. Set `headingLevel` to fit the page around it.
+- Use `announce` when it appears while people are doing something, such as typing in a search field. Leave it out when it is
+  there from the start.
+- The icon is hidden from screen readers, so say in the text what is going on.

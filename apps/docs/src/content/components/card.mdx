@@ -1,0 +1,43 @@
+---
+title: Card
+description: A box that groups a picture, a text and its buttons.
+group: Display
+react: [Card, CardMedia, CardHeader, CardTitle, CardDescription, CardBody, CardFooter, CardLink]
+angular: [NEXA_CARD]
+angularApi: [NexaCard, NexaCardMedia, NexaCardHeader, NexaCardFooter, NexaCardLink]
+keywords: [box, panel, tile, paper, surface, linkbox]
+wide: true
+---
+
+## Examples
+
+### Clickable cards
+
+The link in the title covers the whole card. The other buttons in it keep working.
+
+<Example name="card/links" wide />
+
+### Choose one
+
+<Example name="card/choose" wide />
+
+### Picture next to the text
+
+On a small screen the picture goes on top.
+
+<Example name="card/horizontal" wide />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves to the link of the card, then to its buttons |
+| <kbd>Enter</kbd> | Follows the link, or presses the button |
+
+## Accessibility
+
+- Don't put a whole card in a link. A screen reader would read everything in it as one long name. With
+  <span class="for-react">`CardLink`</span><span class="for-angular">`nexaCardLink`</span> only the title is the name.
+- The title is a real heading. <span class="for-react">Set its `level`</span><span class="for-angular">Choose the
+  element, such as `h2` or `h3`,</span> to fit the page around it.
+- Cards to choose from are buttons with `aria-pressed`, so the choice is also heard.

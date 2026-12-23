@@ -1,0 +1,33 @@
+---
+title: Stat
+description: A number that matters, and how it changed.
+group: Display
+react: [Stat, StatGroup]
+angular: [NEXA_STAT]
+angularApi: [NexaStat, NexaStatGroup]
+keywords: [statistic, kpi, metric, number, trend, dashboard]
+---
+
+## Examples
+
+### A row of numbers
+
+There are as many columns as fit.
+
+<Example name="stat/group" wide />
+
+### When less is better
+
+With `goodWhen="down"` the arrow still points down, but in green.
+
+<Example name="stat/good-when" />
+
+### A small chart
+
+<Example name="stat/chart" />
+
+## Accessibility
+
+- Screen readers hear "Up 12.5%", as they can't see the arrow. Translate the words with `labels`.
+- The arrow shows the direction, so the change doesn't depend on colour alone.
+- Give your chart a `role="img"` and an `aria-label` that says what it shows.

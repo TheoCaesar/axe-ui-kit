@@ -1,0 +1,33 @@
+---
+title: Timeline
+description: Events in the order they happened.
+group: Display
+react: [Timeline, TimelineItem]
+angular: [NEXA_TIMELINE]
+angularApi: [NexaTimeline, NexaTimelineItem]
+keywords: [history, activity, log, feed, events, tracking]
+wide: true
+---
+
+## Examples
+
+### Follow a parcel
+
+<Example name="timeline/parcel" />
+
+### Both sides
+
+<Example name="timeline/alternate" wide />
+
+### From left to right
+
+It scrolls sideways when it doesn't fit.
+
+<Example name="timeline/horizontal" wide />
+
+## Accessibility
+
+- It is an ordered list, so screen readers say how many events there are.
+- Give `dateTime` the exact time when the text is something like "Yesterday".
+- Dots, icons and spinners are hidden from screen readers. Say in the text what they mean.
+- For steps that people go through themselves, use a Stepper.

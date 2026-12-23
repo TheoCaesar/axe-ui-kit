@@ -12,13 +12,13 @@ export type Control =
 export type Values = Record<string, string | number | boolean | undefined>;
 
 /** One of a list. Leave `value` out for a prop that may stay empty. */
-export const oneOf = (options: readonly string[], value?: string, ng?: string): Control => ({
+export const oneOf = (options: readonly string[], value?: string, ng?: string | null): Control => ({
   type: "select",
   options,
   value,
   ng,
 });
-export const bool = (value = false, ng?: string): Control => ({ type: "boolean", value, ng });
+export const bool = (value = false, ng?: string | null): Control => ({ type: "boolean", value, ng });
 export const text = (value: string, ng?: string | null): Control => ({ type: "text", value, ng });
 export const number = (value: number, min: number, max: number, step = 1): Control => ({
   type: "number",

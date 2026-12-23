@@ -8,10 +8,19 @@ import {
   Badge,
   Button,
   Calendar,
+  Card,
+  CardDescription,
+  CardHeader,
+  CardTitle,
   Checkbox,
+  Chip,
   Combobox,
   DatePicker,
+  Divider,
+  EmptyState,
   Input,
+  List,
+  ListItem,
   Pagination,
   PasswordInput,
   Progress,
@@ -21,6 +30,7 @@ import {
   Skeleton,
   Slider,
   Spinner,
+  Stat,
   Step,
   Stepper,
   StepperList,
@@ -29,6 +39,8 @@ import {
   TabsList,
   TabsTrigger,
   Textarea,
+  Timeline,
+  TimelineItem,
 } from "@nexa-ui/react";
 import type { ReactNode } from "react";
 
@@ -84,10 +96,28 @@ export const previews: Record<string, () => ReactNode> = {
       <Calendar defaultValue="2027-01-14" today="2027-01-06" />
     </div>
   ),
+  card: () => (
+    <Wide>
+      <Card size="sm" variant="elevated">
+        <CardHeader>
+          <CardTitle>Weekend in Lisbon</CardTitle>
+          <CardDescription>3 nights</CardDescription>
+        </CardHeader>
+      </Card>
+    </Wide>
+  ),
   checkbox: () => (
     <div className="demo-stack">
       <Checkbox defaultChecked>Cheese</Checkbox>
       <Checkbox>Olives</Checkbox>
+    </div>
+  ),
+  chip: () => (
+    <div className="demo-row">
+      <Chip selectable defaultSelected>
+        In stock
+      </Chip>
+      <Chip onRemove={() => {}}>design</Chip>
     </div>
   ),
   combobox: () => (
@@ -133,6 +163,11 @@ export const previews: Record<string, () => ReactNode> = {
       </div>
     </Panel>
   ),
+  divider: () => (
+    <Wide>
+      <Divider>or</Divider>
+    </Wide>
+  ),
   drawer: () => (
     <div className="gallery__drawer">
       <strong>Filters</strong>
@@ -140,9 +175,18 @@ export const previews: Record<string, () => ReactNode> = {
       {bar("70%")}
     </div>
   ),
+  "empty-state": () => <EmptyState size="sm" title="No projects yet" headingLevel={6} />,
   input: () => (
     <Wide>
       <Input label="Email" placeholder="you@example.com" fullWidth />
+    </Wide>
+  ),
+  list: () => (
+    <Wide>
+      <List variant="outline" divided size="sm">
+        <ListItem end="Online">Ada</ListItem>
+        <ListItem end="Monday">Grace</ListItem>
+      </List>
     </Wide>
   ),
   menu: () => (
@@ -191,6 +235,7 @@ export const previews: Record<string, () => ReactNode> = {
     </Wide>
   ),
   spinner: () => <Spinner size="lg" />,
+  stat: () => <Stat label="Visitors" value={12480} locale="en" change={12.5} />,
   stepper: () => (
     <Stepper defaultValue={1} size="sm" labelPosition="bottom" style={{ width: "13rem" }}>
       <StepperList aria-label="Checkout">
@@ -213,6 +258,12 @@ export const previews: Record<string, () => ReactNode> = {
     <Wide>
       <Textarea aria-label="Comment" placeholder="Write something…" fullWidth style={{ minWidth: 0 }} />
     </Wide>
+  ),
+  timeline: () => (
+    <Timeline size="sm">
+      <TimelineItem title="Ordered" />
+      <TimelineItem title="On its way" color="neutral" />
+    </Timeline>
   ),
   toast: () => (
     <Panel width="13rem">

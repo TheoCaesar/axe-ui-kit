@@ -1,0 +1,41 @@
+---
+title: Chip
+description: A small label that can be pressed, switched on or removed. Also known as a tag.
+group: Inputs
+react: [Chip, ChipGroup]
+angular: [NEXA_CHIP]
+angularApi: [NexaChip, NexaChipGroup]
+keywords: [tag, filter, pill, token, label, toggle]
+---
+
+## Examples
+
+### Filters
+
+A group remembers what is chosen: one with `selection="single"`, or several with "multiple".
+
+<Example name="chip/filters" />
+
+### Remove
+
+<Example name="chip/remove" />
+
+### Actions
+
+<Example name="chip/actions" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves to the next chip or × button |
+| <kbd>Enter</kbd> or <kbd>Space</kbd> | Presses it |
+| <kbd>Delete</kbd> or <kbd>Backspace</kbd> | Removes the chip, if it has a × button |
+
+## Accessibility
+
+- A chip that is on has a tick, so it doesn't depend on colour alone, and is a button with `aria-pressed`.
+- The × button is called "Remove" plus the text of the chip. Translate the first part with `removeLabel`.
+- Remove a chip in a <span class="for-react">`ChipGroup`</span><span class="for-angular">`nexa-chip-group`</span> and
+  the keyboard focus goes to its neighbour, not back to the top of the page.
+- For a label that does nothing, a Badge is enough.
