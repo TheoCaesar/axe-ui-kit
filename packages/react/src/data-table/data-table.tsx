@@ -212,7 +212,8 @@ export function DataTable<T>({
     gridLines,
     hover,
     stickyHeader,
-    scrollBody,
+    // Without a height to scroll in, `virtual` would draw every row after all.
+    scrollBody: scrollBody || (virtual && !renderDetail && maxHeight === undefined),
     truncate,
     sortable,
     multiSort,

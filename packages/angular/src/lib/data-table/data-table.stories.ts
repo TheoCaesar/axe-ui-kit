@@ -8,6 +8,7 @@ import {
   PAGINATION_ALIGNMENTS,
   type DataTableColumn,
   type DataTableLabels,
+  type DataTableOptions,
   type DataTableState,
 } from "@nexa-ui/core";
 import { NexaAvatar } from "../avatar/avatar";
@@ -131,13 +132,15 @@ const meta: Meta<Args> = {
     paginationAlign: "start",
     scrollBody: false,
     loading: false,
+    // Enough rows to need scrolling, so the `scrollBody` switch shows what it does.
+    state: { pageSize: 25 },
   },
   argTypes: {
     variant: { control: "inline-radio", options: DATA_TABLE_VARIANTS },
     size: { control: "inline-radio", options: DATA_TABLE_SIZES },
     paginationPosition: { control: "inline-radio", options: DATA_TABLE_PAGINATION_POSITIONS },
     paginationAlign: { control: "inline-radio", options: PAGINATION_ALIGNMENTS },
-    scrollBody: { control: "inline-radio", options: [false, true, "parent"] },
+    scrollBody: { control: "boolean" },
     selection: { control: "inline-radio", options: ["none", "single", "multiple"] },
     columns: { control: false },
     data: { control: false },
@@ -173,7 +176,7 @@ export const Everything: Story = {
     reorderable: true,
     pinnable: true,
     groupable: true,
-    maxHeight: 480,
+    scrollBody: true,
     getRowLabel,
   },
   render: (args) =>
@@ -188,7 +191,7 @@ export const Everything: Story = {
 };
 
 /**
- * Only the rows scroll. The search field, header, totals and pagination stay in view, and the table is never higher
+ * Only the rows scroll. Not a variant of its own: `scrollBody` is a switch in the controls of every story. The search field, header, totals and pagination stay in view, and the table is never higher
  * than the window.
  */
 export const ScrollBody: Story = {
@@ -205,6 +208,7 @@ export const ScrollBody: Story = {
 };
 /** `scrollBody="parent"`: at most as high as what is around it, such as a panel of a dashboard. */
 export const ScrollInParent: Story = {
+  argTypes: { scrollBody: { control: "inline-radio", options: [false, true, "parent"] } },
   args: { scrollBody: "parent", paginationAlign: "split", state: { pageSize: 25 } },
   render: (args) => {
     const story = table(args);
@@ -295,13 +299,18 @@ export const Grouped: Story = {
     columnMenu: true,
     showTotals: true,
     selection: "multiple",
-    state: { groupBy: ["team"], sort: [{ id: "salary", direction: "desc" }] },
+    state: {
+      pageSize: 25,
+      groupBy: ["team"],
+      sort: [{ id: "salary", direction: "desc" }],
+      expanded: ["team:Design"],
+    },
   },
 };
 
 /**
- * Modes can be combined: stripes, details, grouping, pinned columns, totals and selecting in one table. Two pairs
- * can't: `virtual` is off with details, and a tree isn't grouped.
+ * Modes can be combined: stripes, details, grouping, pinned columns, totals and selecting in one table. Switch on `scrollBody`
+ * and only the rows scroll. Two pairs can't: `virtual` is off with details, and a tree isn't grouped.
  */
 export const Combined: Story = {
   args: {
@@ -314,6 +323,7 @@ export const Combined: Story = {
     getRowLabel,
     columns: plainColumns.map((column) => ({ ...column, minWidth: 180 })),
     state: {
+      pageSize: 25,
       groupBy: ["team"],
       pinned: { start: ["name"], end: ["salary"] },
       expanded: ["team:Design", "1"],
@@ -364,10 +374,22 @@ export const Tree: Story = {
   },
 };
 
+/** The controls for how a table looks, for stories with a table of their own: `look` holds all args. */
+const lookInputs = `
+      [variant]="look().variant"
+      [size]="look().size"
+      [striped]="look().striped"
+      [gridLines]="look().gridLines"
+      [hover]="look().hover"
+      [scrollBody]="look().scrollBody"
+      [paginationPosition]="look().paginationPosition"
+      [paginationAlign]="look().paginationAlign"`;
+
 /** People you can change, and what happened last. */
 @Directive()
 abstract class People {
   readonly columns = input<DataTableColumn<Person>[]>(columns);
+  readonly look = input<DataTableOptions>({});
   readonly rows = signal(people);
   readonly last = signal("");
   readonly allColumns = computed<DataTableColumn<Person>[]>(() => [
@@ -397,12 +419,13 @@ abstract class People {
     <nexa-data-table
       ariaLabel="People"
       selection="multiple"
+      ${lookInputs}
       [columns]="allColumns()"
       [data]="rows()"
       [getRowLabel]="getRowLabel"
       [pinnable]="pinned()"
       [columnMenu]="pinned()"
-      [state]="pinned() ? { pinned: { start: ['name'], end: ['actions'] } } : {}"
+      [state]="pinned() ? { pageSize: 25, pinned: { start: ['name'], end: ['actions'] } } : { pageSize: 25 }"
     >
       <ng-template nexaTableCell="status" let-row>
         <span nexaBadge variant="subtle" [color]="$any(colors)[row.status]">{{ row.status }}</span>
@@ -488,9 +511,10 @@ class PeopleWithActions extends People {
  * who is blocked can't be edited, and so on. The bar above the table changes all selected rows at once.
  */
 export const RowActions: Story = {
-  render: () => ({
+  render: (look) => ({
+    props: { look },
     moduleMetadata: { imports: [PeopleWithActions] },
-    template: `<story-people-with-actions />`,
+    template: `<story-people-with-actions [look]="look" />`,
   }),
 };
 
@@ -528,9 +552,11 @@ class StoryIcon {
     <nexa-data-table
       ariaLabel="People"
       selection="multiple"
+      ${lookInputs}
       [columns]="allColumns()"
       [data]="rows()"
       [getRowLabel]="getRowLabel"
+      [state]="{ pageSize: 25 }"
     >
       <ng-template nexaTableCell="status" let-row>
         <span nexaBadge variant="subtle" [color]="$any(colors)[row.status]">{{ row.status }}</span>
@@ -651,20 +677,21 @@ class PeopleWithIconActions extends People {}
  * button does.
  */
 export const IconActions: Story = {
-  render: () => ({
-    props: { columns: plainColumns },
+  render: (look) => ({
+    props: { columns: plainColumns, look },
     moduleMetadata: { imports: [PeopleWithIconActions] },
-    template: `<story-people-with-icon-actions [columns]="columns" />`,
+    template: `<story-people-with-icon-actions [look]="look" [columns]="columns" />`,
   }),
 };
 
 /** Scroll sideways: the name and the buttons stay. Select rows for what can be done with all of them. */
+const wideColumns = plainColumns.map((column) => ({ ...column, minWidth: 180 }));
 export const PinnedColumns: Story = {
-  render: () => ({
-    props: { columns: plainColumns.map((column) => ({ ...column, minWidth: 180 })) },
+  render: (look) => ({
+    props: { columns: wideColumns, look },
     moduleMetadata: { imports: [PeopleWithActions] },
     template: `
-      <div style="max-width: 44rem"><story-people-with-actions pinned [columns]="columns" /></div>`,
+      <div style="max-width: 44rem"><story-people-with-actions pinned [look]="look" [columns]="columns" /></div>`,
   }),
 };
 
@@ -686,9 +713,9 @@ export const HeaderGroups: Story = {
 };
 
 const thousands = makePeople(10_000);
-/** 10,000 rows, of which only the ones in view are drawn. */
+/** 10,000 rows, of which only the ones in view are drawn. So its rows always scroll, also with `scrollBody` off. */
 export const TenThousandRows: Story = {
-  args: { data: thousands, columns, virtual: true, pagination: false, maxHeight: 480, showSearch: true },
+  args: { data: thousands, columns, virtual: true, pagination: false, scrollBody: true, showSearch: true },
 };
 
 export const CustomCells: Story = {
@@ -726,6 +753,7 @@ export const Failed: Story = { args: { data: [], error: "Could not load the peop
     <nexa-data-table
       ariaLabel="People"
       manual
+      ${lookInputs}
       showSearch
       [columns]="columns"
       [data]="answer()?.rows ?? []"
@@ -736,8 +764,9 @@ export const Failed: Story = { args: { data: [], error: "Could not load the peop
   `,
 })
 class ServerTable {
+  readonly look = input<DataTableOptions>({});
   readonly columns = plainColumns;
-  readonly state = signal<Partial<DataTableState>>({ page: 1, pageSize: 10 });
+  readonly state = signal<Partial<DataTableState>>({ page: 1, pageSize: 25 });
   readonly answer = signal<{ rows: Person[]; total: number; for: object } | null>(null);
   readonly loading = computed(() => this.answer()?.for !== this.state());
 
@@ -761,9 +790,10 @@ class ServerTable {
 
 /** The server sorts, searches and pages. Here a timer plays the server. */
 export const FromServer: Story = {
-  render: () => ({
+  render: (look) => ({
+    props: { look },
     moduleMetadata: { imports: [ServerTable] },
-    template: `<story-server-table />`,
+    template: `<story-server-table [look]="look" />`,
   }),
 };
 

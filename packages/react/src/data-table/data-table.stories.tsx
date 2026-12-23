@@ -4,6 +4,7 @@ import {
   DATA_TABLE_VARIANTS,
   PAGINATION_ALIGNMENTS,
   type ButtonColor,
+  type DataTableOptions,
   type DataTableState,
 } from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -122,6 +123,8 @@ const meta = {
     paginationAlign: "start",
     scrollBody: false,
     loading: false,
+    // Enough rows to need scrolling, so the `scrollBody` switch shows what it does.
+    defaultState: { pageSize: 25 },
     // Here, so every story in which you can select rows has something to do with them. See the Actions panel.
     bulkActions: ({ ids }) => (
       <Button size="sm" onClick={() => action("Send mail")(ids)}>
@@ -135,7 +138,7 @@ const meta = {
     size: { control: "inline-radio", options: DATA_TABLE_SIZES },
     paginationPosition: { control: "inline-radio", options: DATA_TABLE_PAGINATION_POSITIONS },
     paginationAlign: { control: "inline-radio", options: PAGINATION_ALIGNMENTS },
-    scrollBody: { control: "inline-radio", options: [false, true, "parent"] },
+    scrollBody: { control: "boolean" },
     selection: { control: "inline-radio", options: ["none", "single", "multiple"] },
     columns: { control: false },
     data: { control: false },
@@ -144,6 +147,12 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
+
+/** The controls for how a table looks, for stories with a table of their own. */
+function getLook(args: DataTableOptions): DataTableOptions {
+  const { variant, size, striped, gridLines, hover, scrollBody, paginationPosition, paginationAlign } = args;
+  return { variant, size, striped, gridLines, hover, scrollBody, paginationPosition, paginationAlign };
+}
 
 export const Basic: Story = {};
 export const Plain: Story = { args: { variant: "plain" } };
@@ -168,7 +177,7 @@ export const Everything: Story = {
     reorderable: true,
     pinnable: true,
     groupable: true,
-    maxHeight: 480,
+    scrollBody: true,
     getRowLabel: (row) => row.name,
     toolbar: (
       <Button size="sm" onClick={() => action("Invite")()}>
@@ -184,7 +193,7 @@ export const Everything: Story = {
 };
 
 /**
- * Only the rows scroll. The search field, header, totals and pagination stay in view, and the table is never higher
+ * Only the rows scroll. Not a variant of its own: `scrollBody` is a switch in the controls of every story. The search field, header, totals and pagination stay in view, and the table is never higher
  * than the window.
  */
 export const ScrollBody: Story = {
@@ -201,6 +210,7 @@ export const ScrollBody: Story = {
 };
 /** `scrollBody="parent"`: at most as high as what is around it, such as a panel of a dashboard. */
 export const ScrollInParent: Story = {
+  argTypes: { scrollBody: { control: "inline-radio", options: [false, true, "parent"] } },
   args: { scrollBody: "parent", paginationAlign: "split", defaultState: { pageSize: 25 } },
   render: (args) => (
     <div style={{ height: "22rem" }}>
@@ -307,13 +317,18 @@ export const Grouped: Story = {
     columnMenu: true,
     showTotals: true,
     selection: "multiple",
-    defaultState: { groupBy: ["team"], sort: [{ id: "salary", direction: "desc" }] },
+    defaultState: {
+      pageSize: 25,
+      groupBy: ["team"],
+      sort: [{ id: "salary", direction: "desc" }],
+      expanded: ["team:Design"],
+    },
   },
 };
 
 /**
- * Modes can be combined: stripes, details, grouping, pinned columns, totals and selecting in one table. Two pairs
- * can't: `virtual` is off with details, and a tree isn't grouped.
+ * Modes can be combined: stripes, details, grouping, pinned columns, totals and selecting in one table. Switch on `scrollBody`
+ * and only the rows scroll. Two pairs can't: `virtual` is off with details, and a tree isn't grouped.
  */
 export const Combined: Story = {
   args: {
@@ -327,6 +342,7 @@ export const Combined: Story = {
     renderDetail: Details.args!.renderDetail,
     columns: plainColumns.map((column) => ({ ...column, minWidth: 180 })),
     defaultState: {
+      pageSize: 25,
       groupBy: ["team"],
       pinned: { start: ["name"], end: ["salary"] },
       expanded: ["team:Design", "1"],
@@ -368,8 +384,9 @@ const fileColumns: DataTableColumnDef<FileRow>[] = [
   { id: "size", header: "Size", align: "end", format: (size) => `${size} kB` },
 ];
 export const Tree: Story = {
-  render: () => (
+  render: (args) => (
     <DataTable
+      {...getLook(args)}
       aria-label="Files"
       columns={fileColumns}
       data={files}
@@ -600,7 +617,7 @@ export const PinnedColumns: Story = {
     selection: "multiple",
     getRowLabel: (row) => row.name,
     columns: plainColumns.map((column) => ({ ...column, minWidth: 180 })),
-    defaultState: { pinned: { start: ["name"], end: ["actions"] } },
+    defaultState: { pageSize: 25, pinned: { start: ["name"], end: ["actions"] } },
   },
 };
 
@@ -624,9 +641,9 @@ export const HeaderGroups: Story = {
 };
 
 const thousands = makePeople(10_000);
-/** 10,000 rows, of which only the ones in view are drawn. */
+/** 10,000 rows, of which only the ones in view are drawn. So its rows always scroll, also with `scrollBody` off. */
 export const TenThousandRows: Story = {
-  args: { data: thousands, columns, virtual: true, pagination: false, maxHeight: 480, showSearch: true },
+  args: { data: thousands, columns, virtual: true, pagination: false, scrollBody: true, showSearch: true },
 };
 
 export const CustomCells: Story = {
@@ -664,10 +681,10 @@ export const Failed: Story = { args: { data: [], error: "Could not load the peop
 
 /** The server sorts, searches and pages. Here a timer plays the server. */
 export const FromServer: Story = {
-  render: () => <ServerTable />,
+  render: (args) => <ServerTable {...getLook(args)} />,
 };
-function ServerTable() {
-  const [state, setState] = useState<Partial<DataTableState>>({ page: 1, pageSize: 10 });
+function ServerTable(look: DataTableOptions) {
+  const [state, setState] = useState<Partial<DataTableState>>({ page: 1, pageSize: 25 });
   const [answer, setAnswer] = useState<{ rows: Person[]; total: number; for: object } | null>(null);
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -684,6 +701,7 @@ function ServerTable() {
   const rows = useMemo(() => answer?.rows ?? [], [answer]);
   return (
     <DataTable
+      {...look}
       aria-label="People"
       columns={plainColumns}
       data={rows}

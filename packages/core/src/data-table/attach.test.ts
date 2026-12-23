@@ -100,6 +100,7 @@ describe("attachDataTable", () => {
     const { scroller, heads, options } = setup();
     expect([...scroller.style.values]).toEqual([
       ["--nexa-view-width", "300px"],
+      ["--nexa-caption-height", "0px"],
       ["--nexa-head-height", "40px"],
       ["--nexa-foot-height", "0px"],
       ["--nexa-pin-0", "0px"],

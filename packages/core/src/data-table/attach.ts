@@ -11,8 +11,8 @@ import { DATA_TABLE_DEFAULT_MIN_WIDTH } from "./data-table";
  *   th[data-reorder]                  can be dragged to another place
  *   [data-resize="name"]              the handle at the end of a header
  *
- * The scroller itself gets --nexa-view-width, --nexa-head-height and
- * --nexa-foot-height.
+ * The scroller itself gets --nexa-view-width, and the heights of what stays in
+ * view: --nexa-caption-height, --nexa-head-height and --nexa-foot-height.
  */
 
 interface Rect {
@@ -112,6 +112,7 @@ export function attachDataTable(
     scroller.style.setProperty("--nexa-view-width", `${scroller.clientWidth}px`);
     // What gets focus must not end up behind the header or the totals.
     const heightOf = (selector: string) => query(selector)[0]?.getBoundingClientRect().height ?? 0;
+    scroller.style.setProperty("--nexa-caption-height", `${heightOf("caption")}px`);
     scroller.style.setProperty("--nexa-head-height", `${heightOf("thead")}px`);
     scroller.style.setProperty("--nexa-foot-height", `${heightOf("tfoot")}px`);
     const heads = getHeads();

@@ -155,7 +155,14 @@
   min-height: 0;
 }
 .nexa-data-table--sticky-header .nexa-data-table__scroller {
-  scroll-padding-block: var(--nexa-head-height, 0) var(--nexa-foot-height, 0);
+  scroll-padding-block: calc(var(--nexa-caption-height, 0px) + var(--nexa-head-height, 0px))
+    var(--nexa-foot-height, 0px);
+}
+.nexa-data-table--sticky-header .nexa-data-table__caption {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--_bg);
 }
 
 /* Cells */
@@ -231,7 +238,7 @@
 }
 .nexa-data-table--sticky-header .nexa-data-table__header {
   position: sticky;
-  top: 0;
+  top: var(--nexa-caption-height, 0px);
   z-index: 3;
 }
 .nexa-data-table__head-group {

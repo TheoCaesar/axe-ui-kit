@@ -150,7 +150,7 @@ export interface DataTableOptions {
   paginationAlign?: PaginationAlign;
   /** Filters behind a button in the header, or always visible below it. */
   filterDisplay?: "popover" | "row";
-  /** Draw only the rows in view, for thousands of rows. Needs `scrollBody` or a `maxHeight`; all rows get the same height. */
+  /** Draw only the rows in view, for thousands of rows. Its rows always scroll, as with `scrollBody`; all rows get the same height. */
   virtual?: boolean;
   /** A footer with the `aggregate` of every column over all matching rows. */
   showTotals?: boolean;

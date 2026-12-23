@@ -317,6 +317,14 @@ describe("<DataTable>", () => {
     expect(screen.queryByRole("button", { name: "Actions" })).toBeNull();
   });
 
+  it("always scrolls its rows when virtual, or it would draw them all", () => {
+    const { rerender } = setup({ virtual: true });
+    const scrolls = () => document.querySelector(".nexa-data-table--scroll-body") !== null;
+    expect(scrolls()).toBe(true);
+    rerender(<DataTable aria-label="People" columns={columns} data={people} virtual maxHeight={300} />);
+    expect(scrolls()).toBe(false);
+  });
+
   it("has its pages above, below or both", () => {
     const places = () =>
       [...document.querySelector(".nexa-data-table")!.children]

@@ -5,6 +5,7 @@ import {
   PAGINATION_ALIGNMENTS,
 } from "@nexa-ui/core";
 import { DataTable, type DataTableColumnDef } from "@nexa-ui/react";
+import type { CSSProperties } from "react";
 import { people, toEuro, type Person } from "../../examples/data-table/people";
 import { bool, oneOf } from "../controls";
 import type { PlaygroundSpec } from "../playground";
@@ -41,7 +42,12 @@ export default {
     loading: bool(),
   },
   always: ["showSearch"],
-  render: (props) => <DataTable aria-label="People" columns={columns} data={people} {...props} />,
+  // The variable leaves the table less room than the window, so you can see what `scrollBody` does with ten rows.
+  render: (props) => (
+    <div style={{ "--nexa-data-table-inset": "calc(100dvh - 26rem)" } as CSSProperties}>
+      <DataTable aria-label="People" columns={columns} data={people} {...props} />
+    </div>
+  ),
   react: (a) => `<DataTable aria-label="People" columns={columns} data={people}${a} />`,
   angular: (a) => `<nexa-data-table ariaLabel="People" [columns]="columns" [data]="people"${a} />`,
 } satisfies PlaygroundSpec;

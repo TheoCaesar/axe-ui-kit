@@ -7,8 +7,10 @@ import { Play } from "../play.ng";
 @Component({
   selector: "play-data-table",
   imports: [NEXA_DATA_TABLE],
+  // The variable leaves the table less room than the window, so you can see what `scrollBody` does with ten rows.
   template: `
     <nexa-data-table
+      style="--nexa-data-table-inset: calc(100dvh - 26rem)"
       ariaLabel="People"
       [columns]="columns"
       [data]="people"

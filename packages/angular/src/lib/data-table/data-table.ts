@@ -568,7 +568,7 @@ export class NexaDataTable<T> {
   readonly pageSizeOptions = input<readonly number[]>(DATA_TABLE_PAGE_SIZES);
   /** Filters behind a button in the header, or always visible below it. */
   readonly filterDisplay = input<"popover" | "row">();
-  /** Draw only the rows in view. Needs `scrollBody` or a `maxHeight`; doesn't work with `nexaTableDetail`. */
+  /** Draw only the rows in view. Its rows always scroll, as with `scrollBody`; doesn't work with `nexaTableDetail`. */
   readonly virtual = input(false, { transform: booleanAttribute });
   readonly showTotals = input(false, { transform: booleanAttribute });
   readonly showSearch = input(false, { transform: booleanAttribute });
@@ -632,7 +632,9 @@ export class NexaDataTable<T> {
       gridLines: this.gridLines(),
       hover: this.hover(),
       stickyHeader: this.stickyHeader(),
-      scrollBody: this.scrollBody(),
+      // Without a height to scroll in, `virtual` would draw every row after all.
+      scrollBody:
+        this.scrollBody() || (this.virtual() && !this.detailTemplate() && this.maxHeight() === undefined),
       truncate: this.truncate(),
       sortable: this.sortable(),
       multiSort: this.multiSort(),

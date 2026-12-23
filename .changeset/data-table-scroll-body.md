@@ -8,3 +8,4 @@
 DataTable: `scrollBody` lets only the rows scroll, `paginationPosition` and `paginationAlign` say where the pages go, and rows
 can have a right-click menu (`rowMenu` in React, `nexaTableRowMenu` in Angular). In React, a click in a popover or menu of a
 row no longer counts as a click on the row. Pagination: `align`, with "split" for the full width.
+DataTable: `virtual` always scrolls its rows, and a `caption` stays in view with the header.

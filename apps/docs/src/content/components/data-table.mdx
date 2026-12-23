@@ -39,9 +39,10 @@ Give a column `actions: true` for buttons per row. When people can select rows, 
 
 ### Only the rows scroll
 
-With `scrollBody` the search field, header, totals and pagination stay in view, and the table is at most as high as the
-window. With `scrollBody="parent"` it is at most as high as the element around it, which needs a height. Is there a fixed
-bar on your page? Give the table that much less room with the CSS variable `--nexa-data-table-inset`.
+`scrollBody` is a switch for any table, whatever else it does. Try it in the playground above. The search field, header, totals
+and pagination stay in view, and the table is at most as high as the window. With `scrollBody="parent"` it is at most as high as
+the element around it, which needs a height. Is there a fixed bar on your page? Give the table that much less room with the CSS
+variable `--nexa-data-table-inset`.
 
 <Example name="data-table/scroll" wide />
 
@@ -72,7 +73,7 @@ everybody will find that, so offer the same with a button.
 
 ### Ten thousand rows
 
-With `virtual`, only the rows in view are drawn. It needs `scrollBody` or a `maxHeight` to scroll in.
+With `virtual`, only the rows in view are drawn. So the rows always scroll, as with `scrollBody`, or in the `maxHeight` you give.
 
 <Example name="data-table/virtual" wide />
 

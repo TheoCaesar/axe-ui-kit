@@ -2623,3 +2623,29 @@ story, on a 300 px wide screen, from right to left and in the dark theme.
 ```powershell
 pnpm turbo run build test lint check-types build-storybook --concurrency=3
 ```
+
+## Step 70. Scrollable rows as a switch in every DataTable story
+
+**Why:** `scrollBody` had a story of its own, so it looked like a separate variant. It is a switch for any table, like `striped`.
+
+**What you see now:** in Storybook, open any DataTable story and turn `scrollBody` on or off in the Controls panel. The docs page has
+the same switch in its playground.
+
+**How and why:**
+
+- **Off by default.** A box that scrolls inside a page that scrolls is annoying for a short table. Turn it on for the long ones.
+- **Every story follows the controls.** Stories with a table of their own, such as "Row Actions" and "From Server", ignored them.
+- **25 rows per page in the stories,** or there was nothing to scroll and the switch seemed broken.
+- **Virtual rows always scroll,** also with the switch off. Without a height to scroll in, `virtual` would draw all 10,000 rows after
+  all. Now you don't have to think of that.
+- **A `caption` stays in view too,** above the header. It used to scroll away.
+
+**What can't be combined:** `scrollBody` works with everything. The two limits from before are still there: `virtual` is off with
+details below a row, and a tree isn't grouped.
+
+**Check:** the pipeline, and a script that opens every DataTable story in a real browser, in React and Angular, flips the switch on
+and off, scrolls, and looks if the header, totals, pinned columns and pages stay where they are.
+
+```powershell
+pnpm turbo run build test lint check-types build-storybook --concurrency=2
+```
