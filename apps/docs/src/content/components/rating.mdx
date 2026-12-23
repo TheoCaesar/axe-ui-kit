@@ -1,0 +1,39 @@
+---
+title: Rating
+description: Give stars, or show how many something got.
+group: Inputs
+react: [Rating]
+angular: [NEXA_RATING]
+angularApi: [NexaRating, NexaRatingIcon]
+keywords: [stars, review, score, feedback]
+---
+
+## Examples
+
+### Show an average
+
+Read-only stars can be filled for any part.
+
+<Example name="rating/average" />
+
+### A name for each star
+
+<Example name="rating/names" />
+
+### Other icons, and halves
+
+<Example name="rating/icons" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | To the chosen star |
+| Arrow keys | One star more or fewer |
+| <kbd>Delete</kbd> or <kbd>Backspace</kbd> | Takes the rating away, with `clearable` |
+
+## Accessibility
+
+- It is a group of radio buttons, so every star can be reached and has a name, such as "3 of 5".
+- Read-only stars are one picture with one text.
+- Colour alone says nothing: empty stars have a different shape too.

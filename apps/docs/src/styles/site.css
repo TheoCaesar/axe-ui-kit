@@ -641,7 +641,7 @@ a.nexa-button {
   padding: 0;
   list-style: none;
 }
-.gallery li {
+.gallery > li {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -649,7 +649,7 @@ a.nexa-button {
   border-radius: var(--nexa-radius-lg);
   overflow: hidden;
 }
-.gallery li:hover {
+.gallery > li:hover {
   border-color: var(--nexa-color-primary);
 }
 .gallery__preview {
@@ -660,25 +660,25 @@ a.nexa-button {
   overflow: hidden;
   background: var(--nexa-color-surface-muted);
 }
-.gallery a {
+.gallery > li > a {
   padding: 0.75rem 1rem 0;
   color: inherit;
   font-weight: 600;
   text-decoration: none;
 }
-.gallery a::after {
+.gallery > li > a::after {
   content: "";
   position: absolute;
   inset: 0;
 }
-.gallery a:focus-visible {
+.gallery > li > a:focus-visible {
   outline: none;
 }
-.gallery li:has(a:focus-visible) {
+.gallery > li:has(> a:focus-visible) {
   outline: 2px solid var(--nexa-color-focus);
   outline-offset: 2px;
 }
-.gallery p {
+.gallery > li > p {
   margin: 0.125rem 0 0;
   padding: 0 1rem 1rem;
   color: var(--nexa-color-text-muted);

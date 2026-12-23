@@ -2283,3 +2283,79 @@ The first push of a new branch needs `-u`, which remembers where it goes. After 
 ```powershell
 git push -u origin dev
 ```
+
+## Step 63. Nine form components
+
+**What:** FormField, NumberInput, CodeInput, TagsInput, FileUpload, TimePicker, DateRangePicker, Rating and ColorPicker, for React
+and Angular, each with stories, tests and a docs page. This is batch 2 of 4, also on the branch `dev`.
+
+| Component       | React                                            | Angular                                                    |
+| --------------- | ------------------------------------------------ | ---------------------------------------------------------- |
+| FormField       | `<FormField label="…"><select>…</FormField>`     | `<nexa-form-field>` with `nexaFormFieldControl` inside     |
+| NumberInput     | `<NumberInput min={1} onValueChange={…} />`      | `<nexa-number-input min="1" [(value)]="…" />`              |
+| CodeInput       | `<CodeInput length={6} onComplete={…} />`        | `<nexa-code-input length="6" (completed)="…" />`           |
+| TagsInput       | `<TagsInput value={tags} onValueChange={…} />`   | `<nexa-tags-input [(value)]="tags" />`                     |
+| FileUpload      | `<FileUpload multiple accept="image/*" />`       | `<nexa-file-upload multiple accept="image/*" />`           |
+| TimePicker      | `<TimePicker step={15} />`, value `"09:30"`      | `<nexa-time-picker step="15" />`                           |
+| DateRangePicker | `<DateRangePicker presets={["last7Days"]} />`    | `<nexa-date-range-picker [presets]="['last7Days']" />`     |
+| Rating          | `<Rating allowHalf />`                           | `<nexa-rating allowHalf />`                                |
+| ColorPicker     | `<ColorPicker swatches={…} />`, `<ColorPanel />` | `<nexa-color-picker [swatches]="…" />`, `nexa-color-panel` |
+
+**How and why:**
+
+- **FormField is for controls that aren't from this kit.** Input, Select and the others already have a label, a hint and an
+  error. FormField gives those to a plain `<select>`, a file field, or something from another library.
+- **NumberInput is a text field, not `<input type="number">`.** The browser's own number field can't show "€ 1.250,50", changes
+  when you scroll over it, and lets you type an "e". Ours has `role="spinbutton"`, so screen readers still know what it is.
+  `Intl.NumberFormat` tells which signs a language uses, and `parseNumber` in core uses those to read what was typed.
+- **CodeInput is one field that looks like six.** Six real fields are hard for screen readers, for pasting and for the code
+  your phone offers. So one invisible field lies on top, and the boxes are drawn from its value.
+- **TagsInput keeps refused text.** If "red" is already there, the word stays in the field with the reason below it, so
+  nothing you typed disappears.
+- **FileUpload doesn't send anything.** Every app does that differently. Your app sends the files, and `fileState` tells the
+  list how far each one is.
+- **A time is text: "09:30".** Like the dates in DatePicker. A JavaScript `Date` always has a day and a time zone too, and then
+  9:30 can become 8:30 for someone else.
+- **DateRangePicker is DatePicker with other defaults.** The field, the keyboard and the calendar are the same code. New is a
+  list of periods by name, such as `"last30Days"`. DatePicker knows those names now as well.
+- **Rating is a group of radio buttons.** The browser then gives us the arrow keys, forms and screen readers for free. With
+  half stars there are two radio buttons in each star.
+- **ColorPicker remembers more than the colour.** Black has no hue: every hue gets you to `#000000`. So the panel keeps hue,
+  saturation and brightness itself, or the bar would jump back to red as soon as you reach black.
+
+**Shared in Angular:** `utils/field.ts` has the label, hint and error for fields with a box, and `utils/icon.ts` draws an icon
+from a path in core. They are only used inside the package.
+
+**Found in a real browser, not by the tests:** the boxes of CodeInput were squashed when the page gave them no width; five
+empty stars in the error colour looked like five red stars, so empty stars are now outlines; on a phone the months of
+DateRangePicker were below each other but their names still next to each other; and Angular's forms put classes such as
+`ng-invalid` on a field, which made FormField think you had styled it yourself. On the docs site, the overview page also gave
+its own list style to the lists inside the small previews.
+
+**Check:** 761 tests, lint, types and all builds. In a real browser, in React and Angular: every story in light and dark, on a
+320 px wide screen and from right to left. Also typing, pasting and deleting codes, holding a number button down, dropping and
+choosing files, scrolling the times, dragging in the colour square and half stars. The text has a contrast of at least 4.5,
+except the dash between two dates in a grey field (4.34), which is only decoration.
+
+```powershell
+pnpm turbo run build test lint check-types build-storybook --concurrency=3
+```
+
+Look at them yourself:
+
+```powershell
+pnpm docs:dev
+```
+
+There is one commit per component and one for the docs. For example:
+
+```powershell
+git add .changeset/add-rating.md packages/core/src/rating packages/tokens/src/components/rating.css packages/react/src/rating packages/angular/src/lib/rating
+git commit -m "Add Rating"
+```
+
+You do the push yourself. If `dev` is already on GitHub, `git push` is enough; the first time it is:
+
+```powershell
+git push -u origin dev
+```

@@ -1,0 +1,34 @@
+---
+title: FileUpload
+description: Choose files, or drop them, and see how far they are.
+group: Inputs
+react: [FileUpload]
+angular: [NexaFileUpload]
+types: [FileState]
+keywords: [dropzone, file input, drag and drop, attachment, upload]
+---
+
+## Examples
+
+The component collects and checks files. Sending them is up to you: `fileState` tells the list how far each file is.
+
+### Progress
+
+<Example name="file-upload/progress" />
+
+### Only a button
+
+<Example name="file-upload/button" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | To the drop area, then to the remove buttons |
+| <kbd>Enter</kbd> or <kbd>Space</kbd> | Opens the window to choose files |
+
+## Accessibility
+
+- Dropping is an extra. Everything also works with a click or the keyboard.
+- Refused files are announced, with the reason.
+- `accept` and `maxSize` help people, but don't protect your server. Check the files there too.

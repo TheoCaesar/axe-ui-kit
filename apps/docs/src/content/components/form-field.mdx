@@ -1,0 +1,39 @@
+---
+title: FormField
+description: A label, a hint and an error around any control, linked together for you.
+group: Inputs
+react: [FormField]
+angular: [NEXA_FORM_FIELD]
+angularApi: [NexaFormField, NexaFormFieldControl]
+keywords: [label, field, form control, helper text, error, validation, fieldset]
+---
+
+## Examples
+
+Input, Select and the other fields of this kit have a label, a hint and an error of their own. Use FormField for
+everything else: plain HTML controls, or something from another library.
+
+### Plain controls
+
+<Example name="form-field/plain" />
+
+### Validation
+
+<span class="for-angular">With a form control the field finds out by itself if it is required, disabled or wrong. `errorTexts` has a
+text for each kind of error.</span>
+<span class="for-react">You say when it is wrong. The error takes the place of the hint.</span>
+
+<Example name="form-field/validation" />
+
+### Several controls under one label
+
+With `group` the label belongs to all of them. Each control then needs a name of its own.
+
+<Example name="form-field/group" />
+
+## Accessibility
+
+- Clicking the label moves to the control, and screen readers read the label, the hint and the error with it.
+- <span class="for-react">The control gets its id and `aria-` attributes by itself. Is it deeper inside? Then give a function as child
+  and spread the props it gets.</span><span class="for-angular">Put `nexaFormFieldControl` on the control, so the field knows which one it is.</span>
+- With `hideLabel` only screen readers get the label. Do that only when the page makes clear what the field is for.

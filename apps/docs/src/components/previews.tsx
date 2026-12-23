@@ -14,18 +14,25 @@ import {
   CardTitle,
   Checkbox,
   Chip,
+  CodeInput,
+  ColorPicker,
   Combobox,
   DatePicker,
+  DateRangePicker,
   Divider,
   EmptyState,
+  FileUpload,
+  FormField,
   Input,
   List,
   ListItem,
+  NumberInput,
   Pagination,
   PasswordInput,
   Progress,
   Radio,
   RadioGroup,
+  Rating,
   Select,
   Skeleton,
   Slider,
@@ -38,9 +45,11 @@ import {
   Tabs,
   TabsList,
   TabsTrigger,
+  TagsInput,
   Textarea,
   Timeline,
   TimelineItem,
+  TimePicker,
 } from "@nexa-ui/react";
 import type { ReactNode } from "react";
 
@@ -276,5 +285,50 @@ export const previews: Record<string, () => ReactNode> = {
       <span className="gallery__tooltip">Saves your work</span>
       <Button size="sm">Save</Button>
     </div>
+  ),
+  "form-field": () => (
+    <Wide>
+      <FormField label="Volume" helperText="Any control" fullWidth>
+        <input type="range" />
+      </FormField>
+    </Wide>
+  ),
+  "number-input": () => (
+    <Wide>
+      <NumberInput label="Guests" defaultValue={2} buttons="sides" fullWidth />
+    </Wide>
+  ),
+  "code-input": () => <CodeInput label="Code" length={4} size="sm" defaultValue="12" />,
+  "tags-input": () => (
+    <Wide>
+      <TagsInput label="Skills" defaultValue={["React", "Angular"]} fullWidth />
+    </Wide>
+  ),
+  "file-upload": () => (
+    <Wide>
+      <FileUpload aria-label="Photos" size="sm" fullWidth />
+    </Wide>
+  ),
+  "time-picker": () => (
+    <Wide>
+      <TimePicker label="Start" defaultValue="09:30" fullWidth />
+    </Wide>
+  ),
+  "date-range-picker": () => (
+    <div style={{ width: "14.5rem" }}>
+      <DateRangePicker
+        label="Period"
+        size="sm"
+        locale="en-GB"
+        defaultValue={{ start: "2027-01-04", end: "2027-01-08" }}
+        fullWidth
+      />
+    </div>
+  ),
+  rating: () => <Rating aria-label="Rating" defaultValue={4} />,
+  "color-picker": () => (
+    <Wide>
+      <ColorPicker label="Colour" defaultValue="#4f46e5" fullWidth />
+    </Wide>
   ),
 };

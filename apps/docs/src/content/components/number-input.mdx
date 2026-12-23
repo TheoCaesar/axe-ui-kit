@@ -1,0 +1,36 @@
+---
+title: NumberInput
+description: A field for a number, with buttons to go up and down.
+group: Inputs
+react: [NumberInput]
+angular: [NexaNumberInput]
+keywords: [spinner, stepper, amount, quantity, currency, price, percent]
+---
+
+## Examples
+
+The value is a real number, or `null` when the field is empty. The text around it follows the language: "1.250,5" and
+"1,250.5" are both understood where people write it that way.
+
+### Money, percentages and units
+
+<Example name="number-input/formats" />
+
+### Buttons on both sides
+
+<Example name="number-input/cart" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>↑</kbd> <kbd>↓</kbd> | One step up or down |
+| <kbd>Page Up</kbd> <kbd>Page Down</kbd> | A big step: `largeStep`, or ten steps |
+| <kbd>Home</kbd> <kbd>End</kbd> | To `min` or `max`, when there is one |
+| <kbd>Enter</kbd> | Reads what you typed |
+
+## Accessibility
+
+- It is a spinbutton: screen readers say the number and its limits.
+- The buttons are not in the <kbd>Tab</kbd> order, because the arrow keys do the same.
+- `stepOnWheel` only works while the field has focus, so scrolling the page never changes a number.

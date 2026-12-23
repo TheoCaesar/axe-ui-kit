@@ -1,0 +1,39 @@
+---
+title: DateRangePicker
+description: Two fields and two months, to choose a period.
+group: Inputs
+react: [DateRangePicker]
+angular: [NexaDateRangePicker]
+types: [DatePreset]
+keywords: [period, from, until, calendar, date range, booking]
+---
+
+## Examples
+
+This is a DatePicker made ready for periods: two months next to each other, and a list of periods people often need.
+On a small screen the months go below each other.
+
+### Your own list of periods
+
+Use the names of ready-made periods, your own dates, or both. The names are `today`, `yesterday`, `last7Days`,
+`last30Days`, `thisWeek`, `thisMonth` and more: your editor lists them all.
+
+<Example name="date-range-picker/presets" />
+
+### A hotel
+
+<Example name="date-range-picker/stay" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | From the first date to the last one, then to the calendar button |
+| Arrow keys, <kbd>Page Up</kbd> and <kbd>Page Down</kbd> | Moves through the calendar |
+| <kbd>Enter</kbd> | Chooses the first day, then the last |
+| <kbd>Escape</kbd> | Closes the calendar |
+
+## Accessibility
+
+- Both dates have their own field and name, so people can type them.
+- A period that goes past `min` or `max` can't be chosen.

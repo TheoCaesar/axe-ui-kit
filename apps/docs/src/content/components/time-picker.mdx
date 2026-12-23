@@ -1,0 +1,36 @@
+---
+title: TimePicker
+description: A field to type a time in, or pick one.
+group: Inputs
+react: [TimePicker]
+angular: [NexaTimePicker]
+keywords: [clock, hours, minutes, time field, appointment]
+---
+
+## Examples
+
+The value is plain text on a 24-hour clock, such as "09:30". The field shows it the way people write it in their
+language. "930", "9:30 pm" and "21.30" all work when typing.
+
+### Pick from one list
+
+<Example name="time-picker/appointment" />
+
+### 12 or 24 hours, and seconds
+
+<Example name="time-picker/clocks" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>↓</kbd> in the field | Opens the lists |
+| <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Home</kbd> <kbd>End</kbd> | Moves through a list |
+| <kbd>←</kbd> <kbd>→</kbd> | To the hours, minutes, or AM and PM |
+| <kbd>Enter</kbd> or <kbd>Escape</kbd> | Closes the lists |
+
+## Accessibility
+
+- Typing is the quickest way for many people, so leave `typeable` on unless you have a good reason.
+- Each column is a list with its own name.
+- A time that isn't allowed is put back to the last good one. Say in `helperText` which times are possible.

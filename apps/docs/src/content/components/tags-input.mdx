@@ -1,0 +1,35 @@
+---
+title: TagsInput
+description: A field for several words at once, such as skills or email addresses.
+group: Inputs
+react: [TagsInput]
+angular: [NexaTagsInput]
+keywords: [tags, tokens, chips input, multi value, emails, keywords]
+---
+
+## Examples
+
+People type their own words here. Do they choose from a list? Then use a Combobox with `multiple`.
+
+### Check each tag
+
+<Example name="tags-input/emails" />
+
+### A limit
+
+<Example name="tags-input/limit" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Enter</kbd> or a comma | Adds the tag |
+| <kbd>Backspace</kbd> or <kbd>←</kbd> in an empty field | Goes to the last tag |
+| <kbd>←</kbd> <kbd>→</kbd> | Moves between the tags |
+| <kbd>Backspace</kbd> or <kbd>Delete</kbd> on a tag | Removes it |
+
+## Accessibility
+
+- Screen readers hear which tags were added and removed.
+- When a tag is refused, the text stays in the field, with the reason below it.
+- Every remove button says which tag it removes.

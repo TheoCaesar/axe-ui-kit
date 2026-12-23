@@ -1,0 +1,32 @@
+---
+title: CodeInput
+description: Boxes for a code from a text message, an app or a voucher.
+group: Inputs
+react: [CodeInput]
+angular: [NexaCodeInput]
+keywords: [otp, pin, one-time code, verification, 2fa, pin input]
+---
+
+## Examples
+
+### Check it when it is complete
+
+<Example name="code-input/verify" />
+
+### Groups, letters and hidden codes
+
+<Example name="code-input/kinds" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>←</kbd> <kbd>→</kbd> <kbd>Home</kbd> <kbd>End</kbd> | Moves between the boxes |
+| <kbd>Backspace</kbd> | Removes a character and goes back |
+| <kbd>Ctrl</kbd> + <kbd>V</kbd> | Pastes the whole code. Spaces and dashes are left out |
+
+## Accessibility
+
+- Behind the boxes is one text field, so screen readers read one code instead of six separate fields.
+- Phones offer the code from a text message by themselves (`autocomplete="one-time-code"`).
+- Give people enough time, and a way to ask for a new code.

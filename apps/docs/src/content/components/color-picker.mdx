@@ -1,0 +1,40 @@
+---
+title: ColorPicker
+description: Pick a colour, type one, or choose from your own list.
+group: Inputs
+react: [ColorPicker, ColorPanel]
+angular: [NexaColorPicker, NexaColorPanel]
+types: [ColorSwatch]
+keywords: [color, hex, rgb, hsl, swatch, eyedropper, palette]
+---
+
+## Examples
+
+People can type a colour in any way CSS knows: "#4f46e5", "rgb(79 70 229)" or "hsl(243 75% 59%)". You always get it in
+the same `format`.
+
+### Your own colours
+
+<Example name="color-picker/swatches" />
+
+### Always open
+
+<span class="for-react">`ColorPanel`</span><span class="for-angular">`nexa-color-panel`</span> is the panel without the field.
+
+<Example name="color-picker/panel" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Arrow keys in the square | Changes saturation and brightness |
+| <kbd>Shift</kbd> + arrow keys | The same, in bigger steps |
+| <kbd>Page Up</kbd> <kbd>Page Down</kbd> | Lighter or darker in bigger steps |
+| Arrow keys on a bar | Changes the hue or the opacity |
+| <kbd>Escape</kbd> | Closes the panel |
+
+## Accessibility
+
+- Give every swatch a `label`: "Green" says more than "#16a34a".
+- The square tells screen readers its saturation and brightness.
+- The button to pick a colour from the screen only shows in browsers that can do that.
