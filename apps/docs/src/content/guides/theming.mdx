@@ -1,40 +1,88 @@
 ---
 title: Theming
-description: Your own colours and corners, and a dark theme.
+description: Your own colours, corners and font, in light and dark.
 order: 4
-keywords: [colors, colours, css variables, tokens, dark mode, brand, customize]
+keywords: [colors, colours, css variables, tokens, dark mode, light mode, brand, customize, configure, font, radius]
 ---
 
-Every colour, size and corner in nexa-ui is a CSS variable. Change a variable, and everything that uses it follows.
+Every colour, size and corner in nexa-ui is a CSS variable whose name starts with `--nexa-`. Change a variable, and everything
+that uses it follows. React and Angular share the same variables, so one theme works for both.
 
 ## Try it
 
 <ThemeBuilder />
 
-Put the CSS after the styles of nexa-ui, in your own stylesheet.
+This is the CSS for the light theme. For an app that also has a dark theme, add [the dark values](#your-colours-in-the-dark-theme)
+too.
 
-## A theme for one part of the page
+## Make your own theme
 
-The variables work on any element, not only on `:root`:
+Put your values on `:root`, **after** the styles of nexa-ui. When two values are equally strong, CSS uses the last one.
+
+<Only for="react">
+
+```tsx
+// src/main.tsx
+import "@nexa-ui/tokens/nexa-ui.css";
+import "./theme.css";
+```
+
+</Only>
+<Only for="angular">
 
 ```css
-.checkout {
+/* src/styles.css */
+@import "@nexa-ui/tokens/nexa-ui.css";
+@import "./theme.css";
+```
+
+</Only>
+
+```css
+/* theme.css */
+:root {
   --nexa-color-primary: #0f766e;
+  --nexa-color-primary-hover: #115e59;
+  --nexa-color-primary-contrast: #ffffff;
+  --nexa-color-primary-subtle: #ccfbf1;
+  --nexa-color-primary-text: #115e59;
+  --nexa-color-focus: #0f766e;
+  --nexa-radius-md: 0.75rem;
+  --nexa-font-family: "Inter", system-ui, sans-serif;
 }
 ```
 
-Panels that open on top of the page, such as dialogs and menus, are placed at the end of `<body>`. They follow `:root`,
-not the part of the page that opened them.
+You only list what you change. The rest keeps its default. nexa-ui doesn't load fonts, so add the font to your page yourself.
+
+### The shades of a colour
+
+Set each shade yourself. The others are not worked out from `--nexa-color-primary`, so if you change only that one, a button
+turns back to indigo when you point at it.
+
+| Ends in | What it is for |
+| --- | --- |
+| nothing | The colour itself, such as a button |
+| `-hover` | The same, when you point at it |
+| `-contrast` | Text and icons on top of the colour |
+| `-subtle` | A soft background, such as a badge |
+| `-text` | Readable text on that soft background |
+
+Not every colour has all five. [All variables](#all-variables) shows which there are.
+
+### Check the contrast
+
+Text must stand out from what is behind it. Aim for a contrast of at least 4.5 to 1 between `-contrast` and the colour itself,
+and between `-text` and `-subtle`. The developer tools of your browser show it.
 
 ## Dark theme
 
-Put `data-nexa-theme="dark"` on `<html>`, or on any part of the page:
+Put `data-nexa-theme="dark"` on `<html>`:
 
 ```html
 <html data-nexa-theme="dark"></html>
 ```
 
-To follow the choice people made on their computer:
+Without it, the theme is light. To follow the choice people made on their computer:
 
 ```js
 const dark = matchMedia("(prefers-color-scheme: dark)");
@@ -46,14 +94,70 @@ apply();
 dark.addEventListener("change", apply);
 ```
 
-The dark theme has its own colours. When you change the main colour, give the dark theme a lighter one:
+The components change by themselves. Give your own page the same colours:
+
+```css
+body {
+  background: var(--nexa-color-surface);
+  color: var(--nexa-color-text);
+}
+```
+
+### Your colours in the dark theme
+
+What you set on `:root` counts in the dark theme too. So give every colour you changed a dark value as well, in a block **after**
+the `:root` one. Lighter colours usually work best on a dark page:
 
 ```css
 [data-nexa-theme="dark"] {
   --nexa-color-primary: #2dd4bf;
+  --nexa-color-primary-hover: #5eead4;
   --nexa-color-primary-contrast: #042f2e;
+  --nexa-color-primary-subtle: rgb(45 212 191 / 0.18);
+  --nexa-color-primary-text: #99f6e4;
+  --nexa-color-focus: #2dd4bf;
 }
 ```
+
+Corners, fonts and sizes are the same in both themes, so you set those once.
+
+## A theme for one part of the page
+
+The variables work on any element, not only on `:root`:
+
+```css
+.checkout {
+  --nexa-color-primary: #be123c;
+  --nexa-color-primary-hover: #9f1239;
+}
+```
+
+These values count in the dark theme too. For other ones there, use `[data-nexa-theme="dark"] .checkout`.
+
+**Menus, lists and dialogs open outside that part.** They are placed at the end of `<body>`, so they keep the theme of the whole
+page. If a whole screen has its own theme, put the class on `<body>` while that screen is open, and they follow.
+
+<Only for="react">
+
+Or give the component that opens a `container`: an element inside the part with the theme. `DialogContent`, `MenuContent`,
+`PopoverContent`, `Select` and others have it.
+
+</Only>
+
+### One dark part
+
+`data-nexa-theme="dark"` works on a part of a light page as well. Give that part its own background and text colour:
+
+```html
+<section
+  data-nexa-theme="dark"
+  style="background: var(--nexa-color-surface); color: var(--nexa-color-text)"
+>
+  …
+</section>
+```
+
+It doesn't work the other way round: there is no attribute for a light part on a dark page.
 
 ## Scrollbars
 
@@ -66,11 +170,8 @@ change the width with `--nexa-scrollbar-size`:
 }
 ```
 
-## Check the contrast
-
-Text on a button must stand out from the button. Aim for a contrast of at least 4.5 to 1 between
-`--nexa-color-primary` and `--nexa-color-primary-contrast`. The developer tools of your browser show it.
-
 ## All variables
+
+These are the default values. Where the dark theme has no value of its own, it uses the light one.
 
 <TokenTable />

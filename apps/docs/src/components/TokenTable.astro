@@ -1,9 +1,9 @@
 ---
-/** All design tokens, straight from the package. */
-import { tokens } from "@nexa-ui/tokens";
+/** All design tokens with their light and dark values, straight from the package. */
+import { darkTokens, tokens } from "@nexa-ui/tokens";
 
-const { color, ...rest } = tokens;
 const titles: Record<string, string> = {
+  color: "Colours",
   space: "Space",
   radius: "Corners",
   font: "Text",
@@ -11,43 +11,51 @@ const titles: Record<string, string> = {
   shadow: "Shadows",
   z: "Stacking order",
 };
+const dark: Record<string, Record<string, string>> = darkTokens;
+const groups = Object.entries(tokens).map(([group, values]) => ({
+  group,
+  title: titles[group] ?? group,
+  hasDark: group in dark,
+  rows: Object.entries(values).map(([name, light]) => ({
+    name: `--nexa-${group}-${name}`,
+    light,
+    dark: dark[group]?.[name],
+  })),
+}));
 ---
 
-<h3 id="colours">Colours</h3>
-<ul class="swatches">
-  {
-    Object.keys(color).map((name) => (
-      <li>
-        <i style={`background: var(--nexa-color-${name})`} />
-        <code>--nexa-color-{name}</code>
-      </li>
-    ))
-  }
-</ul>
 {
-  Object.entries(rest).map(([group, values]) => (
+  groups.map(({ group, title, hasDark, rows }) => (
     <>
-      <h3>{titles[group] ?? group}</h3>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Variable</th>
-            <th scope="col">Value</th>
-          </tr>
-        </thead>
-        <tbody>
-          {Object.entries(values).map(([name, value]) => (
+      <h3>{title}</h3>
+      <div class="table-scroll" tabindex="0" role="region" aria-label={title}>
+        <table class="tokens">
+          <thead>
             <tr>
-              <td>
-                <code>
-                  --nexa-{group}-{name}
-                </code>
-              </td>
-              <td>{value}</td>
+              <th scope="col">Variable</th>
+              <th scope="col">{hasDark ? "Light" : "Value"}</th>
+              {hasDark && <th scope="col">Dark</th>}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr>
+                <th scope="row">
+                  <code>{row.name}</code>
+                </th>
+                {[row.light, ...(hasDark ? [row.dark] : [])].map((value, index) => (
+                  <td>
+                    {group === "color" && value && (
+                      <i class:list={["swatch", index && "swatch--dark"]} style={`--swatch: ${value}`} />
+                    )}
+                    {value ?? "Same"}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </>
   ))
 }

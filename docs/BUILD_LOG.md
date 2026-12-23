@@ -2649,3 +2649,22 @@ and off, scrolls, and looks if the header, totals, pinned columns and pages stay
 ```powershell
 pnpm turbo run build test lint check-types build-storybook --concurrency=2
 ```
+
+## Step 71. A complete theming guide
+
+**What:** the page "Theming" on the docs site now covers the whole theme: your own colours, corners and font, the dark theme, a theme
+for one part of the page, and a table of every variable with its light and dark value.
+
+**Good to know:**
+
+- **What you set on `:root` counts in the dark theme too.** `:root` and `[data-nexa-theme="dark"]` are equally strong in CSS, so the
+  last one wins, and your styles come after the kit's. That is why your dark values need a block of their own, after `:root`.
+- **The table writes itself.** `TokenTable.astro` reads `tokens` and `darkTokens` from `@nexa-ui/tokens`, so a new variable shows up
+  by itself.
+
+**Check:** the page in light and dark, on a computer and a phone, and each rule about `:root`, dark and one part of the page with the
+kit's real CSS in a browser.
+
+```powershell
+pnpm docs:dev   # then open http://localhost:4321/docs/theming/
+```
