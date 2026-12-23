@@ -2,12 +2,33 @@ import angular from "@analogjs/vite-plugin-angular";
 import mdx from "@astrojs/mdx";
 import react from "@astrojs/react";
 import { defineConfig } from "astro/config";
+import { fileURLToPath } from "node:url";
 import type { Plugin } from "vite";
 
 /** Astro builds pages on the "server". This tells Angular that the code for the browser is for the browser. */
 const angularInBrowser: Plugin = {
   name: "nexa-docs:angular-in-browser",
   configEnvironment: (name) => (name === "client" ? { define: { ngServerMode: "false" } } : undefined),
+};
+
+/**
+ * `pnpm docs:dev` reads React and the core from src/, not from dist/. A build empties dist/ for a moment and fills it a
+ * while later. A page that loads in between has a component that isn't there yet, and crashes. Now you also see a change
+ * in the kit at once. (Angular still comes from dist/, because it needs its own compiler.)
+ */
+const kitFromSource: Plugin = {
+  name: "nexa-docs:kit-from-source",
+  config: (_, { command }) =>
+    command === "serve"
+      ? {
+          resolve: {
+            alias: ["core", "react"].map((name) => ({
+              find: new RegExp(`^@nexa-ui/${name}$`),
+              replacement: fileURLToPath(new URL(`../../packages/${name}/src/index.ts`, import.meta.url)),
+            })),
+          },
+        }
+      : undefined,
 };
 
 /** Code in the light and the dark theme. Which one shows is up to site.css. */
@@ -23,5 +44,5 @@ export default defineConfig({
   integrations: [react(), mdx()],
   markdown: { shikiConfig },
   devToolbar: { enabled: false },
-  vite: { plugins: [angular({ tsconfig: "tsconfig.angular.json" }), angularInBrowser] },
+  vite: { plugins: [angular({ tsconfig: "tsconfig.angular.json" }), angularInBrowser, kitFromSource] },
 });
