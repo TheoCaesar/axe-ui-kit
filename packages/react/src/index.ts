@@ -123,3 +123,21 @@ export { DatePicker } from "./date-picker/date-picker";
 export type { DatePickerProps } from "./date-picker/date-picker";
 export { DataTable } from "./data-table/data-table";
 export type { DataTableColumnDef, DataTableProps } from "./data-table/data-table";
+export {
+  Card,
+  CardBody,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardLink,
+  CardMedia,
+  CardTitle,
+} from "./card/card";
+export type {
+  CardFooterProps,
+  CardHeaderProps,
+  CardLinkProps,
+  CardMediaProps,
+  CardProps,
+  CardTitleProps,
+} from "./card/card";

@@ -5,6 +5,7 @@ export * from "./badge/badge";
 export * from "./button/button";
 export * from "./calendar/calendar";
 export * from "./calendar/dates";
+export * from "./card/card";
 export * from "./checkbox/checkbox";
 export * from "./combobox/combobox";
 export * from "./data-table/attach";

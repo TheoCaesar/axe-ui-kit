@@ -94,3 +94,16 @@ export {
   NexaTableHeader,
   NexaTableToolbar,
 } from "./lib/data-table/data-table-parts";
+export {
+  NEXA_CARD,
+  NexaCard,
+  NexaCardAction,
+  NexaCardBody,
+  NexaCardDescription,
+  NexaCardFooter,
+  NexaCardHeader,
+  NexaCardLink,
+  NexaCardMedia,
+  NexaCardStart,
+  NexaCardTitle,
+} from "./lib/card/card";

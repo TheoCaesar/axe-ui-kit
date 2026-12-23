@@ -1,0 +1,284 @@
+/*
+ * Card styles. Class names come from @nexa-ui/core (getCardClassName).
+ */
+
+.nexa-card,
+.nexa-card *,
+.nexa-card *::before,
+.nexa-card *::after {
+  box-sizing: border-box;
+}
+
+.nexa-card {
+  --_pad: var(--nexa-space-5);
+  --_gap: var(--nexa-space-3);
+  --_radius: var(--nexa-radius-lg);
+  --_bg: var(--nexa-color-surface);
+  --_border: var(--nexa-color-border);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--_border);
+  border-radius: var(--_radius);
+  background: var(--_bg);
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+  font-size: var(--nexa-font-size-sm);
+  line-height: 1.5;
+}
+
+/* Sizes */
+.nexa-card--sm {
+  --_pad: var(--nexa-space-3);
+  --_gap: var(--nexa-space-2);
+  --_radius: var(--nexa-radius-md);
+}
+.nexa-card--lg {
+  --_pad: calc(var(--nexa-space-4) * 2);
+  --_gap: var(--nexa-space-4);
+}
+
+/* Variants */
+.nexa-card--elevated {
+  --_border: transparent;
+  --_bg: var(--nexa-color-surface-raised);
+  box-shadow: var(--nexa-shadow-md);
+}
+.nexa-card--filled {
+  --_border: transparent;
+  --_bg: var(--nexa-color-surface-muted);
+}
+.nexa-card--plain {
+  --_border: transparent;
+  --_bg: transparent;
+}
+
+/* The parts. Each brings the space above it, the last one also the space below. */
+.nexa-card__header,
+.nexa-card__body,
+.nexa-card__footer {
+  min-width: 0;
+  padding: var(--_gap) var(--_pad) 0;
+}
+.nexa-card > :first-child:not(.nexa-card__media),
+.nexa-card__media + * {
+  padding-top: var(--_pad);
+}
+.nexa-card > :last-child:not(.nexa-card__media),
+.nexa-card > :has(+ .nexa-card__media) {
+  padding-bottom: var(--_pad);
+}
+
+.nexa-card__header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--nexa-space-3);
+}
+.nexa-card__start {
+  flex-shrink: 0;
+}
+.nexa-card__heading {
+  flex: 1;
+  min-width: 0;
+  /* Next to an avatar, one line of text sits in the middle. */
+  align-self: center;
+}
+.nexa-card__action {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--nexa-space-1);
+  /* Lines a small button up with the title. */
+  margin-block: -0.25rem;
+}
+.nexa-card__action:empty {
+  display: none;
+}
+.nexa-card__title {
+  margin: 0;
+  font-size: var(--nexa-font-size-md);
+  font-weight: var(--nexa-font-weight-semibold);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.nexa-card--sm .nexa-card__title {
+  font-size: var(--nexa-font-size-sm);
+}
+.nexa-card--lg .nexa-card__title {
+  font-size: var(--nexa-font-size-lg);
+}
+.nexa-card__description {
+  margin: 0;
+  color: var(--nexa-color-text-muted);
+}
+/* The muted grey is a little too light on a grey background. */
+.nexa-card--filled .nexa-card__description {
+  color: color-mix(in srgb, var(--nexa-color-text-muted) 80%, var(--nexa-color-text));
+}
+
+/* Takes the free height, so the footers of cards in a row line up. */
+.nexa-card__body {
+  flex: 1 1 auto;
+}
+.nexa-card__body > :first-child {
+  margin-top: 0;
+}
+.nexa-card__body > :last-child {
+  margin-bottom: 0;
+}
+
+.nexa-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nexa-space-2);
+  margin-top: auto;
+}
+.nexa-card__footer--center {
+  justify-content: center;
+}
+.nexa-card__footer--end {
+  justify-content: flex-end;
+}
+.nexa-card__footer--between {
+  justify-content: space-between;
+}
+
+/* Media: up to the edges, with the corners of the card. */
+.nexa-card__media {
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.nexa-card__media > :is(img, video, picture, iframe) {
+  display: block;
+  width: 100%;
+  border: 0;
+}
+.nexa-card__media[style*="aspect-ratio"] > :is(img, video, iframe) {
+  height: 100%;
+  object-fit: cover;
+}
+.nexa-card__media:first-child {
+  border-start-start-radius: calc(var(--_radius) - 1px);
+  border-start-end-radius: calc(var(--_radius) - 1px);
+}
+.nexa-card__media:last-child {
+  border-end-start-radius: calc(var(--_radius) - 1px);
+  border-end-end-radius: calc(var(--_radius) - 1px);
+}
+.nexa-card--plain > .nexa-card__media {
+  border-radius: var(--_radius);
+}
+
+/* Lines between the parts */
+.nexa-card--divided > :is(.nexa-card__header, .nexa-card__body, .nexa-card__footer) {
+  padding-block: var(--_gap);
+}
+.nexa-card--divided
+  > :is(.nexa-card__header, .nexa-card__body, .nexa-card__footer)
+  + :is(.nexa-card__header, .nexa-card__body, .nexa-card__footer) {
+  border-top: 1px solid var(--nexa-color-border);
+}
+.nexa-card--divided > .nexa-card__body {
+  padding-block: var(--_pad);
+}
+
+/* Media next to the text */
+@media (min-width: 30rem) {
+  .nexa-card--horizontal:has(> .nexa-card__media) {
+    display: grid;
+    grid-template-columns: minmax(7rem, 1fr) minmax(0, 2fr);
+    grid-template-rows: auto auto auto 1fr;
+  }
+  .nexa-card--horizontal > .nexa-card__media {
+    grid-row: 1 / span 4;
+    grid-column: 1;
+    min-height: 8rem;
+    border-radius: 0;
+    border-start-start-radius: calc(var(--_radius) - 1px);
+    border-end-start-radius: calc(var(--_radius) - 1px);
+  }
+  .nexa-card--horizontal > .nexa-card__media > :is(img, video, picture, iframe) {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+  }
+  .nexa-card--horizontal > :not(.nexa-card__media) {
+    grid-column: 2;
+  }
+}
+
+/*
+ * A card you can click. The link covers the card with its ::after, and
+ * everything else that can be pressed goes on top of that.
+ */
+.nexa-card__link {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.nexa-card__link::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: var(--_radius);
+}
+.nexa-card__link:focus-visible {
+  outline: none;
+}
+.nexa-card__link:focus-visible::after {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 2px;
+}
+.nexa-card__link:is(:disabled, [aria-disabled="true"])::after {
+  cursor: not-allowed;
+}
+.nexa-card:has(.nexa-card__link:is(:disabled, [aria-disabled="true"])) {
+  opacity: 0.55;
+}
+:where(.nexa-card:has(.nexa-card__link))
+  :where(a, button, input, select, textarea, label, summary):where(:not(.nexa-card__link)) {
+  position: relative;
+  z-index: 1;
+}
+.nexa-card:has(.nexa-card__link) {
+  transition:
+    border-color var(--nexa-motion-duration-fast) var(--nexa-motion-easing),
+    background-color var(--nexa-motion-duration-fast) var(--nexa-motion-easing),
+    box-shadow var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
+}
+.nexa-card--outline:has(.nexa-card__link:not(:disabled, [aria-disabled="true"]):hover) {
+  --_border: var(--nexa-color-border-hover);
+  box-shadow: var(--nexa-shadow-sm);
+}
+.nexa-card--elevated:has(.nexa-card__link:not(:disabled, [aria-disabled="true"]):hover) {
+  box-shadow: var(--nexa-shadow-lg);
+}
+.nexa-card--filled:has(.nexa-card__link:not(:disabled, [aria-disabled="true"]):hover) {
+  --_bg: color-mix(in srgb, var(--nexa-color-text) 5%, var(--nexa-color-surface-muted));
+}
+.nexa-card--plain:has(.nexa-card__link:not(:disabled, [aria-disabled="true"]):hover) {
+  --_bg: var(--nexa-color-surface-muted);
+}
+
+/* Chosen. The second border is a shadow, so nothing moves. */
+.nexa-card.nexa-card--selected,
+.nexa-card:has(.nexa-card__link[aria-pressed="true"]) {
+  --_border: var(--nexa-color-primary);
+  box-shadow: 0 0 0 1px var(--nexa-color-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexa-card:has(.nexa-card__link) {
+    transition: none;
+  }
+}
