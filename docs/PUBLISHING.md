@@ -231,6 +231,14 @@ fill in exactly this, with the same capitals:
 
 npm doesn't check these when you save. A typing mistake only shows up at the release.
 
+**If the publish job on GitHub fails with `E404: 404 Not Found - PUT https://registry.npmjs.org/@nexa-ui…`:** the package isn't
+missing. npm didn't accept GitHub's sign-in, and says "not found" instead. Almost always, a value in this table is different on npm.
+At 0.2.0 it was `release.yaml` instead of `release.yml`.
+
+1. Compare all four packages with the table, letter by letter, and correct them.
+2. Open the failed run on the [Actions page](https://github.com/TheoCaesar/axe-ui-kit/actions) and click **Re-run jobs**, then
+   **Re-run failed jobs**. You don't need a new merge or a new version.
+
 ### c. Afterwards, for more safety
 
 When a package has had one automatic release, set it to **Require two-factor authentication and disallow tokens**, on the same
