@@ -16,6 +16,18 @@ describe("<Button>", () => {
     expect(button.getAttribute("type")).toBe("button");
   });
 
+  it("has colours and a square shape for an icon", () => {
+    render(
+      <Button variant="ghost" color="danger" iconOnly aria-label="Delete">
+        <svg />
+      </Button>,
+    );
+    const button = screen.getByRole("button", { name: "Delete" });
+    expect(button.classList.contains("axe-button--color-danger")).toBe(true);
+    expect(button.classList.contains("axe-button--icon-only")).toBe(true);
+    expect(button.hasAttribute("color")).toBe(false);
+  });
+
   it("merges a custom className", () => {
     render(<Button className="extra">Go</Button>);
     expect(screen.getByRole("button").classList.contains("extra")).toBe(true);

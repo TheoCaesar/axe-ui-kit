@@ -27,6 +27,18 @@ describe("getButtonClassName", () => {
   });
 });
 
+describe("colour and icon", () => {
+  it("adds a class for each, and none by default", () => {
+    expect(getButtonClassName({ variant: "secondary", color: "success", iconOnly: true })).toBe(
+      "axe-button axe-button--secondary axe-button--md axe-button--color-success axe-button--icon-only",
+    );
+  });
+
+  it("lets the danger variant keep its own colour", () => {
+    expect(getButtonClassName({ variant: "danger", color: "success" })).not.toContain("color");
+  });
+});
+
 describe("getButtonAttributes", () => {
   it("defaults to type=button so forms are not submitted by accident", () => {
     expect(getButtonAttributes()).toEqual({

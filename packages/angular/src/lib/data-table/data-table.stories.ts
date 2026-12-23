@@ -1,4 +1,4 @@
-import { Component, booleanAttribute, computed, effect, input, signal } from "@angular/core";
+import { Component, Directive, booleanAttribute, computed, effect, input, signal } from "@angular/core";
 import type { Meta, StoryObj } from "@analogjs/storybook-angular";
 import { action } from "storybook/actions";
 import {
@@ -12,6 +12,7 @@ import { AxeAvatar } from "../avatar/avatar";
 import { AxeBadge } from "../badge/badge";
 import { AxeButton } from "../button/button";
 import { AXE_MENU } from "../menu/menu";
+import { AxeTooltip } from "../tooltip/tooltip";
 import { AXE_DATA_TABLE, AxeDataTable } from "./data-table";
 
 interface Person {
@@ -277,6 +278,32 @@ export const Tree: Story = {
   },
 };
 
+/** People you can change, and what happened last. */
+@Directive()
+abstract class People {
+  readonly columns = input<DataTableColumn<Person>[]>(columns);
+  readonly rows = signal(people);
+  readonly last = signal("");
+  readonly allColumns = computed<DataTableColumn<Person>[]>(() => [
+    ...this.columns(),
+    { id: "actions", header: "Actions", actions: true },
+  ]);
+  readonly colors = { active: "success", invited: "info", blocked: "danger" } as const;
+  readonly getRowLabel = getRowLabel;
+
+  idsOf(rows: Person[], status: Person["status"]): string[] {
+    return rows.filter((row) => row.status === status).map((row) => row.id);
+  }
+  setStatus(ids: string[], status: Person["status"]): void {
+    this.rows.update((rows) => rows.map((row) => (ids.includes(row.id) ? { ...row, status } : row)));
+    this.last.set(`${ids.length} now ${status}`);
+  }
+  remove(ids: string[]): void {
+    this.rows.update((rows) => rows.filter((row) => !ids.includes(row.id)));
+    this.last.set(`Deleted ${ids.length}`);
+  }
+}
+
 @Component({
   selector: "story-people-with-actions",
   imports: [AXE_DATA_TABLE, AXE_MENU, AxeBadge, AxeButton],
@@ -318,6 +345,7 @@ export const Tree: Story = {
         }
         <button
           axeButton
+          iconOnly
           size="sm"
           variant="ghost"
           [axeMenuTrigger]="more"
@@ -365,29 +393,8 @@ export const Tree: Story = {
     <p role="status">Last action: {{ last() || "–" }}</p>
   `,
 })
-class PeopleWithActions {
-  readonly columns = input<DataTableColumn<Person>[]>(columns);
+class PeopleWithActions extends People {
   readonly pinned = input(false, { transform: booleanAttribute });
-  readonly rows = signal(people);
-  readonly last = signal("");
-  readonly allColumns = computed<DataTableColumn<Person>[]>(() => [
-    ...this.columns(),
-    { id: "actions", header: "Actions", actions: true },
-  ]);
-  readonly colors = { active: "success", invited: "info", blocked: "danger" } as const;
-  readonly getRowLabel = getRowLabel;
-
-  idsOf(rows: Person[], status: Person["status"]): string[] {
-    return rows.filter((row) => row.status === status).map((row) => row.id);
-  }
-  setStatus(ids: string[], status: Person["status"]): void {
-    this.rows.update((rows) => rows.map((row) => (ids.includes(row.id) ? { ...row, status } : row)));
-    this.last.set(`${ids.length} now ${status}`);
-  }
-  remove(ids: string[]): void {
-    this.rows.update((rows) => rows.filter((row) => !ids.includes(row.id)));
-    this.last.set(`Deleted ${ids.length}`);
-  }
 }
 
 /**
@@ -398,6 +405,170 @@ export const RowActions: Story = {
   render: () => ({
     moduleMetadata: { imports: [PeopleWithActions] },
     template: `<story-people-with-actions />`,
+  }),
+};
+
+/** From any icon set; these are drawn on a grid of 24. */
+const icons = {
+  check: "M5 13l4 4L19 7",
+  cross: "M6 6l12 12M18 6L6 18",
+  edit: "M4 20h4L19 9l-4-4L4 16v4z",
+  block: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M5.6 5.6l12.8 12.8",
+  unlock: "M6 11h12v9H6zM9 11V7a3 3 0 0 1 5.8-1",
+  bin: "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13",
+};
+@Component({
+  selector: "svg[storyIcon]",
+  host: {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    "stroke-width": "2",
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "aria-hidden": "true",
+  },
+  template: `<svg:path [attr.d]="icons[storyIcon()]" />`,
+})
+class StoryIcon {
+  readonly storyIcon = input.required<keyof typeof icons>();
+  readonly icons = icons;
+}
+
+@Component({
+  selector: "story-people-with-icon-actions",
+  imports: [AXE_DATA_TABLE, AxeBadge, AxeButton, AxeTooltip, StoryIcon],
+  template: `
+    <axe-data-table
+      ariaLabel="People"
+      selection="multiple"
+      [columns]="allColumns()"
+      [data]="rows()"
+      [getRowLabel]="getRowLabel"
+    >
+      <ng-template axeTableCell="status" let-row>
+        <span axeBadge variant="subtle" [color]="$any(colors)[row.status]">{{ row.status }}</span>
+      </ng-template>
+
+      <ng-template axeTableCell="actions" let-row>
+        @if (row.status === "invited") {
+          <button
+            axeButton
+            iconOnly
+            size="sm"
+            variant="ghost"
+            color="success"
+            tooltipRelationship="label"
+            [axeTooltip]="'Approve ' + row.name"
+            (click)="setStatus([row.id], 'active')"
+          >
+            <svg storyIcon="check"></svg>
+          </button>
+          <button
+            axeButton
+            iconOnly
+            size="sm"
+            variant="ghost"
+            color="danger"
+            tooltipRelationship="label"
+            [axeTooltip]="'Reject ' + row.name"
+            (click)="remove([row.id])"
+          >
+            <svg storyIcon="cross"></svg>
+          </button>
+        } @else if (row.status === "active") {
+          <button
+            axeButton
+            iconOnly
+            size="sm"
+            variant="ghost"
+            tooltipRelationship="label"
+            [axeTooltip]="'Edit ' + row.name"
+            (click)="last.set('Edit ' + row.name)"
+          >
+            <svg storyIcon="edit"></svg>
+          </button>
+          <button
+            axeButton
+            iconOnly
+            size="sm"
+            variant="ghost"
+            color="warning"
+            tooltipRelationship="label"
+            [axeTooltip]="'Block ' + row.name"
+            (click)="setStatus([row.id], 'blocked')"
+          >
+            <svg storyIcon="block"></svg>
+          </button>
+        } @else {
+          <button
+            axeButton
+            iconOnly
+            size="sm"
+            variant="ghost"
+            color="success"
+            tooltipRelationship="label"
+            [axeTooltip]="'Unblock ' + row.name"
+            (click)="setStatus([row.id], 'active')"
+          >
+            <svg storyIcon="unlock"></svg>
+          </button>
+          <button
+            axeButton
+            iconOnly
+            size="sm"
+            variant="ghost"
+            color="danger"
+            tooltipRelationship="label"
+            [axeTooltip]="'Delete ' + row.name"
+            (click)="remove([row.id])"
+          >
+            <svg storyIcon="bin"></svg>
+          </button>
+        }
+      </ng-template>
+
+      <ng-template axeTableBulkActions let-rows let-ids="ids">
+        @let invited = idsOf(rows, "invited");
+        @let active = idsOf(rows, "active");
+        <button
+          axeButton
+          size="sm"
+          color="success"
+          [disabled]="invited.length === 0"
+          (click)="setStatus(invited, 'active')"
+        >
+          <svg storyIcon="check"></svg> Approve {{ invited.length }}
+        </button>
+        <button
+          axeButton
+          size="sm"
+          color="warning"
+          [disabled]="active.length === 0"
+          (click)="setStatus(active, 'blocked')"
+        >
+          <svg storyIcon="block"></svg> Block {{ active.length }}
+        </button>
+        <button axeButton size="sm" color="danger" (click)="remove(ids)">
+          <svg storyIcon="bin"></svg> Delete {{ ids.length }}
+        </button>
+      </ng-template>
+    </axe-data-table>
+    <p role="status">Last action: {{ last() || "–" }}</p>
+  `,
+})
+class PeopleWithIconActions extends People {}
+
+/**
+ * Icons and colours. An icon alone is short but not always clear, so each has a tooltip, which is also its name for
+ * screen readers. In the bar for selected rows there is room for text as well. Never let only the colour tell what a
+ * button does.
+ */
+export const IconActions: Story = {
+  render: () => ({
+    props: { columns: plainColumns },
+    moduleMetadata: { imports: [PeopleWithIconActions] },
+    template: `<story-people-with-icon-actions [columns]="columns" />`,
   }),
 };
 

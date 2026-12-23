@@ -8,7 +8,7 @@ import {
 import type { ButtonHTMLAttributes, MouseEvent, Ref } from "react";
 
 export interface ButtonProps
-  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type" | "disabled">, ButtonOptions {
+  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type" | "disabled" | "color">, ButtonOptions {
   ref?: Ref<HTMLButtonElement>;
 }
 
@@ -19,6 +19,8 @@ export interface ButtonProps
  */
 export function Button({
   variant,
+  color,
+  iconOnly,
   size,
   type,
   disabled,
@@ -30,7 +32,7 @@ export function Button({
   ref,
   ...rest
 }: ButtonProps) {
-  const options: ButtonOptions = { variant, size, type, disabled, loading, fullWidth };
+  const options: ButtonOptions = { variant, color, iconOnly, size, type, disabled, loading, fullWidth };
   const handleClick = createButtonClickHandler<MouseEvent<HTMLButtonElement>>(() => options, onClick);
 
   return (

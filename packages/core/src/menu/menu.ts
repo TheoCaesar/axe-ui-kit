@@ -33,7 +33,7 @@ import { delay } from "../utils/timer";
  */
 
 export const MENU_SIZES = ["sm", "md"] as const;
-export const MENU_ITEM_COLORS = ["neutral", "danger"] as const;
+export const MENU_ITEM_COLORS = ["neutral", "success", "warning", "danger"] as const;
 
 export type MenuSize = (typeof MENU_SIZES)[number];
 export type MenuItemColor = (typeof MENU_ITEM_COLORS)[number];

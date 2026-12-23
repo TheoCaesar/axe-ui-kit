@@ -3,6 +3,7 @@ import {
   getButtonAttributes,
   getButtonClassName,
   isButtonInert,
+  type ButtonColor,
   type ButtonOptions,
   type ButtonSize,
   type ButtonType,
@@ -34,6 +35,10 @@ import {
 })
 export class AxeButton {
   readonly variant = input<ButtonVariant>();
+  /** Fills a primary button, tints a secondary one, colours the text of a ghost. Say it in words or an icon too. */
+  readonly color = input<ButtonColor>();
+  /** Square, for one icon. Give it a name: `aria-label`, or `axeTooltip` with `tooltipRelationship="label"`. */
+  readonly iconOnly = input(false, { transform: booleanAttribute });
   readonly size = input<ButtonSize>();
   readonly type = input<ButtonType>();
   readonly disabled = input(false, { transform: booleanAttribute });
@@ -43,6 +48,8 @@ export class AxeButton {
   /** Inputs gathered into the shape the core understands. */
   protected readonly options = computed<ButtonOptions>(() => ({
     variant: this.variant(),
+    color: this.color(),
+    iconOnly: this.iconOnly(),
     size: this.size(),
     type: this.type(),
     disabled: this.disabled(),

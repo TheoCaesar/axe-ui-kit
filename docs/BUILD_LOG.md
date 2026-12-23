@@ -1962,3 +1962,49 @@ pnpm turbo run build test lint check-types build-storybook --concurrency=3
 git add packages docs/BUILD_LOG.md
 git commit -m "Show DataTable actions for every selection" -- packages docs/BUILD_LOG.md
 ```
+
+## Step 57. Icon and coloured actions
+
+**What:** Button has a `color` and an `iconOnly` option, menu items can be green and amber too, and the DataTable has a story
+"Icon Actions" with both, per row and for the selected rows. Button has new stories "Colors", "With Icon" and "Icon Only".
+
+The DataTable itself didn't change: a cell can hold any button. Button was what fell short. It had red only, and an icon
+in it had no size of its own.
+
+```tsx
+// React
+<Tooltip content="Delete Zoë" relationship="label">
+  <Button iconOnly size="sm" variant="ghost" color="danger"><TrashIcon /></Button>
+</Tooltip>
+
+// Angular
+<button axeButton iconOnly size="sm" variant="ghost" color="danger" axeTooltip="Delete Zoë" tooltipRelationship="label">
+  <svg>…</svg>
+</button>
+```
+
+**How and why:**
+
+- **Colour and variant are separate.** The variant says how loud a button is: filled, tinted or only text. The colour says
+  what it is about. Together that is 15 looks from 5 small CSS rules, as each colour sets four values and the variant picks
+  from them. `variant="danger"` still works and looks the same.
+- **Never only the colour.** About 1 in 12 men can't tell red from green well. So a coloured button also has a text, or
+  an icon with a tooltip.
+- **An icon needs a name.** A screen reader would just say "button". A Tooltip with relationship "label" gives both the
+  hint and the name. In a table, put the row in it: "Delete Zoë", as ten buttons called "Delete" say little.
+- **Contrast:** white on the green and blue tokens is hard to read. In buttons they are mixed with their darker text
+  colour. All colours now have at least 4.5 to 1, the WCAG AA norm, in light and dark and also on hover.
+- **Your own icons:** the kit has no icon set. Any `<svg>` in a button gets the size of the text, unless it has a `width`.
+- **When to use which:** icons alone in rows, where there is little room and people learn them quickly. Icon and text in the
+  bar for selected rows, where one click changes many rows.
+
+**Files:** `button` in core, tokens, React and Angular, `menu` in core and tokens, and the stories of `data-table`.
+
+**Check:** the pipeline (18 of 18 tasks, 571 unit tests), and a real browser for the contrast, the sizes, the tooltips and
+every action. If test workers "fail to start", the computer is too busy: use `--concurrency=2`.
+
+```powershell
+pnpm turbo run build test lint check-types build-storybook --concurrency=2
+git add packages docs/BUILD_LOG.md README.md .changeset
+git commit -m "Add colours and icon-only to Button, with icon actions in DataTable" -- packages docs/BUILD_LOG.md README.md .changeset
+```

@@ -1,4 +1,4 @@
-import { DATA_TABLE_SIZES, DATA_TABLE_VARIANTS, type DataTableState } from "@axe-ui/core";
+import { DATA_TABLE_SIZES, DATA_TABLE_VARIANTS, type ButtonColor, type DataTableState } from "@axe-ui/core";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { action } from "storybook/actions";
 import { useEffect, useMemo, useState } from "react";
@@ -6,6 +6,8 @@ import { Avatar } from "../avatar/avatar";
 import { Badge } from "../badge/badge";
 import { Button } from "../button/button";
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from "../menu/menu";
+import { Tooltip } from "../tooltip/tooltip";
+import { PathIcon } from "../utils/icon";
 import { DataTable, type DataTableColumnDef, type DataTableProps } from "./data-table";
 
 interface Person {
@@ -273,7 +275,8 @@ export const RowActions: Story = {
   render: (args) => <PeopleWithActions {...args} />,
   args: { selection: "multiple", columns, getRowLabel: (row) => row.name },
 };
-function PeopleWithActions({ columns, ...props }: DataTableProps<Person>) {
+/** People you can change, and a line that tells what happened. */
+function usePeople() {
   const [rows, setRows] = useState(people);
   const [last, setLast] = useState("");
   const setStatus = (ids: readonly string[], status: Person["status"]) => {
@@ -284,6 +287,10 @@ function PeopleWithActions({ columns, ...props }: DataTableProps<Person>) {
     setRows((rows) => rows.filter((row) => !ids.includes(row.id)));
     setLast(`Deleted ${ids.length}`);
   };
+  return { rows, last: <p role="status">Last action: {last || "–"}</p>, setLast, setStatus, remove };
+}
+function PeopleWithActions({ columns, ...props }: DataTableProps<Person>) {
+  const { rows, last, setLast, setStatus, remove } = usePeople();
 
   const actions: DataTableColumnDef<Person> = {
     id: "actions",
@@ -307,7 +314,7 @@ function PeopleWithActions({ columns, ...props }: DataTableProps<Person>) {
         )}
         <Menu>
           <MenuTrigger asChild>
-            <Button size="sm" variant="ghost" aria-label={`More actions for ${row.name}`}>
+            <Button iconOnly size="sm" variant="ghost" aria-label={`More actions for ${row.name}`}>
               ⋯
             </Button>
           </MenuTrigger>
@@ -362,7 +369,106 @@ function PeopleWithActions({ columns, ...props }: DataTableProps<Person>) {
           );
         }}
       />
-      <p role="status">Last action: {last || "–"}</p>
+      {last}
+    </>
+  );
+}
+
+/** From any icon set; these are drawn on a grid of 24. */
+const icons = {
+  check: "M5 13l4 4L19 7",
+  cross: "M6 6l12 12M18 6L6 18",
+  edit: "M4 20h4L19 9l-4-4L4 16v4z",
+  block: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M5.6 5.6l12.8 12.8",
+  unlock: "M6 11h12v9H6zM9 11V7a3 3 0 0 1 5.8-1",
+  bin: "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13",
+};
+
+/**
+ * Icons and colours. An icon alone is short but not always clear, so each has a tooltip, which is also its name for
+ * screen readers. In the bar for selected rows there is room for text as well. Never let only the colour tell what a
+ * button does.
+ */
+export const IconActions: Story = {
+  render: (args) => <PeopleWithIconActions {...args} />,
+  args: { selection: "multiple", getRowLabel: (row) => row.name },
+};
+function PeopleWithIconActions({ columns, ...props }: DataTableProps<Person>) {
+  const { rows, last, setLast, setStatus, remove } = usePeople();
+  const button = (
+    label: string,
+    icon: keyof typeof icons,
+    color: ButtonColor | undefined,
+    run: () => void,
+  ) => (
+    <Tooltip content={label} relationship="label">
+      <Button iconOnly size="sm" variant="ghost" color={color} onClick={run}>
+        <PathIcon d={icons[icon]} />
+      </Button>
+    </Tooltip>
+  );
+  const actions: DataTableColumnDef<Person> = {
+    id: "actions",
+    header: "Actions",
+    actions: true,
+    cell: ({ id, name, status }) => (
+      <>
+        {status === "invited" && (
+          <>
+            {button(`Approve ${name}`, "check", "success", () => setStatus([id], "active"))}
+            {button(`Reject ${name}`, "cross", "danger", () => remove([id]))}
+          </>
+        )}
+        {status === "active" && (
+          <>
+            {button(`Edit ${name}`, "edit", undefined, () => setLast(`Edit ${name}`))}
+            {button(`Block ${name}`, "block", "warning", () => setStatus([id], "blocked"))}
+          </>
+        )}
+        {status === "blocked" && (
+          <>
+            {button(`Unblock ${name}`, "unlock", "success", () => setStatus([id], "active"))}
+            {button(`Delete ${name}`, "bin", "danger", () => remove([id]))}
+          </>
+        )}
+      </>
+    ),
+  };
+  return (
+    <>
+      <DataTable
+        {...props}
+        columns={[...columns, actions]}
+        data={rows}
+        bulkActions={({ ids, rows }) => {
+          const invited = rows.filter((row) => row.status === "invited").map((row) => row.id);
+          const active = rows.filter((row) => row.status === "active").map((row) => row.id);
+          return (
+            <>
+              <Button
+                size="sm"
+                color="success"
+                disabled={invited.length === 0}
+                onClick={() => setStatus(invited, "active")}
+              >
+                <PathIcon d={icons.check} /> Approve {invited.length}
+              </Button>
+              <Button
+                size="sm"
+                color="warning"
+                disabled={active.length === 0}
+                onClick={() => setStatus(active, "blocked")}
+              >
+                <PathIcon d={icons.block} /> Block {active.length}
+              </Button>
+              <Button size="sm" color="danger" onClick={() => remove(ids)}>
+                <PathIcon d={icons.bin} /> Delete {ids.length}
+              </Button>
+            </>
+          );
+        }}
+      />
+      {last}
     </>
   );
 }

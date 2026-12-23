@@ -10,14 +10,24 @@ import { cx } from "../utils/cx";
  */
 
 export const BUTTON_VARIANTS = ["primary", "secondary", "ghost", "danger"] as const;
+/** Say what an action does: green to approve, red to delete. Works with every variant but "danger". */
+export const BUTTON_COLORS = ["primary", "success", "warning", "danger", "info"] as const;
 export const BUTTON_SIZES = ["sm", "md", "lg"] as const;
 
 export type ButtonVariant = (typeof BUTTON_VARIANTS)[number];
+export type ButtonColor = (typeof BUTTON_COLORS)[number];
 export type ButtonSize = (typeof BUTTON_SIZES)[number];
 export type ButtonType = "button" | "submit" | "reset";
 
 export interface ButtonOptions {
   variant?: ButtonVariant;
+  /**
+   * Fills a primary button, tints a secondary one and colours the text of a ghost. Not everybody sees
+   * the difference, so the text or icon has to say it too.
+   */
+  color?: ButtonColor;
+  /** Square, for one icon. Give the button a name: `aria-label`, or a Tooltip with relationship "label". */
+  iconOnly?: boolean;
   size?: ButtonSize;
   type?: ButtonType;
   disabled?: boolean;
@@ -27,7 +37,7 @@ export interface ButtonOptions {
   fullWidth?: boolean;
 }
 
-export type ResolvedButtonOptions = Required<ButtonOptions>;
+export type ResolvedButtonOptions = Required<Omit<ButtonOptions, "color">> & Pick<ButtonOptions, "color">;
 
 export const BUTTON_DEFAULTS: ResolvedButtonOptions = {
   variant: "primary",
@@ -36,6 +46,7 @@ export const BUTTON_DEFAULTS: ResolvedButtonOptions = {
   disabled: false,
   loading: false,
   fullWidth: false,
+  iconOnly: false,
 };
 
 /** Root CSS class shared by every framework. Styles live in @axe-ui/tokens. */
@@ -66,6 +77,8 @@ export function getButtonClassName(options: ButtonOptions = {}): string {
     BUTTON_CLASS,
     `${BUTTON_CLASS}--${o.variant}`,
     `${BUTTON_CLASS}--${o.size}`,
+    o.color && o.variant !== "danger" && `${BUTTON_CLASS}--color-${o.color}`,
+    o.iconOnly && `${BUTTON_CLASS}--icon-only`,
     o.fullWidth && `${BUTTON_CLASS}--full-width`,
     o.loading && `${BUTTON_CLASS}--loading`,
   );

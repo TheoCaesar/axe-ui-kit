@@ -79,6 +79,18 @@
   }
 }
 
+.axe-menu__item--success {
+  color: var(--axe-color-success-text);
+}
+.axe-menu__item--success:focus {
+  background: var(--axe-color-success-subtle);
+}
+.axe-menu__item--warning {
+  color: var(--axe-color-warning-text);
+}
+.axe-menu__item--warning:focus {
+  background: var(--axe-color-warning-subtle);
+}
 .axe-menu__item--danger {
   color: var(--axe-color-danger);
 }

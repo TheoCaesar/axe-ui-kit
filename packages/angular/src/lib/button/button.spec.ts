@@ -14,6 +14,14 @@ class Host {
   clicks = 0;
 }
 
+@Component({
+  imports: [AxeButton],
+  template: `<button axeButton variant="ghost" color="danger" iconOnly aria-label="Delete">
+    <svg></svg>
+  </button>`,
+})
+class IconHost {}
+
 function setup() {
   const fixture = TestBed.createComponent(Host);
   fixture.detectChanges();
@@ -27,6 +35,15 @@ describe("AxeButton", () => {
     // Angular may order classes differently, so compare as a set.
     expect([...button.classList].sort()).toEqual(["axe-button", "axe-button--md", "axe-button--primary"]);
     expect(button.getAttribute("type")).toBe("button");
+  });
+
+  it("has colours and a square shape for an icon", () => {
+    const fixture = TestBed.createComponent(IconHost);
+    fixture.detectChanges();
+    const button: HTMLButtonElement = fixture.nativeElement.querySelector("button");
+    expect(button.classList.contains("axe-button--color-danger")).toBe(true);
+    expect(button.classList.contains("axe-button--icon-only")).toBe(true);
+    expect(button.getAttribute("aria-label")).toBe("Delete");
   });
 
   it("reacts to input changes", () => {
