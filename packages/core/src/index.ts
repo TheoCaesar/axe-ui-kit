@@ -41,6 +41,7 @@ export * from "./select/select";
 export * from "./skeleton/skeleton";
 export * from "./slider/slider";
 export * from "./spinner/spinner";
+export * from "./stat/stat";
 export * from "./stepper/stepper";
 export * from "./switch/switch";
 export * from "./tabs/tabs";

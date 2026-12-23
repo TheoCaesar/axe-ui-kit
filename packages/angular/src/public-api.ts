@@ -124,3 +124,4 @@ export {
   NexaEmptyStateAction,
   NexaEmptyStateIcon,
 } from "./lib/empty-state/empty-state";
+export { NEXA_STAT, NexaStat, NexaStatChart, NexaStatGroup, NexaStatIcon } from "./lib/stat/stat";

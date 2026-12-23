@@ -149,3 +149,5 @@ export { List, ListGroup, ListItem } from "./list/list";
 export type { ListGroupProps, ListItemProps, ListProps } from "./list/list";
 export { EmptyState } from "./empty-state/empty-state";
 export type { EmptyStateProps } from "./empty-state/empty-state";
+export { Stat, StatGroup } from "./stat/stat";
+export type { StatGroupProps, StatProps } from "./stat/stat";
