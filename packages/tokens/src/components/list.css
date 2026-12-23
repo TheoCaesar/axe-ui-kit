@@ -1,0 +1,254 @@
+/*
+ * List styles. Class names come from @nexa-ui/core (getListClassName).
+ */
+
+.nexa-list,
+.nexa-list *,
+.nexa-list *::before,
+.nexa-list *::after {
+  box-sizing: border-box;
+}
+
+.nexa-list {
+  --_px: var(--nexa-space-3);
+  --_py: var(--nexa-space-2);
+  --_gap: var(--nexa-space-3);
+  --_font-size: var(--nexa-font-size-sm);
+  --_radius: var(--nexa-radius-md);
+
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+  font-size: var(--_font-size);
+  line-height: 1.45;
+}
+.nexa-list,
+.nexa-list__sub {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: nexa-list;
+}
+
+/* Sizes */
+.nexa-list--sm {
+  --_px: var(--nexa-space-2);
+  --_py: var(--nexa-space-1);
+  --_gap: var(--nexa-space-2);
+}
+.nexa-list--lg {
+  --_px: var(--nexa-space-4);
+  --_py: var(--nexa-space-3);
+  --_gap: var(--nexa-space-4);
+  --_font-size: var(--nexa-font-size-md);
+}
+
+/* Rows */
+.nexa-list__item {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  border-radius: var(--_radius);
+}
+.nexa-list__main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--_gap);
+  min-width: 0;
+  margin: 0;
+  padding: var(--_py) var(--_px);
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+}
+.nexa-list__start,
+.nexa-list__end,
+.nexa-list__action {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--nexa-space-2);
+}
+.nexa-list__start > svg:not([width]) {
+  width: 1.375em;
+  height: 1.375em;
+}
+.nexa-list__text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.nexa-list__title,
+.nexa-list__description {
+  display: block;
+}
+.nexa-list__description,
+.nexa-list__end {
+  color: var(--nexa-color-text-muted);
+}
+.nexa-list__description {
+  font-size: 0.925em;
+}
+.nexa-list__action {
+  padding-inline-end: var(--_px);
+}
+.nexa-list :is(.nexa-list__start, .nexa-list__end, .nexa-list__action, .nexa-list__description):empty {
+  display: none;
+}
+
+/* Rows you can press */
+.nexa-list__item--interactive > .nexa-list__main {
+  cursor: pointer;
+}
+.nexa-list__item--interactive:not(.nexa-list__item--disabled) > .nexa-list__main:hover {
+  background: var(--nexa-color-surface-muted);
+}
+.nexa-list__item--interactive > .nexa-list__main:hover :is(.nexa-list__description, .nexa-list__end) {
+  color: color-mix(in srgb, var(--nexa-color-text-muted) 80%, var(--nexa-color-text));
+}
+.nexa-list :is(.nexa-list__main, .nexa-list__heading):focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: -2px;
+}
+.nexa-list__item--selected {
+  background: var(--nexa-color-primary-subtle);
+  color: var(--nexa-color-primary-text);
+}
+.nexa-list__item--selected :is(.nexa-list__description, .nexa-list__end),
+.nexa-list__item--selected > .nexa-list__main:hover :is(.nexa-list__description, .nexa-list__end) {
+  color: inherit;
+}
+/* The row has its colour already. */
+.nexa-list__item--selected:not(.nexa-list__item--disabled) > .nexa-list__main:hover {
+  background: none;
+}
+.nexa-list__item--disabled > .nexa-list__main {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Markers */
+.nexa-list--marker .nexa-list__item::before {
+  flex-shrink: 0;
+  align-self: flex-start;
+  min-width: 1.25em;
+  padding-block: var(--_py);
+  color: var(--nexa-color-text-muted);
+  text-align: center;
+}
+.nexa-list--marker .nexa-list__main {
+  padding-inline-start: var(--nexa-space-2);
+}
+.nexa-list--disc .nexa-list__item::before {
+  content: "•" / "";
+}
+.nexa-list--check .nexa-list__item::before {
+  content: "✓" / "";
+  color: var(--nexa-color-success-text);
+  font-weight: var(--nexa-font-weight-semibold);
+}
+.nexa-list--decimal .nexa-list__item::before {
+  counter-increment: nexa-list;
+  content: counter(nexa-list) ".";
+  font-variant-numeric: tabular-nums;
+}
+.nexa-list--marker:is(.nexa-list--outline, .nexa-list--separated) .nexa-list__item::before {
+  margin-inline-start: var(--nexa-space-2);
+}
+
+/* Groups */
+.nexa-list__group {
+  /* An element of its own in Angular, where the browser has no style for it. */
+  display: block;
+}
+.nexa-list__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--nexa-space-2);
+  width: 100%;
+  margin: 0;
+  padding: var(--_py) var(--_px);
+  border: 0;
+  border-radius: var(--_radius);
+  background: none;
+  color: var(--nexa-color-text-muted);
+  font: inherit;
+  font-size: 0.925em;
+  font-weight: var(--nexa-font-weight-semibold);
+  text-align: start;
+}
+button.nexa-list__heading {
+  cursor: pointer;
+}
+button.nexa-list__heading:hover {
+  color: var(--nexa-color-text);
+}
+.nexa-list__heading-text {
+  flex: 1;
+  min-width: 0;
+}
+.nexa-list__chevron {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 1.25em;
+  height: 1.25em;
+  transition: transform var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
+}
+.nexa-list__group--open > .nexa-list__heading > .nexa-list__chevron {
+  transform: rotate(180deg);
+}
+.nexa-list__sub[hidden] {
+  display: none;
+}
+.nexa-list__group + .nexa-list__group {
+  margin-top: var(--nexa-space-2);
+}
+
+/* Lines between rows */
+.nexa-list--divided :is(.nexa-list__item, .nexa-list__group) + :is(.nexa-list__item, .nexa-list__group),
+.nexa-list--divided .nexa-list__sub {
+  border-top: 1px solid var(--nexa-color-border);
+}
+.nexa-list--divided .nexa-list__group {
+  margin-top: 0;
+}
+.nexa-list--divided .nexa-list__item {
+  border-radius: 0;
+}
+
+/* One box around all rows */
+.nexa-list--outline {
+  overflow: hidden;
+  border: 1px solid var(--nexa-color-border);
+  border-radius: var(--nexa-radius-lg);
+}
+.nexa-list--outline .nexa-list__item {
+  border-radius: 0;
+}
+
+/* A box per row */
+.nexa-list--separated,
+.nexa-list--separated .nexa-list__sub {
+  display: grid;
+  gap: var(--nexa-space-2);
+}
+.nexa-list--separated .nexa-list__sub[hidden] {
+  display: none;
+}
+.nexa-list--separated .nexa-list__item {
+  border: 1px solid var(--nexa-color-border);
+  border-radius: var(--_radius);
+}
+.nexa-list--separated .nexa-list__item--selected {
+  border-color: var(--nexa-color-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexa-list__chevron {
+    transition: none;
+  }
+}

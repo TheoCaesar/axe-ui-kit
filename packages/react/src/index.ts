@@ -145,3 +145,5 @@ export { Divider } from "./divider/divider";
 export type { DividerProps } from "./divider/divider";
 export { Chip, ChipGroup } from "./chip/chip";
 export type { ChipGroupProps, ChipProps } from "./chip/chip";
+export { List, ListGroup, ListItem } from "./list/list";
+export type { ListGroupProps, ListItemProps, ListProps } from "./list/list";

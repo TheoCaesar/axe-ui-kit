@@ -29,6 +29,7 @@ export * from "./divider/divider";
 export * from "./drawer/drawer";
 export * from "./input/input";
 export * from "./input/password";
+export * from "./list/list";
 export * from "./listbox/listbox";
 export * from "./menu/menu";
 export * from "./pagination/pagination";

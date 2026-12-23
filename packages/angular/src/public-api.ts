@@ -109,3 +109,12 @@ export {
 } from "./lib/card/card";
 export { NexaDivider, NexaDividerLabel } from "./lib/divider/divider";
 export { NEXA_CHIP, NexaChip, NexaChipGroup, NexaChipStart } from "./lib/chip/chip";
+export {
+  NEXA_LIST,
+  NexaList,
+  NexaListAction,
+  NexaListEnd,
+  NexaListGroup,
+  NexaListItem,
+  NexaListStart,
+} from "./lib/list/list";
