@@ -42,6 +42,7 @@ export * from "./pagination/pagination";
 export * from "./popover/popover";
 export * from "./progress/progress";
 export * from "./radio/radio";
+export * from "./rating/rating";
 export * from "./select/select";
 export * from "./skeleton/skeleton";
 export * from "./slider/slider";

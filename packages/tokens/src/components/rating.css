@@ -1,0 +1,137 @@
+/*
+ * Rating styles. Class names come from @nexa-ui/core (getRatingClassName).
+ * --nexa-rating-fill on an item says how much of its star is coloured.
+ */
+
+.nexa-rating,
+.nexa-rating *,
+.nexa-rating *::before,
+.nexa-rating *::after {
+  box-sizing: border-box;
+}
+
+.nexa-rating {
+  --_size: 1.5rem;
+  --_color: var(--nexa-color-warning);
+
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--nexa-space-1);
+  font-family: var(--nexa-font-family);
+  color: var(--nexa-color-text);
+}
+.nexa-rating--sm {
+  --_size: 1.125rem;
+}
+.nexa-rating--lg {
+  --_size: 2.25rem;
+}
+.nexa-rating--primary {
+  --_color: var(--nexa-color-primary);
+}
+.nexa-rating--danger {
+  --_color: var(--nexa-color-danger);
+}
+.nexa-rating--success {
+  --_color: var(--nexa-color-success);
+}
+.nexa-rating--neutral {
+  --_color: var(--nexa-color-text);
+}
+
+.nexa-rating__row {
+  display: flex;
+  align-items: center;
+  gap: var(--nexa-space-2);
+}
+.nexa-rating__items {
+  display: flex;
+  /* Loose stars would leave gaps where a press does nothing, so the space is inside them. */
+  margin-inline: -0.125rem;
+}
+.nexa-rating__item {
+  position: relative;
+  display: inline-flex;
+  padding-inline: 0.125rem;
+  border-radius: var(--nexa-radius-sm);
+  transition: transform var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
+}
+.nexa-rating:not(.nexa-rating--disabled, .nexa-rating--readonly) .nexa-rating__item:hover {
+  transform: scale(1.12);
+}
+.nexa-rating__item:has(:focus-visible) {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 1px;
+}
+
+.nexa-rating__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--_size);
+  height: var(--_size);
+  color: var(--nexa-color-text-muted);
+  font-size: calc(var(--_size) * 0.85);
+  line-height: 1;
+}
+.nexa-rating__icon > svg {
+  width: 100%;
+  height: 100%;
+}
+/* An empty star is an outline, so the difference isn't only in the colour. */
+.nexa-rating__star {
+  overflow: visible;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.nexa-rating__icon:not(.nexa-rating__icon--filled) > .nexa-rating__star {
+  fill: none;
+}
+.nexa-rating__icon--filled {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0.125rem;
+  color: var(--_color);
+  clip-path: inset(0 calc(100% - var(--nexa-rating-fill, 0%)) 0 0);
+}
+:dir(rtl) .nexa-rating__icon--filled {
+  clip-path: inset(0 0 0 calc(100% - var(--nexa-rating-fill, 0%)));
+}
+
+.nexa-rating__input {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+/* Two in one star: each takes a half. */
+.nexa-rating__input--half {
+  z-index: 1;
+  width: 50%;
+}
+.nexa-rating__text {
+  color: var(--nexa-color-text-muted);
+  font-size: var(--nexa-font-size-sm);
+}
+
+/* States */
+.nexa-rating--invalid .nexa-rating__icon:not(.nexa-rating__icon--filled) {
+  color: var(--nexa-color-danger);
+}
+.nexa-rating--disabled {
+  opacity: 0.55;
+}
+.nexa-rating--disabled .nexa-rating__input {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexa-rating__item {
+    transition: none;
+  }
+}
