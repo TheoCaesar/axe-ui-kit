@@ -1,6 +1,6 @@
 {
   "name": "@nexa-ui/angular",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Angular components for nexa-ui, built on @nexa-ui/core and styled by @nexa-ui/tokens.",
   "keywords": [
     "angular",
