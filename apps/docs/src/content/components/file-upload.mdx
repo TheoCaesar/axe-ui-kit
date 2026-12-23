@@ -16,6 +16,23 @@ The component collects and checks files. Sending them is up to you: `fileState` 
 
 <Example name="file-upload/progress" />
 
+### A gallery
+
+`view="gallery"` shows big pictures. With `preview`, a click on one opens it. `maxFiles` is the most that people can add; it also
+shows how many there are and a button to remove all.
+
+<Example name="file-upload/gallery" wide />
+
+### A table
+
+`preview` works for pictures, video, sound, PDF and text. A browser can't show other kinds, so those don't open.
+
+<Example name="file-upload/table" wide />
+
+### Only names
+
+<Example name="file-upload/names" />
+
 ### Only a button
 
 <Example name="file-upload/button" />
@@ -24,8 +41,9 @@ The component collects and checks files. Sending them is up to you: `fileState` 
 
 | Key | What it does |
 | --- | --- |
-| <kbd>Tab</kbd> | To the drop area, then to the remove buttons |
-| <kbd>Enter</kbd> or <kbd>Space</kbd> | Opens the window to choose files |
+| <kbd>Tab</kbd> | To the drop area, then to the files (with `preview`) and the remove buttons |
+| <kbd>Enter</kbd> or <kbd>Space</kbd> | Opens the window to choose files, or the file |
+| <kbd>Esc</kbd> | Closes the file |
 
 ## Accessibility
 

@@ -25,6 +25,10 @@
   font-family: var(--nexa-font-family);
   color: var(--nexa-color-text);
 }
+.nexa-file-upload--view-table,
+.nexa-file-upload--view-gallery {
+  max-width: 40rem;
+}
 .nexa-file-upload--full-width {
   max-width: none;
 }
@@ -119,6 +123,35 @@
   height: 1.125em;
 }
 
+/* "2 of 5 files" */
+.nexa-file-upload__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nexa-space-2);
+  margin-block-start: var(--nexa-space-2);
+  color: var(--nexa-color-text-muted);
+  font-size: var(--nexa-font-size-sm);
+}
+.nexa-file-upload__remove-all {
+  padding: var(--nexa-space-1) var(--nexa-space-2);
+  border: 0;
+  border-radius: var(--nexa-radius-sm);
+  background: transparent;
+  color: var(--nexa-color-text);
+  font: inherit;
+  font-weight: var(--nexa-font-weight-medium);
+  cursor: pointer;
+}
+.nexa-file-upload__remove-all:hover:not(:disabled) {
+  background: var(--nexa-color-secondary);
+}
+.nexa-file-upload :is(.nexa-file-upload__remove-all, .nexa-file-upload__open):focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 1px;
+}
+
 /* The chosen files */
 .nexa-file-upload__list {
   /* Long names are cut off; they never make the field wider. */
@@ -131,6 +164,7 @@
   list-style: none;
 }
 .nexa-file-upload__file {
+  position: relative;
   display: flex;
   align-items: center;
   gap: var(--nexa-space-3);
@@ -170,6 +204,28 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+/* Looks like the plain name. Its ::after covers the whole file, so a click on the picture works too. */
+.nexa-file-upload__open {
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--nexa-radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.nexa-file-upload__open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.nexa-file-upload__file:has(.nexa-file-upload__open:hover) .nexa-file-upload__name {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 .nexa-file-upload__meta {
   color: var(--nexa-color-text-muted);
@@ -215,6 +271,8 @@
   animation: nexa-file-progress 1.2s linear infinite;
 }
 .nexa-file-upload__remove {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
@@ -241,11 +299,159 @@
   outline-offset: 1px;
 }
 
+/* Only names */
+.nexa-file-upload--view-names .nexa-file-upload__list {
+  gap: 0;
+}
+.nexa-file-upload--view-names .nexa-file-upload__file {
+  padding: var(--nexa-space-1);
+  padding-inline-start: var(--nexa-space-2);
+  border: 0;
+  background: none;
+}
+.nexa-file-upload--view-names .nexa-file-upload__file:hover {
+  background: var(--nexa-color-surface-muted);
+}
+
+/* Big pictures */
+.nexa-file-upload--view-gallery .nexa-file-upload__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(7.5rem, 100%), 1fr));
+  gap: var(--nexa-space-3);
+}
+.nexa-file-upload--view-gallery .nexa-file-upload__file {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.nexa-file-upload--view-gallery .nexa-file-upload__preview {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 0;
+}
+.nexa-file-upload--view-gallery .nexa-file-upload__preview > svg {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+.nexa-file-upload--view-gallery .nexa-file-upload__details {
+  padding: var(--nexa-space-2);
+}
+.nexa-file-upload--view-gallery .nexa-file-upload__remove {
+  position: absolute;
+  top: var(--nexa-space-1);
+  inset-inline-end: var(--nexa-space-1);
+  border: 1px solid var(--nexa-color-border);
+  background: var(--nexa-color-surface);
+  color: var(--nexa-color-text);
+}
+/* The tile cuts off what sticks out, so the ring goes inside. */
+.nexa-file-upload--view-gallery .nexa-file-upload__open:focus-visible {
+  outline: none;
+}
+.nexa-file-upload--view-gallery .nexa-file-upload__open:focus-visible::after {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: -3px;
+  border-radius: var(--nexa-radius-md);
+}
+
+/* A table */
+.nexa-file-upload__table {
+  /* Too wide on a phone? Then it scrolls, and doesn't make the field wider. */
+  contain: inline-size;
+  margin-block-start: var(--nexa-space-2);
+  overflow-x: auto;
+  border: 1px solid var(--nexa-color-border);
+  border-radius: var(--nexa-radius-md);
+  background: var(--nexa-color-surface);
+}
+.nexa-file-upload__table > table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--nexa-font-size-sm);
+}
+.nexa-file-upload__table :is(th, td) {
+  padding: var(--nexa-space-2) var(--nexa-space-3);
+  text-align: start;
+  white-space: nowrap;
+}
+.nexa-file-upload__table thead :is(th, td) {
+  background: var(--nexa-color-surface-muted);
+  color: var(--nexa-color-text-muted);
+  font-weight: var(--nexa-font-weight-medium);
+}
+.nexa-file-upload__table .nexa-file-upload__file {
+  display: table-row;
+  border: 0;
+  border-block-start: 1px solid var(--nexa-color-border);
+}
+/* The name takes the space that is left, and is cut off there. */
+.nexa-file-upload__table :is(th, td):first-child {
+  width: 100%;
+  max-width: 0;
+  min-width: 9rem;
+}
+.nexa-file-upload__table td:last-child {
+  padding-inline-start: 0;
+}
+.nexa-file-upload__cell {
+  display: flex;
+  align-items: center;
+  gap: var(--nexa-space-3);
+}
+.nexa-file-upload__cell > .nexa-file-upload__name {
+  align-self: center;
+  min-width: 0;
+}
+.nexa-file-upload__table .nexa-file-upload__progress {
+  display: block;
+  width: 5rem;
+  margin: 0;
+}
+
+/* A file in the dialog */
+.nexa-file-preview__title {
+  overflow-wrap: anywhere;
+}
+.nexa-file-preview:focus {
+  outline: none;
+}
+.nexa-file-preview :is(img, video) {
+  display: block;
+  max-width: 100%;
+  max-height: 65vh;
+  margin-inline: auto;
+}
+.nexa-file-preview audio {
+  display: block;
+  width: 100%;
+}
+.nexa-file-preview iframe {
+  display: block;
+  width: 100%;
+  height: 65vh;
+  border: 0;
+}
+.nexa-file-preview__text {
+  max-height: 65vh;
+  margin: 0;
+  padding: var(--nexa-space-3);
+  overflow: auto;
+  border-radius: var(--nexa-radius-md);
+  background: var(--nexa-color-surface-muted);
+  font-size: var(--nexa-font-size-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
 /* States */
 .nexa-file-upload--invalid .nexa-file-upload__zone {
   border-color: var(--nexa-color-danger);
 }
-.nexa-file-upload--disabled {
+/* Not the dialog with a file in it. */
+.nexa-file-upload--disabled > :not(nexa-dialog) {
   opacity: 0.55;
 }
 .nexa-file-upload--disabled .nexa-file-upload__native,

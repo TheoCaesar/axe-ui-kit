@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { FileUpload } from "./file-upload";
 
@@ -62,6 +62,48 @@ describe("<FileUpload>", () => {
     expect(screen.getByRole<HTMLProgressElement>("progressbar", { name: "Uploading a.txt" }).value).toBe(40);
     const texts = [...document.querySelectorAll(".nexa-file-upload__meta")].map((meta) => meta.textContent);
     expect(texts).toEqual(["10 bytes", "No connection", "1.5 kB · Uploaded"]);
+  });
+
+  it("shows only names, a gallery or a table, with a count", () => {
+    const files = [file("a.txt"), file("b.txt")];
+    const setup = (view: "names" | "gallery" | "table") => (
+      <FileUpload
+        label="Files"
+        multiple
+        maxFiles={3}
+        view={view}
+        defaultValue={files}
+        fileState={(one) => (one === files[1] ? { status: "error", error: "No connection" } : undefined)}
+      />
+    );
+    const { rerender } = render(setup("names"));
+    expect(names()).toEqual(["a.txt", "b.txt"]);
+    expect(document.querySelector(".nexa-file-upload__preview")).toBeNull();
+    const meta = () =>
+      [...document.querySelectorAll(".nexa-file-upload__meta")].map((one) => one.textContent);
+    expect(meta()).toEqual(["No connection"]);
+    rerender(setup("table"));
+    expect(screen.getAllByRole("columnheader").map((head) => head.textContent)).toEqual([
+      "Name",
+      "Type",
+      "Size",
+      "Status",
+    ]);
+    expect(meta()).toEqual(["Ready", "No connection"]);
+    expect(document.querySelector(".nexa-file-upload__summary")!.textContent).toContain("2 of 3 files");
+    fireEvent.click(screen.getByRole("button", { name: "Remove all" }));
+    expect(names()).toEqual([]);
+  });
+
+  it("opens a file that a browser can show", async () => {
+    const zip = new File(["x"], "a.zip", { type: "application/zip" });
+    render(<FileUpload label="Files" multiple preview defaultValue={[file("a.txt"), zip]} />);
+    expect(screen.queryByRole("button", { name: "Preview a.zip" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Preview a.txt" }));
+    const dialog = screen.getByRole("dialog", { name: "a.txt" });
+    await waitFor(() => expect(dialog.querySelector("pre")!.textContent).not.toBe(""));
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 
   it("can't be used when disabled", () => {

@@ -1,5 +1,6 @@
 import {
   FILE_ICON_PATH,
+  FILE_PREVIEW_TEXT_LIMIT,
   FILE_UPLOAD_ICON_PATH,
   FILE_UPLOAD_LABELS,
   LISTBOX_CLEAR_ICON_PATH,
@@ -7,6 +8,9 @@ import {
   attachDropzone,
   cx,
   formatFileSize,
+  getFileKindLabel,
+  getFilePreviewKind,
+  getFileSummary,
   getFileUploadClassName,
   getInputIds,
   getInputNativeAttributes,
@@ -31,7 +35,9 @@ import {
   type InputHTMLAttributes,
   type ReactNode,
   type Ref,
+  type RefObject,
 } from "react";
+import { Dialog, DialogBody, DialogContent, DialogTitle } from "../dialog/dialog";
 import { PathIcon } from "../utils/icon";
 import { mergeRefs } from "../utils/merge-refs";
 import { useControllableState } from "../utils/use-controllable-state";
@@ -53,6 +59,10 @@ export interface FileUploadProps extends NativeProps, FileUploadOptions, FileUpl
   fileState?: (file: File) => FileState | undefined;
   /** Show the list of chosen files. */
   showList?: boolean;
+  /** Click on a file to see it: pictures, video, sound, PDF and text. */
+  preview?: boolean;
+  /** Show "2 of 5 files" and a button to remove all. Default: when there is a `maxFiles`. */
+  showCount?: boolean;
   label?: ReactNode;
   helperText?: ReactNode;
   /** Shown instead of the helper text while `invalid` is true. */
@@ -81,6 +91,7 @@ const NO_FILES: readonly File[] = [];
  */
 export function FileUpload({
   variant = "dropzone",
+  view = "list",
   size,
   disabled,
   required,
@@ -98,6 +109,8 @@ export function FileUpload({
   onReject,
   fileState,
   showList = true,
+  preview = false,
+  showCount = multiple && maxFiles !== undefined,
   label,
   helperText,
   errorText,
@@ -120,12 +133,14 @@ export function FileUpload({
   });
   const [refusals, setRefusals] = useState<string[]>([]);
   const [dragging, setDragging] = useState(false);
+  const [opened, setOpened] = useState<File | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const mergedRef = useMemo(() => mergeRefs(inputRef, ref), [ref]);
   const zoneRef = useRef<HTMLDivElement>(null);
 
   const options: FileUploadOptions = {
     variant,
+    view,
     size,
     disabled,
     required,
@@ -152,8 +167,8 @@ export function FileUpload({
     // The browser put only the new files in its field; when our list didn't change, nothing else corrects that.
     syncFileInput(inputRef.current!, result.files);
   };
-  const remove = (file: File) => {
-    setFiles(files.filter((other) => other !== file));
+  const remove = (file?: File) => {
+    setFiles(file ? files.filter((other) => other !== file) : NO_FILES);
     setRefusals([]);
     inputRef.current?.focus();
   };
@@ -168,6 +183,17 @@ export function FileUpload({
       }),
     [latest],
   );
+
+  const keyOf = (file: File, index: number) => `${file.name}-${file.size}-${file.lastModified}-${index}`;
+  const partsOf = (file: File): FileParts => ({
+    file,
+    state: fileState?.(file) ?? {},
+    texts,
+    locale,
+    disabled,
+    onOpen: preview && getFilePreviewKind(file) ? () => setOpened(file) : undefined,
+    onRemove: () => remove(file),
+  });
 
   return (
     <div className={cx(getFileUploadClassName(options), className)}>
@@ -238,86 +264,218 @@ export function FileUpload({
           )}
         </div>
       )}
-      {showList && files.length > 0 && (
+      {showCount && files.length > 0 && (
+        <div className="nexa-file-upload__summary">
+          <span>{getFileSummary(files, multiple ? maxFiles : undefined, texts, locale)}</span>
+          <button
+            type="button"
+            className="nexa-file-upload__remove-all"
+            disabled={disabled}
+            onClick={() => remove()}
+          >
+            {texts.removeAll}
+          </button>
+        </div>
+      )}
+      {showList && files.length > 0 && view !== "table" && (
         <ul className="nexa-file-upload__list" aria-label={texts.files}>
           {files.map((file, index) => (
-            <FileItem
-              key={`${file.name}-${file.size}-${file.lastModified}-${index}`}
-              file={file}
-              state={fileState?.(file) ?? {}}
-              texts={texts}
-              locale={locale}
-              disabled={disabled}
-              onRemove={() => remove(file)}
-            />
+            <FileItem key={keyOf(file, index)} {...partsOf(file)} namesOnly={view === "names"} />
           ))}
         </ul>
+      )}
+      {showList && files.length > 0 && view === "table" && (
+        <div className="nexa-file-upload__table">
+          <table aria-label={texts.files}>
+            <thead>
+              <tr>
+                <th scope="col">{texts.name}</th>
+                <th scope="col">{texts.kind}</th>
+                <th scope="col">{texts.size}</th>
+                {fileState && <th scope="col">{texts.status}</th>}
+                <td />
+              </tr>
+            </thead>
+            <tbody>
+              {files.map((file, index) => (
+                <FileRow key={keyOf(file, index)} {...partsOf(file)} showStatus={!!fileState} />
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {preview && (
+        <Dialog open={opened !== null} onOpenChange={(open) => !open && setOpened(null)}>
+          {opened && (
+            <DialogContent size="lg" closeLabel={texts.closePreview}>
+              <DialogTitle className="nexa-file-preview__title">{opened.name}</DialogTitle>
+              <DialogBody
+                className="nexa-file-preview"
+                // The focus starts outside the PDF: inside it, Escape goes to the browser's own viewer.
+                {...(getFilePreviewKind(opened) === "pdf" && { "data-autofocus": "", tabIndex: -1 })}
+              >
+                <FilePreview file={opened} />
+              </DialogBody>
+            </DialogContent>
+          )}
+        </Dialog>
       )}
     </div>
   );
 }
 
-function FileItem({
-  file,
-  state,
-  texts,
-  locale,
-  disabled,
-  onRemove,
-}: {
+/** Gives an element a file to show, and gives the memory back afterwards. */
+function useFileSource<E extends HTMLElement & { src: string }>(file: File): RefObject<E | null> {
+  const ref = useRef<E>(null);
+  useEffect(() => {
+    if (!ref.current || typeof URL.createObjectURL !== "function") return;
+    const url = URL.createObjectURL(file);
+    ref.current.src = url;
+    return () => URL.revokeObjectURL(url);
+  }, [file]);
+  return ref;
+}
+
+function FilePreview({ file }: { file: File }) {
+  const kind = getFilePreviewKind(file);
+  const media = useFileSource<HTMLImageElement & HTMLVideoElement & HTMLIFrameElement>(file);
+  const [text, setText] = useState("");
+  useEffect(() => {
+    if (kind !== "text") return;
+    let current = true;
+    void file
+      .slice(0, FILE_PREVIEW_TEXT_LIMIT)
+      .text()
+      .then((content) => current && setText(content));
+    return () => {
+      current = false;
+    };
+  }, [file, kind]);
+
+  if (kind === "image") return <img ref={media} alt={file.name} />;
+  if (kind === "video") return <video ref={media} controls aria-label={file.name} />;
+  if (kind === "audio") return <audio ref={media} controls aria-label={file.name} />;
+  if (kind === "pdf") return <iframe ref={media} title={file.name} />;
+  return (
+    <pre className="nexa-file-preview__text" tabIndex={0}>
+      {text}
+    </pre>
+  );
+}
+
+interface FileParts {
   file: File;
   state: FileState;
   texts: FileUploadLabels;
   locale?: string;
   disabled?: boolean;
+  /** Only when the file can be shown. */
+  onOpen?: () => void;
   onRemove: () => void;
-}) {
-  const { status = "ready", progress, error } = state;
-  const imageRef = useRef<HTMLImageElement>(null);
-  useEffect(() => {
-    if (!imageRef.current || typeof URL.createObjectURL !== "function") return;
-    const url = URL.createObjectURL(file);
-    imageRef.current.src = url;
-    // Gives the memory back.
-    return () => URL.revokeObjectURL(url);
-  }, [file]);
+}
 
+function FileThumb({ file }: { file: File }) {
+  const image = useFileSource<HTMLImageElement>(file);
+  return isImageFile(file) ? (
+    <img className="nexa-file-upload__preview" ref={image} alt="" />
+  ) : (
+    <span className="nexa-file-upload__preview" aria-hidden="true">
+      <PathIcon d={FILE_ICON_PATH} />
+    </span>
+  );
+}
+
+function FileName({ file, texts, onOpen }: FileParts) {
+  return onOpen ? (
+    <button
+      type="button"
+      className="nexa-file-upload__name nexa-file-upload__open"
+      title={file.name}
+      aria-label={`${texts.preview} ${file.name}`}
+      onClick={onOpen}
+    >
+      {file.name}
+    </button>
+  ) : (
+    <span className="nexa-file-upload__name" title={file.name}>
+      {file.name}
+    </span>
+  );
+}
+
+function FileProgress({ file, state, texts }: FileParts) {
+  return state.status === "uploading" ? (
+    <progress
+      className="nexa-file-upload__progress"
+      max={100}
+      value={state.progress}
+      aria-label={`${texts.uploading} ${file.name}`}
+    />
+  ) : null;
+}
+
+function FileRemove({ file, texts, disabled, onRemove }: FileParts) {
+  return (
+    <button
+      type="button"
+      className="nexa-file-upload__remove"
+      aria-label={`${texts.remove} ${file.name}`}
+      disabled={disabled}
+      onClick={onRemove}
+    >
+      <PathIcon d={LISTBOX_CLEAR_ICON_PATH} />
+    </button>
+  );
+}
+
+function FileItem({ namesOnly, ...parts }: FileParts & { namesOnly: boolean }) {
+  const { file, state, texts, locale } = parts;
+  const { status = "ready", error } = state;
+  const failed = status === "error" && error;
   return (
     <li className="nexa-file-upload__file" data-status={status}>
-      {isImageFile(file) ? (
-        <img className="nexa-file-upload__preview" ref={imageRef} alt="" />
-      ) : (
-        <span className="nexa-file-upload__preview" aria-hidden="true">
-          <PathIcon d={FILE_ICON_PATH} />
-        </span>
-      )}
+      {!namesOnly && <FileThumb file={file} />}
       <span className="nexa-file-upload__details">
-        <span className="nexa-file-upload__name" title={file.name}>
-          {file.name}
-        </span>
-        <span className="nexa-file-upload__meta">
-          {status === "error" && error
-            ? error
-            : cx(formatFileSize(file.size, locale), status === "done" && `· ${texts.done}`)}
-        </span>
-        {status === "uploading" && (
-          <progress
-            className="nexa-file-upload__progress"
-            max={100}
-            value={progress}
-            aria-label={`${texts.uploading} ${file.name}`}
-          />
+        <FileName {...parts} />
+        {(!namesOnly || failed) && (
+          <span className="nexa-file-upload__meta">
+            {failed ? error : cx(formatFileSize(file.size, locale), status === "done" && `· ${texts.done}`)}
+          </span>
         )}
+        <FileProgress {...parts} />
       </span>
-      <button
-        type="button"
-        className="nexa-file-upload__remove"
-        aria-label={`${texts.remove} ${file.name}`}
-        disabled={disabled}
-        onClick={onRemove}
-      >
-        <PathIcon d={LISTBOX_CLEAR_ICON_PATH} />
-      </button>
+      <FileRemove {...parts} />
     </li>
+  );
+}
+
+function FileRow({ showStatus, ...parts }: FileParts & { showStatus: boolean }) {
+  const { file, state, texts, locale } = parts;
+  const { status = "ready", error } = state;
+  return (
+    <tr className="nexa-file-upload__file" data-status={status}>
+      <td>
+        <span className="nexa-file-upload__cell">
+          <FileThumb file={file} />
+          <FileName {...parts} />
+        </span>
+      </td>
+      <td>{getFileKindLabel(file)}</td>
+      <td>{formatFileSize(file.size, locale)}</td>
+      {showStatus && (
+        <td>
+          {status === "uploading" ? (
+            <FileProgress {...parts} />
+          ) : (
+            <span className="nexa-file-upload__meta">
+              {status === "error" ? error : status === "done" ? texts.done : texts.ready}
+            </span>
+          )}
+        </td>
+      )}
+      <td>
+        <FileRemove {...parts} />
+      </td>
+    </tr>
   );
 }

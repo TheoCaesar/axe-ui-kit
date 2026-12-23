@@ -3,6 +3,10 @@ import {
   addFiles,
   attachDropzone,
   formatFileSize,
+  FILE_UPLOAD_LABELS,
+  getFileKindLabel,
+  getFilePreviewKind,
+  getFileSummary,
   getFileUploadClassName,
   getRejectionMessages,
   isFileAccepted,
@@ -78,11 +82,35 @@ describe("texts", () => {
     expect(formatFileSize(24_000_000)).toBe("24 MB");
     expect(formatFileSize(2_400_000, "nl-NL")).toBe("2,4 MB");
   });
+  it("knows what it can show, and names the kind", () => {
+    const one = (name: string, type = "") => ({ name, type, size: 1_000_000 });
+    expect(
+      [
+        one("a.svg", "image/svg+xml"),
+        one("a.mp4", "video/mp4"),
+        one("a.pdf", "application/pdf"),
+        one("a.html", "text/html"),
+        one("a.json", "application/json"),
+        one("notes.md"),
+        one("a.zip", "application/zip"),
+        one("a.tiff", "image/tiff"),
+      ].map(getFilePreviewKind),
+    ).toEqual(["image", "video", "pdf", "text", "text", "text", null, null]);
+    expect([one("a.b.pdf"), one("photo", "image/png"), one(".env")].map(getFileKindLabel)).toEqual([
+      "PDF",
+      "PNG",
+      "",
+    ]);
+    expect(getFileSummary([one("a"), one("b")], 5, FILE_UPLOAD_LABELS)).toBe("2 of 5 files · 2 MB");
+    expect(getFileSummary([one("a")], undefined, FILE_UPLOAD_LABELS)).toBe("1 file · 1 MB");
+  });
+
   it("knows pictures and class names", () => {
     expect(isImageFile(photo)).toBe(true);
-    expect(isImageFile(file("x.svg", 1, "image/svg+xml"))).toBe(false);
+    expect(isImageFile(file("x.svg", 1, "image/svg+xml"))).toBe(true);
+    expect(isImageFile(file("x.tiff", 1, "image/tiff"))).toBe(false);
     expect(getFileUploadClassName({ variant: "button", invalid: true })).toBe(
-      "nexa-file-upload nexa-file-upload--button nexa-file-upload--md nexa-file-upload--invalid",
+      "nexa-file-upload nexa-file-upload--button nexa-file-upload--md nexa-file-upload--view-list nexa-file-upload--invalid",
     );
   });
   it("does nothing in a place without DataTransfer", () => {

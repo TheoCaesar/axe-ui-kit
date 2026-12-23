@@ -17,16 +17,21 @@ import { resolveOptions } from "../utils/resolve";
  *       span.nexa-file-upload__title          "Drop files here or browse"
  *       span.nexa-file-upload__hint           "Images, at most 2 MB"
  *     div.nexa-input__footer                  helper or error text
- *     ul.nexa-file-upload__list
+ *     div.nexa-file-upload__summary           "2 of 5 files", and a button to remove all
+ *     ul.nexa-file-upload__list               or a table with view="table"
  *       li.nexa-file-upload__file             data-status
  *         img|span.nexa-file-upload__preview
  *         span.nexa-file-upload__details      name, size and error
+ *           button.nexa-file-upload__open     with `preview`: opens the file in a dialog
  *         progress.nexa-file-upload__progress
  *         button.nexa-file-upload__remove
  */
 
 export const FILE_UPLOAD_VARIANTS = ["dropzone", "button"] as const;
 export type FileUploadVariant = (typeof FILE_UPLOAD_VARIANTS)[number];
+export const FILE_UPLOAD_VIEWS = ["list", "names", "gallery", "table"] as const;
+/** How the chosen files look. "names" is only the names, "gallery" is big pictures. */
+export type FileUploadView = (typeof FILE_UPLOAD_VIEWS)[number];
 
 /** The parts of the browser's File used here. */
 export interface FileLike {
@@ -39,6 +44,8 @@ export interface FileLike {
 export interface FileUploadOptions {
   /** A big area to drop files on, or only a button. */
   variant?: FileUploadVariant;
+  /** How the chosen files look: with details, only names, big pictures, or a table. */
+  view?: FileUploadView;
   size?: InputSize;
   disabled?: boolean;
   required?: boolean;
@@ -48,6 +55,7 @@ export interface FileUploadOptions {
 
 export const FILE_UPLOAD_DEFAULTS: Required<FileUploadOptions> = {
   variant: "dropzone",
+  view: "list",
   size: "md",
   disabled: false,
   required: false,
@@ -85,6 +93,18 @@ export interface FileUploadLabels {
   /** While files hang above the zone. */
   drop: string;
   remove: string;
+  removeAll: string;
+  preview: string;
+  closePreview: string;
+  /** Above the files: "2 of 5 files". */
+  count: (count: number, max?: number) => string;
+  /** Heads of the table. */
+  name: string;
+  kind: string;
+  size: string;
+  status: string;
+  /** In the table, for a file that isn't being sent yet. */
+  ready: string;
   files: string;
   uploading: string;
   done: string;
@@ -101,6 +121,16 @@ export const FILE_UPLOAD_LABELS: FileUploadLabels = {
   browse: "browse",
   drop: "Let go to add",
   remove: "Remove",
+  removeAll: "Remove all",
+  preview: "Preview",
+  closePreview: "Close",
+  count: (count, max) =>
+    max === undefined ? `${count} ${count === 1 ? "file" : "files"}` : `${count} of ${max} files`,
+  name: "Name",
+  kind: "Type",
+  size: "Size",
+  status: "Status",
+  ready: "Ready",
   files: "Files",
   uploading: "Uploading",
   done: "Uploaded",
@@ -122,6 +152,7 @@ export function getFileUploadClassName(options: FileUploadOptions = {}): string 
     FILE_UPLOAD_CLASS,
     `${FILE_UPLOAD_CLASS}--${o.variant}`,
     `${FILE_UPLOAD_CLASS}--${o.size}`,
+    `${FILE_UPLOAD_CLASS}--view-${o.view}`,
     o.disabled && `${FILE_UPLOAD_CLASS}--disabled`,
     o.invalid && `${FILE_UPLOAD_CLASS}--invalid`,
     o.fullWidth && `${FILE_UPLOAD_CLASS}--full-width`,
@@ -210,9 +241,43 @@ export interface FileState {
   error?: string;
 }
 
+export type FilePreviewKind = "image" | "video" | "audio" | "pdf" | "text";
+
+/** How a browser can show a file, or null when it can't. */
+export function getFilePreviewKind(file: FileLike): FilePreviewKind | null {
+  const type = file.type.toLowerCase();
+  if (isImageFile(file)) return "image";
+  const kind = /^(video|audio|text)\//.exec(type)?.[1];
+  if (kind) return kind as FilePreviewKind;
+  if (type === "application/pdf") return "pdf";
+  // HTML and code are shown as text, never run.
+  return /[/+](json|xml|javascript)$/.test(type) || /\.(txt|md|csv|log|json|ya?ml)$/i.test(file.name)
+    ? "text"
+    : null;
+}
+/** No more than this many bytes of a text file are shown. */
+export const FILE_PREVIEW_TEXT_LIMIT = 100_000;
+
+/** "PDF" for "report.pdf". Without an ending in the name: the last part of the type. */
+export function getFileKindLabel(file: FileLike): string {
+  const ending = /[^.]\.([a-z0-9]{1,8})$/i.exec(file.name)?.[1] ?? file.type.split("/")[1] ?? "";
+  return ending.toUpperCase();
+}
+
+/** "2 of 5 files · 1.4 MB" */
+export function getFileSummary(
+  files: readonly FileLike[],
+  max: number | undefined,
+  labels: Pick<FileUploadLabels, "count">,
+  locale?: string,
+): string {
+  const total = files.reduce((sum, file) => sum + file.size, 0);
+  return `${labels.count(files.length, max)} · ${formatFileSize(total, locale)}`;
+}
+
 export function isImageFile(file: FileLike): boolean {
-  // Not SVG: as a preview it is safe, but it often has no size of its own.
-  return /^image\/(png|jpe?g|gif|webp|avif|bmp)$/i.test(file.type);
+  // The kinds every browser can show. An SVG in an <img> can't run anything.
+  return /^image\/(png|jpe?g|gif|webp|avif|bmp|svg\+xml)$/i.test(file.type);
 }
 
 interface TransferLike {
