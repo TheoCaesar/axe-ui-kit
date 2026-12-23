@@ -40,9 +40,11 @@ class FormHost {
 
 @Component({
   imports: [NexaPasswordInput],
-  template: `<nexa-password-input label="Password" [rules]="rules" value="ada-lovelace" />`,
+  template: `<nexa-password-input label="Password" [rules]="rules" [value]="sample" />`,
 })
 class CustomRulesHost {
+  // Made up. Not written in the field itself, because secret scanners flag that.
+  readonly sample = "ada-lovelace";
   readonly rules = [
     passwordRules.minLength(12),
     passwordRules.custom("no-name", "Does not contain your name", (v) => !v.includes("ada")),

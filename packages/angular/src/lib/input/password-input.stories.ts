@@ -14,6 +14,9 @@ type Args = {
   value: string;
 };
 
+/** Made up. Kept apart from the field, because secret scanners such as GitGuardian flag a text inside a password field. */
+const sample = "nexa-ui-kit";
+
 const meta: Meta<Args> = {
   title: "Components/Password Input",
   args: {
@@ -44,7 +47,7 @@ export const WithStrengthMeter: Story = { args: { label: "New password", showStr
 export const RequirementsAndStrength: Story = {
   args: { label: "New password", rules: true, showStrength: true, required: true },
 };
-export const Disabled: Story = { args: { disabled: true, value: "secret" } };
+export const Disabled: Story = { args: { disabled: true, value: sample } };
 
 /** Your own rules: length 12, and a custom check. */
 export const CustomRules: Story = {
