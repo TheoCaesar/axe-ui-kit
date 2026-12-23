@@ -1,0 +1,36 @@
+/*
+ * Thin scrollbars for every box of the kit that scrolls. For your own boxes:
+ * class="nexa-scrollbar". Change --nexa-scrollbar-size for another width.
+ *
+ * :where() weighs nothing, so a component can still hide its scrollbar. Not on
+ * touch screens: those have thin ones that disappear by themselves.
+ */
+
+@media (hover: hover) and (pointer: fine) {
+  :where([class*="nexa-"])::-webkit-scrollbar {
+    width: var(--nexa-scrollbar-size, 0.5rem);
+    height: var(--nexa-scrollbar-size, 0.5rem);
+  }
+  :where([class*="nexa-"])::-webkit-scrollbar-track,
+  :where([class*="nexa-"])::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  /* The see-through border makes the bar look thinner than the part you can grab. */
+  :where([class*="nexa-"])::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--nexa-color-text) 50%, transparent) padding-box;
+  }
+  :where([class*="nexa-"])::-webkit-scrollbar-thumb:hover {
+    border-width: 1px;
+    background-color: color-mix(in srgb, var(--nexa-color-text) 70%, transparent);
+  }
+
+  /* Firefox only knows "thin". */
+  @supports not selector(::-webkit-scrollbar) {
+    :where([class*="nexa-"]) {
+      scrollbar-width: thin;
+      scrollbar-color: color-mix(in srgb, var(--nexa-color-text) 50%, transparent) transparent;
+    }
+  }
+}

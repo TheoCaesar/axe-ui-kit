@@ -25,6 +25,18 @@
 *::after {
   box-sizing: border-box;
 }
+/* The same thin scrollbars as in the kit, for the page and the parts of this site. */
+@media (hover: hover) and (pointer: fine) {
+  :where(html, .sidebar, .toc, .table-scroll, .playground__controls, pre)::-webkit-scrollbar {
+    width: 0.625rem;
+    height: 0.5rem;
+  }
+  :where(html, .sidebar, .toc, .table-scroll, .playground__controls, pre)::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--nexa-color-text) 50%, transparent) padding-box;
+  }
+}
 body {
   margin: 0;
   background: var(--nexa-color-surface);

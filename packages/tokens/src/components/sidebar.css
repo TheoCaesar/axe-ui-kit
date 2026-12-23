@@ -129,7 +129,6 @@
   min-height: 0;
   overflow: hidden auto;
   overscroll-behavior: contain;
-  scrollbar-width: thin;
   padding: var(--nexa-space-2);
 }
 .nexa-sidebar__group {

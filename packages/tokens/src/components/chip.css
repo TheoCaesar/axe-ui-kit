@@ -235,7 +235,6 @@
   /* Room for the focus ring, which scrolling would cut off. */
   margin: -0.25rem;
   padding: 0.25rem;
-  scrollbar-width: thin;
 }
 .nexa-chip-group--scroll > * {
   flex-shrink: 0;
