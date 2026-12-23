@@ -118,3 +118,9 @@ export {
   NexaListItem,
   NexaListStart,
 } from "./lib/list/list";
+export {
+  NEXA_EMPTY_STATE,
+  NexaEmptyState,
+  NexaEmptyStateAction,
+  NexaEmptyStateIcon,
+} from "./lib/empty-state/empty-state";

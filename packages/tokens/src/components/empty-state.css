@@ -1,0 +1,125 @@
+/*
+ * EmptyState styles. Class names come from @nexa-ui/core (getEmptyStateClassName).
+ */
+
+.nexa-empty-state {
+  --_pad: calc(var(--nexa-space-5) * 2);
+  --_icon: 3.5rem;
+  --_title: var(--nexa-font-size-md);
+  --_text: var(--nexa-font-size-sm);
+  --_accent-bg: var(--nexa-color-surface-muted);
+  --_accent: color-mix(in srgb, var(--nexa-color-text-muted) 80%, var(--nexa-color-text));
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nexa-space-1);
+  padding: var(--_pad) var(--nexa-space-5);
+  border: 1px solid transparent;
+  border-radius: var(--nexa-radius-lg);
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+  font-size: var(--_text);
+  line-height: 1.5;
+  text-align: center;
+}
+
+.nexa-empty-state__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--nexa-space-3);
+}
+/* The built-in icon sits in a round spot. Your own icon or picture is shown as it is. */
+.nexa-empty-state__icon--default {
+  width: var(--_icon);
+  height: var(--_icon);
+  border-radius: var(--nexa-radius-full);
+  background: var(--_accent-bg);
+  color: var(--_accent);
+}
+.nexa-empty-state__icon--default > svg {
+  width: 48%;
+  height: 48%;
+}
+.nexa-empty-state__icon:not(.nexa-empty-state__icon--default) > svg:not([width]) {
+  width: var(--_icon);
+  height: var(--_icon);
+  color: var(--nexa-color-text-muted);
+}
+
+.nexa-empty-state__title {
+  font-size: var(--_title);
+  font-weight: var(--nexa-font-weight-semibold);
+}
+.nexa-empty-state__description {
+  max-width: 28rem;
+  color: var(--nexa-color-text-muted);
+}
+.nexa-empty-state__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nexa-space-2);
+  margin-top: var(--nexa-space-4);
+}
+.nexa-empty-state > :empty {
+  display: none;
+}
+
+/* Kinds */
+.nexa-empty-state--error {
+  --_accent-bg: var(--nexa-color-danger-subtle);
+  --_accent: var(--nexa-color-danger-text);
+}
+.nexa-empty-state--done {
+  --_accent-bg: var(--nexa-color-success-subtle);
+  --_accent: var(--nexa-color-success-text);
+}
+
+/* Variants */
+.nexa-empty-state--outline {
+  border-color: var(--nexa-color-border);
+}
+.nexa-empty-state--dashed {
+  border: 2px dashed var(--nexa-color-border);
+}
+.nexa-empty-state--filled {
+  background: var(--nexa-color-surface-muted);
+}
+.nexa-empty-state--filled .nexa-empty-state__description {
+  color: color-mix(in srgb, var(--nexa-color-text-muted) 80%, var(--nexa-color-text));
+}
+.nexa-empty-state--filled:not(.nexa-empty-state--error, .nexa-empty-state--done) {
+  --_accent-bg: var(--nexa-color-surface);
+}
+
+/* Sizes */
+.nexa-empty-state--sm {
+  --_pad: var(--nexa-space-5);
+  --_icon: 2.5rem;
+  --_title: var(--nexa-font-size-sm);
+}
+.nexa-empty-state--sm .nexa-empty-state__icon {
+  margin-bottom: var(--nexa-space-2);
+}
+.nexa-empty-state--sm .nexa-empty-state__actions {
+  margin-top: var(--nexa-space-3);
+}
+.nexa-empty-state--lg {
+  --_pad: calc(var(--nexa-space-4) * 4);
+  --_icon: 5rem;
+  --_title: var(--nexa-font-size-lg);
+  --_text: var(--nexa-font-size-md);
+}
+
+.nexa-empty-state--start {
+  align-items: flex-start;
+  text-align: start;
+}
+.nexa-empty-state--start .nexa-empty-state__actions {
+  justify-content: flex-start;
+}
