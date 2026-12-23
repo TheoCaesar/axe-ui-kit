@@ -148,3 +148,11 @@ export {
   NexaToggleGroup,
   NexaToggleItem,
 } from "./lib/toggle-group/toggle-group";
+export {
+  NEXA_NAVBAR,
+  NexaNavbar,
+  NexaNavbarActions,
+  NexaNavbarBrand,
+  NexaNavbarLink,
+  NexaNavbarNav,
+} from "./lib/navbar/navbar";

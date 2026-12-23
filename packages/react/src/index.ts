@@ -177,3 +177,11 @@ export { Breadcrumb } from "./breadcrumb/breadcrumb";
 export type { BreadcrumbProps } from "./breadcrumb/breadcrumb";
 export { Toggle, ToggleGroup, ToggleGroupItem } from "./toggle-group/toggle-group";
 export type { ToggleGroupItemProps, ToggleGroupProps, ToggleProps } from "./toggle-group/toggle-group";
+export { Navbar, NavbarActions, NavbarBrand, NavbarItem, NavbarLink, NavbarNav } from "./navbar/navbar";
+export type {
+  NavbarActionsProps,
+  NavbarBrandProps,
+  NavbarLinkProps,
+  NavbarNavProps,
+  NavbarProps,
+} from "./navbar/navbar";
