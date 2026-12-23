@@ -13,6 +13,7 @@ angularApi:
     NexaTableDetail,
     NexaTableToolbar,
     NexaTableBulkActions,
+    NexaTableRowMenu,
     NexaTableEmpty,
   ]
 types: [DataTableColumn, DataTableState]
@@ -25,6 +26,7 @@ wide: true
 ### Columns, search and filters
 
 A column needs an `id` and a `header`. The `id` is also the property of the row to show. Click a header to sort, and
+
 <kbd>Shift</kbd> click another one to sort on both.
 
 <Example name="data-table/basic" wide />
@@ -34,6 +36,29 @@ A column needs an `id` and a `header`. The `id` is also the property of the row 
 Give a column `actions: true` for buttons per row. When people can select rows, also show what they can do with them.
 
 <Example name="data-table/actions" wide />
+
+### Only the rows scroll
+
+With `scrollBody` the search field, header, totals and pagination stay in view, and the table is at most as high as the
+window. With `scrollBody="parent"` it is at most as high as the element around it, which needs a height. Is there a fixed
+bar on your page? Give the table that much less room with the CSS variable `--nexa-data-table-inset`.
+
+<Example name="data-table/scroll" wide />
+
+### Where the pages go
+
+`paginationPosition` puts the pagination at the "top", the "bottom" or "both". `paginationAlign="split"` spreads it over the
+full width. For a place outside the
+table, turn it off (<span class="for-react">`pagination={false}`</span><span class="for-angular">`[pagination]="false"`</span>)
+and use a [Pagination](../pagination/) of your own.
+
+### Menus and popovers in rows
+
+Menus and popovers lie on top of everything, so scrolling rows don't cut them off. Rows can have a
+right-click menu too (<span class="for-react">`rowMenu`</span><span class="for-angular">`nexaTableRowMenu`</span>). Not
+everybody will find that, so offer the same with a button.
+
+<Example name="data-table/menus" wide />
 
 ### Groups and totals
 
@@ -47,7 +72,7 @@ Give a column `actions: true` for buttons per row. When people can select rows, 
 
 ### Ten thousand rows
 
-With `virtual`, only the rows in view are drawn. It needs a `maxHeight` to scroll in.
+With `virtual`, only the rows in view are drawn. It needs `scrollBody` or a `maxHeight` to scroll in.
 
 <Example name="data-table/virtual" wide />
 
@@ -63,6 +88,7 @@ With `manual`, the table shows the rows as they come. You get its state after ev
 | --- | --- |
 | <kbd>Tab</kbd> | Moves through the headers, buttons and links |
 | <kbd>Enter</kbd> or <kbd>Space</kbd> | Sorts on a header, opens a row, selects a row |
+| <kbd>Shift</kbd> <kbd>F10</kbd> on something in a row | Opens the right-click menu of that row |
 | <kbd>←</kbd> and <kbd>→</kbd> on the line between two headers | Make the column narrower or wider |
 
 Everything that works by dragging is in the menu of a column too, with `columnMenu`.

@@ -2,6 +2,7 @@ import { NgTemplateOutlet } from "@angular/common";
 import {
   Component,
   DOCUMENT,
+  Injector,
   type ElementRef,
   type Signal,
   type TemplateRef,
@@ -26,6 +27,7 @@ import {
   DATA_TABLE_ROW_HEIGHTS,
   attachDataTable,
   createDataTableEngine,
+  createPointReference,
   getActiveFilters,
   getAriaSort,
   getCellClassName,
@@ -65,13 +67,16 @@ import {
   type DataTableLabels,
   type DataTableManual,
   type DataTableOptions,
+  type DataTablePaginationPosition,
   type DataTableSelection,
   type DataTableSize,
   type DataTableState,
   type DataTableVariant,
+  type PaginationAlign,
 } from "@nexa-ui/core";
 import { NexaButton } from "../button/button";
 import { NexaCheckbox } from "../checkbox/checkbox";
+import { NexaMenu } from "../menu/menu";
 import { NexaPagination } from "../pagination/pagination";
 import { NexaProgress } from "../progress/progress";
 import { NexaSkeleton } from "../skeleton/skeleton";
@@ -88,6 +93,7 @@ import {
   NexaTableEmpty,
   NexaTableFooter,
   NexaTableHeader,
+  NexaTableRowMenu,
   NexaTableToolbar,
   type NexaTableColumnTemplate,
   type DataTableChange,
@@ -122,6 +128,7 @@ function byColumn(
     NgTemplateOutlet,
     NexaButton,
     NexaCheckbox,
+    NexaMenu,
     NexaPagination,
     NexaProgress,
     NexaSkeleton,
@@ -142,6 +149,23 @@ function byColumn(
       >
         <svg nexaDataTableIcon [d]="chevron" />
       </button>
+    </ng-template>
+
+    <ng-template #pager>
+      <div class="nexa-data-table__footer">
+        <nexa-pagination
+          size="sm"
+          showRange
+          [align]="options().paginationAlign"
+          [total]="result().total"
+          [page]="result().page"
+          [pageSize]="current().pageSize"
+          [pageSizeOptions]="pageSizeOptions()"
+          [labels]="texts().pagination ?? {}"
+          (pageSizeChange)="setPageSize($event)"
+          (pageChange)="setPage($event)"
+        />
+      </div>
     </ng-template>
 
     <nexa-data-table-toolbar
@@ -172,6 +196,9 @@ function byColumn(
           />
         }
       </div>
+    }
+    @if (pagerAt("top")) {
+      <ng-container [ngTemplateOutlet]="pager" />
     }
     <div class="nexa-data-table__frame">
       @if (loading() && rows().length > 0) {
@@ -338,6 +365,8 @@ function byColumn(
                     [attr.data-odd]="(firstIndex() + window().start + $index) % 2 === 1 ? '' : null"
                     [attr.data-selected]="selected().has(row.id) ? '' : null"
                     [attr.data-clickable]="clickableRows() ? '' : null"
+                    [attr.data-menu-open]="menuRowId() === row.id ? '' : null"
+                    (contextmenu)="onRowMenu($event, row)"
                     (click)="onRowClick($event, row.original)"
                   >
                     @for (view of views(); track view.id) {
@@ -456,20 +485,20 @@ function byColumn(
       </div>
     </div>
     <span class="nexa-data-table__sr-only" role="status">{{ statusText() }}</span>
-    @if (options().pagination && !error()) {
-      <div class="nexa-data-table__footer">
-        <nexa-pagination
-          size="sm"
-          showRange
-          [total]="result().total"
-          [page]="result().page"
-          [pageSize]="current().pageSize"
-          [pageSizeOptions]="pageSizeOptions()"
-          [labels]="texts().pagination ?? {}"
-          (pageSizeChange)="setPageSize($event)"
-          (pageChange)="setPage($event)"
-        />
-      </div>
+    @if (pagerAt("bottom")) {
+      <ng-container [ngTemplateOutlet]="pager" />
+    }
+
+    @if (rowMenuTemplate(); as items) {
+      <nexa-menu #rowMenu size="sm" [ariaLabel]="menuLabel()">
+        @if (menuRow(); as row) {
+          <ng-container
+            [ngTemplateOutlet]="items.template"
+            [ngTemplateOutletContext]="{ $implicit: row.original }"
+            [ngTemplateOutletInjector]="menuInjector"
+          />
+        }
+      </nexa-menu>
     }
 
     <ng-template #cell let-row="row" let-column="column">
@@ -508,6 +537,13 @@ export class NexaDataTable<T> {
   readonly gridLines = input(false, { transform: booleanAttribute });
   readonly hover = input(true, { transform: booleanAttribute });
   readonly stickyHeader = input(true, { transform: booleanAttribute });
+  /**
+   * Only the rows scroll: the toolbar, header, totals and pagination stay in view. `true` makes the table at
+   * most as high as the window, "parent" at most as high as the element around it, which needs a height.
+   */
+  readonly scrollBody = input<boolean | "parent", unknown>(false, {
+    transform: (value) => (value === "parent" ? value : booleanAttribute(value)),
+  });
   /** Cut long text off with "…" instead of wrapping. */
   readonly truncate = input(false, { transform: booleanAttribute });
   /** Height at which the table starts to scroll, such as 400 or "60vh". */
@@ -525,10 +561,14 @@ export class NexaDataTable<T> {
   readonly columnMenu = input(false, { transform: booleanAttribute });
   readonly selection = input<DataTableSelection>();
   readonly pagination = input(true, { transform: booleanAttribute });
+  /** Above the rows, below them, or both. */
+  readonly paginationPosition = input<DataTablePaginationPosition>();
+  /** "split" puts the rows per page at the start and the page buttons at the end. */
+  readonly paginationAlign = input<PaginationAlign>();
   readonly pageSizeOptions = input<readonly number[]>(DATA_TABLE_PAGE_SIZES);
   /** Filters behind a button in the header, or always visible below it. */
   readonly filterDisplay = input<"popover" | "row">();
-  /** Draw only the rows in view. Needs a `maxHeight`; doesn't work with `nexaTableDetail`. */
+  /** Draw only the rows in view. Needs `scrollBody` or a `maxHeight`; doesn't work with `nexaTableDetail`. */
   readonly virtual = input(false, { transform: booleanAttribute });
   readonly showTotals = input(false, { transform: booleanAttribute });
   readonly showSearch = input(false, { transform: booleanAttribute });
@@ -576,6 +616,7 @@ export class NexaDataTable<T> {
   protected readonly detailTemplate = contentChild(NexaTableDetail);
   protected readonly toolbarTemplate = contentChild(NexaTableToolbar);
   protected readonly bulkTemplate = contentChild(NexaTableBulkActions);
+  protected readonly rowMenuTemplate = contentChild(NexaTableRowMenu);
   protected readonly emptyTemplate = contentChild(NexaTableEmpty);
 
   protected readonly chevron = DATA_TABLE_ICON_PATHS.chevron;
@@ -591,6 +632,7 @@ export class NexaDataTable<T> {
       gridLines: this.gridLines(),
       hover: this.hover(),
       stickyHeader: this.stickyHeader(),
+      scrollBody: this.scrollBody(),
       truncate: this.truncate(),
       sortable: this.sortable(),
       multiSort: this.multiSort(),
@@ -602,6 +644,8 @@ export class NexaDataTable<T> {
       columnMenu: this.columnMenu(),
       selection: this.selection(),
       pagination: this.pagination(),
+      paginationPosition: this.paginationPosition(),
+      paginationAlign: this.paginationAlign(),
       filterDisplay: this.filterDisplay(),
       // Opened content has any height, and `virtual` needs to know heights beforehand.
       virtual: this.virtual() && !this.detailTemplate(),
@@ -723,6 +767,25 @@ export class NexaDataTable<T> {
       : 0,
   );
 
+  /** The right-click menu, and the row it is for. */
+  private readonly rowMenu = viewChild<NexaMenu>("rowMenu");
+  private readonly menuFor = signal<{ id: string; element: HTMLElement } | null>(null);
+  protected readonly menuRow = computed(() => {
+    const id = this.menuFor()?.id;
+    return this.rows().find((row) => row.id === id && !row.group);
+  });
+  protected readonly menuRowId = computed(() => (this.rowMenu()?.open() ? this.menuFor()?.id : undefined));
+  protected readonly menuLabel = computed(() => {
+    const row = this.menuRow();
+    const name = row && this.getRowLabel()?.(row.original);
+    return name === undefined ? this.texts().rowMenu : `${this.texts().rowMenu}: ${name}`;
+  });
+  /** The items are written outside the menu, so this is how they find it. */
+  protected readonly menuInjector = Injector.create({
+    parent: inject(Injector),
+    providers: [{ provide: NexaMenu, useFactory: () => this.rowMenu() }],
+  });
+
   private readonly document = inject(DOCUMENT);
   private readonly scroller = viewChild.required<ElementRef<HTMLElement>>("scroller");
   private attached: AttachedDataTable | null = null;
@@ -759,6 +822,11 @@ export class NexaDataTable<T> {
       this.options();
       this.texts();
       this.attached?.update();
+    });
+    // Another page, another order or scrolling far away can take the row of the open menu out of the page.
+    afterRenderEffect(() => {
+      this.shownRows();
+      if (untracked(this.menuFor)?.element.isConnected === false) untracked(this.rowMenu)?.close();
     });
     // Start a new page, search or order at the top.
     const top = computed(
@@ -843,6 +911,26 @@ export class NexaDataTable<T> {
     this.rowClick.emit({ row, event });
   }
 
+  protected onRowMenu(event: MouseEvent, row: DataTableEngineRow<T>): void {
+    const menu = this.rowMenu();
+    if (!menu || event.defaultPrevented) return;
+    // There the browser's own menu, with "Paste", is more useful.
+    const field = "input:not([type=checkbox], [type=radio]), textarea, [contenteditable]";
+    if ((event.target as Element).closest(field)) return;
+    event.preventDefault();
+    const element = event.currentTarget as HTMLElement;
+    this.menuFor.set({ id: row.id, element });
+    // From the keyboard there is no pointer: browsers report button 0 instead of 2.
+    menu.show(
+      event.button === 2 ? "none" : "first",
+      createPointReference(event.clientX, event.clientY, element),
+    );
+  }
+
+  protected pagerAt(place: "top" | "bottom"): boolean {
+    const { pagination, paginationPosition } = this.options();
+    return pagination && !this.error() && (paginationPosition === place || paginationPosition === "both");
+  }
   protected canReorder(view: DataTableColumnView<T>): boolean {
     return !!view.column && getColumnAbilities(view.column, this.options()).reorder;
   }
@@ -879,5 +967,6 @@ export const NEXA_DATA_TABLE = [
   NexaTableDetail,
   NexaTableToolbar,
   NexaTableBulkActions,
+  NexaTableRowMenu,
   NexaTableEmpty,
 ] as const;

@@ -8,6 +8,25 @@ describe("placements", () => {
     expect(mirrorPlacement("left")).toBe("right");
     expect(mirrorPlacement("top-end")).toBe("top-end");
   });
+  it("moves a point along with the element it belongs to", () => {
+    let top = 100;
+    const row = {
+      getBoundingClientRect: () => ({
+        x: 0,
+        y: top,
+        width: 50,
+        height: 10,
+        top,
+        left: 0,
+        right: 50,
+        bottom: top + 10,
+      }),
+    };
+    const point = createPointReference(20, 105, row);
+    top = 40;
+    expect(point.getBoundingClientRect()).toMatchObject({ x: 20, y: 45, left: 20, top: 45 });
+    expect(point.contextElement).toBe(row);
+  });
   it("makes a point behave like an element without a size", () => {
     expect(createPointReference(3, 4).getBoundingClientRect()).toEqual({
       x: 3,

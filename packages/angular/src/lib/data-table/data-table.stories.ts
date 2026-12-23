@@ -2,8 +2,10 @@ import { Component, Directive, booleanAttribute, computed, effect, input, signal
 import type { Meta, StoryObj } from "@analogjs/storybook-angular";
 import { action } from "storybook/actions";
 import {
+  DATA_TABLE_PAGINATION_POSITIONS,
   DATA_TABLE_SIZES,
   DATA_TABLE_VARIANTS,
+  PAGINATION_ALIGNMENTS,
   type DataTableColumn,
   type DataTableLabels,
   type DataTableState,
@@ -12,6 +14,7 @@ import { NexaAvatar } from "../avatar/avatar";
 import { NexaBadge } from "../badge/badge";
 import { NexaButton } from "../button/button";
 import { NEXA_MENU } from "../menu/menu";
+import { NEXA_POPOVER } from "../popover/popover";
 import { NexaTooltip } from "../tooltip/tooltip";
 import { NEXA_DATA_TABLE, NexaDataTable } from "./data-table";
 
@@ -83,7 +86,7 @@ const columns: DataTableColumn<Person>[] = [
 /** Without filters, for the simple stories. */
 const plainColumns = columns.map((column) => ({ ...column, filter: undefined }));
 
-const imports = [NEXA_DATA_TABLE, NexaAvatar, NexaBadge, NexaButton];
+const imports = [NEXA_DATA_TABLE, NEXA_MENU, NEXA_POPOVER, NexaAvatar, NexaBadge, NexaButton];
 const status = `
   <ng-template nexaTableCell="status" let-row>
     <span
@@ -124,11 +127,17 @@ const meta: Meta<Args> = {
     hover: true,
     sortable: true,
     pagination: true,
+    paginationPosition: "bottom",
+    paginationAlign: "start",
+    scrollBody: false,
     loading: false,
   },
   argTypes: {
     variant: { control: "inline-radio", options: DATA_TABLE_VARIANTS },
     size: { control: "inline-radio", options: DATA_TABLE_SIZES },
+    paginationPosition: { control: "inline-radio", options: DATA_TABLE_PAGINATION_POSITIONS },
+    paginationAlign: { control: "inline-radio", options: PAGINATION_ALIGNMENTS },
+    scrollBody: { control: "inline-radio", options: [false, true, "parent"] },
     selection: { control: "inline-radio", options: ["none", "single", "multiple"] },
     columns: { control: false },
     data: { control: false },
@@ -175,6 +184,83 @@ export const Everything: Story = {
         <button nexaButton size="sm" (click)="action('Invite')()">Invite</button>
       </ng-template>`,
       bulkButton("Remove {{ ids.length }}", "Remove", 'variant="danger"'),
+    ),
+};
+
+/**
+ * Only the rows scroll. The search field, header, totals and pagination stay in view, and the table is never higher
+ * than the window.
+ */
+export const ScrollBody: Story = {
+  args: {
+    columns,
+    scrollBody: true,
+    showSearch: true,
+    showTotals: true,
+    selection: "multiple",
+    getRowLabel,
+    paginationAlign: "split",
+    state: { pageSize: 50 },
+  },
+};
+/** `scrollBody="parent"`: at most as high as what is around it, such as a panel of a dashboard. */
+export const ScrollInParent: Story = {
+  args: { scrollBody: "parent", paginationAlign: "split", state: { pageSize: 25 } },
+  render: (args) => {
+    const story = table(args);
+    return { ...story, template: `<div style="height: 22rem">${story.template}</div>` };
+  },
+};
+/** Above the rows, below them or both. "split" uses the full width. Try the other places in the controls. */
+export const PaginationPlace: Story = {
+  args: { paginationPosition: "both", paginationAlign: "split" },
+};
+
+/**
+ * Click a name for a popover, "⋯" for a menu, or right-click anywhere in a row. They lie on top of everything, so the
+ * scrolling rows don't cut them off. They move along with their row, and hide when it scrolls out of view.
+ */
+export const MenusAndPopovers: Story = {
+  args: {
+    scrollBody: true,
+    paginationAlign: "split",
+    state: { pageSize: 25 },
+    getRowLabel,
+    columns: [...plainColumns, { id: "actions", header: "Actions", actions: true }],
+  },
+  render: (args) =>
+    table(
+      args,
+      `
+      <ng-template nexaTableCell="name" let-row>
+        <button nexaButton size="sm" variant="ghost" [nexaPopoverTrigger]="about">{{ row.name }}</button>
+        <nexa-popover #about size="sm" placement="right" arrow>
+          <h3 nexaPopoverTitle>{{ row.name }}</h3>
+          <p nexaPopoverDescription>{{ row.team }} in {{ row.city }}, {{ row.email }}</p>
+        </nexa-popover>
+      </ng-template>
+      <ng-template nexaTableCell="actions" let-row>
+        <button
+          nexaButton
+          iconOnly
+          size="sm"
+          variant="ghost"
+          [nexaMenuTrigger]="more"
+          [attr.aria-label]="'More actions for ' + row.name"
+        >⋯</button>
+        <nexa-menu #more size="sm" placement="bottom-end">
+          <button nexaMenuItem (click)="action('Edit')(row.name)">Edit</button>
+          <button nexaMenuItem (click)="action('Send mail')(row.name)">Send mail</button>
+          <nexa-menu-separator />
+          <button nexaMenuItem color="danger" (click)="action('Delete')(row.name)">Delete</button>
+        </nexa-menu>
+      </ng-template>
+      <ng-template nexaTableRowMenu let-row>
+        <button nexaMenuItem (click)="action('Edit')(row.name)">Edit</button>
+        <button nexaMenuItem (click)="action('Send mail')(row.name)">Send mail</button>
+        <nexa-menu-separator />
+        <button nexaMenuItem color="danger" (click)="action('Delete')(row.name)">Delete</button>
+      </ng-template>`,
     ),
 };
 

@@ -230,6 +230,41 @@ export function MenuContent({ container, ...props }: MenuContentProps) {
   );
 }
 
+export interface PointMenuProps extends MenuContentProps {
+  /** Where it is, and which item gets focus. Give the menu a new `key` for another place. */
+  reference: FloatingReference;
+  focus: MenuInitialFocus;
+  onClose: () => void;
+}
+
+/** @internal A menu at a point, without a trigger. Open as long as it is rendered. For the rows of a DataTable. */
+export function PointMenu({ reference, focus, onClose, ...props }: PointMenuProps) {
+  const baseId = useId();
+  const triggerRef = useRef<HTMLElement>(null);
+  const [request] = useState({ focus });
+  const latest = useLatest(onClose);
+  const value = useMemo<MenuContextValue>(() => {
+    const close = () => latest.current();
+    return {
+      open: true,
+      submenu: false,
+      ids: getMenuIds(baseId),
+      request,
+      openMenu: () => {},
+      close,
+      closeAll: close,
+      tabOut: close,
+      triggerRef,
+      getReference: () => reference,
+    };
+  }, [baseId, request, latest, reference]);
+  return (
+    <MenuContext.Provider value={value}>
+      <MenuContent {...props} />
+    </MenuContext.Provider>
+  );
+}
+
 /** Lives only while the menu is open. Used for the root and for submenus. */
 function MenuPanel({
   size,

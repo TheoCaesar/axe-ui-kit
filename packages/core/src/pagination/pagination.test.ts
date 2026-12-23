@@ -4,6 +4,7 @@ import {
   getPageAfterResize,
   getPageCount,
   getPageRange,
+  getPaginationClassName,
   getPaginationItems,
   getPaginationTarget,
   parsePageInput,
@@ -32,6 +33,13 @@ describe("getPaginationItems", () => {
     expect(show(10, 20, { siblings: 0 })).toBe("1 … 10 … 20");
     expect(show(10, 20, { boundaries: 2 })).toBe("1 2 … 9 10 11 … 19 20");
     expect(show(10, 20, { boundaries: 0 })).toBe("… 9 10 11 …");
+  });
+});
+
+describe("alignment", () => {
+  it("adds a class for every place but the start", () => {
+    expect(getPaginationClassName()).toBe("nexa-pagination nexa-pagination--ghost nexa-pagination--md");
+    expect(getPaginationClassName({ align: "split" })).toContain("nexa-pagination--split");
   });
 });
 

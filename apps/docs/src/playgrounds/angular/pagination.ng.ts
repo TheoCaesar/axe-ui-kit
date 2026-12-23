@@ -13,6 +13,7 @@ import { Play } from "../play.ng";
       [variant]="args().variant"
       [size]="args().size"
       [shape]="args().shape"
+      [align]="args().align"
       [showFirstLast]="args().showFirstLast"
       [showPrevNext]="args().showPrevNext"
       [compact]="args().compact"

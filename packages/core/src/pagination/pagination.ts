@@ -14,6 +14,9 @@ import { resolveOptions } from "../utils/resolve";
  *     label.nexa-pagination__size          optional "Rows per page" select
  *     label.nexa-pagination__jump          optional "Go to page" field
  *
+ * With align "split" the size comes right after the range, so the Tab key
+ * still follows what you see.
+ *
  * The current page has aria-current="page". Previous/next at the ends use
  * aria-disabled instead of `disabled`: a disabled button would drop keyboard
  * focus the moment you reach the last page.
@@ -22,15 +25,22 @@ import { resolveOptions } from "../utils/resolve";
 export const PAGINATION_VARIANTS = ["outline", "ghost", "subtle"] as const;
 export const PAGINATION_SIZES = ["sm", "md", "lg"] as const;
 export const PAGINATION_SHAPES = ["rounded", "circle"] as const;
+export const PAGINATION_ALIGNMENTS = ["start", "center", "end", "split"] as const;
 
 export type PaginationVariant = (typeof PAGINATION_VARIANTS)[number];
 export type PaginationSize = (typeof PAGINATION_SIZES)[number];
 export type PaginationShape = (typeof PAGINATION_SHAPES)[number];
+export type PaginationAlign = (typeof PAGINATION_ALIGNMENTS)[number];
 
 export interface PaginationOptions {
   variant?: PaginationVariant;
   size?: PaginationSize;
   shape?: PaginationShape;
+  /**
+   * Where the parts go in the full width. "split" puts the range and the rows
+   * per page at the start, and the page buttons at the end.
+   */
+  align?: PaginationAlign;
   disabled?: boolean;
   /** Pages shown on each side of the current one. */
   siblings?: number;
@@ -54,6 +64,7 @@ export const PAGINATION_DEFAULTS: ResolvedPaginationOptions = {
   variant: "ghost",
   size: "md",
   shape: "rounded",
+  align: "start",
   disabled: false,
   siblings: 1,
   boundaries: 1,
@@ -115,6 +126,7 @@ export function getPaginationClassName(options: PaginationOptions = {}): string 
     `${PAGINATION_CLASS}--${o.variant}`,
     `${PAGINATION_CLASS}--${o.size}`,
     o.shape === "circle" && `${PAGINATION_CLASS}--circle`,
+    o.align !== "start" && `${PAGINATION_CLASS}--${o.align}`,
     o.disabled && `${PAGINATION_CLASS}--disabled`,
   );
 }

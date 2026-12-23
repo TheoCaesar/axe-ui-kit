@@ -1,4 +1,9 @@
-import { PAGINATION_SHAPES, PAGINATION_SIZES, PAGINATION_VARIANTS } from "@nexa-ui/core";
+import {
+  PAGINATION_ALIGNMENTS,
+  PAGINATION_SHAPES,
+  PAGINATION_SIZES,
+  PAGINATION_VARIANTS,
+} from "@nexa-ui/core";
 import { Pagination } from "@nexa-ui/react";
 import { bool, number, oneOf } from "../controls";
 import type { PlaygroundSpec } from "../playground";
@@ -11,6 +16,7 @@ export default {
     variant: oneOf(PAGINATION_VARIANTS, "ghost"),
     size: oneOf(PAGINATION_SIZES, "md"),
     shape: oneOf(PAGINATION_SHAPES, "rounded"),
+    align: oneOf(PAGINATION_ALIGNMENTS, "start"),
     showFirstLast: bool(),
     showPrevNext: bool(true),
     compact: bool(),

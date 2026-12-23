@@ -1,4 +1,9 @@
-import { DATA_TABLE_SIZES, DATA_TABLE_VARIANTS } from "@nexa-ui/core";
+import {
+  DATA_TABLE_PAGINATION_POSITIONS,
+  DATA_TABLE_SIZES,
+  DATA_TABLE_VARIANTS,
+  PAGINATION_ALIGNMENTS,
+} from "@nexa-ui/core";
 import { DataTable, type DataTableColumnDef } from "@nexa-ui/react";
 import { people, toEuro, type Person } from "../../examples/data-table/people";
 import { bool, oneOf } from "../controls";
@@ -18,6 +23,9 @@ export default {
     variant: oneOf(DATA_TABLE_VARIANTS, "outline"),
     size: oneOf(DATA_TABLE_SIZES, "md"),
     selection: oneOf(["none", "single", "multiple"], "none"),
+    paginationPosition: oneOf(DATA_TABLE_PAGINATION_POSITIONS, "bottom"),
+    paginationAlign: oneOf(PAGINATION_ALIGNMENTS, "start"),
+    scrollBody: bool(),
     showSearch: bool(true),
     showColumns: bool(),
     showDensity: bool(),

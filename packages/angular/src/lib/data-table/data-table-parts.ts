@@ -95,6 +95,15 @@ export class NexaTableBulkActions {
   readonly template = inject<TemplateRef<unknown>>(TemplateRef);
 }
 
+/**
+ * Items of a right-click menu for a row: `<ng-template nexaTableRowMenu let-row>` with `<button nexaMenuItem>`s.
+ * Not everybody finds a right-click, so offer the same with buttons in an `actions` column.
+ */
+@Directive({ selector: "ng-template[nexaTableRowMenu]" })
+export class NexaTableRowMenu {
+  readonly template = inject<TemplateRef<unknown>>(TemplateRef);
+}
+
 /** Shown when there is no data at all: `<ng-template nexaTableEmpty>`. */
 @Directive({ selector: "ng-template[nexaTableEmpty]" })
 export class NexaTableEmpty {

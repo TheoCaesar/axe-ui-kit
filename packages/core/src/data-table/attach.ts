@@ -11,13 +11,15 @@ import { DATA_TABLE_DEFAULT_MIN_WIDTH } from "./data-table";
  *   th[data-reorder]                  can be dragged to another place
  *   [data-resize="name"]              the handle at the end of a header
  *
- * The scroller itself gets --nexa-view-width.
+ * The scroller itself gets --nexa-view-width, --nexa-head-height and
+ * --nexa-foot-height.
  */
 
 interface Rect {
   readonly left: number;
   readonly right: number;
   readonly width: number;
+  readonly height: number;
 }
 
 interface HeaderElement extends EventSource {
@@ -108,6 +110,10 @@ export function attachDataTable(
   const update = () => {
     // Details below a row are as wide as what you see, not as the whole table.
     scroller.style.setProperty("--nexa-view-width", `${scroller.clientWidth}px`);
+    // What gets focus must not end up behind the header or the totals.
+    const heightOf = (selector: string) => query(selector)[0]?.getBoundingClientRect().height ?? 0;
+    scroller.style.setProperty("--nexa-head-height", `${heightOf("thead")}px`);
+    scroller.style.setProperty("--nexa-foot-height", `${heightOf("tfoot")}px`);
     const heads = getHeads();
     const widths = heads.map((head) => head.getBoundingClientRect().width);
     const place = (pin: "start" | "end", indexes: number[]) => {

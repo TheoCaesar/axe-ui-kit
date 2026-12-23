@@ -4,6 +4,7 @@ import {
   DATA_TABLE_ROW_HEIGHTS,
   attachDataTable,
   createDataTableEngine,
+  createPointReference,
   cx,
   getActiveFilters,
   getCellClassName,
@@ -49,11 +50,12 @@ import {
 } from "react";
 import { Button } from "../button/button";
 import { Checkbox } from "../checkbox/checkbox";
+import { PointMenu } from "../menu/menu";
 import { Pagination } from "../pagination/pagination";
 import { Progress } from "../progress/progress";
 import { downloadText } from "../utils/download";
 import { useLatest } from "../utils/use-latest";
-import { DataTableBody } from "./data-table-body";
+import { DataTableBody, isInRow, type OpenRowMenu } from "./data-table-body";
 import { DataTableHeader, type DataTableChange } from "./data-table-header";
 import { DataTableToolbar } from "./data-table-toolbar";
 import { toCssStyle } from "./style";
@@ -118,6 +120,11 @@ export interface DataTableProps<T>
   toolbar?: ReactNode;
   /** Buttons for the selected rows, or the one selected row. Give these whenever rows can be selected to do something. */
   bulkActions?: (selection: { ids: readonly string[]; rows: T[] }) => ReactNode;
+  /**
+   * Items of a right-click menu for a row: `<MenuItem>`s and what else fits in a Menu. Nothing for a row leaves
+   * the browser's own menu. Not everybody finds a right-click, so offer the same with buttons, see `actions`.
+   */
+  rowMenu?: (row: T) => ReactNode;
   /** Name of the CSV file. */
   exportName?: string;
   /** Texts, for translation. */
@@ -146,6 +153,7 @@ export function DataTable<T>({
   gridLines,
   hover,
   stickyHeader,
+  scrollBody,
   truncate,
   sortable,
   multiSort,
@@ -157,6 +165,8 @@ export function DataTable<T>({
   columnMenu,
   selection,
   pagination,
+  paginationPosition,
+  paginationAlign,
   filterDisplay,
   virtual,
   showTotals,
@@ -188,6 +198,7 @@ export function DataTable<T>({
   maxHeight,
   toolbar,
   bulkActions,
+  rowMenu,
   exportName = "table.csv",
   labels: labelsProp,
   locale,
@@ -201,6 +212,7 @@ export function DataTable<T>({
     gridLines,
     hover,
     stickyHeader,
+    scrollBody,
     truncate,
     sortable,
     multiSort,
@@ -212,6 +224,8 @@ export function DataTable<T>({
     columnMenu,
     selection,
     pagination,
+    paginationPosition,
+    paginationAlign,
     filterDisplay,
     // Opened content has any height, and `virtual` needs to know heights beforehand.
     virtual: virtual && !renderDetail,
@@ -309,6 +323,24 @@ export function DataTable<T>({
     if (scrollerRef.current) scrollerRef.current.scrollTop = 0;
   }, [page, search, sort, filters]);
 
+  /** The row with an open right-click menu. */
+  const [menu, setMenu] = useState<OpenRowMenu | null>(null);
+  const menuRow = menu && rows.find((row) => row.id === menu.id && !row.group);
+  const menuItems = menuRow && rowMenu?.(menuRow.original);
+  const openRowMenu = (row: DataTableEngineRow<T>, event: MouseEvent<HTMLTableRowElement>) => {
+    if (event.defaultPrevented || !isInRow(event) || isTextField(event.target)) return;
+    const items = rowMenu?.(row.original);
+    if (items == null || items === false) return;
+    event.preventDefault();
+    setMenu((old) => ({
+      id: row.id,
+      count: (old?.count ?? 0) + 1,
+      // From the keyboard there is no pointer: browsers report button 0 instead of 2.
+      focus: event.button === 2 ? "none" : "first",
+      reference: createPointReference(event.clientX, event.clientY, event.currentTarget),
+    }));
+  };
+
   const exportCsv = () => {
     const shown = views.flatMap((view) => view.column ?? []);
     downloadText(
@@ -333,6 +365,23 @@ export function DataTable<T>({
     );
   const matchingIds = result.matching.filter(({ original }) => isRowSelectable(original)).map(({ id }) => id);
   const total = isManual(manual, "page") ? result.total : result.matching.length;
+
+  const pager = options.pagination && error == null && (
+    <div className="nexa-data-table__footer">
+      <Pagination
+        size="sm"
+        align={options.paginationAlign}
+        total={result.total}
+        page={page}
+        pageSize={state.pageSize}
+        pageSizeOptions={pageSizeOptions}
+        showRange
+        labels={labels.pagination}
+        onPageChange={(next) => change((old) => setPage(old, next))}
+        onPageSizeChange={(next) => change((old) => setPageSize(old, next))}
+      />
+    </div>
+  );
 
   return (
     <div
@@ -369,6 +418,7 @@ export function DataTable<T>({
           {bulkActions && <BulkActions {...{ state, data, getRowId, getSubRows, bulkActions }} />}
         </div>
       )}
+      {options.paginationPosition !== "bottom" && pager}
       <div className="nexa-data-table__frame">
         {loading && rows.length > 0 && (
           <div className="nexa-data-table__progress">
@@ -441,6 +491,9 @@ export function DataTable<T>({
               isRowSelectable={isRowSelectable}
               getRowLabel={getRowLabel}
               onRowClick={onRowClick}
+              onRowMenu={rowMenu && openRowMenu}
+              setRowMenu={setMenu}
+              menuRowId={menuItems ? menuRow?.id : undefined}
               getRowClassName={getRowClassName}
             />
             {totals && (
@@ -465,22 +518,30 @@ export function DataTable<T>({
       <span className="nexa-data-table__sr-only" role="status">
         {loading ? labels.loading : filtering ? labels.results(total) : ""}
       </span>
-      {options.pagination && error == null && (
-        <div className="nexa-data-table__footer">
-          <Pagination
-            size="sm"
-            total={result.total}
-            page={page}
-            pageSize={state.pageSize}
-            pageSizeOptions={pageSizeOptions}
-            showRange
-            labels={labels.pagination}
-            onPageChange={(next) => change((old) => setPage(old, next))}
-            onPageSizeChange={(next) => change((old) => setPageSize(old, next))}
-          />
-        </div>
+      {options.paginationPosition !== "top" && pager}
+      {menu && menuItems && (
+        <PointMenu
+          key={menu.count}
+          size="sm"
+          reference={menu.reference}
+          focus={menu.focus}
+          onClose={() => setMenu(null)}
+          aria-label={
+            menuRow && getRowLabel ? `${labels.rowMenu}: ${getRowLabel(menuRow.original)}` : labels.rowMenu
+          }
+        >
+          {menuItems}
+        </PointMenu>
       )}
     </div>
+  );
+}
+
+/** There the browser's own menu, with "Paste", is more useful. */
+function isTextField(target: EventTarget): boolean {
+  return (
+    (target as Element).closest("input:not([type=checkbox], [type=radio]), textarea, [contenteditable]") !==
+    null
   );
 }
 

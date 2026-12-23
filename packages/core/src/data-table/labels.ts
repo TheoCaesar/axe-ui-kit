@@ -22,6 +22,8 @@ export interface DataTableLabels {
   clearSelection: string;
   selectPage: string;
   selectRow: string;
+  /** Name of the right-click menu of a row. */
+  rowMenu: string;
   selectGroup: string;
   expandRow: string;
   collapseRow: string;
@@ -74,6 +76,7 @@ export const DATA_TABLE_LABELS: DataTableLabels = {
   clearSelection: "Clear selection",
   selectPage: "Select all rows on this page",
   selectRow: "Select row",
+  rowMenu: "Row actions",
   selectGroup: "Select group",
   expandRow: "Show more",
   collapseRow: "Show less",

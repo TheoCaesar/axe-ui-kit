@@ -19,7 +19,8 @@ class FakeElement {
   clientHeight = 200;
   constructor(
     attributes: Record<string, string> = {},
-    public rect = { left: 0, right: 0, width: 0 },
+    public rect = { left: 0, right: 0, width: 0, height: 0 },
+    readonly tag = "",
   ) {
     for (const [key, value] of Object.entries(attributes)) this.attributes.set(key, value);
   }
@@ -38,7 +39,8 @@ class FakeElement {
   };
   getBoundingClientRect = () => this.rect;
   private matches(selector: string) {
-    return this.attributes.has(/\[([\w-]+)\]/.exec(selector)![1]!);
+    const attribute = /\[([\w-]+)\]/.exec(selector)?.[1];
+    return attribute ? this.attributes.has(attribute) : this.tag === selector;
   }
   closest = (selector: string): FakeElement | null =>
     this.matches(selector) ? this : (this.parent?.closest(selector) ?? null);
@@ -73,14 +75,15 @@ function setup(rtl = false) {
   const head = (id: string, left: number, extra: Record<string, string> = {}) =>
     new FakeElement(
       { "data-column": id, "data-reorder": "", ...extra },
-      { left, right: left + 100, width: 100 },
+      { left, right: left + 100, width: 100, height: 40 },
     ).add(new FakeElement({ "data-resize": id }));
   const heads = [
     head("a", 0, { "data-pin": "start" }),
     head("b", 100, { "data-pin": "start" }),
     head("c", 200),
   ];
-  const scroller = new FakeElement().add(...heads);
+  const thead = new FakeElement({}, { left: 0, right: 300, width: 300, height: 40 }, "thead");
+  const scroller = new FakeElement().add(thead.add(...heads));
   const options = {
     isRtl: () => rtl,
     onResize: vi.fn(),
@@ -97,6 +100,8 @@ describe("attachDataTable", () => {
     const { scroller, heads, options } = setup();
     expect([...scroller.style.values]).toEqual([
       ["--nexa-view-width", "300px"],
+      ["--nexa-head-height", "40px"],
+      ["--nexa-foot-height", "0px"],
       ["--nexa-pin-0", "0px"],
       ["--nexa-pin-1", "100px"],
     ]);

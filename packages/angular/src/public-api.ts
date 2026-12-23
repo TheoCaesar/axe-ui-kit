@@ -92,6 +92,7 @@ export {
   NexaTableEmpty,
   NexaTableFooter,
   NexaTableHeader,
+  NexaTableRowMenu,
   NexaTableToolbar,
 } from "./lib/data-table/data-table-parts";
 export {

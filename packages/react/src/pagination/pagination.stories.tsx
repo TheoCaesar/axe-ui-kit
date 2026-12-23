@@ -1,4 +1,9 @@
-import { PAGINATION_SHAPES, PAGINATION_SIZES, PAGINATION_VARIANTS } from "@nexa-ui/core";
+import {
+  PAGINATION_ALIGNMENTS,
+  PAGINATION_SHAPES,
+  PAGINATION_SIZES,
+  PAGINATION_VARIANTS,
+} from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Pagination, type PaginationProps } from "./pagination";
 
@@ -11,6 +16,7 @@ const meta = {
     variant: "ghost",
     size: "md",
     shape: "rounded",
+    align: "start",
     siblings: 1,
     boundaries: 1,
     showPrevNext: true,
@@ -19,6 +25,7 @@ const meta = {
     disabled: false,
   },
   argTypes: {
+    align: { control: "inline-radio", options: PAGINATION_ALIGNMENTS },
     variant: { control: "inline-radio", options: PAGINATION_VARIANTS },
     size: { control: "inline-radio", options: PAGINATION_SIZES },
     shape: { control: "inline-radio", options: PAGINATION_SHAPES },
@@ -60,6 +67,33 @@ export const TableFooter: Story = {
       showFirstLast
       pageSizeOptions={[10, 25, 50]}
     />
+  ),
+};
+
+/** The full width: which rows and how many at the start, the page buttons at the end. */
+export const Split: Story = {
+  parameters: { layout: "padded" },
+  render: () => (
+    <Pagination
+      total={243}
+      variant="outline"
+      size="sm"
+      align="split"
+      showRange
+      showFirstLast
+      pageSizeOptions={[10, 25, 50]}
+    />
+  ),
+};
+
+export const Alignment: Story = {
+  parameters: { layout: "padded" },
+  render: () => (
+    <div style={{ display: "grid", gap: "1rem" }}>
+      {PAGINATION_ALIGNMENTS.map((align) => (
+        <Pagination key={align} align={align} total={80} showRange pageSizeOptions={[10, 25]} />
+      ))}
+    </div>
   ),
 };
 

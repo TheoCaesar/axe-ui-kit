@@ -61,6 +61,7 @@ export function Pagination({
   variant,
   size,
   shape,
+  align,
   disabled,
   siblings,
   boundaries,
@@ -88,6 +89,7 @@ export function Pagination({
     variant,
     size,
     shape,
+    align,
     disabled,
     siblings,
     boundaries,
@@ -158,12 +160,32 @@ export function Pagination({
     setJump("");
   };
   const range = getPageRange(page, pageSize, total ?? 0);
+  const sizeField = pageSizeOptions && (
+    <label className="nexa-pagination__size">
+      {labels.pageSize}
+      <select
+        className="nexa-pagination__select"
+        value={pageSize}
+        disabled={options.disabled}
+        onChange={(event) => {
+          const next = Number(event.target.value);
+          setPageSize(next);
+          setPage(getPageAfterResize(page, pageSize, next));
+        }}
+      >
+        {pageSizeOptions.map((option) => (
+          <option key={option}>{option}</option>
+        ))}
+      </select>
+    </label>
+  );
 
   return (
     <nav aria-label={labels.nav} {...rest} className={cx(getPaginationClassName(options), className)}>
       {options.showRange && total !== undefined && (
         <span className="nexa-pagination__range">{labels.range(range.from, range.to, total)}</span>
       )}
+      {options.align === "split" && sizeField}
       <ul className="nexa-pagination__list">
         {options.showFirstLast && renderControl("first")}
         {options.showPrevNext && renderControl("previous")}
@@ -187,25 +209,7 @@ export function Pagination({
         {options.showPrevNext && renderControl("next")}
         {options.showFirstLast && renderControl("last")}
       </ul>
-      {pageSizeOptions && (
-        <label className="nexa-pagination__size">
-          {labels.pageSize}
-          <select
-            className="nexa-pagination__select"
-            value={pageSize}
-            disabled={options.disabled}
-            onChange={(event) => {
-              const next = Number(event.target.value);
-              setPageSize(next);
-              setPage(getPageAfterResize(page, pageSize, next));
-            }}
-          >
-            {pageSizeOptions.map((option) => (
-              <option key={option}>{option}</option>
-            ))}
-          </select>
-        </label>
-      )}
+      {options.align !== "split" && sizeField}
       {options.showJump && (
         <label className="nexa-pagination__jump">
           {labels.jump}

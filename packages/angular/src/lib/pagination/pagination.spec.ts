@@ -1,5 +1,6 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
+import type { PaginationAlign } from "@nexa-ui/core";
 import { NexaPagination } from "./pagination";
 
 @Component({
@@ -11,6 +12,7 @@ import { NexaPagination } from "./pagination";
       [(pageSize)]="pageSize"
       [pageSizeOptions]="[10, 25]"
       [getHref]="href()"
+      [align]="align()"
       showRange
       showJump
       showFirstLast
@@ -20,6 +22,7 @@ import { NexaPagination } from "./pagination";
 class Host {
   readonly page = signal(1);
   readonly pageSize = signal(10);
+  readonly align = signal<PaginationAlign>("start");
   readonly href = signal<((page: number) => string) | undefined>(undefined);
 }
 
@@ -49,6 +52,17 @@ describe("NexaPagination", () => {
     expect(range()).toBe("11–20 of 97");
     await click("Last page");
     expect(host.page()).toBe(10);
+  });
+
+  it("has the rows per page before the buttons when split", async () => {
+    const { fixture, host, root } = await setup();
+    const nav = root.querySelector("nexa-pagination")!;
+    const parts = () => [...nav.children].map((child) => child.className.replace("nexa-pagination__", ""));
+    expect(parts()).toEqual(["range", "list", "size", "jump"]);
+    host.align.set("split");
+    await fixture.whenStable();
+    expect(parts()).toEqual(["range", "size", "list", "jump"]);
+    expect(nav.classList.contains("nexa-pagination--split")).toBe(true);
   });
 
   it("keeps the first row when the page size changes", async () => {

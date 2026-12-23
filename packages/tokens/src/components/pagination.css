@@ -134,6 +134,20 @@
   --_radius: var(--nexa-radius-full);
 }
 
+/* Where the parts go */
+.nexa-pagination--center {
+  justify-content: center;
+}
+.nexa-pagination--end {
+  justify-content: flex-end;
+}
+.nexa-pagination:is(.nexa-pagination--center, .nexa-pagination--end, .nexa-pagination--split) {
+  width: 100%;
+}
+.nexa-pagination--split .nexa-pagination__list {
+  margin-inline-start: auto;
+}
+
 /* Sizes */
 .nexa-pagination--sm {
   --_size: 1.75rem;

@@ -16,13 +16,32 @@ import {
   type DataTableEngineRow,
   type DataTableLabels,
   type DataTableState,
+  type FloatingReference,
+  type MenuInitialFocus,
 } from "@nexa-ui/core";
-import { Fragment, useRef, type CSSProperties, type ReactNode } from "react";
+import {
+  Fragment,
+  useEffect,
+  useRef,
+  type CSSProperties,
+  type Dispatch,
+  type MouseEvent,
+  type ReactNode,
+  type SetStateAction,
+} from "react";
 import { Checkbox } from "../checkbox/checkbox";
 import { Skeleton } from "../skeleton/skeleton";
 import { PathIcon } from "../utils/icon";
 import type { DataTableColumnDef, DataTableProps } from "./data-table";
 import { toCssStyle } from "./style";
+
+/** A right-click menu, and the row it is for. */
+export interface OpenRowMenu {
+  id: string;
+  count: number;
+  focus: MenuInitialFocus;
+  reference: FloatingReference;
+}
 
 export interface DataTableBodyProps<T>
   extends
@@ -46,8 +65,17 @@ export interface DataTableBodyProps<T>
   viewport: { scrollTop: number; height: number };
   /** What to say when there are no rows. */
   message: ReactNode;
+  onRowMenu: ((row: DataTableEngineRow<T>, event: MouseEvent<HTMLTableRowElement>) => void) | undefined;
+  /** The row whose right-click menu is open. */
+  menuRowId: string | undefined;
+  setRowMenu: Dispatch<SetStateAction<OpenRowMenu | null>>;
   select: (row: DataTableEngineRow<T>, checked: boolean, shift: boolean) => void;
   toggle: (id: string) => void;
+}
+
+/** React also sends what happens in a menu or popover of the row, though that is elsewhere in the page. */
+export function isInRow(event: MouseEvent<HTMLTableRowElement>): boolean {
+  return event.currentTarget.contains(event.target as Node);
 }
 
 export function DataTableBody<T>(props: DataTableBodyProps<T>) {
@@ -144,11 +172,21 @@ function DataRow<T>({
   isRowSelectable,
   getRowLabel,
   onRowClick,
+  onRowMenu,
+  menuRowId,
+  setRowMenu,
   getRowClassName,
 }: RowProps<T> & { detail: boolean; open: boolean }) {
   const { original, id } = row;
   const checked = selected.has(id);
   const firstData = views.find((view) => view.kind === "data")?.id;
+
+  // Another page, another order or scrolling far away can take the row, and with it the menu, out of the page.
+  const menuOpen = menuRowId === id;
+  useEffect(() => {
+    if (!menuOpen) return;
+    return () => setRowMenu((old) => (old?.id === id ? null : old));
+  }, [menuOpen, id, setRowMenu]);
 
   const renderCell = (column: DataTableColumnDef<T>) => {
     const content = column.cell
@@ -177,10 +215,13 @@ function DataRow<T>({
       data-odd={(firstIndex + index) % 2 === 1 ? "" : undefined}
       data-selected={checked ? "" : undefined}
       data-clickable={onRowClick ? "" : undefined}
+      data-menu-open={menuOpen ? "" : undefined}
+      onContextMenu={onRowMenu && ((event) => onRowMenu(row, event))}
       onClick={
         onRowClick &&
         ((event) => {
-          if (!(event.target as Element).closest(DATA_TABLE_INTERACTIVE)) onRowClick(original, event);
+          if (isInRow(event) && !(event.target as Element).closest(DATA_TABLE_INTERACTIVE))
+            onRowClick(original, event);
         })
       }
     >

@@ -1,7 +1,9 @@
 import type { DataTableState } from "@nexa-ui/core";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { MenuItem } from "../menu/menu";
 import { DataTable, type DataTableColumnDef, type DataTableProps } from "./data-table";
 
 afterEach(cleanup);
@@ -313,6 +315,62 @@ describe("<DataTable>", () => {
     expect(edit).toHaveBeenCalledWith("Bo");
     expect(onRowClick).not.toHaveBeenCalled();
     expect(screen.queryByRole("button", { name: "Actions" })).toBeNull();
+  });
+
+  it("has its pages above, below or both", () => {
+    const places = () =>
+      [...document.querySelector(".nexa-data-table")!.children]
+        .map((part) => part.className.replace("nexa-data-table__", ""))
+        .filter((name) => name === "footer" || name === "frame");
+    const { rerender } = setup({ data: many });
+    expect(places()).toEqual(["frame", "footer"]);
+    const table = <DataTable aria-label="People" columns={columns} data={many} paginationAlign="split" />;
+    rerender({ ...table, props: { ...table.props, paginationPosition: "top" } });
+    expect(places()).toEqual(["footer", "frame"]);
+    rerender({ ...table, props: { ...table.props, paginationPosition: "both" } });
+    expect(places()).toEqual(["footer", "frame", "footer"]);
+    expect(document.querySelectorAll(".nexa-pagination--split")).toHaveLength(2);
+    fireEvent.click(screen.getAllByRole("button", { name: "Page 2" })[0]!);
+    expect(names()[0]).toBe("Person 11");
+    expect(document.querySelectorAll('[aria-current="page"][aria-label="Page 2"]')).toHaveLength(2);
+  });
+
+  it("opens a right-click menu for a row, unless there is nothing in it", () => {
+    const remove = vi.fn();
+    const onRowClick = vi.fn();
+    setup({
+      onRowClick,
+      getRowLabel: (row) => row.name,
+      rowMenu: (row) => row.name !== "Bo" && <MenuItem onClick={() => remove(row.name)}>Delete</MenuItem>,
+    });
+    expect(fireEvent.contextMenu(screen.getByText("Bo"), { button: 2 })).toBe(true);
+    expect(screen.queryByRole("menu")).toBeNull();
+
+    expect(fireEvent.contextMenu(screen.getByText("Adam"), { button: 2 })).toBe(false);
+    expect(screen.getByRole("menu", { name: "Row actions: Adam" })).toBeTruthy();
+    expect(bodyRows()[1]!.hasAttribute("data-menu-open")).toBe(true);
+    // The menu itself is not a part of the row, though React says so.
+    fireEvent.click(screen.getByRole("menu"));
+    fireEvent.contextMenu(screen.getByText("Cleo"), { button: 2 });
+    expect(screen.getAllByRole("menu")).toHaveLength(1);
+    click("Delete", "menuitem");
+    expect(remove).toHaveBeenCalledWith("Cleo");
+    expect(screen.queryByRole("menu")).toBeNull();
+    expect(onRowClick).not.toHaveBeenCalled();
+  });
+
+  it("does not take a click in a popover of a row for a click on the row", () => {
+    const onRowClick = vi.fn();
+    const about: DataTableColumnDef<Person> = {
+      id: "about",
+      header: "About",
+      cell: (row) => createPortal(<p>About {row.name}</p>, document.body),
+    };
+    setup({ onRowClick, columns: [...columns, about] });
+    fireEvent.click(screen.getByText("About Bo"));
+    expect(onRowClick).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByText("Bo"));
+    expect(onRowClick).toHaveBeenCalledOnce();
   });
 
   it("exports every matching row, not only this page", async () => {

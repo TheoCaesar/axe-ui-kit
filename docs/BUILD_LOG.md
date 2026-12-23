@@ -2546,3 +2546,47 @@ pnpm docs:dev
 ```powershell
 git push
 ```
+
+## Step 68. DataTable: only the rows scroll, menus in rows, and a place for the pages
+
+**Why:** in a long table the header scrolled out of view, and so did the pagination. It only stayed with a `maxHeight`, and
+nothing told you that.
+
+|                                                     | React                                       | Angular                                  |
+| --------------------------------------------------- | ------------------------------------------- | ---------------------------------------- |
+| Only the rows scroll, at most as high as the window | `scrollBody`                                | `scrollBody`                             |
+| The same, at most as high as the element around it  | `scrollBody="parent"`                       | `scrollBody="parent"`                    |
+| Pages above, below or both                          | `paginationPosition="top"`                  | `paginationPosition="top"`               |
+| Pages over the full width                           | `paginationAlign="split"`                   | `paginationAlign="split"`                |
+| Right-click menu for a row                          | `rowMenu={(row) => <MenuItem>…</MenuItem>}` | `<ng-template nexaTableRowMenu let-row>` |
+| Pagination by itself                                | `<Pagination align="split" />`              | `<nexa-pagination align="split" />`      |
+
+**How and why:**
+
+- **`scrollBody` is a choice, not the default.** A box that scrolls inside a page that scrolls is annoying for a short table, and on
+  a phone. For a long table it is what you want.
+- **It is all CSS.** The table is a flex column of toolbar, rows and pages. Only the part with the rows may get smaller than its
+  content (`min-height: 0`), so that is the part that scrolls. The header and totals in it are `position: sticky`.
+- **A fixed bar on your page?** Set `--nexa-data-table-inset` to the room it takes, and the table gets that much lower.
+- **Tab never goes behind the header.** The browser scrolls to what gets focus, and `scroll-padding` tells it how high the header is.
+- **Menus and popovers already lie on top of everything**, because they are moved to `<body>`. So the rows can't cut them off. They
+  follow their row, and hide when it scrolls away. The right-click menu now does that too: it remembers its place in the row
+  instead of its place on the screen.
+- **A right-click is hidden,** so offer the same actions with a "⋯" button. With the keyboard it is Shift+F10. In a text field you
+  still get the browser's own menu, with "Paste".
+- **"split" also changes the order in the page,** not only the look. So the Tab key still goes from left to right.
+- **Fixed on the way (React):** a click in a popover or menu of a row also counted as a click on the row. React passes events on to
+  the parent component, even when the element is elsewhere in the page.
+
+**Files:** `data-table` and `pagination` in all four packages, `menu` in React, `utils/floating.ts` in core, and the docs pages of
+DataTable and Pagination.
+
+**Check:** the pipeline, and a real browser in React and Angular: scrolling on a wide and a 390 px wide screen, the pagination
+places, and opening, following and closing the menus, with the mouse and the keyboard. Not on a real phone.
+
+```powershell
+pnpm turbo run build test lint check-types build-storybook --concurrency=2
+```
+
+Look at it: in Storybook, DataTable has "Scroll Body", "Scroll In Parent", "Pagination Place" and "Menus And Popovers", and
+Pagination has "Split" and "Alignment".

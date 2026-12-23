@@ -45,6 +45,19 @@ describe("<Pagination>", () => {
     expect(screen.getByText("26–50 of 97")).toBeTruthy();
   });
 
+  it("has the rows per page before the buttons when split", () => {
+    const { container } = render(
+      <Pagination total={97} showRange align="split" pageSizeOptions={[10, 25]} />,
+    );
+    const nav = container.querySelector("nav")!;
+    expect(nav.classList.contains("nexa-pagination--split")).toBe(true);
+    expect([...nav.children].map((child) => child.className)).toEqual([
+      "nexa-pagination__range",
+      "nexa-pagination__size",
+      "nexa-pagination__list",
+    ]);
+  });
+
   it("renders links and leaves Ctrl+click to the browser", () => {
     const onPageChange = vi.fn();
     render(<Pagination count={5} getHref={(p) => `#p${p}`} onPageChange={onPageChange} />);

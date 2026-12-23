@@ -15,6 +15,7 @@ import {
   getPaginationTarget,
   isModifiedClick,
   parsePageInput,
+  type PaginationAlign,
   type PaginationControl,
   type PaginationLabels,
   type PaginationOptions,
@@ -80,6 +81,18 @@ interface ItemView {
         </button>
       }
     </ng-template>
+    <ng-template #sizeTemplate>
+      @if (pageSizeOptions(); as sizes) {
+        <label class="nexa-pagination__size">
+          {{ texts().pageSize }}
+          <select class="nexa-pagination__select" [disabled]="disabled()" (change)="onPageSize($event)">
+            @for (size of sizes; track size) {
+              <option [value]="size" [selected]="size === pageSize()">{{ size }}</option>
+            }
+          </select>
+        </label>
+      }
+    </ng-template>
     <ng-template #contentTemplate let-item>
       @if (item.icon) {
         <svg
@@ -100,6 +113,9 @@ interface ItemView {
 
     @if (rangeText() !== null) {
       <span class="nexa-pagination__range">{{ rangeText() }}</span>
+    }
+    @if (align() === "split") {
+      <ng-container [ngTemplateOutlet]="sizeTemplate" />
     }
     <ul class="nexa-pagination__list">
       @for (control of before(); track $index) {
@@ -137,15 +153,8 @@ interface ItemView {
         </li>
       }
     </ul>
-    @if (pageSizeOptions(); as sizes) {
-      <label class="nexa-pagination__size">
-        {{ texts().pageSize }}
-        <select class="nexa-pagination__select" [disabled]="disabled()" (change)="onPageSize($event)">
-          @for (size of sizes; track size) {
-            <option [value]="size" [selected]="size === pageSize()">{{ size }}</option>
-          }
-        </select>
-      </label>
+    @if (align() !== "split") {
+      <ng-container [ngTemplateOutlet]="sizeTemplate" />
     }
     @if (showJump()) {
       <label class="nexa-pagination__jump">
@@ -177,6 +186,8 @@ export class NexaPagination {
   readonly variant = input<PaginationVariant>();
   readonly size = input<PaginationSize>();
   readonly shape = input<PaginationShape>();
+  /** Where the parts go in the full width. "split": rows per page at the start, page buttons at the end. */
+  readonly align = input<PaginationAlign>();
   readonly disabled = input(false, { transform: booleanAttribute });
   /** Pages shown on each side of the current one. */
   readonly siblings = input(1, { transform: numberAttribute });
@@ -205,6 +216,7 @@ export class NexaPagination {
     variant: this.variant(),
     size: this.size(),
     shape: this.shape(),
+    align: this.align(),
     disabled: this.disabled(),
     siblings: this.siblings(),
     boundaries: this.boundaries(),

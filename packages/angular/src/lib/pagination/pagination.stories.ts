@@ -1,4 +1,9 @@
-import { PAGINATION_SHAPES, PAGINATION_SIZES, PAGINATION_VARIANTS } from "@nexa-ui/core";
+import {
+  PAGINATION_ALIGNMENTS,
+  PAGINATION_SHAPES,
+  PAGINATION_SIZES,
+  PAGINATION_VARIANTS,
+} from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@analogjs/storybook-angular";
 import { NexaPagination } from "./pagination";
 
@@ -8,6 +13,7 @@ type Args = {
   variant: (typeof PAGINATION_VARIANTS)[number];
   size: (typeof PAGINATION_SIZES)[number];
   shape: (typeof PAGINATION_SHAPES)[number];
+  align: (typeof PAGINATION_ALIGNMENTS)[number];
   siblings: number;
   boundaries: number;
   showPrevNext: boolean;
@@ -26,6 +32,7 @@ const meta: Meta<Args> = {
     variant: "ghost",
     size: "md",
     shape: "rounded",
+    align: "start",
     siblings: 1,
     boundaries: 1,
     showPrevNext: true,
@@ -34,6 +41,7 @@ const meta: Meta<Args> = {
     disabled: false,
   },
   argTypes: {
+    align: { control: "inline-radio", options: PAGINATION_ALIGNMENTS },
     variant: { control: "inline-radio", options: PAGINATION_VARIANTS },
     size: { control: "inline-radio", options: PAGINATION_SIZES },
     shape: { control: "inline-radio", options: PAGINATION_SHAPES },
@@ -41,7 +49,7 @@ const meta: Meta<Args> = {
   render: (args) => ({
     props: args,
     moduleMetadata: { imports },
-    template: `<nexa-pagination [count]="count" [(page)]="page" [variant]="variant" [size]="size" [shape]="shape"
+    template: `<nexa-pagination [count]="count" [(page)]="page" [variant]="variant" [size]="size" [shape]="shape" [align]="align"
       [siblings]="siblings" [boundaries]="boundaries" [showPrevNext]="showPrevNext" [showFirstLast]="showFirstLast"
       [compact]="compact" [disabled]="disabled" />`,
   }),
@@ -84,6 +92,29 @@ export const TableFooter: Story = {
     moduleMetadata: { imports },
     template: `<nexa-pagination total="243" variant="outline" size="sm" showRange showJump showFirstLast
       [pageSizeOptions]="[10, 25, 50]" />`,
+  }),
+};
+
+/** The full width: which rows and how many at the start, the page buttons at the end. */
+export const Split: Story = {
+  parameters: { layout: "padded" },
+  render: () => ({
+    moduleMetadata: { imports },
+    template: `<nexa-pagination total="243" variant="outline" size="sm" align="split" showRange showFirstLast
+      [pageSizeOptions]="[10, 25, 50]" />`,
+  }),
+};
+
+export const Alignment: Story = {
+  parameters: { layout: "padded" },
+  render: () => ({
+    props: { alignments: PAGINATION_ALIGNMENTS },
+    moduleMetadata: { imports },
+    template: `<div style="display: grid; gap: 1rem">
+      @for (align of alignments; track align) {
+        <nexa-pagination [align]="align" total="80" showRange [pageSizeOptions]="[10, 25]" />
+      }
+    </div>`,
   }),
 };
 

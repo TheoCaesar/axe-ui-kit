@@ -93,12 +93,25 @@ export interface FloatingReference {
     right: number;
     bottom: number;
   };
+  /** For a point: the element it belongs to. Its scrolling moves the point. */
+  contextElement?: unknown;
 }
 
-/** A reference with no size at the given screen position, e.g. the mouse for a context menu. */
-export function createPointReference(x: number, y: number): FloatingReference {
+/**
+ * A reference with no size at the given screen position, e.g. the mouse for a
+ * context menu. With `within` it sticks to that element: it moves along when
+ * the element scrolls, and is hidden when the element is out of view.
+ */
+export function createPointReference(x: number, y: number, within?: FloatingReference): FloatingReference {
+  const start = within?.getBoundingClientRect();
   return {
-    getBoundingClientRect: () => ({ x, y, width: 0, height: 0, top: y, left: x, right: x, bottom: y }),
+    contextElement: within,
+    getBoundingClientRect: () => {
+      const now = within?.getBoundingClientRect();
+      const left = now && start ? x + now.left - start.left : x;
+      const top = now && start ? y + now.top - start.top : y;
+      return { x: left, y: top, width: 0, height: 0, top, left, right: left, bottom: top };
+    },
   };
 }
 

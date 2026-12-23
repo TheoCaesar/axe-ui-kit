@@ -1,6 +1,7 @@
 import { Component, signal } from "@angular/core";
 import { TestBed, type ComponentFixture } from "@angular/core/testing";
 import type { DataTableColumn, DataTableLabels, DataTableManual, DataTableState } from "@nexa-ui/core";
+import { NEXA_MENU } from "../menu/menu";
 import { NEXA_DATA_TABLE } from "./data-table";
 
 interface Person {
@@ -70,6 +71,32 @@ class Host {
   readonly loading = signal(false);
   readonly error = signal<string | null>(null);
   readonly labels = signal<Partial<DataTableLabels>>({});
+}
+
+@Component({
+  imports: [NEXA_DATA_TABLE, NEXA_MENU],
+  template: `
+    <nexa-data-table
+      ariaLabel="People"
+      scrollBody
+      paginationAlign="split"
+      [paginationPosition]="position()"
+      [columns]="columns"
+      [data]="data"
+      [getRowLabel]="getRowLabel"
+    >
+      <ng-template nexaTableRowMenu let-row>
+        <button nexaMenuItem (click)="removed.push(row.name)">Delete</button>
+      </ng-template>
+    </nexa-data-table>
+  `,
+})
+class LayoutHost {
+  readonly columns: DataTableColumn<Person>[] = [{ id: "name", header: "Name" }];
+  readonly data = makeMany(30);
+  readonly position = signal<"top" | "bottom" | "both">("bottom");
+  readonly getRowLabel = (row: Person) => row.name;
+  readonly removed: string[] = [];
 }
 
 @Component({
@@ -405,6 +432,43 @@ describe("NexaDataTable", () => {
     expect(host.edited).toEqual(["Bo"]);
     expect(host.rowClicks).toBe(0);
     expect(all("button").map(text)).not.toContain("Actions");
+  });
+
+  it("has its pages above, below or both", async () => {
+    const host = await setup(LayoutHost);
+    const table = document.querySelector("nexa-data-table")!;
+    const places = () =>
+      [...table.children]
+        .map((part) => part.className.replace("nexa-data-table__", ""))
+        .filter((name) => name === "footer" || name === "frame");
+    expect(table.classList.contains("nexa-data-table--scroll-body")).toBe(true);
+    expect(places()).toEqual(["frame", "footer"]);
+    host.position.set("top");
+    await fixture.whenStable();
+    expect(places()).toEqual(["footer", "frame"]);
+    host.position.set("both");
+    await fixture.whenStable();
+    expect(places()).toEqual(["footer", "frame", "footer"]);
+    expect(all(".nexa-pagination--split")).toHaveLength(2);
+  });
+
+  it("opens a right-click menu for a row", async () => {
+    const host = await setup(LayoutHost);
+    const rightClick = async (index: number) => {
+      const event = new MouseEvent("contextmenu", { bubbles: true, cancelable: true, button: 2 });
+      all("tbody td")[index]!.dispatchEvent(event);
+      await fixture.whenStable();
+      return event.defaultPrevented;
+    };
+    expect(await rightClick(1)).toBe(true);
+    expect(document.querySelector("[role=menu]")!.getAttribute("aria-label")).toBe("Row actions: Person 2");
+    expect(all("tbody tr")[1]!.hasAttribute("data-menu-open")).toBe(true);
+    await rightClick(2);
+    expect(all("[role=menu]")).toHaveLength(1);
+    await click(all("[role=menuitem]")[0]!);
+    expect(host.removed).toEqual(["Person 3"]);
+    expect(all("[role=menu]")).toHaveLength(0);
+    expect(all("[data-menu-open]")).toHaveLength(0);
   });
 
   it("shows your actions for one selected row too", async () => {

@@ -1,7 +1,10 @@
 /** Every type of the DataTable. Nothing in here comes from TanStack, on purpose: see engine.ts. */
 
+import type { PaginationAlign } from "../pagination/pagination";
+
 export const DATA_TABLE_VARIANTS = ["outline", "plain"] as const;
 export const DATA_TABLE_SIZES = ["sm", "md", "lg"] as const;
+export const DATA_TABLE_PAGINATION_POSITIONS = ["top", "bottom", "both"] as const;
 export const DATA_TABLE_FILTER_TYPES = ["text", "number", "date", "select"] as const;
 export const DATA_TABLE_AGGREGATES = ["sum", "mean", "min", "max", "count", "unique"] as const;
 
@@ -106,6 +109,7 @@ export interface DataTableState {
   density?: DataTableSize;
 }
 
+export type DataTablePaginationPosition = (typeof DATA_TABLE_PAGINATION_POSITIONS)[number];
 export type DataTableSelection = "none" | "single" | "multiple";
 /** What the server does. The table then shows the rows as they come. */
 export type DataTableManual = boolean | ReadonlyArray<"sort" | "filter" | "page">;
@@ -118,8 +122,13 @@ export interface DataTableOptions {
   gridLines?: boolean;
   /** Colour the row under the mouse. */
   hover?: boolean;
-  /** Keep the header in view. Needs a `maxHeight` to scroll in. */
+  /** Keep the header in view while the rows scroll, with `scrollBody` or a `maxHeight`. */
   stickyHeader?: boolean;
+  /**
+   * Only the rows scroll: the toolbar, header, totals and pagination stay in view. `true` makes the table at
+   * most as high as the window, "parent" at most as high as the element around it, which needs a height.
+   */
+  scrollBody?: boolean | "parent";
   /** Cut long text off with "…" instead of wrapping. */
   truncate?: boolean;
   sortable?: boolean;
@@ -135,9 +144,13 @@ export interface DataTableOptions {
   columnMenu?: boolean;
   selection?: DataTableSelection;
   pagination?: boolean;
+  /** Above the rows, below them, or both. */
+  paginationPosition?: DataTablePaginationPosition;
+  /** "split" puts the rows per page at the start and the page buttons at the end. */
+  paginationAlign?: PaginationAlign;
   /** Filters behind a button in the header, or always visible below it. */
   filterDisplay?: "popover" | "row";
-  /** Draw only the rows in view, for thousands of rows. Needs a `maxHeight`; all rows get the same height. */
+  /** Draw only the rows in view, for thousands of rows. Needs `scrollBody` or a `maxHeight`; all rows get the same height. */
   virtual?: boolean;
   /** A footer with the `aggregate` of every column over all matching rows. */
   showTotals?: boolean;

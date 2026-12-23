@@ -134,6 +134,30 @@
   text-align: start;
 }
 
+/*
+ * Only the rows scroll. The table is a column of parts, and the frame is the
+ * one that may get smaller than what is in it.
+ */
+.nexa-data-table--scroll-body {
+  /* The room to keep free, for example for a fixed bar at the top of your page. */
+  max-height: max(20rem, calc(100dvh - var(--nexa-data-table-inset, 2rem)));
+  min-height: 0;
+}
+.nexa-data-table--scroll-parent {
+  max-height: 100%;
+}
+.nexa-data-table--scroll-body .nexa-data-table__frame {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.nexa-data-table--scroll-body .nexa-data-table__scroller {
+  min-height: 0;
+}
+.nexa-data-table--sticky-header .nexa-data-table__scroller {
+  scroll-padding-block: var(--nexa-head-height, 0) var(--nexa-foot-height, 0);
+}
+
 /* Cells */
 .nexa-data-table__head,
 .nexa-data-table__cell {
@@ -399,7 +423,8 @@
 
   font-weight: var(--nexa-font-weight-medium);
 }
-.nexa-data-table--hover .nexa-data-table__row:hover {
+.nexa-data-table--hover .nexa-data-table__row:hover,
+.nexa-data-table__row[data-menu-open] {
   --_cell-bg: var(--nexa-color-surface-muted);
 }
 .nexa-data-table__row[data-selected] {

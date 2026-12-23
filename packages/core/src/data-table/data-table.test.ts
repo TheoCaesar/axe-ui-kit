@@ -27,7 +27,7 @@ import {
   toggleGroupBy,
   toggleSort,
 } from "./data-table";
-import type { DataTableColumn, DataTableState } from "./types";
+import type { DataTableColumn, DataTableOptions, DataTableState } from "./types";
 import { aggregateColumn, getColumnText, getDataTableCsv, getFilterOptions, matchesFilter } from "./values";
 
 type Row = Record<string, unknown>;
@@ -150,6 +150,16 @@ describe("columns", () => {
     expect(getDataTableClassName({ size: "lg", striped: true }, sorted)).toBe(
       "nexa-data-table nexa-data-table--outline nexa-data-table--sm nexa-data-table--striped nexa-data-table--hover nexa-data-table--sticky-header",
     );
+  });
+
+  it("keeps the header in view when only the rows scroll", () => {
+    const state = resolveDataTableState();
+    const classes = (options: DataTableOptions) => getDataTableClassName(options, state).split(" ");
+    expect(classes({})).not.toContain("nexa-data-table--scroll-body");
+    expect(classes({ scrollBody: true, stickyHeader: false })).toEqual(
+      expect.arrayContaining(["nexa-data-table--scroll-body", "nexa-data-table--sticky-header"]),
+    );
+    expect(classes({ scrollBody: "parent" })).toContain("nexa-data-table--scroll-parent");
   });
 
   it("leaves a column with buttons out of all that is about data", () => {

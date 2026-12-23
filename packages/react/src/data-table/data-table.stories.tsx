@@ -1,4 +1,11 @@
-import { DATA_TABLE_SIZES, DATA_TABLE_VARIANTS, type ButtonColor, type DataTableState } from "@nexa-ui/core";
+import {
+  DATA_TABLE_PAGINATION_POSITIONS,
+  DATA_TABLE_SIZES,
+  DATA_TABLE_VARIANTS,
+  PAGINATION_ALIGNMENTS,
+  type ButtonColor,
+  type DataTableState,
+} from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { action } from "storybook/actions";
 import { useEffect, useMemo, useState } from "react";
@@ -6,6 +13,13 @@ import { Avatar } from "../avatar/avatar";
 import { Badge } from "../badge/badge";
 import { Button } from "../button/button";
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from "../menu/menu";
+import {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
+  PopoverTrigger,
+} from "../popover/popover";
 import { Tooltip } from "../tooltip/tooltip";
 import { PathIcon } from "../utils/icon";
 import { DataTable, type DataTableColumnDef, type DataTableProps } from "./data-table";
@@ -104,6 +118,9 @@ const meta = {
     hover: true,
     sortable: true,
     pagination: true,
+    paginationPosition: "bottom",
+    paginationAlign: "start",
+    scrollBody: false,
     loading: false,
     // Here, so every story in which you can select rows has something to do with them. See the Actions panel.
     bulkActions: ({ ids }) => (
@@ -116,6 +133,9 @@ const meta = {
     bulkActions: { control: false },
     variant: { control: "inline-radio", options: DATA_TABLE_VARIANTS },
     size: { control: "inline-radio", options: DATA_TABLE_SIZES },
+    paginationPosition: { control: "inline-radio", options: DATA_TABLE_PAGINATION_POSITIONS },
+    paginationAlign: { control: "inline-radio", options: PAGINATION_ALIGNMENTS },
+    scrollBody: { control: "inline-radio", options: [false, true, "parent"] },
     selection: { control: "inline-radio", options: ["none", "single", "multiple"] },
     columns: { control: false },
     data: { control: false },
@@ -162,6 +182,100 @@ export const Everything: Story = {
     ),
   },
 };
+
+/**
+ * Only the rows scroll. The search field, header, totals and pagination stay in view, and the table is never higher
+ * than the window.
+ */
+export const ScrollBody: Story = {
+  args: {
+    columns,
+    scrollBody: true,
+    showSearch: true,
+    showTotals: true,
+    selection: "multiple",
+    getRowLabel: (row) => row.name,
+    paginationAlign: "split",
+    defaultState: { pageSize: 50 },
+  },
+};
+/** `scrollBody="parent"`: at most as high as what is around it, such as a panel of a dashboard. */
+export const ScrollInParent: Story = {
+  args: { scrollBody: "parent", paginationAlign: "split", defaultState: { pageSize: 25 } },
+  render: (args) => (
+    <div style={{ height: "22rem" }}>
+      <DataTable {...args} />
+    </div>
+  ),
+};
+/** Above the rows, below them or both. "split" uses the full width. Try the other places in the controls. */
+export const PaginationPlace: Story = {
+  args: { paginationPosition: "both", paginationAlign: "split" },
+};
+
+/**
+ * Click a name for a popover, "⋯" for a menu, or right-click anywhere in a row. They lie on top of everything, so the
+ * scrolling rows don't cut them off. They move along with their row, and hide when it scrolls out of view.
+ */
+export const MenusAndPopovers: Story = {
+  args: {
+    scrollBody: true,
+    paginationAlign: "split",
+    defaultState: { pageSize: 25 },
+    getRowLabel: (row) => row.name,
+    rowMenu: (row) => <PersonItems person={row} />,
+    columns: [
+      {
+        id: "name",
+        header: "Name",
+        cell: (row) => (
+          <Popover>
+            <PopoverTrigger size="sm" variant="ghost">
+              {row.name}
+            </PopoverTrigger>
+            <PopoverContent size="sm" placement="right" arrow>
+              <PopoverTitle>{row.name}</PopoverTitle>
+              <PopoverDescription>
+                {row.team} in {row.city}, {row.email}
+              </PopoverDescription>
+            </PopoverContent>
+          </Popover>
+        ),
+      },
+      ...plainColumns.slice(1),
+      {
+        id: "actions",
+        header: "Actions",
+        actions: true,
+        cell: (row) => (
+          <Menu>
+            <MenuTrigger asChild>
+              <Button iconOnly size="sm" variant="ghost" aria-label={`More actions for ${row.name}`}>
+                ⋯
+              </Button>
+            </MenuTrigger>
+            <MenuContent size="sm" placement="bottom-end">
+              <PersonItems person={row} />
+            </MenuContent>
+          </Menu>
+        ),
+      },
+    ],
+  },
+};
+/** The same items for the button and for the right-click. */
+function PersonItems({ person }: { person: Person }) {
+  return (
+    <>
+      <MenuItem onClick={() => action("Edit")(person.name)}>Edit</MenuItem>
+      <MenuItem onClick={() => action("Send mail")(person.name)}>Send mail</MenuItem>
+      <MenuSeparator />
+      <MenuItem color="danger" onClick={() => action("Delete")(person.name)}>
+        Delete
+      </MenuItem>
+    </>
+  );
+}
 
 export const Filters: Story = { args: { columns, showSearch: true } };
 export const FilterRow: Story = { args: { columns, filterDisplay: "row", showSearch: true } };
