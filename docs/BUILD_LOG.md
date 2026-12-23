@@ -2175,3 +2175,37 @@ pnpm check-pack
 git add .gitignore .prettierignore CONTRIBUTING.md README.md apps docs/BUILD_LOG.md package.json pnpm-lock.yaml pnpm-workspace.yaml
 git commit -m "Add the docs website"
 ```
+
+## Step 61. The docs site goes online
+
+**What:** every push to `main` puts the docs site online at https://theocaesar.github.io/axe-ui-kit/, with GitHub Pages. The
+steps, the one setting on GitHub and what to do if it fails are in [HOSTING.md](HOSTING.md).
+
+**Why GitHub Pages:** it is free for public repos, needs no new account, and the code is on GitHub already.
+
+**How:** `.github/workflows/docs.yml` has two jobs. `build` makes the site and `deploy` puts it online. They use three actions of
+GitHub itself:
+
+- **`configure-pages`** tells the build the address and the folder of the site.
+- **`upload-pages-artifact`** packs `apps/docs/dist` and hands it to the next job.
+- **`deploy-pages`** puts that pack online.
+
+**Why a separate file and not a part of `release.yml`:** npm trusts `release.yml` to publish, so it should do nothing else. It
+also means that a small fix of a text is online sooner. The other side of it: a failing test doesn't hold the site back. Only a
+failing build does.
+
+**Changed in `astro.config.ts`:** `SITE_BASE || "/"` in place of `??`. With an own domain GitHub gives an empty text as the folder,
+and `??` only replaces a value that is missing.
+
+**Check:** the file against the official schema for workflows. The site was built for the folder and served like GitHub does it,
+where only `/axe-ui-kit/` exists. Every page, link and file loaded, in React and Angular, and the search and the examples
+worked. The upload itself can only be tried on GitHub, so the first push is its test.
+
+```powershell
+$env:SITE_URL = "https://theocaesar.github.io"; $env:SITE_BASE = "/axe-ui-kit"; pnpm docs:build
+```
+
+```powershell
+git add .github/workflows/docs.yml apps/docs/astro.config.ts docs/HOSTING.md docs/BUILD_LOG.md README.md CONTRIBUTING.md
+git commit -m "Put the docs site online with GitHub Pages"
+```

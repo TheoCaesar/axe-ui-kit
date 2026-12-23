@@ -1,0 +1,68 @@
+# Puts the docs site online with GitHub Pages. Runs on every push to main, or by hand from the Actions page.
+#
+# 1. build: builds the packages and the site, and hands the finished files to GitHub.
+# 2. deploy: puts those files online. If the build fails, this is skipped and the old site stays.
+#
+# It needs one setting on GitHub: Settings > Pages > Source > GitHub Actions. Explained in docs/HOSTING.md.
+name: Docs site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Each job asks for only the rights it needs.
+permissions: {}
+
+# One at a time, and never stop halfway through a deploy. Of several waiting runs, only the newest is kept.
+concurrency:
+  group: docs-site
+  cancel-in-progress: false
+
+env:
+  TURBO_TELEMETRY_DISABLED: 1
+
+jobs:
+  build:
+    # Copies of the repo (forks) have no site to update.
+    if: github.repository == 'TheoCaesar/axe-ui-kit'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read # ask GitHub for the address of the site
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Finds the address (https://theocaesar.github.io) and the folder (/axe-ui-kit) of the site.
+      - id: pages
+        uses: actions/configure-pages@v6
+      - run: pnpm docs:build
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          SITE_BASE: ${{ steps.pages.outputs.base_path }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: apps/docs/dist
+
+  # Runs no code of ours, as this is the job that may change the site.
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write # put the files online
+      id-token: write # proves to GitHub Pages that this is a workflow of this repo
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

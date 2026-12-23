@@ -17,9 +17,9 @@ const shikiConfig = {
 } as const;
 
 export default defineConfig({
-  // Set these two when the site goes online: the address, and the folder it is in ("/" for its own domain).
+  // The address, and the folder it is in ("/" for its own domain). .github/workflows/docs.yml sets them.
   site: process.env.SITE_URL,
-  base: process.env.SITE_BASE ?? "/",
+  base: process.env.SITE_BASE || "/",
   integrations: [react(), mdx()],
   markdown: { shikiConfig },
   devToolbar: { enabled: false },

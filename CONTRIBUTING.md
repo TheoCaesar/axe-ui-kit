@@ -56,7 +56,8 @@ Use Button as the reference: every new component touches the same four places.
    - `examples/<name>/<example>.tsx` and `.ng.ts`: each example, in both frameworks. The page shows these files as code.
    - `components/previews.tsx`: the picture on the overview. The build stops when a piece is missing.
 
-Then add a changeset (below). A change to the docs site alone needs none.
+Then add a changeset (below). A change to the docs site alone needs none: it goes
+online with your push to `main` ([docs/HOSTING.md](docs/HOSTING.md)).
 
 ## Recording changes (Changesets)
 

@@ -61,7 +61,7 @@ fully native in one framework, its wrapper can stop using the core without affec
 React form components work controlled (`value` + `onValueChange`) and uncontrolled (`defaultValue`). Angular form
 components work with `[formControl]`, `formControlName`, `[(ngModel)]` and plain `[(value)]`/`[(checked)]`.
 Keyboard behaviour follows the [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/). Every option is
-shown on the docs site (`pnpm docs:dev`) and in Storybook (`pnpm storybook:react`, `pnpm storybook:angular`).
+shown on the [docs site](https://theocaesar.github.io/axe-ui-kit/) (on your computer: `pnpm docs:dev`) and in Storybook (`pnpm storybook:react`, `pnpm storybook:angular`).
 
 ## Using the packages in an app
 
@@ -128,6 +128,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a component and release, a
 it from scratch).
 
 [docs/PUBLISHING.md](docs/PUBLISHING.md) explains, step by step, how the packages get onto npm.
+[docs/HOSTING.md](docs/HOSTING.md) does the same for the docs site.
 
 ## License
 
