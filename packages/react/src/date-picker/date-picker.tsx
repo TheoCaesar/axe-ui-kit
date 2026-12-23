@@ -16,6 +16,7 @@ import {
   isDatePickerTypeable,
   isPresetActive,
   opensDatePicker,
+  resolveDatePresets,
   resolveOptions,
   showsInputError,
   toCalendarDates,
@@ -23,6 +24,7 @@ import {
   type DatePickerLabels,
   type DatePickerOptions,
   type DatePreset,
+  type DateRangePresetName,
   type FloatingOptions,
   type ISODate,
 } from "@nexa-ui/core";
@@ -77,8 +79,10 @@ export type DatePickerProps = NativeProps &
     openOnClick?: boolean;
     /** Close after choosing. Default: true, except with mode "multiple". */
     closeOnSelect?: boolean;
-    /** Ready-made choices next to the calendar. */
-    presets?: readonly DatePreset[];
+    /** Ready-made choices next to the calendar. With mode "range" also by name: "last7Days". */
+    presets?: readonly (DatePreset | DateRangePresetName)[];
+    /** Replace the texts of the ones given by name. */
+    presetLabels?: Partial<Record<DateRangePresetName, string>>;
     /** With mode "range": form name of the end date. Default: `name` + "End". */
     endName?: string;
     /** With mode "multiple": name at most this many dates in the field, then "& 2 more". */
@@ -146,7 +150,8 @@ export function DatePicker({
   typeable: typeableProp,
   openOnClick,
   closeOnSelect = mode !== "multiple",
-  presets,
+  presets: presetsProp,
+  presetLabels,
   maxShown,
   prefix,
   labels,
@@ -203,6 +208,7 @@ export function DatePicker({
   const texts = resolveOptions(DATE_PICKER_LABELS, labels);
   const range = mode === "range";
   const typeable = isDatePickerTypeable({ mode, typeable: typeableProp });
+  const presets = resolveDatePresets(presetsProp, { locale, firstDayOfWeek, today, labels: presetLabels });
   const locked = !!disabled || !!readOnly;
 
   const [dates, setDates] = useCalendarDates({
@@ -410,7 +416,7 @@ export function DatePicker({
           strategy={strategy}
         >
           <div className="nexa-date-picker__panel" ref={panelRef}>
-            {presets && presets.length > 0 && (
+            {presets.length > 0 && (
               <div className="nexa-date-picker__presets" role="group" aria-label={texts.presets}>
                 {presets.map((preset) => (
                   <button

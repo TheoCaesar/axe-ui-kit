@@ -235,6 +235,7 @@ export function Calendar({
       className="nexa-calendar__grid"
       role="grid"
       aria-labelledby={titleId(index)}
+      data-title={titles[index]?.text}
       aria-multiselectable={mode === "multiple" || mode === "range" ? true : undefined}
       aria-readonly={readOnly || undefined}
     >

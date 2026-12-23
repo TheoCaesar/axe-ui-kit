@@ -5,7 +5,7 @@
 
 /* Room for "MM/DD/YYYY – MM/DD/YYYY". Two classes, to win from input.css. */
 .nexa-date-picker.nexa-date-picker--range {
-  min-width: min(20rem, 100%);
+  min-width: min(20rem, 100%, 100vw - 3rem);
 }
 .nexa-date-picker .nexa-input__native {
   text-overflow: ellipsis;
@@ -115,6 +115,10 @@
 
 /* Phones: the ready-made choices go above the calendar. */
 @media (max-width: 40rem) {
+  .nexa-date-picker--range .nexa-input__native {
+    flex: 1 1 5.25rem;
+    width: 5.25rem;
+  }
   .nexa-date-picker__panel {
     flex-direction: column;
   }
@@ -127,5 +131,16 @@
   }
   .nexa-date-picker__popover .nexa-calendar__months {
     flex-direction: column;
+  }
+  /* Months below each other: the first keeps its name between the arrows, the others get it above their days. */
+  .nexa-date-picker__popover .nexa-calendar__title:not(:first-child) {
+    display: none;
+  }
+  .nexa-date-picker__popover .nexa-calendar__grid:not(:first-child)::before {
+    content: attr(data-title);
+    display: table-caption;
+    padding-block: var(--nexa-space-1);
+    font-weight: var(--nexa-font-weight-semibold);
+    text-align: center;
   }
 }

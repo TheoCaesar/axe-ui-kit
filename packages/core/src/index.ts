@@ -25,6 +25,7 @@ export * from "./data-table/labels";
 export * from "./data-table/types";
 export * from "./data-table/values";
 export * from "./date-picker/date-picker";
+export * from "./date-range-picker/date-range-picker";
 export * from "./dialog/dialog";
 export * from "./divider/divider";
 export * from "./drawer/drawer";

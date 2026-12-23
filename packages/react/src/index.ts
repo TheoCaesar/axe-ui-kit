@@ -165,3 +165,5 @@ export { FileUpload } from "./file-upload/file-upload";
 export type { FileUploadProps } from "./file-upload/file-upload";
 export { TimePicker } from "./time-picker/time-picker";
 export type { TimePickerProps } from "./time-picker/time-picker";
+export { DateRangePicker } from "./date-range-picker/date-range-picker";
+export type { DateRangePickerProps } from "./date-range-picker/date-range-picker";

@@ -26,6 +26,7 @@ import {
   isDatePickerTypeable,
   isPresetActive,
   opensDatePicker,
+  resolveDatePresets,
   resolveOptions,
   showsInputError,
   toCalendarDates,
@@ -34,6 +35,7 @@ import {
   type DatePickerLabels,
   type DatePickerOptions,
   type DatePreset,
+  type DateRangePresetName,
   type FloatingPlacement,
   type ISODate,
   type InputSize,
@@ -42,6 +44,163 @@ import {
 import { NexaCalendar, NexaCalendarDay, NexaCalendarInputs } from "../calendar/calendar";
 import { NEXA_POPOVER } from "../popover/popover";
 import { optionalNumber } from "../utils/floating";
+
+/** Shared with the DateRangePicker, which is the same field with other defaults. */
+export const DATE_PICKER_TEMPLATE = `
+  @if (label()) {
+    <label class="nexa-input__label" [id]="ids().label" [attr.for]="ids().input">
+      {{ label() }}
+      @if (field().required) {
+        <span class="nexa-input__required" aria-hidden="true">*</span>
+      }
+    </label>
+  }
+  <div class="nexa-input__control" #control (focusout)="onLeave($event, control)">
+    <span class="nexa-input__prefix"><ng-content select="[nexaPrefix]" /></span>
+    @for (item of inputs(); track $index) {
+      @if ($index === 1) {
+        <span class="nexa-date-picker__separator" aria-hidden="true">–</span>
+      }
+      <input
+        type="text"
+        autocomplete="off"
+        class="nexa-input__native"
+        [id]="item.id"
+        [value]="item.text"
+        [disabled]="native().disabled"
+        [readOnly]="readOnly() || !canType()"
+        [required]="native().required"
+        [attr.placeholder]="hint()"
+        [attr.aria-label]="item.label"
+        [attr.aria-labelledby]="item.labelledBy"
+        [attr.aria-invalid]="native()['aria-invalid'] ?? null"
+        [attr.aria-describedby]="native()['aria-describedby'] ?? null"
+        (input)="onType($event, $index)"
+        (keydown)="onKeyDown($event, $index)"
+        (click)="onClick($event)"
+        (blur)="onBlur($event, $index)"
+      />
+    }
+    @if (clearVisible()) {
+      <button
+        type="button"
+        class="nexa-date-picker__clear"
+        [attr.aria-label]="texts().clear"
+        (click)="clear()"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path [attr.d]="clearPath" />
+        </svg>
+      </button>
+    }
+    <button
+      type="button"
+      class="nexa-date-picker__toggle"
+      [attr.aria-label]="texts().open"
+      [disabled]="locked()"
+      [nexaPopoverTrigger]="popover"
+      (click)="opener.set(null); keepFocus.set(false)"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path [attr.d]="calendarPath" />
+      </svg>
+    </button>
+  </div>
+  <nexa-popover
+    #popover
+    size="auto"
+    modal
+    panelClass="nexa-date-picker__popover"
+    [(open)]="open"
+    [ariaLabel]="texts().open"
+    [anchor]="control"
+    [insideElements]="[control]"
+    [finalFocus]="opener()"
+    [focusOnOpen]="!keepFocus()"
+    [placement]="placement()"
+    [offset]="offset()"
+    [crossOffset]="crossOffset()"
+    [flip]="flip()"
+    [shift]="shift()"
+    [collisionPadding]="collisionPadding()"
+    [strategy]="strategy()"
+  >
+    @if (open()) {
+      <div class="nexa-date-picker__panel" #panel>
+        @if (presetItems().length > 0) {
+          <div class="nexa-date-picker__presets" role="group" [attr.aria-label]="texts().presets">
+            @for (item of presetItems(); track item.preset.label) {
+              <button
+                type="button"
+                class="nexa-date-picker__preset"
+                [attr.aria-pressed]="item.active"
+                [disabled]="item.disabled"
+                (click)="choosePreset(item.preset)"
+              >
+                {{ item.preset.label }}
+              </button>
+            }
+          </div>
+        }
+        <nexa-calendar
+          focusOnOpen
+          [mode]="mode()"
+          [value]="value()"
+          (valueChange)="change(toDates($event))"
+          [min]="min()"
+          [max]="max()"
+          [isDateDisabled]="isDateDisabled()"
+          [locale]="locale()"
+          [firstDayOfWeek]="firstDayOfWeek()"
+          [numberOfMonths]="numberOfMonths()"
+          [showOutsideDays]="showOutsideDays()"
+          [fixedWeeks]="fixedWeeks()"
+          [showWeekNumbers]="showWeekNumbers()"
+          [showToday]="showToday()"
+          [minDays]="minDays()"
+          [maxDays]="maxDays()"
+          [maxSelected]="maxSelected()"
+          [today]="today()"
+          [defaultMonth]="defaultMonth()"
+          [size]="calendarSize()"
+          [labels]="calendarLabels()"
+          [dayTemplate]="dayTemplate()?.template"
+          (monthChange)="monthChange.emit($event)"
+          (completed)="shouldClose() && close()"
+        />
+      </div>
+    }
+  </nexa-popover>
+  @if (showError()) {
+    <div class="nexa-input__footer">
+      <p class="nexa-input__error" [id]="ids().error">{{ errorText() }}</p>
+    </div>
+  } @else if (helperText()) {
+    <div class="nexa-input__footer">
+      <p class="nexa-input__helper" [id]="ids().helper">{{ helperText() }}</p>
+    </div>
+  }
+  @if (name()) {
+    @for (value of form().values; track value) {
+      <input type="hidden" [name]="name()" [value]="value" [disabled]="native().disabled" />
+    }
+    @if (form().end; as end) {
+      <input
+        type="hidden"
+        [name]="endName() ?? name() + 'End'"
+        [value]="end"
+        [disabled]="native().disabled"
+      />
+    }
+  }
+`;
 
 /**
  * A text field for a date, with a calendar to pick it from.
@@ -55,161 +214,7 @@ import { optionalNumber } from "../utils/floating";
   selector: "nexa-date-picker",
   imports: [NexaCalendar, ...NEXA_POPOVER],
   host: { "[class]": "className()" },
-  template: `
-    @if (label()) {
-      <label class="nexa-input__label" [id]="ids().label" [attr.for]="ids().input">
-        {{ label() }}
-        @if (field().required) {
-          <span class="nexa-input__required" aria-hidden="true">*</span>
-        }
-      </label>
-    }
-    <div class="nexa-input__control" #control (focusout)="onLeave($event, control)">
-      <span class="nexa-input__prefix"><ng-content select="[nexaPrefix]" /></span>
-      @for (item of inputs(); track $index) {
-        @if ($index === 1) {
-          <span class="nexa-date-picker__separator" aria-hidden="true">–</span>
-        }
-        <input
-          type="text"
-          autocomplete="off"
-          class="nexa-input__native"
-          [id]="item.id"
-          [value]="item.text"
-          [disabled]="native().disabled"
-          [readOnly]="readOnly() || !canType()"
-          [required]="native().required"
-          [attr.placeholder]="hint()"
-          [attr.aria-label]="item.label"
-          [attr.aria-labelledby]="item.labelledBy"
-          [attr.aria-invalid]="native()['aria-invalid'] ?? null"
-          [attr.aria-describedby]="native()['aria-describedby'] ?? null"
-          (input)="onType($event, $index)"
-          (keydown)="onKeyDown($event, $index)"
-          (click)="onClick($event)"
-          (blur)="onBlur($event, $index)"
-        />
-      }
-      @if (clearVisible()) {
-        <button
-          type="button"
-          class="nexa-date-picker__clear"
-          [attr.aria-label]="texts().clear"
-          (click)="clear()"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <path [attr.d]="clearPath" />
-          </svg>
-        </button>
-      }
-      <button
-        type="button"
-        class="nexa-date-picker__toggle"
-        [attr.aria-label]="texts().open"
-        [disabled]="locked()"
-        [nexaPopoverTrigger]="popover"
-        (click)="opener.set(null); keepFocus.set(false)"
-      >
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path [attr.d]="calendarPath" />
-        </svg>
-      </button>
-    </div>
-    <nexa-popover
-      #popover
-      size="auto"
-      modal
-      panelClass="nexa-date-picker__popover"
-      [(open)]="open"
-      [ariaLabel]="texts().open"
-      [anchor]="control"
-      [insideElements]="[control]"
-      [finalFocus]="opener()"
-      [focusOnOpen]="!keepFocus()"
-      [placement]="placement()"
-      [offset]="offset()"
-      [crossOffset]="crossOffset()"
-      [flip]="flip()"
-      [shift]="shift()"
-      [collisionPadding]="collisionPadding()"
-      [strategy]="strategy()"
-    >
-      @if (open()) {
-        <div class="nexa-date-picker__panel" #panel>
-          @if (presetItems().length > 0) {
-            <div class="nexa-date-picker__presets" role="group" [attr.aria-label]="texts().presets">
-              @for (item of presetItems(); track item.preset.label) {
-                <button
-                  type="button"
-                  class="nexa-date-picker__preset"
-                  [attr.aria-pressed]="item.active"
-                  [disabled]="item.disabled"
-                  (click)="choosePreset(item.preset)"
-                >
-                  {{ item.preset.label }}
-                </button>
-              }
-            </div>
-          }
-          <nexa-calendar
-            focusOnOpen
-            [mode]="mode()"
-            [value]="value()"
-            (valueChange)="change(toDates($event))"
-            [min]="min()"
-            [max]="max()"
-            [isDateDisabled]="isDateDisabled()"
-            [locale]="locale()"
-            [firstDayOfWeek]="firstDayOfWeek()"
-            [numberOfMonths]="numberOfMonths()"
-            [showOutsideDays]="showOutsideDays()"
-            [fixedWeeks]="fixedWeeks()"
-            [showWeekNumbers]="showWeekNumbers()"
-            [showToday]="showToday()"
-            [minDays]="minDays()"
-            [maxDays]="maxDays()"
-            [maxSelected]="maxSelected()"
-            [today]="today()"
-            [defaultMonth]="defaultMonth()"
-            [size]="calendarSize()"
-            [labels]="calendarLabels()"
-            [dayTemplate]="dayTemplate()?.template"
-            (monthChange)="monthChange.emit($event)"
-            (completed)="shouldClose() && close()"
-          />
-        </div>
-      }
-    </nexa-popover>
-    @if (showError()) {
-      <div class="nexa-input__footer">
-        <p class="nexa-input__error" [id]="ids().error">{{ errorText() }}</p>
-      </div>
-    } @else if (helperText()) {
-      <div class="nexa-input__footer">
-        <p class="nexa-input__helper" [id]="ids().helper">{{ helperText() }}</p>
-      </div>
-    }
-    @if (name()) {
-      @for (value of form().values; track value) {
-        <input type="hidden" [name]="name()" [value]="value" [disabled]="native().disabled" />
-      }
-      @if (form().end; as end) {
-        <input
-          type="hidden"
-          [name]="endName() ?? name() + 'End'"
-          [value]="end"
-          [disabled]="native().disabled"
-        />
-      }
-    }
-  `,
+  template: DATE_PICKER_TEMPLATE,
 })
 export class NexaDatePicker extends NexaCalendarInputs {
   readonly variant = input<InputVariant>();
@@ -242,8 +247,10 @@ export class NexaDatePicker extends NexaCalendarInputs {
   readonly openOnClick = input(false, { transform: booleanAttribute });
   /** Close after choosing. Default: true, except with mode "multiple". */
   readonly closeOnSelect = input<boolean>();
-  /** Ready-made choices next to the calendar. */
-  readonly presets = input<readonly DatePreset[]>([]);
+  /** Ready-made choices next to the calendar. With mode "range" also by name: "last7Days". */
+  readonly presets = input<readonly (DatePreset | DateRangePresetName)[]>([]);
+  /** Replace the texts of the ones given by name. */
+  readonly presetLabels = input<Partial<Record<DateRangePresetName, string>>>();
   /** With mode "multiple": name at most this many dates in the field, then "& 2 more". */
   readonly maxShown = input(undefined, { transform: optionalNumber });
   /** Texts of the field. */
@@ -344,7 +351,12 @@ export class NexaDatePicker extends NexaCalendarInputs {
     });
   });
   protected readonly presetItems = computed(() =>
-    this.presets().map((preset) => ({
+    resolveDatePresets(this.presets(), {
+      locale: this.usedLocale(),
+      firstDayOfWeek: this.firstDayOfWeek(),
+      today: this.today(),
+      labels: this.presetLabels(),
+    }).map((preset) => ({
       preset,
       active: isPresetActive(preset, this.dates(), this.calendarOptions()),
       disabled: getPresetDates(preset, this.calendarOptions()) === null,

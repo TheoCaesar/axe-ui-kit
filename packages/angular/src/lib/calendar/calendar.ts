@@ -202,6 +202,7 @@ export abstract class NexaCalendarInputs extends NexaFormControl {
             class="nexa-calendar__grid"
             role="grid"
             [attr.aria-labelledby]="titleId($index)"
+            [attr.data-title]="titles()[$index]?.text"
             [attr.aria-multiselectable]="mode() === 'single' ? null : 'true'"
             [attr.aria-readonly]="readOnly() ? 'true' : null"
           >
