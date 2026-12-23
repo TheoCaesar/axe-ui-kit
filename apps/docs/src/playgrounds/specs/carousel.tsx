@@ -29,6 +29,8 @@ export default {
     step: oneOf(CAROUSEL_STEPS, "slide", "stepBy"),
     loop: bool(),
     autoplay: bool(),
+    interval: number(5000, 1000, 10000, 500),
+    speed: number(400, 0, 3000, 100),
     mouseDrag: bool(true),
   },
   render: (props) => (

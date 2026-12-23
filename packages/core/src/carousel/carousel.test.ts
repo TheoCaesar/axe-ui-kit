@@ -74,7 +74,8 @@ describe("autoplay", () => {
   });
 });
 
-it("goes to its place once it shows, when it starts in a closed tab", () => {
+/** Three slides next to each other, as wide as `size.width`. */
+function fakeViewport(size: { width: number }) {
   vi.stubGlobal(
     "MutationObserver",
     class {
@@ -82,8 +83,13 @@ it("goes to its place once it shows, when it starts in a closed tab", () => {
       disconnect() {}
     },
   );
-  let width = 0;
-  const rect = (left: number) => ({ left, right: left + width, top: 0, width, height: 10 });
+  const rect = (left: number) => ({
+    left,
+    right: left + size.width,
+    top: 0,
+    width: size.width,
+    height: 10,
+  });
   const attributes = () => ({ getAttribute: () => null, setAttribute() {}, toggleAttribute() {} });
   const viewport = Object.assign(new EventTarget(), attributes(), {
     scrollLeft: 0,
@@ -94,13 +100,48 @@ it("goes to its place once it shows, when it starts in a closed tab", () => {
     scrollTo: ({ left = 0 }) => void (viewport.scrollLeft = left),
     children: [0, 1, 2].map((i) => ({
       ...attributes(),
-      getBoundingClientRect: () => rect(i * width - viewport.scrollLeft),
+      getBoundingClientRect: () => rect(i * size.width - viewport.scrollLeft),
     })),
   }) as unknown as CarouselViewport;
   Object.defineProperties(viewport, {
-    clientWidth: { get: () => width },
-    scrollWidth: { get: () => width * 3 },
+    clientWidth: { get: () => size.width },
+    scrollWidth: { get: () => size.width * 3 },
   });
+  return viewport;
+}
+
+it("takes as long as `speed` says, and stops when someone scrolls", () => {
+  const viewport = fakeViewport({ width: 100 });
+  let frame: ((time: number) => void) | null = null;
+  vi.stubGlobal("requestAnimationFrame", (callback: (time: number) => void) => ((frame = callback), 1));
+  vi.stubGlobal("cancelAnimationFrame", () => (frame = null));
+  const at = (time: number) => {
+    frame?.(time);
+    return viewport.scrollLeft;
+  };
+  const carousel = attachCarousel(viewport, {
+    getOptions: () => ({ speed: 1000 }),
+    getLabels: () => CAROUSEL_LABELS,
+    isRtl: () => false,
+    prefersReducedMotion: () => false,
+    onChange: () => {},
+  });
+  carousel.goTo(1);
+  expect([0, 250, 500, 1000].map(at)).toEqual([0, 12.5, 50, 100]);
+  expect(frame).toBeNull();
+  carousel.goTo(2);
+  at(2000);
+  at(2500);
+  (viewport as unknown as EventTarget).dispatchEvent(new Event("wheel"));
+  expect(frame).toBeNull();
+  expect(viewport.scrollLeft).toBe(150);
+  carousel.detach();
+  vi.unstubAllGlobals();
+});
+
+it("goes to its place once it shows, when it starts in a closed tab", () => {
+  const size = { width: 0 };
+  const viewport = fakeViewport(size);
   const onChange = vi.fn();
   const carousel = attachCarousel(viewport, {
     getOptions: () => ({}),
@@ -111,12 +152,12 @@ it("goes to its place once it shows, when it starts in a closed tab", () => {
   });
   carousel.goTo(1, false);
   expect(onChange).not.toHaveBeenCalled();
-  width = 100;
+  size.width = 100;
   carousel.update();
   expect(viewport.scrollLeft).toBe(100);
   expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ index: 1, stops: 3 }));
   // Another width, the same slide.
-  width = 50;
+  size.width = 50;
   carousel.update();
   expect(viewport.scrollLeft).toBe(50);
   carousel.detach();

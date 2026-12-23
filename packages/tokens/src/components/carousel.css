@@ -66,9 +66,11 @@
   cursor: grab;
 }
 .nexa-carousel__viewport[data-dragging] {
-  scroll-snap-type: none;
   cursor: grabbing;
   user-select: none;
+}
+.nexa-carousel__viewport:is([data-dragging], [data-moving]) {
+  scroll-snap-type: none;
 }
 
 /* Up and down */
@@ -98,8 +100,8 @@
   opacity: 0;
   visibility: hidden;
   transition:
-    opacity 400ms var(--nexa-motion-easing),
-    visibility 0s 400ms;
+    opacity var(--nexa-carousel-speed, 400ms) var(--nexa-motion-easing),
+    visibility 0s var(--nexa-carousel-speed, 400ms);
 }
 .nexa-carousel--fade .nexa-carousel__slide[data-active],
 /* Before the script has started */

@@ -10,7 +10,7 @@ const places = [
 
 export default function Autoplay() {
   return (
-    <Carousel aria-label="Places" effect="fade" autoplay={4000} loop>
+    <Carousel aria-label="Places" effect="fade" autoplay interval={4000} speed={1200} loop>
       {places.map((place) => (
         <CarouselSlide key={place.name}>
           <div

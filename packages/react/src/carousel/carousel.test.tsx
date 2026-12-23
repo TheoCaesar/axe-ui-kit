@@ -62,7 +62,7 @@ describe("<Carousel>", () => {
 
   it("moves by itself until someone pauses it", () => {
     vi.useFakeTimers();
-    setup({ autoplay: 1000 });
+    setup({ autoplay: true, interval: 1000 });
     for (const expected of ["Two", "Three", "One", "Two"]) {
       act(() => void vi.advanceTimersByTime(1000));
       expect(current()).toBe(expected);

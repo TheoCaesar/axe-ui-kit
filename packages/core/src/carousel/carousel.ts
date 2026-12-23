@@ -50,6 +50,8 @@ export interface CarouselOptions {
   loop?: boolean;
   /** Drag with the mouse. Fingers always can. */
   mouseDrag?: boolean;
+  /** How long going to another slide takes, in ms. */
+  speed?: number;
 }
 
 export const CAROUSEL_DEFAULTS: Required<CarouselOptions> = {
@@ -62,7 +64,10 @@ export const CAROUSEL_DEFAULTS: Required<CarouselOptions> = {
   slidesPerView: 1,
   loop: false,
   mouseDrag: true,
+  speed: 400,
 };
+/** With `autoplay`: the time between two moves, in ms. */
+export const CAROUSEL_INTERVAL = 5000;
 
 export const CAROUSEL_CLASS = "nexa-carousel";
 export const CAROUSEL_PREVIOUS_ICON_PATH = "m15 18-6-6 6-6";
@@ -224,6 +229,8 @@ declare const MutationObserver: new (callback: () => void) => {
   observe(node: unknown, options: { childList: boolean }): void;
   disconnect(): void;
 };
+declare const requestAnimationFrame: ((callback: (time: number) => void) => number) | undefined;
+declare const cancelAnimationFrame: (id: number) => void;
 
 /** A press that moves less than this is a click. */
 const DRAG_START = 5;
@@ -243,10 +250,39 @@ export function attachCarousel(viewport: CarouselViewport, options: AttachCarous
   const isVertical = () => read().orientation === "vertical";
   const isFade = () => read().effect === "fade";
   const getOffset = () => Math.abs(isVertical() ? viewport.scrollTop : viewport.scrollLeft);
-  const setOffset = (offset: number, smooth: boolean) => {
+  const setOffset = (offset: number) => {
     const place = isVertical() ? { top: offset } : { left: options.isRtl() ? -offset : offset };
     // "instant", because the CSS may ask for smooth scrolling. Not in jsdom.
-    viewport.scrollTo?.({ ...place, behavior: smooth ? "smooth" : "instant" });
+    viewport.scrollTo?.({ ...place, behavior: "instant" });
+  };
+
+  /** The browser's own smooth scrolling has no setting for how long it takes, so this moves it frame by frame. */
+  let frame: number | null = null;
+  const stopGlide = () => {
+    if (frame === null) return;
+    cancelAnimationFrame(frame);
+    frame = null;
+    target = null;
+    viewport.toggleAttribute("data-moving", false);
+  };
+  const glide = (to: number) => {
+    const from = getOffset();
+    const { speed } = read();
+    let start: number | null = null;
+    // Snapping would pull it to a slide at every frame.
+    viewport.toggleAttribute("data-moving", true);
+    const tick = (time: number) => {
+      start ??= time;
+      const part = Math.min(1, (time - start) / speed);
+      setOffset(from + (to - from) * easeInOut(part));
+      if (part < 1) {
+        frame = requestAnimationFrame!(tick);
+        return;
+      }
+      stopGlide();
+      onSettle();
+    };
+    frame = requestAnimationFrame!(tick);
   };
 
   const report = () => {
@@ -323,22 +359,30 @@ export function attachCarousel(viewport: CarouselViewport, options: AttachCarous
     measure();
     // Stay at the same slide when the size changes.
     if (!isFade() && target === null && !dragging && Math.abs(getOffset() - stops[index]!) > 1 && before > 0)
-      setOffset(stops[index]!, false);
+      setOffset(stops[index]!);
     report();
   };
 
   const goTo = (to: number, smooth = true) => {
     pending = isHidden() ? to : null;
     if (pending !== null) return;
+    stopGlide();
     measure();
     const next = Math.max(0, Math.min(stops.length - 1, to));
-    const move = smooth && !options.prefersReducedMotion();
+    const move =
+      smooth &&
+      read().speed > 0 &&
+      !options.prefersReducedMotion() &&
+      typeof requestAnimationFrame !== "undefined";
     if (!isFade()) {
       if (Math.abs(getOffset() - stops[next]!) > 1) {
         target = move ? next : null;
-        setOffset(stops[next]!, move);
         clearTimeout(settle);
-        settle = setTimeout(onSettle, move ? 1000 : SETTLE);
+        if (move) glide(stops[next]!);
+        else {
+          setOffset(stops[next]!);
+          settle = setTimeout(onSettle, SETTLE);
+        }
       }
     }
     index = next;
@@ -368,10 +412,9 @@ export function attachCarousel(viewport: CarouselViewport, options: AttachCarous
     report();
   }
   const onScroll = () => {
-    if (isFade() || isHidden()) return;
+    if (isFade() || isHidden() || frame !== null) return;
     clearTimeout(settle);
     settle = setTimeout(onSettle, SETTLE);
-    if (target !== null) return;
     const nearest = getNearestStop(stops, getOffset());
     if (nearest === index) return;
     index = nearest;
@@ -408,6 +451,8 @@ export function attachCarousel(viewport: CarouselViewport, options: AttachCarous
   }
   const place = (event: PointerLike) => (isVertical() ? event.clientY : event.clientX);
   const onDown = (event: PointerLike) => {
+    // Whoever takes hold of it wins from a move that is still going on.
+    stopGlide();
     // A finger scrolls by itself, but a fade has nothing to scroll.
     if (event.button !== 0 || (event.pointerType === "touch" ? !isFade() : !read().mouseDrag)) return;
     const inField = (event.target as { closest?(selector: string): unknown } | null)?.closest?.(
@@ -431,7 +476,7 @@ export function attachCarousel(viewport: CarouselViewport, options: AttachCarous
       viewport.toggleAttribute("data-dragging", true);
       (viewport as { setPointerCapture?(id: number): void }).setPointerCapture?.(event.pointerId);
     }
-    if (!isFade()) setOffset(Math.max(0, dragging.offset - moved), false);
+    if (!isFade()) setOffset(Math.max(0, dragging.offset - moved));
   };
   const onUp = (event: PointerLike) => {
     if (dragging?.id !== event.pointerId) return;
@@ -475,6 +520,7 @@ export function attachCarousel(viewport: CarouselViewport, options: AttachCarous
     ["pointerup", onUp],
     ["pointercancel", onCancel],
     ["dragstart", onDragStart],
+    ["wheel", stopGlide],
   ];
   for (const [type, listener] of listeners) viewport.addEventListener(type, listener);
   // Not in jsdom, and not on the server.
@@ -495,6 +541,7 @@ export function attachCarousel(viewport: CarouselViewport, options: AttachCarous
     },
     detach: () => {
       clearTimeout(settle);
+      stopGlide();
       sizes?.disconnect();
       children.disconnect();
       for (const [type, listener] of listeners) viewport.removeEventListener(type, listener);
@@ -548,6 +595,11 @@ export function attachCarouselAutoplay(
     for (const [type, listener] of listen) root.removeEventListener(type, listener);
     doc.removeEventListener("visibilitychange", restart);
   };
+}
+
+/** Slow, fast, slow. */
+function easeInOut(part: number): number {
+  return part < 0.5 ? 2 * part * part : 1 - (2 - 2 * part) ** 2 / 2;
 }
 
 /** After a click on "Start moving" the focus is on that button; it should move all the same. */

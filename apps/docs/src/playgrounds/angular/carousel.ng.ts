@@ -17,6 +17,8 @@ import { Play } from "../play.ng";
       [align]="args().align"
       [loop]="args().loop"
       [autoplay]="args().autoplay"
+      [interval]="args().interval"
+      [speed]="args().speed"
       [mouseDrag]="args().mouseDrag"
       [stepBy]="args().step"
     >

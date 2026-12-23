@@ -11,6 +11,8 @@ import { NEXA_CAROUSEL } from "./carousel";
     effect="fade"
     [loop]="loop()"
     [autoplay]="autoplay()"
+    interval="30"
+    speed="10"
     [(index)]="index"
   >
     <div nexaCarouselSlide>One</div>
@@ -20,7 +22,7 @@ import { NEXA_CAROUSEL } from "./carousel";
 })
 class Host {
   readonly loop = signal(false);
-  readonly autoplay = signal<boolean | number>(false);
+  readonly autoplay = signal(false);
   readonly index = signal(0);
 }
 
@@ -69,7 +71,7 @@ describe("NexaCarousel", () => {
 
   it("moves by itself until someone pauses it", async () => {
     const { fixture, host, button, click } = await setup();
-    host.autoplay.set(30);
+    host.autoplay.set(true);
     await fixture.whenStable();
     expect(button("Stop moving")).toBeTruthy();
     await new Promise((resolve) => setTimeout(resolve, 60));

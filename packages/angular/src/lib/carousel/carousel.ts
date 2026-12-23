@@ -20,6 +20,7 @@ import {
   viewChild,
 } from "@angular/core";
 import {
+  CAROUSEL_INTERVAL,
   CAROUSEL_LABELS,
   CAROUSEL_NEXT_ICON_PATH,
   CAROUSEL_PAUSE_ICON_PATH,
@@ -43,13 +44,6 @@ import {
 import { optionalNumber } from "../utils/floating";
 import { NexaPathIcon } from "../utils/icon";
 
-const DEFAULT_DELAY = 5000;
-
-/** `autoplay` alone is every 5 seconds, a number is that many ms. */
-function toDelay(value: boolean | number | string): number | null {
-  if (value === false || value === "false") return null;
-  return value === true || value === "" || value === "true" ? DEFAULT_DELAY : Number(value);
-}
 /** A number is px. */
 function toLength(value: number | string | undefined): string | undefined {
   return typeof value === "number" || (value && !Number.isNaN(Number(value))) ? `${value}px` : value;
@@ -82,11 +76,12 @@ export class NexaCarouselDot {
     "[style.--nexa-carousel-gap]": "gap()",
     "[style.--nexa-carousel-slide-width]": "slideWidth()",
     "[style.--nexa-carousel-height]": "height()",
+    "[style.--nexa-carousel-speed]": "options().speed + 'ms'",
     "[attr.aria-label]": "ariaLabel()",
     "[attr.aria-roledescription]": "texts().carousel",
   },
   template: `
-    @if (autoplay() !== null && several()) {
+    @if (autoplay() && several()) {
       <button
         type="button"
         class="nexa-carousel__play"
@@ -175,8 +170,12 @@ export class NexaCarousel {
   readonly loop = input(false, { transform: booleanAttribute });
   /** Drag with the mouse. Fingers always can. */
   readonly mouseDrag = input(true, { transform: booleanAttribute });
-  /** Moves by itself: every 5 seconds, or your own number of ms. Adds a pause button. */
-  readonly autoplay = input(null, { transform: toDelay });
+  /** Moves by itself, and adds a pause button. */
+  readonly autoplay = input(false, { transform: booleanAttribute });
+  /** With `autoplay`: the time between two moves, in ms. */
+  readonly interval = input(undefined, { transform: optionalNumber });
+  /** How long going to another slide takes, in ms. */
+  readonly speed = input(undefined, { transform: optionalNumber });
   /** Space between the slides, such as "1rem" or a number of px. */
   readonly gap = input(undefined, { transform: toLength });
   /** Fixed width of a slide, instead of `slidesPerView`. */
@@ -208,6 +207,7 @@ export class NexaCarousel {
       slidesPerView: this.slidesPerView(),
       loop: this.loop(),
       mouseDrag: this.mouseDrag(),
+      speed: this.speed(),
     }),
   );
   protected readonly className = computed(() => getCarouselClassName(this.options()));
@@ -229,7 +229,7 @@ export class NexaCarousel {
   private readonly reduced = signal(false);
   /** null: nobody touched the button yet. */
   protected readonly wanted = signal<boolean | null>(null);
-  protected readonly playing = computed(() => this.autoplay() !== null && (this.wanted() ?? !this.reduced()));
+  protected readonly playing = computed(() => this.autoplay() && (this.wanted() ?? !this.reduced()));
   private readonly api = signal<AttachedCarousel | null>(null);
 
   constructor() {
@@ -286,8 +286,9 @@ export class NexaCarousel {
     });
     afterRenderEffect((onCleanup) => {
       const api = this.api();
-      const delay = this.autoplay();
-      if (!api || delay === null || !this.playing()) return;
+      // A move is over before the next one starts.
+      const delay = Math.max(this.interval() ?? CAROUSEL_INTERVAL, this.options().speed);
+      if (!api || !this.playing()) return;
       onCleanup(
         attachCarouselAutoplay(root, doc, delay, () => {
           const { index, stops } = this.state();

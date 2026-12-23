@@ -53,6 +53,9 @@ const meta = {
     slidesPerView: 1,
     loop: false,
     mouseDrag: true,
+    autoplay: false,
+    interval: 5000,
+    speed: 400,
     children: slides,
     style: { maxWidth: 640 },
   },
@@ -64,6 +67,9 @@ const meta = {
     align: { control: "inline-radio", options: CAROUSEL_ALIGNMENTS },
     step: { control: "inline-radio", options: CAROUSEL_STEPS },
     slidesPerView: { control: { type: "number", min: 1, max: 4, step: 0.1 } },
+    autoplay: { control: "boolean" },
+    interval: { control: { type: "number", min: 500, step: 500 }, if: { arg: "autoplay" } },
+    speed: { control: { type: "range", min: 0, max: 3000, step: 100 } },
     children: { control: false },
   },
 } satisfies Meta<typeof Carousel>;
@@ -77,10 +83,17 @@ export const SeveralInView: Story = { args: { slidesPerView: 3, gap: 16, arrows:
 /** The next slide sticks out, so people see that there is more. */
 export const Peek: Story = { args: { slidesPerView: 1.4, gap: 12, align: "center", arrows: "none" } };
 
-export const Fade: Story = { args: { effect: "fade", loop: true, indicators: "numbers" } };
+export const Fade: Story = {
+  args: { effect: "fade", loop: true, indicators: "numbers", autoplay: true, interval: 500, speed: 2100 },
+};
 
 /** Waits under the mouse and with keyboard focus. */
-export const Autoplay: Story = { args: { autoplay: 3000, loop: true } };
+export const Autoplay: Story = { args: { autoplay: true, interval: 3000, loop: true } };
+
+/** `speed` is how long a move takes, `interval` the time between two moves. */
+export const SlowAutoplay: Story = {
+  args: { autoplay: true, interval: 4000, speed: 1500, slidesPerView: 2, gap: 16, loop: true },
+};
 
 export const Vertical: Story = {
   args: { orientation: "vertical", height: 240, arrows: "outside", style: { maxWidth: 320 } },

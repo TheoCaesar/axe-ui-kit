@@ -24,7 +24,9 @@ the arrows go further.
 ### Moving by itself
 
 It waits under the mouse, while something in it has keyboard focus, and in a tab you don't look at. The button in the corner
-stops it.
+stops it. `interval` is the time between two moves and `speed` is how long a move takes, both in milliseconds (1000 is one
+second). `speed` also counts for the arrows and the dots. All of this works for every kind: sliding, fading, several in view, and
+up and down.
 
 <Example name="carousel/autoplay" wide />
 

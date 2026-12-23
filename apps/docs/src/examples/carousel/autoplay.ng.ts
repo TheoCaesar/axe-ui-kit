@@ -5,7 +5,7 @@ import { NEXA_CAROUSEL } from "@nexa-ui/angular";
   selector: "demo-carousel-autoplay",
   imports: [...NEXA_CAROUSEL],
   template: `
-    <section nexaCarousel ariaLabel="Places" effect="fade" autoplay="4000" loop>
+    <section nexaCarousel ariaLabel="Places" effect="fade" autoplay interval="4000" speed="1200" loop>
       @for (place of places; track place.name) {
         <div nexaCarouselSlide>
           <div

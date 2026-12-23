@@ -1,4 +1,5 @@
 import {
+  CAROUSEL_INTERVAL,
   CAROUSEL_LABELS,
   CAROUSEL_NEXT_ICON_PATH,
   CAROUSEL_PAUSE_ICON_PATH,
@@ -39,7 +40,6 @@ const onReducedMotionChange = (listener: () => void) => {
   query?.addEventListener("change", listener);
   return () => query?.removeEventListener("change", listener);
 };
-const DEFAULT_DELAY = 5000;
 
 export interface CarouselProps extends CarouselOptions, HTMLAttributes<HTMLElement> {
   /** Where it stands, from 0 (controlled). Give it another number to go there. */
@@ -47,8 +47,10 @@ export interface CarouselProps extends CarouselOptions, HTMLAttributes<HTMLEleme
   defaultIndex?: number;
   /** Someone went to another place, also by scrolling. */
   onIndexChange?: (index: number) => void;
-  /** Moves by itself: `true` for every 5 seconds, or your own number of ms. Adds a pause button. */
-  autoplay?: boolean | number;
+  /** Moves by itself, and adds a pause button. */
+  autoplay?: boolean;
+  /** With `autoplay`: the time between two moves, in ms. */
+  interval?: number;
   /** Space between the slides, such as "1rem" or a number of px. */
   gap?: number | string;
   /** Fixed width of a slide, instead of `slidesPerView`. */
@@ -84,10 +86,12 @@ export function Carousel({
   slidesPerView,
   loop,
   mouseDrag,
+  speed,
   index,
   defaultIndex = 0,
   onIndexChange,
   autoplay = false,
+  interval = CAROUSEL_INTERVAL,
   gap,
   slideWidth,
   height,
@@ -109,6 +113,7 @@ export function Carousel({
     slidesPerView,
     loop,
     mouseDrag,
+    speed,
   });
   const texts = { ...CAROUSEL_LABELS, ...labels };
   const viewportId = `${useId()}-slides`;
@@ -130,8 +135,9 @@ export function Carousel({
   const reduced = useSyncExternalStore(onReducedMotionChange, prefersReducedMotion, () => false);
   /** null: nobody touched the button yet. */
   const [wanted, setWanted] = useState<boolean | null>(null);
-  const playing = autoplay !== false && (wanted ?? !reduced);
-  const delay = typeof autoplay === "number" ? autoplay : DEFAULT_DELAY;
+  const playing = autoplay && (wanted ?? !reduced);
+  // A move is over before the next one starts.
+  const delay = Math.max(interval, options.speed);
 
   const latest = useLatest({ options, texts, start: index ?? defaultIndex, state, playing, onIndexChange });
 
@@ -197,6 +203,7 @@ export function Carousel({
     "--nexa-carousel-gap": toLength(gap),
     "--nexa-carousel-slide-width": toLength(slideWidth),
     "--nexa-carousel-height": toLength(height),
+    "--nexa-carousel-speed": `${options.speed}ms`,
   } as CSSProperties;
   const several = state.stops > 1;
   const arrow = (direction: -1 | 1) =>
@@ -219,7 +226,7 @@ export function Carousel({
       style={{ ...variables, ...style }}
       aria-roledescription={texts.carousel}
     >
-      {autoplay !== false && several && (
+      {autoplay && several && (
         <button
           type="button"
           className="nexa-carousel__play"
