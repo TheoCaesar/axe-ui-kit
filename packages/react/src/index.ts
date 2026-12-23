@@ -216,3 +216,5 @@ export { TreeView } from "./tree-view/tree-view";
 export type { TreeViewProps } from "./tree-view/tree-view";
 export { Carousel, CarouselSlide } from "./carousel/carousel";
 export type { CarouselProps, CarouselSlideProps } from "./carousel/carousel";
+export { Kanban } from "./kanban/kanban";
+export type { KanbanProps } from "./kanban/kanban";

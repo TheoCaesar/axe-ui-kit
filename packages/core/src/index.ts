@@ -39,6 +39,8 @@ export * from "./file-upload/file-upload";
 export * from "./form-field/form-field";
 export * from "./input/input";
 export * from "./input/password";
+export * from "./kanban/attach";
+export * from "./kanban/kanban";
 export * from "./list/list";
 export * from "./listbox/listbox";
 export * from "./menu/menu";

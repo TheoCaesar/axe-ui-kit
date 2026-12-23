@@ -1,0 +1,326 @@
+/*
+ * Kanban styles. Class names come from @nexa-ui/core (getKanbanClassName).
+ */
+
+.nexa-kanban,
+.nexa-kanban *,
+.nexa-kanban *::before,
+.nexa-kanban *::after {
+  box-sizing: border-box;
+}
+
+.nexa-kanban {
+  --_column: var(--nexa-kanban-column-width, 17.5rem);
+  --_pad: var(--nexa-space-3);
+  --_gap: var(--nexa-space-2);
+  --_font-size: var(--nexa-font-size-sm);
+  --_column-bg: var(--nexa-color-surface-muted);
+  --_card-bg: var(--nexa-color-surface);
+
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--nexa-space-4);
+  width: 100%;
+  max-height: var(--nexa-kanban-height, none);
+  /* Room for the focus ring and the shadow. */
+  padding: var(--nexa-space-1);
+  overflow-x: auto;
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+  font-size: var(--_font-size);
+  line-height: 1.45;
+}
+.nexa-kanban--sm {
+  --_column: var(--nexa-kanban-column-width, 14rem);
+  --_pad: var(--nexa-space-2);
+  --_gap: 0.375rem;
+}
+.nexa-kanban--lg {
+  --_column: var(--nexa-kanban-column-width, 21rem);
+  --_pad: var(--nexa-space-4);
+  --_gap: var(--nexa-space-3);
+  --_font-size: var(--nexa-font-size-md);
+}
+
+/* Columns */
+.nexa-kanban__column {
+  display: flex;
+  flex: 0 0 min(var(--_column), 85%);
+  flex-direction: column;
+  min-width: 0;
+  /* With a height on the board, the lists scroll. */
+  max-height: calc(var(--nexa-kanban-height, 100000px) - var(--nexa-space-2));
+  border: 1px solid transparent;
+  border-radius: var(--nexa-radius-lg);
+  background: var(--_column-bg);
+}
+.nexa-kanban--outline {
+  --_column-bg: var(--nexa-color-surface);
+}
+.nexa-kanban--outline .nexa-kanban__column {
+  border-color: var(--nexa-color-border);
+}
+.nexa-kanban--plain {
+  --_column-bg: transparent;
+}
+[data-nexa-theme="dark"] .nexa-kanban--outline,
+[data-nexa-theme="dark"] .nexa-kanban--plain {
+  --_card-bg: var(--nexa-color-surface-raised);
+}
+
+.nexa-kanban__header {
+  display: flex;
+  align-items: center;
+  gap: var(--nexa-space-2);
+  padding: var(--_pad) var(--_pad) var(--nexa-space-1);
+}
+.nexa-kanban__header[data-movable] {
+  cursor: grab;
+}
+.nexa-kanban__dot {
+  flex-shrink: 0;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--_dot);
+}
+.nexa-kanban__dot--neutral {
+  --_dot: var(--nexa-color-text-muted);
+}
+.nexa-kanban__dot--primary {
+  --_dot: var(--nexa-color-primary);
+}
+.nexa-kanban__dot--success {
+  --_dot: var(--nexa-color-success);
+}
+.nexa-kanban__dot--warning {
+  --_dot: var(--nexa-color-warning);
+}
+.nexa-kanban__dot--danger {
+  --_dot: var(--nexa-color-danger);
+}
+.nexa-kanban__dot--info {
+  --_dot: var(--nexa-color-info);
+}
+.nexa-kanban__title {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  font: inherit;
+  font-weight: var(--nexa-font-weight-semibold);
+}
+.nexa-kanban__count {
+  flex-shrink: 0;
+  color: color-mix(in srgb, var(--nexa-color-text-muted) 75%, var(--nexa-color-text));
+  font-size: var(--nexa-font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+.nexa-kanban__count[data-limit="over"] {
+  padding: 0.0625rem 0.375rem;
+  border-radius: var(--nexa-radius-full);
+  background: var(--nexa-color-danger-subtle);
+  color: var(--nexa-color-danger-text);
+  font-weight: var(--nexa-font-weight-semibold);
+}
+.nexa-kanban__actions {
+  display: flex;
+  align-items: center;
+  margin-inline-start: auto;
+}
+.nexa-kanban__grip {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-inline-start: -0.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--nexa-radius-sm);
+  background: none;
+  color: var(--nexa-color-text-muted);
+  cursor: grab;
+}
+.nexa-kanban__grip > svg {
+  width: 1rem;
+  height: 1rem;
+  stroke-width: 3;
+}
+.nexa-kanban__grip:hover {
+  color: var(--nexa-color-text);
+}
+
+/* Cards */
+.nexa-kanban__cards {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--_gap);
+  min-height: calc(3.5rem + var(--_pad));
+  margin: 0;
+  padding: var(--nexa-space-2) var(--_pad) var(--_pad);
+  overflow-y: auto;
+  list-style: none;
+}
+.nexa-kanban__cards > li {
+  flex-shrink: 0;
+}
+.nexa-kanban__card {
+  padding: var(--_pad);
+  border: 1px solid var(--nexa-color-border);
+  border-radius: var(--nexa-radius-md);
+  background: var(--_card-bg);
+  box-shadow: var(--nexa-shadow-sm);
+  overflow-wrap: anywhere;
+}
+.nexa-kanban__card[data-movable] {
+  cursor: grab;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.nexa-kanban__card[data-pressable] {
+  cursor: pointer;
+}
+.nexa-kanban__card:is([data-movable], [data-pressable]):hover {
+  border-color: var(--nexa-color-border-hover);
+}
+.nexa-kanban
+  :is(.nexa-kanban__card, .nexa-kanban__grip, .nexa-kanban__add, .nexa-kanban__cards):focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 1px;
+}
+.nexa-kanban__card-title {
+  display: block;
+  font-weight: var(--nexa-font-weight-medium);
+}
+.nexa-kanban__card-description {
+  display: block;
+  margin-top: 0.125rem;
+  color: var(--nexa-color-text-muted);
+  font-size: 0.925em;
+}
+.nexa-kanban__labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nexa-space-1);
+  margin-top: var(--nexa-space-2);
+}
+.nexa-kanban__label {
+  padding: 0.0625rem 0.4375rem;
+  border-radius: var(--nexa-radius-full);
+  background: var(--_label-bg);
+  color: var(--_label-fg);
+  font-size: var(--nexa-font-size-xs);
+}
+.nexa-kanban__label--neutral {
+  --_label-bg: var(--nexa-color-secondary);
+  --_label-fg: var(--nexa-color-secondary-contrast);
+}
+.nexa-kanban__label--primary {
+  --_label-bg: var(--nexa-color-primary-subtle);
+  --_label-fg: var(--nexa-color-primary-text);
+}
+.nexa-kanban__label--success {
+  --_label-bg: var(--nexa-color-success-subtle);
+  --_label-fg: var(--nexa-color-success-text);
+}
+.nexa-kanban__label--warning {
+  --_label-bg: var(--nexa-color-warning-subtle);
+  --_label-fg: var(--nexa-color-warning-text);
+}
+.nexa-kanban__label--danger {
+  --_label-bg: var(--nexa-color-danger-subtle);
+  --_label-fg: var(--nexa-color-danger-text);
+}
+.nexa-kanban__label--info {
+  --_label-bg: var(--nexa-color-info-subtle);
+  --_label-fg: var(--nexa-color-info-text);
+}
+
+.nexa-kanban__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  color: color-mix(in srgb, var(--nexa-color-text-muted) 75%, var(--nexa-color-text));
+}
+.nexa-kanban__add {
+  display: flex;
+  align-items: center;
+  gap: var(--nexa-space-2);
+  margin: 0 var(--_pad) var(--_pad);
+  padding: var(--nexa-space-2);
+  border: 0;
+  border-radius: var(--nexa-radius-md);
+  background: none;
+  color: color-mix(in srgb, var(--nexa-color-text-muted) 75%, var(--nexa-color-text));
+  font: inherit;
+  cursor: pointer;
+}
+.nexa-kanban__add > svg {
+  width: 1.125em;
+  height: 1.125em;
+}
+.nexa-kanban__add:hover {
+  background: color-mix(in srgb, var(--nexa-color-text) 7%, transparent);
+  color: var(--nexa-color-text);
+}
+
+/* While something moves: the place where it will land… */
+.nexa-kanban__card[data-dragging="pointer"],
+.nexa-kanban__column[data-dragging="pointer"] {
+  border: 2px dashed var(--nexa-color-primary);
+  background: var(--nexa-color-primary-subtle);
+  box-shadow: none;
+}
+.nexa-kanban__card[data-dragging="pointer"] > *,
+.nexa-kanban__column[data-dragging="pointer"] > * {
+  visibility: hidden;
+}
+/* …a card that the keyboard picked up… */
+.nexa-kanban__card[data-dragging="keyboard"],
+.nexa-kanban__column[data-dragging="keyboard"] {
+  border-color: var(--nexa-color-primary);
+  box-shadow: var(--nexa-shadow-md);
+}
+/* …a column that doesn't take it… */
+.nexa-kanban__column[data-refused] {
+  border: 1px dashed var(--nexa-color-danger);
+}
+/* …and the picture under the pointer. */
+.nexa-kanban > [data-ghost] {
+  position: fixed;
+  z-index: var(--nexa-z-overlay);
+  top: 0;
+  left: 0;
+  max-height: none;
+  margin: 0;
+  list-style: none;
+  box-shadow: var(--nexa-shadow-lg);
+  pointer-events: none;
+  rotate: 2deg;
+}
+.nexa-kanban[data-dragging],
+.nexa-kanban[data-dragging] * {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.nexa-kanban__hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexa-kanban > [data-ghost] {
+    rotate: none;
+  }
+}
