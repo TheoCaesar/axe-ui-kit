@@ -163,3 +163,5 @@ export { TagsInput } from "./tags-input/tags-input";
 export type { TagsInputProps } from "./tags-input/tags-input";
 export { FileUpload } from "./file-upload/file-upload";
 export type { FileUploadProps } from "./file-upload/file-upload";
+export { TimePicker } from "./time-picker/time-picker";
+export type { TimePickerProps } from "./time-picker/time-picker";

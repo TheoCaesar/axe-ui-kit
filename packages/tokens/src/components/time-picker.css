@@ -1,0 +1,92 @@
+/*
+ * TimePicker styles. The field is styled by input.css, its buttons by
+ * date-picker.css and the panel around the lists by popover.css.
+ */
+
+.nexa-time-picker .nexa-input__native {
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+}
+
+/* Two classes, to win from popover.css. */
+.nexa-popover.nexa-time-picker__popover {
+  padding: 0;
+  overflow: hidden;
+}
+.nexa-time-picker__columns {
+  display: flex;
+}
+.nexa-time-picker__column {
+  position: relative;
+  min-width: 4rem;
+  height: min(15rem, calc(var(--nexa-available-height, 100vh) - 3.5rem));
+  padding: var(--nexa-space-1);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  outline: none;
+}
+.nexa-time-picker__column--times {
+  min-width: 9rem;
+}
+.nexa-time-picker__column + .nexa-time-picker__column {
+  border-inline-start: 1px solid var(--nexa-color-border);
+}
+.nexa-time-picker__column:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--nexa-color-focus);
+  border-radius: var(--nexa-radius-sm);
+}
+
+.nexa-time-picker__option {
+  padding: var(--nexa-space-1) var(--nexa-space-2);
+  border-radius: var(--nexa-radius-sm);
+  font-size: var(--nexa-font-size-sm);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+}
+.nexa-time-picker__option:hover {
+  background: color-mix(in srgb, var(--nexa-color-text) 8%, transparent);
+}
+.nexa-time-picker__option[aria-selected="true"] {
+  background: var(--nexa-color-primary);
+  color: var(--nexa-color-primary-contrast);
+  font-weight: var(--nexa-font-weight-medium);
+}
+.nexa-time-picker__option[aria-disabled="true"] {
+  background: none;
+  color: var(--nexa-color-text);
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.nexa-time-picker__footer {
+  display: flex;
+  justify-content: center;
+  padding: var(--nexa-space-1);
+  border-block-start: 1px solid var(--nexa-color-border);
+}
+.nexa-time-picker__now {
+  padding: var(--nexa-space-1) var(--nexa-space-3);
+  border: 0;
+  border-radius: var(--nexa-radius-sm);
+  background: transparent;
+  color: var(--nexa-color-primary-text);
+  font: inherit;
+  font-size: var(--nexa-font-size-sm);
+  font-weight: var(--nexa-font-weight-medium);
+  cursor: pointer;
+}
+.nexa-time-picker__now:hover:not(:disabled) {
+  background: var(--nexa-color-primary-subtle);
+}
+.nexa-time-picker__now:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 1px;
+}
+.nexa-time-picker__now:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

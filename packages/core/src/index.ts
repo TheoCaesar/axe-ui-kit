@@ -51,6 +51,7 @@ export * from "./switch/switch";
 export * from "./tabs/tabs";
 export * from "./tags-input/tags-input";
 export * from "./textarea/textarea";
+export * from "./time-picker/time-picker";
 export * from "./timeline/timeline";
 export * from "./toast/toast";
 export * from "./tooltip/tooltip";

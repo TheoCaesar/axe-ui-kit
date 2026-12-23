@@ -131,3 +131,4 @@ export { NexaNumberInput } from "./lib/number-input/number-input";
 export { NexaCodeInput } from "./lib/code-input/code-input";
 export { NexaTagsInput } from "./lib/tags-input/tags-input";
 export { NexaFileUpload } from "./lib/file-upload/file-upload";
+export { NexaTimePicker } from "./lib/time-picker/time-picker";
