@@ -1,5 +1,6 @@
 import { Component, booleanAttribute, computed, effect, input, signal } from "@angular/core";
 import type { Meta, StoryObj } from "@analogjs/storybook-angular";
+import { action } from "storybook/actions";
 import {
   DATA_TABLE_SIZES,
   DATA_TABLE_VARIANTS,
@@ -92,14 +93,19 @@ const status = `
   </ng-template>`;
 
 type Args = Record<string, unknown>;
+/** One button for the selected rows. What it would do is in the Actions panel. */
+const bulkButton = (text: string, name = text, look = "") => `
+  <ng-template axeTableBulkActions let-ids="ids">
+    <button axeButton size="sm" ${look} (click)="action('${name}')(ids)">${text}</button>
+  </ng-template>`;
 /** A table with these inputs (all from `args`) and templates in it. */
-const table = (args: Args, templates = "", props: Args = {}) => ({
-  props: { ...args, ...props },
+const table = (args: Args, templates = "", bulk = bulkButton("Send mail")) => ({
+  props: { ...args, action },
   moduleMetadata: { imports },
   template: `
     <axe-data-table ${Object.keys(args)
       .map((name) => `[${name}]="${name}"`)
-      .join(" ")}>${status}${templates}</axe-data-table>`,
+      .join(" ")}>${status}${templates}${bulk}</axe-data-table>`,
 });
 
 const meta: Meta<Args> = {
@@ -164,10 +170,10 @@ export const Everything: Story = {
     table(
       args,
       `
-      <ng-template axeTableToolbar><button axeButton size="sm">Invite</button></ng-template>
-      <ng-template axeTableBulkActions let-ids="ids">
-        <button axeButton size="sm" variant="danger">Remove {{ ids.length }}</button>
+      <ng-template axeTableToolbar>
+        <button axeButton size="sm" (click)="action('Invite')()">Invite</button>
       </ng-template>`,
+      bulkButton("Remove {{ ids.length }}", "Remove", 'variant="danger"'),
     ),
 };
 
@@ -180,15 +186,8 @@ export const SelectRows: Story = {
     getRowLabel,
     isRowSelectable: (row: Person) => row.status !== "blocked",
   },
-  render: (args) =>
-    table(
-      args,
-      `
-      <ng-template axeTableBulkActions let-rows>
-        <button axeButton size="sm">Mail {{ rows[0]?.name }}…</button>
-      </ng-template>`,
-    ),
 };
+/** Actions work for one row too. Leave out `axeTableBulkActions` when choosing a row is all there is to do, as in a form. */
 export const SelectOne: Story = { args: { selection: "single", getRowLabel } };
 
 const detail = `
@@ -548,4 +547,5 @@ export const TranslatedDutch: Story = {
     locale: "nl-NL",
     labels: dutch,
   },
+  render: (args) => table(args, "", bulkButton("Mail sturen")),
 };

@@ -1936,3 +1936,29 @@ pnpm turbo run build test lint check-types build-storybook --concurrency=3
 git add packages docs/BUILD_LOG.md
 git commit -m "Let DataTable modes work together better" -- packages docs/BUILD_LOG.md
 ```
+
+## Step 56. Selected rows come with actions
+
+**What:** every DataTable story in which you can select rows now has a button for the selected rows. The bar with those
+buttons now also works with `selection="single"`.
+
+**The advice for apps:** when people can select rows, show what they can do with them. A checkbox that leads nowhere is
+confusing. Give `bulkActions` (React) or `<ng-template axeTableBulkActions>` (Angular), and the bar appears as soon as a
+row is selected.
+
+**How and why:**
+
+- **It stays optional.** Only the app knows what can be done, so the kit can't add a button by itself. And sometimes
+  choosing is all there is to do, such as picking a customer in a form that has its own Save button.
+- **One row:** the bar used to be hidden with `selection="single"`, also when the app gave it buttons. Now it shows if
+  there are buttons. Without them it stays away, as the checkbox itself already says what is selected.
+- **In the stories** the button is in one place: `meta.args` in React, the `table()` helper in Angular. New stories get it
+  by themselves. What it would do shows up in the Actions panel of Storybook, with `action()` from `storybook/actions`.
+
+**Check:** the pipeline (18 of 18 tasks, 567 unit tests), and all 8 stories with selection in a real browser.
+
+```powershell
+pnpm turbo run build test lint check-types build-storybook --concurrency=3
+git add packages docs/BUILD_LOG.md
+git commit -m "Show DataTable actions for every selection" -- packages docs/BUILD_LOG.md
+```

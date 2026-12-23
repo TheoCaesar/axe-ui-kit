@@ -89,7 +89,7 @@ export class AxeTableToolbar {
   readonly template = inject<TemplateRef<unknown>>(TemplateRef);
 }
 
-/** Buttons for the selected rows: `<ng-template axeTableBulkActions let-rows let-ids="ids">`. */
+/** Buttons for the selected rows, or the one selected row: `<ng-template axeTableBulkActions let-rows let-ids="ids">`. */
 @Directive({ selector: "ng-template[axeTableBulkActions]" })
 export class AxeTableBulkActions {
   readonly template = inject<TemplateRef<unknown>>(TemplateRef);

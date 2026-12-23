@@ -1,5 +1,6 @@
 import { DATA_TABLE_SIZES, DATA_TABLE_VARIANTS, type DataTableState } from "@axe-ui/core";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { action } from "storybook/actions";
 import { useEffect, useMemo, useState } from "react";
 import { Avatar } from "../avatar/avatar";
 import { Badge } from "../badge/badge";
@@ -102,8 +103,15 @@ const meta = {
     sortable: true,
     pagination: true,
     loading: false,
+    // Here, so every story in which you can select rows has something to do with them. See the Actions panel.
+    bulkActions: ({ ids }) => (
+      <Button size="sm" onClick={() => action("Send mail")(ids)}>
+        Send mail
+      </Button>
+    ),
   },
   argTypes: {
+    bulkActions: { control: false },
     variant: { control: "inline-radio", options: DATA_TABLE_VARIANTS },
     size: { control: "inline-radio", options: DATA_TABLE_SIZES },
     selection: { control: "inline-radio", options: ["none", "single", "multiple"] },
@@ -140,9 +148,13 @@ export const Everything: Story = {
     groupable: true,
     maxHeight: 480,
     getRowLabel: (row) => row.name,
-    toolbar: <Button size="sm">Invite</Button>,
+    toolbar: (
+      <Button size="sm" onClick={() => action("Invite")()}>
+        Invite
+      </Button>
+    ),
     bulkActions: ({ ids }) => (
-      <Button size="sm" variant="danger">
+      <Button size="sm" variant="danger" onClick={() => action("Remove")(ids)}>
         Remove {ids.length}
       </Button>
     ),
@@ -157,9 +169,9 @@ export const SelectRows: Story = {
     selection: "multiple",
     getRowLabel: (row) => row.name,
     isRowSelectable: (row) => row.status !== "blocked",
-    bulkActions: ({ rows }) => <Button size="sm">Mail {rows[0]?.name}…</Button>,
   },
 };
+/** Actions work for one row too. Leave out `bulkActions` when choosing a row is all there is to do, as in a form. */
 export const SelectOne: Story = { args: { selection: "single", getRowLabel: (row) => row.name } };
 
 export const Details: Story = {
@@ -483,6 +495,11 @@ export const TranslatedDutch: Story = {
     showSearch: true,
     showColumns: true,
     selection: "multiple",
+    bulkActions: ({ ids }) => (
+      <Button size="sm" onClick={() => action("Mail sturen")(ids)}>
+        Mail sturen
+      </Button>
+    ),
     locale: "nl-NL",
     labels: {
       search: "Zoeken",

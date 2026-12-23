@@ -153,7 +153,7 @@ function byColumn(
       (changed)="change($event)"
       (exportCsv)="exportCsv()"
     />
-    @if (selectable() && !single() && current().selected.length > 0) {
+    @if (selectable() && (!single() || bulkTemplate()) && current().selected.length > 0) {
       <div class="axe-data-table__bulk">
         <span class="axe-data-table__count">{{ texts().selected(current().selected.length) }}</span>
         @if (canSelectAll()) {
@@ -667,7 +667,10 @@ export class AxeDataTable<T> {
       .map(({ id }) => id);
   });
   protected readonly canSelectAll = computed(
-    () => !isManual(this.manual(), "page") && this.matchingIds().some((id) => !this.selected().has(id)),
+    () =>
+      !this.single() &&
+      !isManual(this.manual(), "page") &&
+      this.matchingIds().some((id) => !this.selected().has(id)),
   );
   private readonly rowsById = computed(() => getRowsById(this.data(), this.getRowId(), this.getSubRows()));
   protected readonly selectedRows = computed(() =>

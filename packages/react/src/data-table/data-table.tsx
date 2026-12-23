@@ -116,7 +116,7 @@ export interface DataTableProps<T>
   maxHeight?: number | string;
   /** Your own buttons in the toolbar. */
   toolbar?: ReactNode;
-  /** Buttons for the selected rows. */
+  /** Buttons for the selected rows, or the one selected row. Give these whenever rows can be selected to do something. */
   bulkActions?: (selection: { ids: readonly string[]; rows: T[] }) => ReactNode;
   /** Name of the CSV file. */
   exportName?: string;
@@ -350,10 +350,10 @@ export function DataTable<T>({
       >
         {toolbar}
       </DataTableToolbar>
-      {selectable && !single && state.selected.length > 0 && (
+      {selectable && (!single || bulkActions) && state.selected.length > 0 && (
         <div className="axe-data-table__bulk">
           <span className="axe-data-table__count">{labels.selected(state.selected.length)}</span>
-          {!isManual(manual, "page") && matchingIds.some((id) => !selected.has(id)) && (
+          {!single && !isManual(manual, "page") && matchingIds.some((id) => !selected.has(id)) && (
             <Button
               size="sm"
               variant="ghost"

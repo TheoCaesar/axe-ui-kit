@@ -77,7 +77,7 @@ class Host {
   template: `
     <axe-data-table
       caption="People"
-      selection="multiple"
+      [selection]="selection()"
       clickableRows
       [columns]="columns"
       [data]="data()"
@@ -106,6 +106,7 @@ class TemplatesHost {
     { id: "team", header: "Team" },
   ];
   readonly data = signal<Person[]>(people);
+  readonly selection = signal<"single" | "multiple">("multiple");
   readonly hasDetail = (row: Person) => row.id !== "2";
   readonly clicked: string[] = [];
 }
@@ -404,6 +405,15 @@ describe("AxeDataTable", () => {
     expect(host.edited).toEqual(["Bo"]);
     expect(host.rowClicks).toBe(0);
     expect(all("button").map(text)).not.toContain("Actions");
+  });
+
+  it("shows your actions for one selected row too", async () => {
+    await setup(TemplatesHost, (host) => host.selection.set("single"));
+    await click(all("tbody input")[1]!);
+    expect(get("Mail Adam (1)")).toBeTruthy();
+    expect(all("button").filter((button) => text(button)?.startsWith("Select all"))).toHaveLength(0);
+    await click("Clear selection");
+    expect(all(".axe-data-table__bulk")).toHaveLength(0);
   });
 
   it("draws everything with your templates", async () => {

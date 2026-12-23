@@ -146,6 +146,16 @@ describe("<DataTable>", () => {
     fireEvent.click(boxes[0]!);
     fireEvent.click(boxes[1]!);
     expect(onStateChange.mock.lastCall![0].selected).toEqual(["2"]);
+    expect(screen.queryByText("1 selected")).toBeNull();
+  });
+
+  it("shows your actions for one selected row too", () => {
+    setup({ selection: "single", bulkActions: ({ rows }) => <button>Mail {rows[0]!.name}</button> });
+    fireEvent.click(screen.getAllByRole("checkbox")[1]!);
+    expect(screen.getByRole("button", { name: "Mail Adam" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /^Select all/ })).toBeNull();
+    click("Clear selection");
+    expect(screen.queryByRole("button", { name: "Mail Adam" })).toBeNull();
   });
 
   it("opens details below a row", () => {
