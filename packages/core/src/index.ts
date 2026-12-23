@@ -64,6 +64,7 @@ export * from "./timeline/timeline";
 export * from "./toast/toast";
 export * from "./toggle-group/toggle-group";
 export * from "./tooltip/tooltip";
+export * from "./tree-view/tree-view";
 export { cx } from "./utils/cx";
 export {
   FOCUSABLE_SELECTOR,

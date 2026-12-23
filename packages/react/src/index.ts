@@ -212,3 +212,5 @@ export type {
   CommandPaletteProps,
   ShortcutKeysProps,
 } from "./command-palette/command-palette";
+export { TreeView } from "./tree-view/tree-view";
+export type { TreeViewProps } from "./tree-view/tree-view";

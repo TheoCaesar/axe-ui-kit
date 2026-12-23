@@ -1,0 +1,213 @@
+/*
+ * TreeView styles. Class names come from @nexa-ui/core (getTreeClassName).
+ */
+
+.nexa-tree,
+.nexa-tree *,
+.nexa-tree *::before,
+.nexa-tree *::after {
+  box-sizing: border-box;
+}
+
+.nexa-tree {
+  --_height: 2.25rem;
+  --_indent: 1.25rem;
+  --_font-size: var(--nexa-font-size-sm);
+  --_icon: 1.125rem;
+
+  display: block;
+  width: 100%;
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+  font-size: var(--_font-size);
+  line-height: 1.35;
+}
+.nexa-tree--sm {
+  --_height: 1.75rem;
+  --_indent: 1rem;
+  --_icon: 1rem;
+}
+.nexa-tree--lg {
+  --_height: 2.75rem;
+  --_indent: 1.5rem;
+  --_font-size: var(--nexa-font-size-md);
+  --_icon: 1.25rem;
+}
+
+/* Rows */
+.nexa-tree__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--_height);
+  padding-inline: var(--nexa-space-1) var(--nexa-space-2);
+  border-radius: var(--nexa-radius-md);
+  cursor: pointer;
+  user-select: none;
+}
+.nexa-tree__item:hover {
+  background: var(--nexa-color-surface-muted);
+}
+.nexa-tree__item:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: -2px;
+}
+.nexa-tree__item[aria-selected="true"] {
+  background: var(--nexa-color-primary-subtle);
+  color: var(--nexa-color-primary-text);
+}
+.nexa-tree__item[aria-disabled="true"] {
+  cursor: default;
+}
+.nexa-tree__item[aria-disabled="true"] > :not(.nexa-tree__guide, .nexa-tree__toggle) {
+  opacity: 0.55;
+}
+
+/* One per level: makes the step, and draws the line. */
+.nexa-tree__guide {
+  position: relative;
+  flex-shrink: 0;
+  align-self: stretch;
+  width: var(--_indent);
+}
+.nexa-tree--guides .nexa-tree__guide::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--_icon) / 2);
+  border-inline-start: 1px solid var(--nexa-color-border);
+}
+
+.nexa-tree__toggle {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  width: calc(var(--_icon) + var(--nexa-space-1));
+  color: var(--nexa-color-text-muted);
+}
+.nexa-tree__toggle > svg {
+  width: 1em;
+  height: 1em;
+  transition: transform var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
+}
+[dir="rtl"] .nexa-tree__toggle > svg {
+  transform: scaleX(-1);
+}
+.nexa-tree__item[aria-expanded="true"] > .nexa-tree__toggle > svg {
+  transform: rotate(90deg);
+}
+.nexa-tree__item[aria-selected="true"] > .nexa-tree__toggle {
+  color: inherit;
+}
+.nexa-tree__item[aria-busy="true"] > .nexa-tree__toggle::before {
+  content: "";
+  width: 1em;
+  height: 1em;
+  border: 2px solid var(--nexa-color-border);
+  border-top-color: var(--nexa-color-primary);
+  border-radius: 50%;
+  animation: nexa-tree-spin 0.8s linear infinite;
+}
+.nexa-tree__item[aria-busy="true"] > .nexa-tree__toggle > svg {
+  display: none;
+}
+
+.nexa-tree__check {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--_icon);
+  height: var(--_icon);
+  margin-inline: var(--nexa-space-1) var(--nexa-space-2);
+  border: 2px solid var(--nexa-color-border-hover);
+  border-radius: var(--nexa-radius-sm);
+  background: var(--nexa-color-surface);
+  color: transparent;
+}
+.nexa-tree__check > svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: 4;
+}
+.nexa-tree__item:is([aria-checked="true"], [aria-checked="mixed"]) > .nexa-tree__check {
+  border-color: var(--nexa-color-primary);
+  background: var(--nexa-color-primary);
+  color: var(--nexa-color-primary-contrast);
+}
+
+.nexa-tree__icon {
+  flex-shrink: 0;
+  width: var(--_icon);
+  height: var(--_icon);
+  margin-inline: var(--nexa-space-1) var(--nexa-space-2);
+  color: var(--nexa-color-text-muted);
+}
+.nexa-tree__check + .nexa-tree__icon {
+  margin-inline-start: 0;
+}
+.nexa-tree__item[aria-selected="true"] > .nexa-tree__icon {
+  color: inherit;
+}
+.nexa-tree__text {
+  flex: 1;
+  min-width: 0;
+  padding-block: var(--nexa-space-1);
+  overflow-wrap: anywhere;
+}
+.nexa-tree__match {
+  background: none;
+  color: inherit;
+  font-weight: var(--nexa-font-weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.nexa-tree__description,
+.nexa-tree__error {
+  display: block;
+  color: var(--nexa-color-text-muted);
+  font-size: var(--nexa-font-size-xs);
+}
+.nexa-tree__item:hover .nexa-tree__description {
+  color: color-mix(in srgb, var(--nexa-color-text-muted) 80%, var(--nexa-color-text));
+}
+.nexa-tree__item[aria-selected="true"] .nexa-tree__description {
+  color: inherit;
+}
+.nexa-tree__error {
+  color: var(--nexa-color-danger-text);
+}
+.nexa-tree__hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.nexa-tree__empty {
+  padding: var(--nexa-space-3);
+  color: var(--nexa-color-text-muted);
+}
+
+@keyframes nexa-tree-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nexa-tree__toggle > svg {
+    transition: none;
+  }
+  .nexa-tree__item[aria-busy="true"] > .nexa-tree__toggle::before {
+    animation-duration: 2.4s;
+  }
+}
+@media (forced-colors: active) {
+  .nexa-tree__item[aria-selected="true"] {
+    outline: 2px solid SelectedItem;
+    outline-offset: -2px;
+  }
+}
