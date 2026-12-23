@@ -134,3 +134,4 @@ export { NexaFileUpload } from "./lib/file-upload/file-upload";
 export { NexaTimePicker } from "./lib/time-picker/time-picker";
 export { NexaDateRangePicker } from "./lib/date-range-picker/date-range-picker";
 export { NEXA_RATING, NexaRating, NexaRatingIcon } from "./lib/rating/rating";
+export { NexaColorPanel, NexaColorPicker } from "./lib/color-picker/color-picker";

@@ -169,3 +169,7 @@ export { DateRangePicker } from "./date-range-picker/date-range-picker";
 export type { DateRangePickerProps } from "./date-range-picker/date-range-picker";
 export { Rating } from "./rating/rating";
 export type { RatingProps } from "./rating/rating";
+export { ColorPanel } from "./color-picker/color-panel";
+export type { ColorPanelProps } from "./color-picker/color-panel";
+export { ColorPicker } from "./color-picker/color-picker";
+export type { ColorPickerProps } from "./color-picker/color-picker";
