@@ -128,3 +128,4 @@ export { NEXA_STAT, NexaStat, NexaStatChart, NexaStatGroup, NexaStatIcon } from 
 export { NEXA_TIMELINE, NexaTimeline, NexaTimelineIcon, NexaTimelineItem } from "./lib/timeline/timeline";
 export { NEXA_FORM_FIELD, NexaFormField, NexaFormFieldControl } from "./lib/form-field/form-field";
 export { NexaNumberInput } from "./lib/number-input/number-input";
+export { NexaCodeInput } from "./lib/code-input/code-input";

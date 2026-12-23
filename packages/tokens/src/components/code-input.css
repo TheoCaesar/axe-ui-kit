@@ -1,0 +1,175 @@
+/*
+ * CodeInput styles. Class names come from @nexa-ui/core (getCodeInputClassName).
+ * The real text field lies over the boxes and is invisible; the boxes are
+ * drawn from its value.
+ */
+
+.nexa-code-input,
+.nexa-code-input *,
+.nexa-code-input *::before,
+.nexa-code-input *::after {
+  box-sizing: border-box;
+}
+
+.nexa-code-input {
+  --_box: 2.75rem;
+  --_font-size: var(--nexa-font-size-lg);
+  --_border: var(--nexa-color-border);
+  --_accent: var(--nexa-color-primary);
+  --_bg: var(--nexa-color-surface);
+
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--nexa-space-1);
+  max-width: 100%;
+  font-family: var(--nexa-font-family);
+  color: var(--nexa-color-text);
+}
+.nexa-code-input--sm {
+  --_box: 2.25rem;
+  --_font-size: var(--nexa-font-size-md);
+}
+.nexa-code-input--lg {
+  --_box: 3.25rem;
+  --_font-size: 1.5rem;
+}
+
+.nexa-code-input__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--nexa-space-2);
+  /* A code reads from left to right in every language. */
+  direction: ltr;
+}
+.nexa-code-input__native {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  opacity: 0;
+  /* 16px or more: iPhones zoom in on smaller text. */
+  font-size: 1rem;
+  cursor: text;
+}
+
+.nexa-code-input__slot {
+  display: flex;
+  flex: 0 1 auto;
+  /* A width, not a flex-basis: the field takes its own width from it when the page gives it none. */
+  width: min(var(--_box), 11vw);
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: calc(var(--_box) * 1.15);
+  border: 1px solid var(--_border);
+  border-radius: var(--nexa-radius-md);
+  background: var(--_bg);
+  font-size: var(--_font-size);
+  font-weight: var(--nexa-font-weight-medium);
+  font-variant-numeric: tabular-nums;
+  transition: border-color var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
+}
+.nexa-code-input__control:hover .nexa-code-input__slot {
+  border-color: var(--nexa-color-border-hover);
+}
+.nexa-code-input__control .nexa-code-input__slot[data-active] {
+  z-index: 0;
+  border-color: var(--_accent);
+  box-shadow: 0 0 0 1px var(--_accent);
+}
+.nexa-code-input__caret {
+  width: 1px;
+  height: 1.2em;
+  background: currentColor;
+  animation: nexa-caret 1.1s steps(1) infinite;
+}
+.nexa-code-input__separator {
+  flex-shrink: 0;
+  width: 0.625rem;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--nexa-color-border-hover);
+}
+
+/* Variants */
+.nexa-code-input--filled {
+  --_bg: var(--nexa-color-surface-muted);
+  --_border: transparent;
+}
+.nexa-code-input--underline .nexa-code-input__slot {
+  border-width: 0 0 2px;
+  border-radius: 0;
+  background: transparent;
+}
+.nexa-code-input--underline .nexa-code-input__control .nexa-code-input__slot[data-active] {
+  box-shadow: none;
+}
+
+/* Boxes against each other */
+.nexa-code-input--attached .nexa-code-input__control {
+  gap: 0;
+}
+.nexa-code-input--attached .nexa-code-input__slot {
+  border-radius: 0;
+}
+.nexa-code-input--attached .nexa-code-input__slot:not([data-first]) {
+  margin-inline-start: -1px;
+}
+.nexa-code-input--attached .nexa-code-input__slot[data-first] {
+  border-start-start-radius: var(--nexa-radius-md);
+  border-end-start-radius: var(--nexa-radius-md);
+}
+.nexa-code-input--attached .nexa-code-input__slot[data-last] {
+  border-start-end-radius: var(--nexa-radius-md);
+  border-end-end-radius: var(--nexa-radius-md);
+}
+.nexa-code-input--attached .nexa-code-input__slot[data-active] {
+  position: relative;
+}
+.nexa-code-input--attached .nexa-code-input__separator {
+  margin-inline: var(--nexa-space-2);
+}
+
+/* States */
+.nexa-code-input--invalid {
+  --_border: var(--nexa-color-danger);
+  --_accent: var(--nexa-color-danger);
+}
+.nexa-code-input--invalid .nexa-code-input__control:hover .nexa-code-input__slot {
+  border-color: var(--_border);
+}
+.nexa-code-input--readonly {
+  --_bg: var(--nexa-color-surface-muted);
+}
+.nexa-code-input--disabled {
+  opacity: 0.55;
+}
+.nexa-code-input--disabled .nexa-code-input__native {
+  cursor: not-allowed;
+}
+
+/* Phones: a long code gets smaller gaps, so it stays on one line. */
+@media (max-width: 24rem) {
+  .nexa-code-input__control {
+    gap: var(--nexa-space-1);
+  }
+}
+
+@keyframes nexa-caret {
+  50% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nexa-code-input__slot {
+    transition: none;
+  }
+  .nexa-code-input__caret {
+    animation: none;
+  }
+}

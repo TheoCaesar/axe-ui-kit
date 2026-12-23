@@ -157,3 +157,5 @@ export { FormField } from "./form-field/form-field";
 export type { FormFieldControlProps, FormFieldProps } from "./form-field/form-field";
 export { NumberInput } from "./number-input/number-input";
 export type { NumberInputProps } from "./number-input/number-input";
+export { CodeInput } from "./code-input/code-input";
+export type { CodeInputProps } from "./code-input/code-input";
