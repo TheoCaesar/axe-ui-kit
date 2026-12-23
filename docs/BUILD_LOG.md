@@ -2475,3 +2475,74 @@ There is one commit per component and one for the docs. You do the push yourself
 ```powershell
 git push -u origin dev
 ```
+
+## Step 66. What came out of testing: Carousel, date pickers, tabs, scrollbars, file upload
+
+**Why:** the first real test round of the new components gave a list of wishes. Each one has its own commit.
+
+| What | How you use it |
+| --- | --- |
+| Carousel | `autoplay` is on or off, for every kind. `interval` is the time a slide stays, `speed` the time of the move, both in milliseconds |
+| Date pickers | Only the presets scroll. They are as high as the calendar |
+| Tabs | `variant="square"`, and `radius` for the corners: `none` to `full`, or a number of pixels |
+| Scrollbars | Thin in the whole kit. `--nexa-scrollbar-size` changes them, the class `nexa-scrollbar` gives them to your own box |
+| File upload | `view`: `list`, `names`, `gallery` or `table`. `preview` opens a file. With `maxFiles` it shows "2 of 5 files" |
+
+**How and why:**
+
+- **The browser doesn't let you choose how fast it scrolls.** So the Carousel now moves its slides itself with
+  `requestAnimationFrame`: a function that runs just before every picture the screen draws. When you grab a slide, it stops.
+- **The date range picker is the date picker with other settings** (`mode="range"`, two months, presets), so it hardly costs any
+  extra code.
+- **A file preview can start with the focus outside a PDF.** Inside it, the browser's own PDF viewer takes the keys, and Escape
+  didn't close the window any more.
+- **Demo passwords moved out of the password fields.** GitGuardian looks for a text next to a password field. It can't know that
+  `"nexa-ui-kit"` is made up. Now there is a constant with a neutral name. The old text is still in earlier commits, so the old
+  alert has to be dismissed in GitGuardian itself. A real password in a commit is another matter: change it at once, because
+  removing it from the code is not enough.
+
+## Step 67. Event calendar
+
+**Why:** the Calendar picks a date. This one shows what happens on it: a month, a week, a day or a list.
+
+| | React | Angular |
+| --- | --- | --- |
+| Show events | `<EventCalendar events={…} />` | `<nexa-event-calendar [events]="…" />` |
+| Press an event | `onEventPress` | `pressable` with `(eventPress)` |
+| Press an empty place | `onSlotPress` | `selectable` with `(slotPress)` |
+| "Add event" button | `onAddEvent` | `addable` with `(eventAdd)` |
+
+**How and why:**
+
+- **All the sums are in core** (`packages/core/src/event-calendar`). It says "this event is on line 2 and 3 days wide", or "from 40%
+  to 45% of the day, in the second of two columns". React and Angular only draw that.
+- **In a month, an event gets the first line that is free on all of its days.** So an event of several days is one long bar.
+- **In a day, events that overlap share the width.** A run of events that touch each other is a group. Each one gets the first free
+  column, and the whole group has the same number of columns.
+- **Times have no time zone** (`"2026-12-23T09:00"`), just like the dates of the Calendar. Otherwise a meeting could jump to
+  another day.
+- **Container queries make it fit.** The styles look at the width of the calendar, not of the screen. So it also works in a narrow
+  column on a big screen. In a small place the month shows bars instead of names.
+- **One Tab stop for all days.** The arrow keys go from day to day, and Tab goes to the events of that day only.
+
+**Not in it:** dragging an event to another time.
+
+**Found in a real browser, not by the tests:** pressing an arrow key twice very fast moved only one day in Angular, because the
+second key came before the new day was drawn. Now it counts from the chosen day.
+
+**Check:** 920 tests, lint, types and all builds. In a real browser, in React and Angular: every view, on a 360 px wide
+screen, plus the month in the dark theme and from right to left, adding events with the mouse, and the arrow keys. Not yet on a real phone.
+
+```powershell
+pnpm turbo run build test lint check-types build-storybook --concurrency=3
+```
+
+Look at it yourself (restart Storybook if it was running, because it doesn't see new style files):
+
+```powershell
+pnpm docs:dev
+```
+
+```powershell
+git push
+```
