@@ -1,6 +1,6 @@
 {
   "name": "@nexa-ui/tokens",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Design tokens (CSS custom properties + typed JS) and shared component styles for nexa-ui.",
   "keywords": [
     "design-tokens",

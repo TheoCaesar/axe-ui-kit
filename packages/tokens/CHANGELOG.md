@@ -1,5 +1,74 @@
 # @nexa-ui/tokens
 
+## 0.2.0
+
+### Minor Changes
+
+- b2742f5: Add Breadcrumb: the way back up, with drawn or own separators, icons, hidden pages in a menu or in place, wrapping, cutting off or
+  scrolling, and structured data for search engines.
+- a7242d7: Add ButtonGroup: buttons joined into one, or side by side, that share their look and size. Also good for a split button.
+- 33fb177: Add Card: a box with media, header, body and footer, in four variants and three sizes, with dividers, media next to the
+  text, and a link or button that makes the whole card clickable while other buttons in it keep working.
+- b58e1fe: Add Carousel: slides to scroll through with arrows, dots, a finger, the keyboard or the mouse, several in view, fading, up and
+  down, and moving by itself with a pause button, at your own pace (`interval` and `speed`).
+- ef3a64d: Add Chip (also known as a tag) and ChipGroup: a label, button, link, on/off filter or removable tag, in three variants,
+  six colours and three sizes. A group lets people choose one or several, and keeps keyboard focus when a chip is removed.
+- 69939f6: Add CodeInput: boxes for one-time codes, PINs and vouchers, with pasting, groups, hidden characters and a signal when complete.
+- cb7ab3d: Add ColorPicker: a square, hue and opacity bars, ready-made colours, an eyedropper and typing in hex, RGB or HSL. ColorPanel is the panel on
+  its own.
+- 68e8806: Add CommandPalette: search for actions and pages with Ctrl+K, with ranking, groups, icons, shortcuts, links, lists inside lists and
+  searching on a server. CommandMenu is the list without the dialog.
+- 2237025: Add DateRangePicker: two fields, two months and ready-made periods. DatePicker also takes the names of those periods in `presets`.
+- d179e48: Add Divider: a horizontal or vertical line, solid, dashed or dotted, in three thicknesses, with an optional label, space
+  around it and an inset.
+- 5340379: Add EmptyState: says why there is nothing to see and what to do about it, with an icon for five situations, four variants,
+  three sizes, buttons, and an option to have it read out when it appears.
+- 61ebe7d: Add EventCalendar: appointments in a month, a week, a day or a list, with whole days, overlapping events, a line for the
+  current time and a button to add events. Events can be dragged to another day, and in the week and day views to another time,
+  with a mouse, a finger or the keyboard (`onEventMove` in React, `movable` and `(eventMove)` in Angular). `onAddEvent` and
+  `(eventAdd)` tell where a new event starts, and `locked` keeps an event in its place.
+- 9e73957: Add FileUpload: choose or drop files, with checks on kind, size and number, pictures, progress and errors per file. Show
+  them as a list, only names, a gallery or a table, and open them with `preview`.
+- 926a799: Add FormField: a label, hint and error around any control, linked for screen readers, with several controls under one label and (in Angular)
+  a text for each kind of validation error.
+- b58e1fe: Add Kanban: columns with cards to drag with the mouse, a finger or the keyboard, with limits, your own rules and cards, and
+  columns that move too.
+- 3eaafa7: Add List: rows with an icon, a second line and buttons, that can be links or buttons themselves, with a selected row,
+  headings that can close their rows, dividers, boxes, and bullets, numbers or ticks.
+- 6542c15: Add Navbar: the bar at the top, with five looks, links behind a button when it is narrow, a "Skip to content" link, and sticking,
+  hiding or a shadow while scrolling.
+- 5bf414d: Add NumberInput: typing and stepping numbers, with limits, big steps, currencies, percentages and units per language, and buttons stacked,
+  on both sides or hidden.
+- e69b9d1: Add Rating: stars or your own icons, whole or half, with names, clearing, and any part filled when read-only.
+- e5cee5e: Add Sidebar: navigation next to the page, with groups, rows inside rows, four looks, a strip of icons with tips, and sliding over the
+  page on a narrow layout.
+- a18b5c4: Add Stat and StatGroup: a number written for the reader's language, with a unit, an icon, a small chart, a loading state and
+  how much it changed. `goodWhen="down"` turns the colours around for things like costs.
+- 5cba066: Add TagsInput: several words in one field, with pasting lists, checks, limits, reasons for refused tags and full keyboard use.
+- 6614ca7: Add TimePicker: type a time or pick it from columns or one list, with steps, limits, seconds and 12 or 24 hours per language.
+- 0770965: Add Timeline: events in order, vertical or horizontal, with the text on either side or alternating, the time above the title
+  or across the line, icons, colours, dashed lines and a spinner for what is happening now.
+- 5d6a21c: Add ToggleGroup: buttons that stay pressed, one or several, in three looks, with one Tab stop and arrow keys. Toggle is one button on its
+  own.
+- b58e1fe: Add TreeView: rows inside rows, with one or several selected, checkboxes that follow what is inside, search, icons, rows
+  fetched from a server and all keys of a tree.
+- 93de4ed: DataTable: `scrollBody` lets only the rows scroll, `paginationPosition` and `paginationAlign` say where the pages go, and rows
+  can have a right-click menu (`rowMenu` in React, `nexaTableRowMenu` in Angular). In React, a click in a popover or menu of a
+  row no longer counts as a click on the row. A `caption` now stays in view with the header.
+
+  **What changes for your tables:** `virtual` without a `maxHeight` used to draw every row after all. Now the table is at most as
+  high as the window and its rows scroll.
+
+- 140ded7: Pagination: `align` puts the parts at the start, center or end, or at both ends with "split".
+- 6cb2342: Tabs: a "square" variant, and `radius` to set the rounding of the corners yourself.
+- 99313f2: Thin scrollbars in every component. Add the class `nexa-scrollbar` to your own scrolling boxes for the same look, and set
+  `--nexa-scrollbar-size` for another width.
+
+### Patch Changes
+
+- 140ded7: DatePicker: a long list of `presets` scrolls by itself, so the calendar stays in view. On phones the presets are one row above it,
+  and every month shows its name.
+
 ## 0.1.0
 
 ### Minor Changes
