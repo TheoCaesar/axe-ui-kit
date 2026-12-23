@@ -1,0 +1,155 @@
+/*
+ * Breadcrumb styles. Class names come from @nexa-ui/core (getBreadcrumbClassName).
+ */
+
+.nexa-breadcrumb,
+.nexa-breadcrumb *,
+.nexa-breadcrumb *::before,
+.nexa-breadcrumb *::after {
+  box-sizing: border-box;
+}
+
+.nexa-breadcrumb {
+  display: block;
+  min-width: 0;
+  color: var(--nexa-color-text-muted);
+  font-family: var(--nexa-font-family);
+  font-size: var(--nexa-font-size-sm);
+  line-height: 1.5;
+}
+.nexa-breadcrumb--sm {
+  font-size: var(--nexa-font-size-xs);
+}
+.nexa-breadcrumb--lg {
+  font-size: var(--nexa-font-size-md);
+}
+
+.nexa-breadcrumb__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: var(--nexa-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nexa-breadcrumb__item {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+}
+
+.nexa-breadcrumb__link,
+.nexa-breadcrumb__more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375em;
+  min-width: 0;
+  margin: 0;
+  /* At least 24px high, so it is easy to press. */
+  padding: 0.1875rem 0.25rem;
+  border: 0;
+  border-radius: var(--nexa-radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+}
+:is(a, button).nexa-breadcrumb__link,
+.nexa-breadcrumb__more {
+  cursor: pointer;
+}
+:is(a, button).nexa-breadcrumb__link:hover,
+.nexa-breadcrumb__more:hover {
+  color: var(--nexa-color-text);
+}
+.nexa-breadcrumb__more:hover {
+  background: var(--nexa-color-surface-muted);
+}
+.nexa-breadcrumb__link:focus-visible,
+.nexa-breadcrumb__more:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 0;
+}
+.nexa-breadcrumb__link--current {
+  color: var(--nexa-color-text);
+  font-weight: var(--nexa-font-weight-medium);
+}
+.nexa-breadcrumb__link--disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.nexa-breadcrumb__label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.nexa-breadcrumb__label--hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.nexa-breadcrumb--underline-always :is(a, button).nexa-breadcrumb__link .nexa-breadcrumb__label,
+.nexa-breadcrumb--underline-hover :is(a, button).nexa-breadcrumb__link:hover .nexa-breadcrumb__label {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.nexa-breadcrumb :is(.nexa-breadcrumb__link, .nexa-breadcrumb__more) > svg {
+  flex-shrink: 0;
+  width: 1.2em;
+  height: 1.2em;
+}
+
+.nexa-breadcrumb__separator {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 1em;
+  margin-inline: 0.125em;
+  user-select: none;
+}
+.nexa-breadcrumb__separator > svg {
+  width: 1em;
+  height: 1em;
+}
+/* The drawn arrows point the way you read. Not :dir(): build tools turn it into a list of languages. */
+[dir="rtl"] .nexa-breadcrumb__separator > svg {
+  transform: scaleX(-1);
+}
+
+/* When it doesn't fit */
+.nexa-breadcrumb--truncate .nexa-breadcrumb__list,
+.nexa-breadcrumb--scroll .nexa-breadcrumb__list {
+  flex-wrap: nowrap;
+}
+.nexa-breadcrumb--truncate .nexa-breadcrumb__item {
+  flex: 0 1 auto;
+}
+.nexa-breadcrumb--truncate .nexa-breadcrumb__item:last-child {
+  /* The current page gives up its room last. */
+  flex-shrink: 0.35;
+}
+.nexa-breadcrumb--truncate .nexa-breadcrumb__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nexa-breadcrumb--scroll .nexa-breadcrumb__list {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nexa-breadcrumb--scroll .nexa-breadcrumb__item {
+  flex-shrink: 0;
+}
+.nexa-breadcrumb--scroll .nexa-breadcrumb__label {
+  white-space: nowrap;
+}
+.nexa-breadcrumb--scroll :is(.nexa-breadcrumb__link, .nexa-breadcrumb__more):focus-visible {
+  outline-offset: -2px;
+}

@@ -135,3 +135,10 @@ export { NexaTimePicker } from "./lib/time-picker/time-picker";
 export { NexaDateRangePicker } from "./lib/date-range-picker/date-range-picker";
 export { NEXA_RATING, NexaRating, NexaRatingIcon } from "./lib/rating/rating";
 export { NexaColorPanel, NexaColorPicker } from "./lib/color-picker/color-picker";
+export {
+  NEXA_BREADCRUMB,
+  NexaBreadcrumb,
+  NexaBreadcrumbLabel,
+  NexaBreadcrumbSeparator,
+  type BreadcrumbItemClick,
+} from "./lib/breadcrumb/breadcrumb";

@@ -173,3 +173,5 @@ export { ColorPanel } from "./color-picker/color-panel";
 export type { ColorPanelProps } from "./color-picker/color-panel";
 export { ColorPicker } from "./color-picker/color-picker";
 export type { ColorPickerProps } from "./color-picker/color-picker";
+export { Breadcrumb } from "./breadcrumb/breadcrumb";
+export type { BreadcrumbProps } from "./breadcrumb/breadcrumb";
