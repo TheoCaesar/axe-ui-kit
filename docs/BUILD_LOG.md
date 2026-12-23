@@ -2359,3 +2359,65 @@ You do the push yourself. If `dev` is already on GitHub, `git push` is enough; t
 ```powershell
 git push -u origin dev
 ```
+
+## Step 64. Five navigation components
+
+**What:** Breadcrumb, ToggleGroup, Navbar, Sidebar and CommandPalette, for React and Angular, each with stories, tests and a docs
+page. This is batch 3 of 4, also on the branch `dev`.
+
+| Component      | React                                                          | Angular                                                       |
+| -------------- | -------------------------------------------------------------- | ------------------------------------------------------------- |
+| Breadcrumb     | `<Breadcrumb items={…} maxItems={4} />`                        | `<nexa-breadcrumb [items]="…" maxItems="4" />`                |
+| ToggleGroup    | `<ToggleGroup><ToggleGroupItem value="day">…`, `<Toggle>`      | `<nexa-toggle-group><button nexaToggleItem value="day">…`     |
+| Navbar         | `<Navbar><NavbarBrand>…<NavbarNav><NavbarLink>…`               | `<header nexaNavbar><a nexaNavbarBrand>…<nav nexaNavbarNav>…` |
+| Sidebar        | `<SidebarLayout><Sidebar>…</Sidebar><SidebarMain>…`            | `<nexa-sidebar-layout><nexa-sidebar>…<main nexaSidebarMain>…` |
+| CommandPalette | `<CommandPalette items={…} onSelect={…} />`, `<CommandMenu />` | `<nexa-command-palette [items]="…" (itemSelect)="…" />`       |
+
+**How and why:**
+
+- **Breadcrumb takes a list, not separate parts.** Then it can work out itself which pages to hide behind the "…", and
+  `getBreadcrumbJsonLd` can make the text search engines read from the same list.
+- **ToggleGroup is one stop for the Tab key.** Inside it you use the arrow keys, just like in Tabs. This is called a "roving
+  tabindex", and it now has its own helper: `utils/roving-focus.ts` in core. When one button is always on, screen readers hear
+  radio buttons, because that is how it behaves.
+- **Navbar looks at its own width, not that of the screen.** CSS can do that with a "container query" (`@container`). So a
+  Navbar in a narrow column also puts its links behind a button.
+- **Sidebar needs a layout around it.** `SidebarLayout` knows whether the sidebar is open, so the button can be anywhere in the
+  page. It measures its own width: when that is small, the sidebar slides over the page and works like a Drawer.
+- **CommandPalette gives every item a score.** The start of a word counts more than the middle, and "nwfl" still finds "New
+  file". `scoreCommand` in core does that, without a library. The search field keeps the focus all the time, and
+  `aria-activedescendant` tells screen readers which item is highlighted.
+- **Shortcuts are written as `"mod+k"`.** `mod` is ⌘ on a Mac and Ctrl on other computers. `utils/shortcut.ts` compares it with
+  the pressed keys, and writes it the way that computer does.
+
+**Found in a real browser, not by the tests:**
+
+- Typing fast and pressing Enter in the Angular CommandPalette chose the item from before the last letter. Angular draws a
+  moment after the event, so the list on the screen was old. Now it draws first (`detectChanges`). There is a test for it.
+- From right to left, arrows pointed the wrong way. The CSS used `:dir(rtl)`, but the build tool (Lightning CSS, inside Vite)
+  rewrites that to a list of languages. Then `<html dir="rtl">` alone does nothing. All CSS now uses `[dir="rtl"]`, also that of
+  Rating, which had the same problem since step 63.
+- The docs build failed on `localStorage`: a server doesn't have it. The Sidebar example shows how to do it safely, with
+  `useSyncExternalStore`.
+
+**Also changed:** Angular tests may take 20 seconds instead of 5 (`packages/angular/src/test-setup.ts`). The biggest one was too
+slow when all packages build at the same time.
+
+**Check:** 840 tests, lint, types and all builds. In a real browser, in React and Angular: every story in light and dark, on a
+320 px wide screen and from right to left, and all keys and buttons of the five. All text has a contrast of at least 4.5.
+
+```powershell
+pnpm turbo run build test lint check-types build-storybook --concurrency=3
+```
+
+Look at them yourself:
+
+```powershell
+pnpm docs:dev
+```
+
+There is again one commit per component, one for the docs, and one for the Rating fix. You do the push yourself:
+
+```powershell
+git push -u origin dev
+```

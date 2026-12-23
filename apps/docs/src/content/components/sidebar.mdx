@@ -1,0 +1,53 @@
+---
+title: Sidebar
+description: Navigation next to the page, that shrinks to icons or slides over a small screen.
+group: Navigation
+react: [SidebarLayout, Sidebar, SidebarGroup, SidebarItem, SidebarSubmenu, SidebarTrigger]
+angular: [NEXA_SIDEBAR]
+angularApi: [NexaSidebarLayout, NexaSidebar, NexaSidebarGroup, NexaSidebarItem, NexaSidebarSubmenu, NexaSidebarTrigger]
+keywords: [side navigation, drawer, rail, app shell, dashboard, menu]
+wide: true
+---
+
+## Examples
+
+A layout holds the sidebar and the page. As a normal page layout it is at least as high as the screen, and the sidebar
+stays in view while the page scrolls. The examples here have a height of their own.
+
+### A small screen
+
+On a narrow layout the sidebar slides over the page. It closes with <kbd>Escape</kbd>, with a click next to it, and after
+following a link.
+
+<Example name="sidebar/small-screen" wide />
+
+### Remember the choice
+
+<Example name="sidebar/remember" wide />
+
+### Sizes, and a bar above it
+
+Set these CSS variables on the layout or higher up.
+
+| Variable | What it does | Default |
+| --- | --- | --- |
+| `--nexa-sidebar-width` | Width when open | `16rem` |
+| `--nexa-sidebar-rail-width` | Width of the strip of icons | `3.5rem` |
+| `--nexa-sidebar-top` | Height of a sticky Navbar above the layout | `0px` |
+
+Give an element the class `nexa-sidebar__hide` to hide it in the strip of icons.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Ctrl</kbd> + <kbd>B</kbd> (<kbd>⌘</kbd> + <kbd>B</kbd> on a Mac) | Opens or closes the sidebar. Change it with `shortcut` |
+| <kbd>Tab</kbd> | Moves through the rows |
+| <kbd>Enter</kbd> or <kbd>Space</kbd> | Follows the link, or opens the rows inside |
+| <kbd>Escape</kbd> | Closes the sidebar over the page |
+
+## Accessibility
+
+- In the strip of icons the text is still there for screen readers. Others see it on hover and with the keyboard.
+- Over the page it works as a dialog: focus stays inside and goes back to the button afterwards.
+- Give every row at the first level an icon, or the strip shows empty rows.

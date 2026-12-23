@@ -1,0 +1,49 @@
+---
+title: CommandPalette
+description: Search for an action or a page from anywhere, with Ctrl+K.
+group: Navigation
+react: [CommandPalette, CommandMenu, ShortcutKeys]
+angular: [NEXA_COMMAND_PALETTE]
+angularApi: [NexaCommandPalette, NexaCommandMenu, NexaCommandItem, NexaCommandFooter, NexaShortcutKeys]
+types: [CommandItemInput]
+keywords: [cmdk, spotlight, search, quick actions, launcher, ctrl k]
+---
+
+## Examples
+
+It opens with <kbd>Ctrl</kbd> + <kbd>K</kbd>, or <kbd>⌘</kbd> + <kbd>K</kbd> on a Mac. On this page those keys belong to the
+search of the website, so the examples use other keys or a button.
+
+The best match comes first. Small mistakes are fine: "nwfl" finds "New file". Items can have a group, an icon, extra
+words to find them with, an address, or a list of their own. Searching looks at the list you are in: give an item
+`keywords` to find it by what is inside.
+
+### Other keys
+
+<Example name="command-palette/hotkey" wide />
+
+### In the page
+
+<span class="for-react">`CommandMenu`</span><span class="for-angular">`nexa-command-menu`</span> is the same list without the dialog.
+
+<Example name="command-palette/in-the-page" wide />
+
+### Search on a server
+
+<Example name="command-palette/server" wide />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Ctrl</kbd> + <kbd>K</kbd> | Opens and closes it. Change it with `hotkey` |
+| <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Page Up</kbd> <kbd>Page Down</kbd> | Moves through the list |
+| <kbd>Enter</kbd> | Runs the item, follows the link or opens its list |
+| <kbd>Backspace</kbd> in an empty field | Back to the list before |
+| <kbd>Escape</kbd> | Closes it |
+
+## Accessibility
+
+- Also give people a button to open it. Not everyone knows the keys, and phones have none.
+- Focus stays in the field. Screen readers hear which item is highlighted, and when nothing is found.
+- `shortcut` only shows the keys of an item. Your app has to listen for them.

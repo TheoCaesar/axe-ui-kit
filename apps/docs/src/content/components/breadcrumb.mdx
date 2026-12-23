@@ -1,0 +1,45 @@
+---
+title: Breadcrumb
+description: Shows where a page is, and the way back up.
+group: Navigation
+react: [Breadcrumb]
+angular: [NEXA_BREADCRUMB]
+angularApi: [NexaBreadcrumb, NexaBreadcrumbLabel, NexaBreadcrumbSeparator]
+types: [BreadcrumbItemInput]
+keywords: [breadcrumbs, path, trail, hierarchy]
+wide: true
+---
+
+## Examples
+
+Give the pages from the first to the current one. The last item is the current page, so it is not a link.
+
+### A long way
+
+With `maxItems` the middle hides behind a "…". It opens a menu, or shows the pages in place.
+
+<Example name="breadcrumb/hidden-pages" wide />
+
+### With a router
+
+Items are normal links. To let your router do the work, stop the browser and go there yourself.
+
+<Example name="breadcrumb/router" wide />
+
+### For search engines
+
+`getBreadcrumbJsonLd(items, "https://example.com")` from `@nexa-ui/core` gives the same path as structured data. Put it in a
+`<script type="application/ld+json">` and search engines can show it under your result.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves through the links |
+| <kbd>Enter</kbd> | Follows the link, or opens the hidden pages |
+
+## Accessibility
+
+- It is a `<nav>` named "Breadcrumb" with an ordered list. Change the name with `labels`.
+- The current page is marked with `aria-current="page"`.
+- Separators are not read out.

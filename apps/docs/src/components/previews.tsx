@@ -6,6 +6,7 @@ import {
   Avatar,
   AvatarGroup,
   Badge,
+  Breadcrumb,
   Button,
   Calendar,
   Card,
@@ -26,6 +27,10 @@ import {
   Input,
   List,
   ListItem,
+  Navbar,
+  NavbarBrand,
+  NavbarLink,
+  NavbarNav,
   NumberInput,
   Pagination,
   PasswordInput,
@@ -34,6 +39,11 @@ import {
   RadioGroup,
   Rating,
   Select,
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarItem,
+  SidebarLayout,
   Skeleton,
   Slider,
   Spinner,
@@ -50,8 +60,10 @@ import {
   Timeline,
   TimelineItem,
   TimePicker,
+  ToggleGroup,
+  ToggleGroupItem,
 } from "@nexa-ui/react";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 /** Things that only show after a click are drawn by hand, with the same classes and colours. */
 const Panel = ({ children, width = "11rem" }: { children: ReactNode; width?: string }) => (
@@ -330,5 +342,64 @@ export const previews: Record<string, () => ReactNode> = {
     <Wide>
       <ColorPicker label="Colour" defaultValue="#4f46e5" fullWidth />
     </Wide>
+  ),
+  breadcrumb: () => (
+    <Breadcrumb size="sm" items={[{ label: "Home" }, { label: "Shoes" }, { label: "Runner" }]} />
+  ),
+  "toggle-group": () => (
+    <ToggleGroup aria-label="Period" variant="segmented" size="sm" defaultValue={["week"]}>
+      <ToggleGroupItem value="day">Day</ToggleGroupItem>
+      <ToggleGroupItem value="week">Week</ToggleGroupItem>
+      <ToggleGroupItem value="month">Month</ToggleGroupItem>
+    </ToggleGroup>
+  ),
+  navbar: () => (
+    <div style={{ width: "14.5rem", border: "1px solid var(--nexa-color-border)", borderRadius: 8 }}>
+      <Navbar size="sm" collapseBelow="never" bordered={false}>
+        <NavbarBrand>Acme</NavbarBrand>
+        <NavbarNav align="end">
+          <NavbarLink active>Home</NavbarLink>
+          <NavbarLink>Docs</NavbarLink>
+        </NavbarNav>
+      </Navbar>
+    </div>
+  ),
+  sidebar: () => (
+    <div
+      style={{
+        width: "12rem",
+        border: "1px solid var(--nexa-color-border)",
+        borderRadius: 8,
+        overflow: "hidden",
+      }}
+    >
+      <SidebarLayout
+        narrowBelow={0}
+        shortcut={null}
+        style={{ minHeight: 0, height: "7rem", "--nexa-sidebar-width": "6rem" } as CSSProperties}
+      >
+        <Sidebar variant="muted" size="sm">
+          <SidebarContent>
+            <SidebarGroup>
+              <SidebarItem active>Home</SidebarItem>
+              <SidebarItem>Orders</SidebarItem>
+            </SidebarGroup>
+          </SidebarContent>
+        </Sidebar>
+        <div style={{ display: "grid", flex: 1, alignContent: "start", gap: 8, padding: 12 }}>
+          {bar("90%")}
+          {bar("60%")}
+        </div>
+      </SidebarLayout>
+    </div>
+  ),
+  "command-palette": () => (
+    <Panel width="13rem">
+      <span style={{ color: "var(--nexa-color-text-muted)" }}>Search…</span>
+      <span style={{ background: "var(--nexa-color-surface-muted)", borderRadius: 4, padding: "2px 6px" }}>
+        New file
+      </span>
+      <span style={{ padding: "2px 6px" }}>Invite people</span>
+    </Panel>
   ),
 };

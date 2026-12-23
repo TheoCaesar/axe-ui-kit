@@ -1,0 +1,49 @@
+---
+title: Navbar
+description: The bar at the top, with a logo, links and buttons.
+group: Navigation
+react: [Navbar, NavbarBrand, NavbarNav, NavbarLink, NavbarItem, NavbarActions]
+angular: [NEXA_NAVBAR]
+angularApi: [NexaNavbar, NexaNavbarBrand, NexaNavbarNav, NexaNavbarLink, NexaNavbarActions]
+keywords: [header, app bar, menu, hamburger, navigation, top bar]
+wide: true
+---
+
+## Examples
+
+### Little room
+
+When the bar gets narrow, the links go behind a button. The width of the bar decides, not that of the screen. Change the
+point with `collapseBelow`.
+
+<Example name="navbar/small-screen" wide />
+
+### A menu between the links
+
+<Example name="navbar/with-menu" wide />
+
+### While scrolling
+
+`position="sticky"` keeps the bar at the top. It can slide away on the way down, and get a shadow.
+
+<Example name="navbar/scrolling" wide />
+
+### With a router
+
+<span class="for-react">`NavbarLink` and `NavbarBrand` take `asChild`: put the link of your router in it, such as
+`<NavbarLink asChild active><Link to="/">Home</Link></NavbarLink>`.</span><span class="for-angular">Put `routerLink` on the
+same element: `<a nexaNavbarLink routerLink="/docs" routerLinkActive #page="routerLinkActive" [active]="page.isActive">`.</span>
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves through the links and buttons |
+| <kbd>Escape</kbd> | Closes the menu of a narrow bar |
+| <kbd>Enter</kbd> on "Skip to content" | Jumps past the bar, with `skipTo` |
+
+## Accessibility
+
+- It is the `<header>` of the page with a `<nav>`. Name the `<nav>` with `aria-label` when there are more.
+- Set `skipTo="#main"`: people who use the keyboard don't have to go through all links on every page.
+- A bar that slid away comes back when something in it gets focus.

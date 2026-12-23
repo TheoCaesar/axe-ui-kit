@@ -1,0 +1,42 @@
+---
+title: ToggleGroup
+description: Buttons that stay pressed, to choose one or several.
+group: Inputs
+react: [ToggleGroup, ToggleGroupItem, Toggle]
+angular: [NEXA_TOGGLE_GROUP]
+angularApi: [NexaToggleGroup, NexaToggleItem, NexaToggle]
+keywords: [toggle, segmented control, button group, toolbar, switch view]
+---
+
+## Examples
+
+The value is always a list, also when only one button can be on.
+
+### Always one
+
+With `allowEmpty` off, one button is always on. This is also known as a segmented control.
+
+<Example name="toggle-group/always-one" wide />
+
+### Several at once
+
+<Example name="toggle-group/several" wide />
+
+### One button on its own
+
+<Example name="toggle-group/on-its-own" wide />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | To the group, and out of it |
+| Arrow keys | To the next button. When one is always on, this also chooses it |
+| <kbd>Home</kbd> <kbd>End</kbd> | To the first or last button |
+| <kbd>Space</kbd> or <kbd>Enter</kbd> | Switches the button on or off |
+
+## Accessibility
+
+- Give the group an `aria-label`, and every button with only an icon too.
+- When one is always on, screen readers hear radio buttons. In all other cases they hear buttons that are pressed or not.
+- To switch between parts of a page, use Tabs.
