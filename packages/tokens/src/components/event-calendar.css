@@ -1,0 +1,481 @@
+/*
+ * EventCalendar styles. Class names come from @nexa-ui/core (getEventCalendarClassName).
+ */
+
+.nexa-event-calendar,
+.nexa-event-calendar *,
+.nexa-event-calendar *::before,
+.nexa-event-calendar *::after {
+  box-sizing: border-box;
+}
+
+.nexa-event-calendar {
+  --_line: 1px solid var(--nexa-color-border);
+  --_event: 1.5rem;
+  --_step: calc(var(--_event) + 0.125rem);
+  --_hour: var(--nexa-event-calendar-hour, 3.5rem);
+  --_axis: 4rem;
+
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border: var(--_line);
+  border-radius: var(--nexa-radius-lg);
+  background: var(--nexa-color-surface);
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+  font-size: var(--nexa-font-size-sm);
+  line-height: 1.45;
+}
+.nexa-event-calendar :is(ul, h2, h3, p) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nexa-event-calendar__hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Header */
+.nexa-event-calendar__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nexa-space-2) var(--nexa-space-3);
+  padding: var(--nexa-space-3) var(--nexa-space-4);
+  border-bottom: var(--_line);
+}
+.nexa-event-calendar__title {
+  flex: 1 1 auto;
+  font-size: var(--nexa-font-size-lg);
+  font-weight: 600;
+}
+.nexa-event-calendar__nav {
+  display: flex;
+  gap: var(--nexa-space-1);
+}
+[dir="rtl"] .nexa-event-calendar__nav svg {
+  transform: scaleX(-1);
+}
+
+/* Events */
+.nexa-event-calendar__event {
+  --_bg: var(--nexa-color-primary-subtle);
+  --_fg: var(--nexa-color-primary-text);
+  --_accent: var(--nexa-color-primary);
+
+  display: flex;
+  gap: 0 var(--nexa-space-2);
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0 0.375rem;
+  overflow: hidden;
+  border: 0;
+  border-inline-start: 3px solid var(--_accent);
+  border-radius: var(--nexa-radius-sm);
+  /* The soft colours are see-through in the dark theme, and events can overlap lines. */
+  background: linear-gradient(var(--_bg), var(--_bg)) var(--nexa-color-surface);
+  color: var(--_fg);
+  font: inherit;
+  font-size: var(--nexa-font-size-xs, 0.75rem);
+  text-align: start;
+}
+button.nexa-event-calendar__event {
+  cursor: pointer;
+}
+button.nexa-event-calendar__event:hover {
+  box-shadow: inset 0 0 0 1px var(--_accent);
+}
+.nexa-event-calendar__event--neutral {
+  --_bg: var(--nexa-color-secondary);
+  --_fg: var(--nexa-color-secondary-contrast);
+  --_accent: var(--nexa-color-text-muted);
+}
+.nexa-event-calendar__event--success {
+  --_bg: var(--nexa-color-success-subtle);
+  --_fg: var(--nexa-color-success-text);
+  --_accent: var(--nexa-color-success);
+}
+.nexa-event-calendar__event--warning {
+  --_bg: var(--nexa-color-warning-subtle);
+  --_fg: var(--nexa-color-warning-text);
+  --_accent: var(--nexa-color-warning);
+}
+.nexa-event-calendar__event--danger {
+  --_bg: var(--nexa-color-danger-subtle);
+  --_fg: var(--nexa-color-danger-text);
+  --_accent: var(--nexa-color-danger);
+}
+.nexa-event-calendar__event--info {
+  --_bg: var(--nexa-color-info-subtle);
+  --_fg: var(--nexa-color-info-text);
+  --_accent: var(--nexa-color-info);
+}
+.nexa-event-calendar__event-title {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nexa-event-calendar__event-time {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nexa-event-calendar :is(button, .nexa-event-calendar__time, .nexa-event-calendar__agenda):focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: -2px;
+}
+.nexa-event-calendar__agenda:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Lines with events: in the month, and for whole days above the hours. */
+.nexa-event-calendar__lanes {
+  position: relative;
+  z-index: 1;
+  height: calc(var(--_lines, 0) * var(--_step));
+}
+.nexa-event-calendar__lane {
+  position: absolute;
+  top: calc(var(--_lane) * var(--_step));
+  width: calc(var(--_span, 1) * 100%);
+  height: var(--_event);
+  padding-inline: 0.1875rem;
+  inset-inline-start: 0;
+}
+/* A time that doesn't fit goes to a second line, which is cut off. Half a time helps nobody. */
+.nexa-event-calendar__lane .nexa-event-calendar__event {
+  flex-wrap: wrap;
+  align-content: flex-start;
+  height: 100%;
+  line-height: var(--_event);
+}
+.nexa-event-calendar__lane .nexa-event-calendar__event-title {
+  max-width: 100%;
+}
+.nexa-event-calendar__lane .nexa-event-calendar__event-time {
+  margin-inline-start: auto;
+}
+.nexa-event-calendar__lane[data-before] {
+  padding-inline-start: 0;
+}
+.nexa-event-calendar__lane[data-before] .nexa-event-calendar__event {
+  border-inline-start-width: 0;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+.nexa-event-calendar__lane[data-after] {
+  padding-inline-end: 0;
+}
+.nexa-event-calendar__lane[data-after] .nexa-event-calendar__event {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.nexa-event-calendar__more {
+  width: 100%;
+  height: 100%;
+  padding: 0 0.375rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--nexa-radius-sm);
+  background: none;
+  color: var(--nexa-color-text-muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--nexa-font-size-xs, 0.75rem);
+  font-weight: 600;
+  text-align: start;
+  white-space: nowrap;
+}
+.nexa-event-calendar__more:hover {
+  background: var(--nexa-color-surface-muted);
+  color: var(--nexa-color-text);
+}
+
+/* The number of a day */
+.nexa-event-calendar__day {
+  display: inline-grid;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  padding: 0 0.25rem;
+  border: 0;
+  border-radius: var(--nexa-radius-full, 999px);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  place-items: center;
+}
+.nexa-event-calendar__day:hover,
+.nexa-event-calendar__day[data-selected] {
+  background: var(--nexa-color-surface-muted);
+}
+.nexa-event-calendar [data-today] .nexa-event-calendar__day {
+  background: var(--nexa-color-primary);
+  color: var(--nexa-color-primary-contrast);
+}
+
+/* Month */
+.nexa-event-calendar__month {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+.nexa-event-calendar__month th {
+  padding: var(--nexa-space-2) 0.25rem;
+  border-bottom: var(--_line);
+  color: var(--nexa-color-text-muted);
+  font-size: var(--nexa-font-size-xs, 0.75rem);
+  font-weight: 600;
+  text-align: center;
+}
+.nexa-event-calendar__month tr > .nexa-event-calendar__week {
+  width: 2.5rem;
+  border-inline-end: var(--_line);
+  vertical-align: top;
+}
+.nexa-event-calendar__month tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.nexa-event-calendar__cell {
+  padding: 0.25rem 0;
+  border-bottom: var(--_line);
+  vertical-align: top;
+}
+.nexa-event-calendar__cell + .nexa-event-calendar__cell {
+  /* A shadow takes no room, so events of several days stay exactly in line. */
+  box-shadow: inset 1px 0 var(--nexa-color-border);
+}
+[dir="rtl"] .nexa-event-calendar__cell + .nexa-event-calendar__cell {
+  box-shadow: inset -1px 0 var(--nexa-color-border);
+}
+.nexa-event-calendar__cell[data-outside] {
+  background: var(--nexa-color-surface-muted);
+}
+.nexa-event-calendar__cell[data-outside] .nexa-event-calendar__day:not([data-selected]) {
+  color: var(--nexa-color-text-muted);
+}
+.nexa-event-calendar__cell > .nexa-event-calendar__day {
+  margin: 0 0.25rem 0.125rem;
+}
+.nexa-event-calendar [data-slots] {
+  cursor: pointer;
+}
+
+/* Week and day */
+.nexa-event-calendar__time {
+  max-height: var(--nexa-event-calendar-height, 36rem);
+  overflow: auto;
+}
+.nexa-event-calendar__heads,
+.nexa-event-calendar__columns {
+  display: grid;
+  min-width: calc(var(--_axis) + var(--_days) * var(--_column, 0rem));
+  grid-template-columns: var(--_axis) repeat(var(--_days), minmax(0, 1fr));
+}
+.nexa-event-calendar__heads {
+  position: sticky;
+  z-index: 4;
+  top: 0;
+  border-bottom: var(--_line);
+  background: var(--nexa-color-surface);
+}
+.nexa-event-calendar__head {
+  min-width: 0;
+  padding: var(--nexa-space-1) 0;
+}
+.nexa-event-calendar__head > .nexa-event-calendar__day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  margin: 0 auto var(--nexa-space-1);
+  padding: 0 var(--nexa-space-2);
+}
+.nexa-event-calendar__corner,
+.nexa-event-calendar__axis {
+  position: sticky;
+  z-index: 3;
+  background: var(--nexa-color-surface);
+  color: var(--nexa-color-text-muted);
+  font-size: var(--nexa-font-size-xs, 0.75rem);
+  inset-inline-start: 0;
+}
+.nexa-event-calendar__corner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: var(--nexa-space-2);
+}
+.nexa-event-calendar__hour {
+  height: var(--_hour);
+  padding-inline-end: var(--nexa-space-2);
+  text-align: end;
+}
+/* The text is next to the line, except for the first, which would be cut off. */
+.nexa-event-calendar__hour:not(:first-child) > span {
+  position: relative;
+  top: -0.6em;
+}
+.nexa-event-calendar__column {
+  position: relative;
+  height: calc(var(--_hours) * var(--_hour));
+  border-inline-start: var(--_line);
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--nexa-color-border) 0 1px,
+    transparent 1px var(--_hour)
+  );
+}
+.nexa-event-calendar__timed {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--_top) * 100%);
+  width: calc(100% / var(--_columns));
+  height: calc(var(--_height) * 100%);
+  padding: 1px 2px;
+  inset-inline-start: calc(var(--_column-index) * 100% / var(--_columns));
+}
+.nexa-event-calendar__timed .nexa-event-calendar__event {
+  flex-direction: column;
+  height: 100%;
+  padding-block: 0.125rem;
+}
+.nexa-event-calendar__timed[data-short] .nexa-event-calendar__event {
+  flex-direction: row;
+  align-items: center;
+  padding-block: 0;
+  line-height: 1.1;
+}
+.nexa-event-calendar__event-description {
+  overflow: hidden;
+  opacity: 0.85;
+}
+.nexa-event-calendar__now {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--_top) * 100%);
+  border-top: 2px solid var(--nexa-color-danger);
+  inset-inline: 0;
+  pointer-events: none;
+}
+.nexa-event-calendar__now::before {
+  position: absolute;
+  top: -0.3125rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--nexa-color-danger);
+  content: "";
+  inset-inline-start: -0.25rem;
+}
+
+/* List */
+.nexa-event-calendar__agenda {
+  max-height: var(--nexa-event-calendar-height, none);
+  overflow-y: auto;
+}
+.nexa-event-calendar__agenda-day {
+  display: grid;
+  gap: var(--nexa-space-2) var(--nexa-space-4);
+  padding: var(--nexa-space-3) var(--nexa-space-4);
+  grid-template-columns: 11rem minmax(0, 1fr);
+}
+.nexa-event-calendar__agenda-day + .nexa-event-calendar__agenda-day {
+  border-top: var(--_line);
+}
+.nexa-event-calendar__agenda-day h3 {
+  padding-top: var(--nexa-space-2);
+  font-size: inherit;
+  font-weight: 600;
+}
+.nexa-event-calendar__agenda-day[data-today] h3 {
+  color: var(--nexa-color-primary-text);
+}
+.nexa-event-calendar__agenda-day ul {
+  display: grid;
+  gap: var(--nexa-space-1);
+}
+.nexa-event-calendar__agenda .nexa-event-calendar__event {
+  flex-wrap: wrap;
+  padding: var(--nexa-space-2) var(--nexa-space-3);
+  font-size: inherit;
+}
+.nexa-event-calendar__agenda .nexa-event-calendar__event-time {
+  margin-inline-start: auto;
+}
+.nexa-event-calendar__agenda .nexa-event-calendar__event-description {
+  flex-basis: 100%;
+}
+.nexa-event-calendar__empty {
+  padding: var(--nexa-space-8, 2rem) var(--nexa-space-4) !important;
+  color: var(--nexa-color-text-muted);
+  text-align: center;
+}
+
+/* In a small place: the names no longer fit, so the month shows bars. The day has the rest. */
+@container (max-width: 48rem) {
+  .nexa-event-calendar__lane .nexa-event-calendar__event-time {
+    display: none;
+  }
+  .nexa-event-calendar__heads,
+  .nexa-event-calendar__columns {
+    --_column: 6rem;
+    --_axis: 3.5rem;
+  }
+}
+@container (max-width: 36rem) {
+  .nexa-event-calendar__header {
+    padding: var(--nexa-space-3);
+  }
+  .nexa-event-calendar__title {
+    flex-basis: 100%;
+  }
+  .nexa-event-calendar__month {
+    --_event: 0.5rem;
+    /* Again, because the sum above was made with the old number. */
+    --_step: 0.625rem;
+  }
+  .nexa-event-calendar__month .nexa-event-calendar__event {
+    background: var(--_accent);
+  }
+  .nexa-event-calendar__month .nexa-event-calendar__event > * {
+    display: none;
+  }
+  .nexa-event-calendar__month .nexa-event-calendar__lane:has(.nexa-event-calendar__more) {
+    height: 1.25rem;
+  }
+  .nexa-event-calendar__month .nexa-event-calendar__lanes {
+    margin-bottom: 0.75rem;
+  }
+  .nexa-event-calendar__more {
+    padding: 0 0.125rem;
+    font-size: 0.6875rem;
+  }
+  .nexa-event-calendar__month tr > .nexa-event-calendar__week {
+    width: 1.75rem;
+  }
+  .nexa-event-calendar__agenda-day {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nexa-event-calendar__agenda-day h3 {
+    padding-top: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .nexa-event-calendar__event {
+    border: 1px solid;
+  }
+}

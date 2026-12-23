@@ -189,3 +189,8 @@ export {
   NexaKanbanCard,
   type KanbanCardPressEvent,
 } from "./lib/kanban/kanban";
+export {
+  NEXA_EVENT_CALENDAR,
+  NexaCalendarEvent,
+  NexaEventCalendar,
+} from "./lib/event-calendar/event-calendar";

@@ -1,0 +1,98 @@
+import type { CalendarEventInput } from "@nexa-ui/core";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { EventCalendar } from "./event-calendar";
+
+afterEach(cleanup);
+
+const now = "2026-12-23T14:20";
+const events: readonly CalendarEventInput[] = [
+  { value: "demo", title: "Demo", start: "2026-12-23T09:00", color: "success" },
+  { value: "b", title: "B", start: "2026-12-23T10:00" },
+  { value: "c", title: "C", start: "2026-12-23T11:00" },
+  { value: "d", title: "D", start: "2026-12-23T12:00" },
+  { value: "trip", title: "Trip", start: "2026-12-24", end: "2026-12-25" },
+];
+const day = (name: RegExp) => screen.getByRole("button", { name });
+
+describe("<EventCalendar>", () => {
+  it("shows a month and opens events", () => {
+    const onEventPress = vi.fn();
+    render(<EventCalendar events={events} now={now} onEventPress={onEventPress} />);
+    expect(screen.getByRole("group", { name: "December 2026" })).toBeTruthy();
+    expect(screen.getByRole("columnheader", { name: "Wednesday" }).textContent).toBe("Wed");
+    expect(day(/^Wednesday, December 23, 4 events/).getAttribute("aria-current")).toBe("date");
+    const demo = day(/^Demo, Wednesday, December 23, 9:00 AM – 10:00 AM/);
+    expect(demo.className).toContain("__event--success");
+    fireEvent.click(demo);
+    expect(onEventPress).toHaveBeenCalledWith(events[0]);
+  });
+
+  it("moves with the arrow keys, also to the next month", () => {
+    const onDateChange = vi.fn();
+    render(<EventCalendar events={events} now={now} onDateChange={onDateChange} onEventPress={() => {}} />);
+    const start = day(/^Wednesday, December 23/);
+    expect(day(/^Demo/).tabIndex).toBe(0);
+    start.focus();
+    fireEvent.keyDown(start, { key: "ArrowRight" });
+    expect(document.activeElement).toBe(day(/^Thursday, December 24, 1 event$/));
+    expect(day(/^Demo/).tabIndex).toBe(-1);
+    expect(day(/^Trip/).tabIndex).toBe(0);
+    fireEvent.keyDown(document.activeElement!, { key: "PageDown" });
+    expect(screen.getByRole("heading").textContent).toBe("January 2027");
+    expect(document.activeElement?.getAttribute("data-event-day")).toBe("2027-01-24");
+    expect(onDateChange).toHaveBeenLastCalledWith("2027-01-24");
+  });
+
+  it("opens the day behind 'more', with the focus in it", () => {
+    render(<EventCalendar events={events} now={now} />);
+    fireEvent.click(day(/^1 more/));
+    expect(screen.getByRole("heading").textContent).toBe("Wednesday, December 23, 2026");
+    expect(document.activeElement?.hasAttribute("data-event-body")).toBe(true);
+    expect(within(screen.getByRole("list")).getByText("D")).toBeTruthy();
+  });
+
+  it("changes view and period", () => {
+    const onViewChange = vi.fn();
+    render(<EventCalendar events={events} now={now} onViewChange={onViewChange} />);
+    fireEvent.click(screen.getByRole("radio", { name: "Week" }));
+    expect(onViewChange).toHaveBeenCalledWith("week");
+    fireEvent.click(day(/^Next week$/));
+    expect(screen.getByRole("heading").textContent).toContain("Dec 27");
+    fireEvent.click(day(/^Today$/));
+    expect(screen.getByRole("heading").textContent).toContain("Dec 20");
+    fireEvent.click(screen.getByRole("radio", { name: "List" }));
+    expect(screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual([
+      "Wednesday, December 23",
+      "Thursday, December 24",
+      "Friday, December 25",
+    ]);
+  });
+
+  it("tells which empty place was pressed, and adds on the chosen day", () => {
+    const onSlotPress = vi.fn();
+    const onAddEvent = vi.fn();
+    const onEventPress = vi.fn();
+    const props = { events, now, onSlotPress, onAddEvent, onEventPress };
+    const { rerender } = render(<EventCalendar {...props} view="month" />);
+    fireEvent.click(day(/^Tuesday, December 22/).closest("td")!);
+    expect(onSlotPress).toHaveBeenLastCalledWith({ date: "2026-12-22" });
+    fireEvent.click(day(/^Demo/));
+    expect(onSlotPress).toHaveBeenCalledTimes(1);
+
+    rerender(<EventCalendar {...props} view="day" />);
+    const column = screen.getByRole("list", { name: "Wednesday, December 23" });
+    column.getBoundingClientRect = () => ({ top: 0, height: 2400 }) as DOMRect;
+    fireEvent.click(column, { clientY: 1360 });
+    expect(onSlotPress).toHaveBeenLastCalledWith({ date: "2026-12-23", time: "13:30" });
+    fireEvent.click(day(/^Add event$/));
+    expect(onAddEvent).toHaveBeenCalledWith("2026-12-23");
+  });
+
+  it("shows every event when there is no day to open", () => {
+    render(<EventCalendar events={events} now={now} views={["month"]} />);
+    expect(screen.queryByText("1 more")).toBeNull();
+    expect(screen.getByText("D")).toBeTruthy();
+    expect(screen.queryByRole("radiogroup")).toBeNull();
+  });
+});

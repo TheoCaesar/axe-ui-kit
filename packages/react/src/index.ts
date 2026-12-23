@@ -218,3 +218,5 @@ export { Carousel, CarouselSlide } from "./carousel/carousel";
 export type { CarouselProps, CarouselSlideProps } from "./carousel/carousel";
 export { Kanban } from "./kanban/kanban";
 export type { KanbanProps } from "./kanban/kanban";
+export { EventCalendar } from "./event-calendar/event-calendar";
+export type { EventCalendarProps } from "./event-calendar/event-calendar";

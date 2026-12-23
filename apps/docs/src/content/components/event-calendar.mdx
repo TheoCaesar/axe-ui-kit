@@ -1,0 +1,61 @@
+---
+title: Event calendar
+description: Appointments in a month, a week, a day or a list.
+group: Display
+react: [EventCalendar]
+angular: [NEXA_EVENT_CALENDAR]
+angularApi: [NexaEventCalendar, NexaCalendarEvent]
+types: [CalendarEventInput, EventCalendarSlot]
+keywords: [agenda, schedule, appointments, planner, month, week, day, full calendar]
+wide: true
+---
+
+## Examples
+
+To let somebody pick a date, use the [Calendar](../calendar/) or the [Date picker](../date-picker/) instead.
+
+An event has a `start` and an `end`, such as `"2026-12-23T09:00"`. Without a time (`"2026-12-23"`) it lasts all day, and `end`
+is then the last day. These are times on the clock without a time zone, so turn the times from your server into the user's own
+time first.
+
+### Adding and opening events
+
+The calendar shows what you give it and tells you what was pressed. The form is yours, for example in a
+[Dialog](../dialog/).
+
+<span class="for-react">`onSlotPress`</span><span class="for-angular">`selectable` with `(slotPress)`</span> is for the mouse
+and for touch. Also use <span class="for-react">`onAddEvent`</span><span class="for-angular">`addable` with
+`(eventAdd)`</span>: its button does the same for people with a keyboard.
+
+<Example name="event-calendar/add-and-open" wide />
+
+### Office hours
+
+Leave out the weekend and the night, and choose which views there are. Events outside these hours are not shown.
+
+<Example name="event-calendar/office-hours" wide />
+
+## Good to know
+
+- Events at the same time are next to each other. An event of 24 hours or longer is above the hours, with the whole days.
+- In a month, a day shows three events and then "2 more", which opens the day. Change the number with `maxPerDay`.
+- On a phone the month shows bars instead of names. Press a day to read them.
+- Give `events` only what is in view when you have thousands of them, and load more when the date changes.
+- Events can't be dragged to another time.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Goes to the chosen day, and then to the events of that day |
+| <kbd>←</kbd> <kbd>→</kbd> | Previous or next day |
+| <kbd>↑</kbd> <kbd>↓</kbd> | The same day a week earlier or later, in the month view |
+| <kbd>Home</kbd> <kbd>End</kbd> | First or last day of the week |
+| <kbd>Page Up</kbd> <kbd>Page Down</kbd> | Previous or next month, or week in the week view |
+| <kbd>Enter</kbd> | Opens the day or the event |
+
+## Accessibility
+
+- Screen readers hear a day with its number of events, and an event with its day and times. Translate the words with `labels`,
+  and the dates with `locale`.
+- Color is only extra. Don't let it be the only thing that tells two kinds of events apart.

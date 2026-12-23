@@ -25,6 +25,7 @@ import {
   FileUpload,
   FormField,
   Input,
+  EventCalendar,
   Kanban,
   List,
   ListItem,
@@ -448,6 +449,19 @@ export const previews: Record<string, () => ReactNode> = {
           />
         ))}
       </div>
+    </div>
+  ),
+  "event-calendar": () => (
+    <div style={{ width: "14.5rem", height: "9rem", overflow: "hidden" }}>
+      <EventCalendar
+        views={["month"]}
+        now="2026-12-09T09:00"
+        events={[
+          { value: "a", title: "Trip", start: "2026-12-01", end: "2026-12-03", color: "success" },
+          { value: "b", title: "Demo", start: "2026-12-09T10:00" },
+          { value: "c", title: "Lunch", start: "2026-12-11T12:00", color: "warning" },
+        ]}
+      />
     </div>
   ),
   kanban: () => (
