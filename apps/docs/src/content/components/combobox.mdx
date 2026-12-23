@@ -1,0 +1,43 @@
+---
+title: Combobox
+description: A list you can search by typing, for one or several choices.
+group: Inputs
+react: [Combobox]
+angular: [NexaCombobox]
+types: [ListboxOption]
+keywords: [autocomplete, typeahead, search, multiselect, tags, chips, dropdown]
+---
+
+## Examples
+
+Try "holland" or "cote" in the field above: `keywords` are searched too, and accents don't matter.
+
+### Several choices
+
+<Example name="combobox/several" />
+
+### Adding your own
+
+<Example name="combobox/create" />
+
+### Options from a server
+
+Turn off `filter`, as the server already did that.
+
+<Example name="combobox/server" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Typing | Searches |
+| <kbd>↑</kbd> and <kbd>↓</kbd> | Opens the list, and moves through it |
+| <kbd>Enter</kbd> | Chooses |
+| <kbd>Escape</kbd> | Closes the list |
+| <kbd>Backspace</kbd> in an empty field | Removes the last choice |
+
+## Accessibility
+
+- The focus stays in the field, while screen readers hear which option is active.
+- With thousands of options, set `limit`. Typing more letters finds the rest.
+- For a short list that needs no search, use a Select.

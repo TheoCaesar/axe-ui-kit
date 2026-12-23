@@ -1,0 +1,30 @@
+---
+/** Cards of components, each with a picture made of the real component. */
+import type { CollectionEntry } from "astro:content";
+import { url } from "../lib/site";
+import { previews } from "./previews";
+
+interface Props {
+  pages: CollectionEntry<"components">[];
+}
+const { pages } = Astro.props;
+---
+
+<ul class="gallery">
+  {
+    pages.map((page) => {
+      const Preview = previews[page.id];
+      if (!Preview) throw new Error(`Add a preview for "${page.id}" to src/components/previews.tsx.`);
+      return (
+        <li>
+          {/* Only to look at: the card is one link. */}
+          <div class="gallery__preview" inert>
+            <Preview />
+          </div>
+          <a href={url(`components/${page.id}/`)}>{page.data.title}</a>
+          <p>{page.data.description}</p>
+        </li>
+      );
+    })
+  }
+</ul>

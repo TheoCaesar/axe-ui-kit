@@ -1,0 +1,75 @@
+---
+title: Angular
+description: Add nexa-ui to an Angular project.
+order: 3
+keywords: [install, setup, npm, standalone, getting started]
+---
+
+You need Angular 22.
+
+## 1. Install
+
+```sh
+npm install @nexa-ui/angular @nexa-ui/tokens
+```
+
+The fields work with Angular's forms, so `@angular/forms` has to be there too. A new Angular project has it already.
+
+## 2. Add the styles
+
+Once, in `src/styles.css`:
+
+```css
+@import "@nexa-ui/tokens/nexa-ui.css";
+```
+
+## 3. Use a component
+
+Every component is standalone. Import it where you use it:
+
+```ts
+import { Component } from "@angular/core";
+import { NexaButton, NexaInput } from "@nexa-ui/angular";
+
+@Component({
+  selector: "app-root",
+  imports: [NexaButton, NexaInput],
+  template: `
+    <form>
+      <nexa-input label="Email" type="email" required />
+      <button nexaButton type="submit">Sign up</button>
+    </form>
+  `,
+})
+export class App {}
+```
+
+A button is `type="button"` unless you say otherwise, so the one that sends the form needs `type="submit"`.
+
+## Components in parts
+
+A dialog has a title, a body, buttons and more. Import them in one go with the name in capitals:
+
+```ts
+import { NEXA_DIALOG } from "@nexa-ui/angular";
+
+@Component({
+  imports: [NEXA_DIALOG],
+})
+```
+
+## Values
+
+Use two-way binding with a signal, or a form control:
+
+```ts
+readonly name = signal("");
+readonly email = new FormControl("", Validators.required);
+```
+
+```html
+<nexa-input label="Name" [(value)]="name" />
+<nexa-input label="Email" [formControl]="email" errorText="We need your email address." />
+```
+
+With a form control, the error shows by itself once the field was touched. Read more in [Forms](../forms/).

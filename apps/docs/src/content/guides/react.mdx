@@ -1,0 +1,60 @@
+---
+title: React
+description: Add nexa-ui to a React project.
+order: 2
+keywords: [install, setup, npm, vite, next, getting started]
+---
+
+You need React 19.
+
+## 1. Install
+
+```sh
+npm install @nexa-ui/react @nexa-ui/tokens
+```
+
+## 2. Add the styles
+
+Once, in the file where your app starts, such as `src/main.tsx`:
+
+```tsx
+import "@nexa-ui/tokens/nexa-ui.css";
+```
+
+## 3. Use a component
+
+```tsx
+import { Button, Input } from "@nexa-ui/react";
+
+export default function App() {
+  return (
+    <form>
+      <Input label="Email" type="email" required />
+      <Button type="submit">Sign up</Button>
+    </form>
+  );
+}
+```
+
+A button is `type="button"` unless you say otherwise, so the one that sends the form needs `type="submit"`.
+
+## Values
+
+Fields work in the two ways that React knows:
+
+- **By themselves**, with a starting value such as `defaultValue`, `defaultChecked` or `defaultOpen`.
+- **From your own state**, with `value` and `onValueChange`, `checked` and `onCheckedChange`, or `open` and
+  `onOpenChange`.
+
+```tsx
+const [name, setName] = useState("");
+
+<Input label="Name" value={name} onValueChange={setName} />;
+```
+
+`onValueChange` gives you the value itself, not an event.
+
+## In Next.js
+
+The components use state and effects, so use them in a file that starts with `"use client"`. Add the styles in
+`app/layout.tsx`.

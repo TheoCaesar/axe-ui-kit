@@ -1,0 +1,229 @@
+import {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  Alert,
+  Avatar,
+  AvatarGroup,
+  Badge,
+  Button,
+  Calendar,
+  Checkbox,
+  Combobox,
+  DatePicker,
+  Input,
+  Pagination,
+  PasswordInput,
+  Progress,
+  Radio,
+  RadioGroup,
+  Select,
+  Skeleton,
+  Slider,
+  Spinner,
+  Step,
+  Stepper,
+  StepperList,
+  Switch,
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  Textarea,
+} from "@nexa-ui/react";
+import type { ReactNode } from "react";
+
+/** Things that only show after a click are drawn by hand, with the same classes and colours. */
+const Panel = ({ children, width = "11rem" }: { children: ReactNode; width?: string }) => (
+  <div className="gallery__panel" style={{ width }}>
+    {children}
+  </div>
+);
+const Wide = ({ children }: { children: ReactNode }) => <div style={{ width: "12rem" }}>{children}</div>;
+const bar = (width: string) => <Skeleton animation="none" width={width} />;
+
+export const previews: Record<string, () => ReactNode> = {
+  accordion: () => (
+    <Wide>
+      <Accordion variant="separated" size="sm">
+        {["Shipping", "Returns"].map((name) => (
+          <AccordionItem key={name} value={name}>
+            <AccordionTrigger>{name}</AccordionTrigger>
+          </AccordionItem>
+        ))}
+      </Accordion>
+    </Wide>
+  ),
+  alert: () => (
+    <Alert status="success" role="none">
+      Settings saved.
+    </Alert>
+  ),
+  avatar: () => (
+    <AvatarGroup>
+      <Avatar name="Ada Lovelace" />
+      <Avatar name="Grace Hopper" />
+      <Avatar name="Alan Turing" />
+    </AvatarGroup>
+  ),
+  badge: () => (
+    <div className="demo-row">
+      <Badge color="success">Active</Badge>
+      <Badge color="info" pill>
+        12 new
+      </Badge>
+    </div>
+  ),
+  button: () => (
+    <div className="demo-row">
+      <Button>Save</Button>
+      <Button variant="secondary">Cancel</Button>
+    </div>
+  ),
+  calendar: () => (
+    <div style={{ zoom: 0.5 }}>
+      <Calendar defaultValue="2027-01-14" today="2027-01-06" />
+    </div>
+  ),
+  checkbox: () => (
+    <div className="demo-stack">
+      <Checkbox defaultChecked>Cheese</Checkbox>
+      <Checkbox>Olives</Checkbox>
+    </div>
+  ),
+  combobox: () => (
+    <Combobox
+      label="Tags"
+      multiple
+      options={["docs", "design"].map((tag) => ({ value: tag, label: tag }))}
+      defaultValue={["docs"]}
+    />
+  ),
+  "data-table": () => (
+    <table className="gallery__table">
+      <tbody>
+        {[
+          ["Zoë Jansen", "Design", "€38k"],
+          ["Noah Rossi", "Sales", "€97k"],
+          ["Amina Tanaka", "Support", "€56k"],
+        ].map((row) => (
+          <tr key={row[0]}>
+            {row.map((cell) => (
+              <td key={cell}>{cell}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  ),
+  "date-picker": () => (
+    <Wide>
+      <DatePicker label="Date" defaultValue="2027-01-31" fullWidth />
+    </Wide>
+  ),
+  dialog: () => (
+    <Panel>
+      <strong>Delete file?</strong>
+      <div className="demo-row" style={{ justifyContent: "end" }}>
+        <Button size="sm" variant="secondary">
+          Cancel
+        </Button>
+        <Button size="sm" variant="danger">
+          Delete
+        </Button>
+      </div>
+    </Panel>
+  ),
+  drawer: () => (
+    <div className="gallery__drawer">
+      <strong>Filters</strong>
+      {bar("100%")}
+      {bar("70%")}
+    </div>
+  ),
+  input: () => (
+    <Wide>
+      <Input label="Email" placeholder="you@example.com" fullWidth />
+    </Wide>
+  ),
+  menu: () => (
+    <Panel width="9rem">
+      <span>Edit</span>
+      <span>Duplicate</span>
+      <span style={{ color: "var(--nexa-color-danger-text)" }}>Delete</span>
+    </Panel>
+  ),
+  pagination: () => <Pagination count={3} defaultPage={2} size="sm" variant="outline" />,
+  "password-input": () => (
+    <Wide>
+      <PasswordInput label="Password" defaultValue="nexa-ui-kit" fullWidth />
+    </Wide>
+  ),
+  popover: () => (
+    <Panel>
+      <strong>Ada Lovelace</strong>
+      <span>Wrote the first program.</span>
+    </Panel>
+  ),
+  progress: () => (
+    <Wide>
+      <Progress label="Uploading" value={64} showValue />
+    </Wide>
+  ),
+  radio: () => (
+    <RadioGroup aria-label="Shipping" defaultValue="standard">
+      <Radio value="standard">Standard</Radio>
+      <Radio value="express">Express</Radio>
+    </RadioGroup>
+  ),
+  select: () => (
+    <Wide>
+      <Select label="Fruit" options={[{ value: "apple", label: "Apple" }]} defaultValue="apple" fullWidth />
+    </Wide>
+  ),
+  skeleton: () => (
+    <Wide>
+      <Skeleton lines={3} />
+    </Wide>
+  ),
+  slider: () => (
+    <Wide>
+      <Slider label="Volume" defaultValue={60} showValue />
+    </Wide>
+  ),
+  spinner: () => <Spinner size="lg" />,
+  stepper: () => (
+    <Stepper defaultValue={1} size="sm" labelPosition="bottom" style={{ width: "13rem" }}>
+      <StepperList aria-label="Checkout">
+        <Step label="Cart" />
+        <Step label="Pay" />
+        <Step label="Done" />
+      </StepperList>
+    </Stepper>
+  ),
+  switch: () => <Switch defaultChecked>Updates</Switch>,
+  tabs: () => (
+    <Tabs defaultValue="profile" variant="pills" size="sm">
+      <TabsList aria-label="Account">
+        <TabsTrigger value="profile">Profile</TabsTrigger>
+        <TabsTrigger value="team">Team</TabsTrigger>
+      </TabsList>
+    </Tabs>
+  ),
+  textarea: () => (
+    <Wide>
+      <Textarea aria-label="Comment" placeholder="Write something…" fullWidth style={{ minWidth: 0 }} />
+    </Wide>
+  ),
+  toast: () => (
+    <Panel width="13rem">
+      <strong>Message archived</strong>
+      <span style={{ color: "var(--nexa-color-primary-text)" }}>Undo</span>
+    </Panel>
+  ),
+  tooltip: () => (
+    <div className="demo-stack" style={{ justifyItems: "center", gap: 6 }}>
+      <span className="gallery__tooltip">Saves your work</span>
+      <Button size="sm">Save</Button>
+    </div>
+  ),
+};

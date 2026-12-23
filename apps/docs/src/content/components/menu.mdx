@@ -1,0 +1,67 @@
+---
+title: Menu
+description: A list of actions below a button, or below the right mouse button.
+group: Overlays
+react:
+  [
+    Menu,
+    MenuTrigger,
+    ContextMenuTrigger,
+    MenuContent,
+    MenuItem,
+    MenuCheckboxItem,
+    MenuRadioGroup,
+    MenuRadioItem,
+    MenuGroup,
+    MenuSub,
+    MenuSubTrigger,
+    MenuSubContent,
+    MenuSeparator,
+  ]
+angular: [NEXA_MENU]
+angularApi:
+  [
+    NexaMenu,
+    NexaMenuTrigger,
+    NexaContextMenuTrigger,
+    NexaMenuItem,
+    NexaMenuCheckboxItem,
+    NexaMenuRadioGroup,
+    NexaMenuRadioItem,
+    NexaMenuGroup,
+  ]
+keywords: [dropdown, context menu, actions, submenu, right click]
+---
+
+## Examples
+
+### A menu in a menu
+
+<Example name="menu/submenus" />
+
+### Settings
+
+These items keep the menu open, so people can change several at once.
+
+<Example name="menu/settings" />
+
+### The right mouse button
+
+<Example name="menu/context" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Enter</kbd>, <kbd>Space</kbd> or <kbd>↓</kbd> on the button | Opens the menu |
+| <kbd>↑</kbd> and <kbd>↓</kbd> | Moves through the items |
+| <kbd>Home</kbd> and <kbd>End</kbd> | Moves to the first or last item |
+| Letters | Jumps to an item that starts with them |
+| <kbd>→</kbd> and <kbd>←</kbd> | Opens and closes a submenu |
+| <kbd>Escape</kbd> | Closes one level |
+
+## Accessibility
+
+- `shortcut` only shows the text. Listening to those keys is up to you.
+- Not everybody can use the right mouse button. Offer the same actions with a normal button too.
+- A menu is for actions. To choose a value in a form, use a Select.

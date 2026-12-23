@@ -1,0 +1,24 @@
+---
+import { getCollection, render } from "astro:content";
+import Example from "../../components/Example.astro";
+import Only from "../../components/Only.astro";
+import ThemeBuilder from "../../components/ThemeBuilder.astro";
+import TokenTable from "../../components/TokenTable.astro";
+import Docs from "../../layouts/Docs.astro";
+
+export async function getStaticPaths() {
+  const pages = await getCollection("guides");
+  return pages.map((page) => ({ params: { slug: page.id }, props: { page } }));
+}
+const { page } = Astro.props;
+const { Content, headings } = await render(page);
+---
+
+<Docs
+  title={page.data.title}
+  description={page.data.description}
+  headings={headings}
+  source={`src/content/guides/${page.id}.mdx`}
+>
+  <Content components={{ Example, Only, ThemeBuilder, TokenTable }} />
+</Docs>

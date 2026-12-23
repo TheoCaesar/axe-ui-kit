@@ -61,7 +61,7 @@ fully native in one framework, its wrapper can stop using the core without affec
 React form components work controlled (`value` + `onValueChange`) and uncontrolled (`defaultValue`). Angular form
 components work with `[formControl]`, `formControlName`, `[(ngModel)]` and plain `[(value)]`/`[(checked)]`.
 Keyboard behaviour follows the [WAI-ARIA Authoring Practices](https://www.w3.org/WAI/ARIA/apg/). Every option is
-shown in Storybook (`pnpm storybook:react`, `pnpm storybook:angular`).
+shown on the docs site (`pnpm docs:dev`) and in Storybook (`pnpm storybook:react`, `pnpm storybook:angular`).
 
 ## Using the packages in an app
 
@@ -117,6 +117,7 @@ pnpm install
 | `pnpm check-types`       | TypeScript type check on every package                      |
 | `pnpm storybook:react`   | React Storybook on http://localhost:6006                    |
 | `pnpm storybook:angular` | Angular Storybook on http://localhost:6007                  |
+| `pnpm docs:dev`          | The docs site on http://localhost:4321                      |
 | `pnpm format`            | Prettier on the whole repo                                  |
 | `pnpm changeset`         | Record a change for the next release                        |
 

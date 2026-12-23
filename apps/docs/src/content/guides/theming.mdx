@@ -1,0 +1,65 @@
+---
+title: Theming
+description: Your own colours and corners, and a dark theme.
+order: 4
+keywords: [colors, colours, css variables, tokens, dark mode, brand, customize]
+---
+
+Every colour, size and corner in nexa-ui is a CSS variable. Change a variable, and everything that uses it follows.
+
+## Try it
+
+<ThemeBuilder />
+
+Put the CSS after the styles of nexa-ui, in your own stylesheet.
+
+## A theme for one part of the page
+
+The variables work on any element, not only on `:root`:
+
+```css
+.checkout {
+  --nexa-color-primary: #0f766e;
+}
+```
+
+Panels that open on top of the page, such as dialogs and menus, are placed at the end of `<body>`. They follow `:root`,
+not the part of the page that opened them.
+
+## Dark theme
+
+Put `data-nexa-theme="dark"` on `<html>`, or on any part of the page:
+
+```html
+<html data-nexa-theme="dark"></html>
+```
+
+To follow the choice people made on their computer:
+
+```js
+const dark = matchMedia("(prefers-color-scheme: dark)");
+const apply = () => {
+  if (dark.matches) document.documentElement.dataset.nexaTheme = "dark";
+  else delete document.documentElement.dataset.nexaTheme;
+};
+apply();
+dark.addEventListener("change", apply);
+```
+
+The dark theme has its own colours. When you change the main colour, give the dark theme a lighter one:
+
+```css
+[data-nexa-theme="dark"] {
+  --nexa-color-primary: #2dd4bf;
+  --nexa-color-primary-contrast: #042f2e;
+}
+```
+
+## Check the contrast
+
+Text on a button must stand out from the button. Aim for a contrast of at least 4.5 to 1 between
+`--nexa-color-primary` and `--nexa-color-primary-contrast`. The developer tools of your browser show it.
+
+## All variables
+
+<TokenTable />

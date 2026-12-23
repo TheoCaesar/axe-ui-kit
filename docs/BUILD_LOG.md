@@ -2114,3 +2114,64 @@ tried without releasing something, so the first real release is its test.
 git add .github/workflows docs/PUBLISHING.md docs/BUILD_LOG.md CONTRIBUTING.md
 git commit -m "Let GitHub publish new versions to npm" -- .github/workflows docs/PUBLISHING.md docs/BUILD_LOG.md CONTRIBUTING.md
 ```
+
+## Step 60. The docs website
+
+**What:** a website for the kit in `apps/docs`: a home page, guides (React, Angular, theming, forms) and a page for each of
+the 29 components. Each page has a "Try it" with options to change, live examples, the code to copy, the keys, accessibility
+notes and a table of all options. One switch at the top turns the whole site from React to Angular. It isn't online yet.
+
+```powershell
+pnpm install
+pnpm docs:dev       # work on it: http://localhost:4321
+pnpm docs:build     # make the real site, in apps/docs/dist
+pnpm --filter @nexa-ui/docs preview   # look at that real site, on the same address
+```
+
+After a change in `packages/`, start `pnpm docs:dev` again: it builds the packages first.
+
+**The tools:**
+
+- **Astro** makes the pages. It turns everything into plain HTML files while building, so any host can serve them for free
+  and search engines can read them. Next.js or Angular would tie the site to one framework. Astro can show React and Angular
+  on the same page, and only loads the one you chose.
+- **MDX** (`@astrojs/mdx`) is Markdown in which you can use components, such as `<Example name="button/colors" />`.
+- **`@astrojs/react`** runs the React components.
+- **`@analogjs/vite-plugin-angular`** compiles the Angular examples. Vite, the tool under Astro, can't do that by itself.
+- **Shiki** colours the code. It comes with Astro.
+
+**How it works:**
+
+- **An example is two files**, `examples/button/colors.tsx` and `colors.ng.ts`. The page runs the file and shows the same file
+  as code, so the code on the page always works.
+- **First plain HTML, then alive.** The HTML already shows each example. When it comes near the screen,
+  `src/runtime/demos.ts` puts the real React or Angular component in its place.
+- **The tables of options write themselves.** `scripts/generate-api.ts` reads the types, comments and default values of the
+  packages with the TypeScript compiler. They can't get out of date.
+- **The site uses the kit**: the search is our Dialog with our Combobox, the menu on a phone is our Drawer.
+- **It stays out of npm:** `"private": true`, and `check-pack` only looks in `packages/`. It has no `version`, so Changesets
+  leaves it alone.
+
+**Good to know:**
+
+- `apps/*` is new in `pnpm-workspace.yaml`. That is how pnpm finds the site.
+- `apps/docs/turbo.json` adds two things to the main one: the types are checked after the build, as both write the same files,
+  and the address of the site (below) makes a new build.
+- **Angular error NG0401** came up at first. The Angular plugin saw that Astro builds HTML on the server, and made the browser
+  code think it was a server as well. The small plugin `angularInBrowser` in `astro.config.ts` puts that right.
+- When the site goes online: `SITE_URL` is its address and `SITE_BASE` the folder, if it isn't at the root.
+
+**Check:** in a real browser, every page in both frameworks, on a computer and on a phone, in light and dark, with no errors in
+the console. Also the search, copying, toasts, dialogs, a form, the phone menu and every link. A check of the text contrast found
+grey text on grey that was slightly too light. That is fixed on the site. The head of the DataTable still has it (4.3 where 4.5
+is the aim), as that is in the kit itself.
+
+```powershell
+pnpm turbo run build test lint check-types build-storybook --concurrency=3
+pnpm check-pack
+```
+
+```powershell
+git add .gitignore .prettierignore CONTRIBUTING.md README.md apps docs/BUILD_LOG.md package.json pnpm-lock.yaml pnpm-workspace.yaml
+git commit -m "Add the docs website"
+```

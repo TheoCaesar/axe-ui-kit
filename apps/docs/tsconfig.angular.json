@@ -1,0 +1,14 @@
+{
+  "extends": "@nexa-ui/typescript-config/angular-library.json",
+  "compilerOptions": {
+    "outDir": "dist/angular",
+    "declaration": false,
+    "declarationMap": false,
+    "types": ["node"],
+    // Lets a playground read any value from its controls. See src/playgrounds/play.ng.ts.
+    "noUncheckedIndexedAccess": false,
+    // The built package, as an app gets it from npm, not its source.
+    "paths": { "@nexa-ui/angular": ["../../packages/angular/dist/types/nexa-ui-angular.d.ts"] }
+  },
+  "include": ["src/**/*.ng.ts"]
+}

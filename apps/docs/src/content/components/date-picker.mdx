@@ -1,0 +1,36 @@
+---
+title: DatePicker
+description: A field to type a date in, or pick one from a calendar.
+group: Inputs
+react: [DatePicker]
+angular: [NexaDatePicker]
+types: [DatePreset]
+keywords: [calendar, date range, datepicker, day]
+---
+
+## Examples
+
+The value is plain text such as "2027-01-31", whatever the field shows. People can type in many ways: "31 jan 2027"
+works as well.
+
+### Ready-made ranges
+
+<Example name="date-picker/presets" />
+
+### How the date looks
+
+<Example name="date-picker/formats" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves to the field, then to the calendar button |
+| <kbd>Enter</kbd> or <kbd>Space</kbd> on the button | Opens the calendar |
+| Arrow keys, <kbd>Page Up</kbd> and <kbd>Page Down</kbd> | Moves through the calendar |
+| <kbd>Escape</kbd> | Closes the calendar |
+
+## Accessibility
+
+- Typing is often quicker than the calendar, so leave `typeable` on unless you have a good reason.
+- The keys and texts of the calendar are those of the Calendar page.

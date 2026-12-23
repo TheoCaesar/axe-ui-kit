@@ -1,0 +1,40 @@
+---
+title: Forms
+description: Labels, errors and checking what people fill in.
+order: 5
+keywords: [validation, error, required, react hook form, reactive forms, formcontrol]
+---
+
+All fields share the same options: `label`, `helperText`, `errorText`, `required`, `invalid`, `disabled` and `readOnly`.
+Know one field, and you know them all.
+
+## A whole form
+
+<Example name="forms/sign-up" />
+
+<Only for="react">
+You decide when a field is `invalid`. While it is, the `errorText` takes the place of the `helperText`.
+</Only>
+<Only for="angular">
+A field with a form control shows its `errorText` once it was touched and isn't right. `markAllAsTouched()` shows all of
+them, so nobody has to guess what is missing.
+</Only>
+
+## Good errors
+
+- Say what to do: "Enter a date after today" is better than "Invalid date".
+- Wait until people leave the field. An error while typing is only in the way.
+- Keep the button to send the form enabled. A disabled button doesn't say what is wrong.
+
+## Which field
+
+| For | Use |
+| --- | --- |
+| One line of text, a number, an email address | [Input](../../components/input/) |
+| A longer text | [Textarea](../../components/textarea/) |
+| One of a few options | [Radio](../../components/radio/) |
+| One of many options | [Select](../../components/select/), or [Combobox](../../components/combobox/) to search |
+| Yes or no | [Checkbox](../../components/checkbox/) |
+| A setting that works right away | [Switch](../../components/switch/) |
+| A day or a period | [DatePicker](../../components/date-picker/) |
+| About how much | [Slider](../../components/slider/) |

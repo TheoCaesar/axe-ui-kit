@@ -1,0 +1,38 @@
+---
+title: Toast
+description: A short message in a corner that goes away by itself.
+group: Feedback
+react: [Toaster, toast]
+angular: [NexaToaster, NexaToast]
+reactApi: [Toaster]
+angularApi: [NexaToaster]
+keywords: [snackbar, notification, message, undo]
+---
+
+## Examples
+
+Put <span class="for-react">`<Toaster />`</span><span class="for-angular">`<nexa-toaster />`</span> once in the root of
+your app. After that you can show a toast from anywhere.
+
+### Undo
+
+<Example name="toast/undo" />
+
+### Follow something slow
+
+One toast shows that it is busy, and then how it went.
+
+<Example name="toast/promise" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves through the buttons of the toasts |
+| <kbd>Enter</kbd> or <kbd>Space</kbd> | Presses them |
+
+## Accessibility
+
+- Screen readers read a toast without moving the focus. Errors are read right away.
+- The time stops while the pointer or the focus is on the toasts, and while the browser tab is hidden.
+- Never put something important only in a toast, as it can be gone before it is read. Use an Alert or a Dialog.

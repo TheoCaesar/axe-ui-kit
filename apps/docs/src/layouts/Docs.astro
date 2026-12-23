@@ -1,0 +1,73 @@
+---
+import type { MarkdownHeading } from "astro";
+import { GITHUB, getNavigation } from "../lib/site";
+import Base from "./Base.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  headings: MarkdownHeading[];
+  /** File of this page in the repo, for the link at the bottom. */
+  source: string;
+}
+const { title, description, headings, source } = Astro.props;
+const navigation = await getNavigation();
+const path = Astro.url.pathname.replace(/\/?$/, "/");
+const all = navigation.flatMap((section) => section.links);
+const at = all.findIndex((link) => link.href === path);
+const previous = all[at - 1];
+const next = all[at + 1];
+---
+
+<Base title={title} description={description}>
+  <div class="docs">
+    <nav class="sidebar" aria-label="Documentation">
+      {
+        navigation.map((section) => (
+          <>
+            <h2>{section.title}</h2>
+            <ul>
+              {section.links.map((link) => (
+                <li>
+                  <a href={link.href} aria-current={link.href === path ? "page" : undefined}>
+                    {link.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        ))
+      }
+    </nav>
+    <main id="content" class="content" tabindex="-1">
+      <article class="prose">
+        <h1>{title}</h1>
+        <p class="lead">{description}</p>
+        <slot />
+      </article>
+      <footer class="page-footer">
+        <nav aria-label="Previous and next page">
+          {previous && <a href={previous.href}><small>Previous</small>{previous.title}</a>}
+          {next && <a class="next" href={next.href}><small>Next</small>{next.title}</a>}
+        </nav>
+        <a class="edit" href={`${GITHUB}/blob/main/apps/docs/${source}`}>View this page on GitHub</a>
+      </footer>
+    </main>
+    <aside class="toc">
+      <nav aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
+        <ul>
+          {
+            headings
+              .filter((heading) => heading.depth <= 3)
+              .map((heading) => (
+                <li class={heading.depth === 3 ? "nested" : undefined}>
+                  <a href={`#${heading.slug}`}>{heading.text}</a>
+                </li>
+              ))
+          }
+        </ul>
+      </nav>
+    </aside>
+  </div>
+</Base>

@@ -20,6 +20,8 @@ packages/
   angular/              @nexa-ui/angular   Angular wrappers (+ Storybook in .storybook/)
   typescript-config/    shared tsconfig presets (private)
   eslint-config/        shared ESLint rules (private)
+apps/
+  docs/                 @nexa-ui/docs      the website, with live examples (private, never on npm)
 .changeset/             pending release notes (Changesets)
 docs/BUILD_LOG.md       how this repo was built, step by step
 turbo.json              task pipeline (what depends on what, what gets cached)
@@ -48,7 +50,13 @@ Use Button as the reference: every new component touches the same four places.
      Prefer attribute selectors on native elements (`button[nexaButton]`) for accessibility. Add `<name>.spec.ts`
      and `<name>.stories.ts`, export from `src/public-api.ts`.
 
-Then add a changeset (below).
+5. **Docs site** – `apps/docs/src/`
+   - `content/components/<name>.mdx`: the page. The tables with all options are made from the packages by themselves.
+   - `playgrounds/specs/<name>.tsx` and `playgrounds/angular/<name>.ng.ts`: "Try it", in both frameworks.
+   - `examples/<name>/<example>.tsx` and `.ng.ts`: each example, in both frameworks. The page shows these files as code.
+   - `components/previews.tsx`: the picture on the overview. The build stops when a piece is missing.
+
+Then add a changeset (below). A change to the docs site alone needs none.
 
 ## Recording changes (Changesets)
 

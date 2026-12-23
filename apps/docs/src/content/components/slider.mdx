@@ -1,0 +1,37 @@
+---
+title: Slider
+description: A handle to drag along a line, for a number or a range.
+group: Inputs
+react: [Slider]
+angular: [NexaSlider]
+types: [SliderMark]
+keywords: [range, volume, price, number]
+---
+
+## Examples
+
+### A range
+
+A list of numbers gives a handle for each.
+<span class="for-react">`onValueCommit`</span><span class="for-angular">`valueCommit`</span> only runs after letting go,
+which is the moment to search.
+
+<Example name="slider/range" />
+
+### Named steps
+
+<Example name="slider/marks" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Arrow keys | Moves one step |
+| <kbd>Shift</kbd> with an arrow, <kbd>Page Up</kbd> and <kbd>Page Down</kbd> | Moves a large step |
+| <kbd>Home</kbd> and <kbd>End</kbd> | Moves to the lowest or highest value |
+
+## Accessibility
+
+- Every handle is read out with its value. For a range, name them with `thumbLabels`.
+- `formatValue` is read as well, so people hear "€20" and not "20".
+- When people need an exact number, put an Input next to it.

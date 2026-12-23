@@ -1,0 +1,44 @@
+---
+title: Button
+description: Starts an action, such as saving a form or opening a dialog.
+group: Inputs
+react: [Button]
+angular: [NexaButton]
+keywords: [click, submit, icon button]
+---
+
+## Examples
+
+### Colours
+
+`variant` says how loud a button is, `color` says what it is about. Not everybody can tell colours apart, so the text or
+icon has to say it as well.
+
+<Example name="button/colors" />
+
+### Icons
+
+Any `<svg>` gets the size of the text. A button with only an icon needs a name for screen readers. A tooltip with the
+relationship "label" gives it one, and shows it to everybody else.
+
+<Example name="button/icons" />
+
+### While saving
+
+A loading button ignores clicks, but keeps its place in the Tab order.
+
+<Example name="button/loading" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves to the button |
+| <kbd>Enter</kbd> or <kbd>Space</kbd> | Presses it |
+
+## Accessibility
+
+- It is a real `<button>`, so the browser takes care of focus, the keyboard and forms.
+- Its `type` is "button", not "submit" as in plain HTML. Set `type="submit"` on the one that sends a form.
+- While loading it is `aria-busy` and `aria-disabled`, and keeps the focus.
+- For a link to another page use an `<a>`, not a button.

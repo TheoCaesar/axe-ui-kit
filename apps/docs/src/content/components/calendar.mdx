@@ -1,0 +1,37 @@
+---
+title: Calendar
+description: A month to choose one day, several days or a range from.
+group: Inputs
+react: [Calendar]
+angular: [NexaCalendar]
+keywords: [date, month, range, schedule]
+---
+
+## Examples
+
+Days are plain text such as "2027-01-31". That keeps time zones out of it: a day stays the same day for everybody.
+
+### A range with limits
+
+<Example name="calendar/range" />
+
+### Days that can't be chosen
+
+No weekends, and only the coming 60 days.
+
+<Example name="calendar/limits" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| Arrow keys | Moves a day or a week |
+| <kbd>Home</kbd> and <kbd>End</kbd> | Moves to the start or end of the week |
+| <kbd>Page Up</kbd> and <kbd>Page Down</kbd> | Moves a month, or a year together with <kbd>Shift</kbd> |
+| <kbd>Enter</kbd> or <kbd>Space</kbd> | Chooses the day |
+
+## Accessibility
+
+- The whole month is one stop for <kbd>Tab</kbd>.
+- Each day is read in full, such as "Friday, January 1, 2027", in the language of `locale`.
+- `locale` translates days and months, `labels` the texts of the buttons.

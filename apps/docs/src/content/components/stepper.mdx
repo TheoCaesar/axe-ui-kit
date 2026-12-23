@@ -1,0 +1,35 @@
+---
+title: Stepper
+description: The steps of a longer task, and where you are in it.
+group: Navigation
+react: [Stepper, StepperList, Step, StepperPanel, StepperPrevious, StepperNext]
+angular: [NEXA_STEPPER]
+angularApi: [NexaStepper, NexaStep, NexaStepperPanel]
+keywords: [wizard, steps, progress, checkout, onboarding]
+wide: true
+---
+
+## Examples
+
+### With content per step
+
+What people typed is still there when they come back to a step.
+
+<Example name="stepper/panels" wide />
+
+### Error, loading and optional
+
+<Example name="stepper/states" wide />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves through the buttons, and the steps when they are `clickable` |
+| <kbd>Enter</kbd> or <kbd>Space</kbd> | Goes to that step |
+
+## Accessibility
+
+- The steps are a list, so screen readers say how many there are.
+- Which step is current, done or wrong is said in words as well.
+- With `linear`, people can only go to steps they have reached.

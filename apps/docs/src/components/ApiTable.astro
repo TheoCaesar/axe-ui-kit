@@ -1,0 +1,50 @@
+---
+import type { Api } from "../../scripts/generate-api";
+import { getApi } from "../lib/api";
+
+interface Props {
+  kind: keyof Api;
+  name: string;
+}
+const { kind, name } = Astro.props;
+const { selector, description, entries } = getApi(kind, name);
+/** `code` in comments. */
+const parts = (text: string) => text.split(/`([^`]+)`/);
+---
+
+<section class="api">
+  <h3 id={`api-${name.toLowerCase()}`}><code>{name}</code></h3>
+  {selector && <p class="api__selector">Selector: <code>{selector}</code></p>}
+  {description && <p>{parts(description).map((part, i) => (i % 2 ? <code>{part}</code> : part))}</p>}
+  {
+    entries.length === 0 ? (
+      <p class="muted">{kind === "react" ? "Takes what its HTML element takes." : "No inputs."}</p>
+    ) : (
+      <div class="table-scroll" tabindex="0" role="region" aria-label={`${name} options`}>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Type</th>
+              <th scope="col">Default</th>
+              <th scope="col">What it does</th>
+            </tr>
+          </thead>
+          <tbody>
+            {entries.map((entry) => (
+              <tr>
+                <th scope="row">
+                  <code>{entry.kind === "output" ? `(${entry.name})` : entry.kind === "model" ? `[(${entry.name})]` : entry.name}</code>
+                  {entry.required && <span class="api__required">required</span>}
+                </th>
+                <td><code class="type">{entry.type}</code></td>
+                <td>{entry.default === undefined ? <span class="muted">–</span> : <code>{entry.default}</code>}</td>
+                <td>{parts(entry.description).map((part, i) => (i % 2 ? <code>{part}</code> : part))}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )
+  }
+</section>

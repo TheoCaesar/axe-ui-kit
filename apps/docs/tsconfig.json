@@ -1,0 +1,13 @@
+{
+  "extends": "@nexa-ui/typescript-config/react-library.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "jsx": "react-jsx",
+    "declaration": false,
+    "declarationMap": false,
+    "types": ["node", "astro/client"],
+    "allowImportingTsExtensions": true
+  },
+  "include": [".astro/types.d.ts", "src", "scripts", "*.config.ts"],
+  "exclude": ["dist", "src/**/*.ng.ts"]
+}

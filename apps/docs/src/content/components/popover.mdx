@@ -1,0 +1,42 @@
+---
+title: Popover
+description: A small panel next to the button that opens it.
+group: Overlays
+react:
+  [
+    Popover,
+    PopoverTrigger,
+    PopoverAnchor,
+    PopoverContent,
+    PopoverTitle,
+    PopoverDescription,
+    PopoverBody,
+    PopoverClose,
+  ]
+angular: [NEXA_POPOVER]
+angularApi: [NexaPopover, NexaPopoverTrigger, NexaPopoverClose]
+keywords: [popup, hover card, dropdown, panel, flyout]
+---
+
+## Examples
+
+### On hover
+
+It opens on keyboard focus as well, and stays open while the pointer is on it.
+
+<Example name="popover/hover-card" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Enter</kbd> or <kbd>Space</kbd> on the button | Opens it |
+| <kbd>Tab</kbd> | Moves through it, and past the end back to the page. With `modal` it stays inside |
+| <kbd>Escape</kbd> | Closes it, and the focus goes back to the button |
+
+## Accessibility
+
+- The title is its name for screen readers. Without a title, give it an
+  <span class="for-react">`aria-label`</span><span class="for-angular">`ariaLabel`</span>.
+- It moves to the other side when there is no room.
+- For only a few words of help, use a Tooltip.

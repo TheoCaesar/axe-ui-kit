@@ -1,0 +1,822 @@
+/*
+ * Styles of the site itself. Everything in the examples comes from @nexa-ui/tokens, and the site uses the same
+ * variables, so it follows the theme too.
+ */
+:root {
+  --header: 3.5rem;
+  --line: color-mix(in srgb, var(--nexa-color-border) 60%, transparent);
+  /* The muted text colour is a little too light on a grey background. */
+  --muted-on-grey: color-mix(in srgb, var(--nexa-color-text-muted) 80%, var(--nexa-color-text));
+  --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  --code-tag: #116329;
+  --code-string: #0a3069;
+  --code-attribute: #0550ae;
+  scroll-padding-top: calc(var(--header) + 1.5rem);
+  color-scheme: light;
+}
+[data-nexa-theme="dark"] {
+  --code-tag: #7ee787;
+  --code-string: #a5d6ff;
+  --code-attribute: #79c0ff;
+  color-scheme: dark;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--nexa-color-surface);
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+  line-height: 1.6;
+}
+a {
+  color: var(--nexa-color-primary-text);
+  text-underline-offset: 0.2em;
+}
+:where(a, pre, summary, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 2px;
+  border-radius: var(--nexa-radius-sm);
+}
+main:focus {
+  outline: none;
+}
+code,
+pre,
+kbd {
+  font-family: var(--mono);
+}
+.muted {
+  color: var(--nexa-color-text-muted);
+}
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 50;
+  padding: 0.5rem 1rem;
+  background: var(--nexa-color-surface-raised);
+}
+.skip:focus {
+  top: 0.5rem;
+}
+
+/* Only the chosen framework is on the page. */
+[data-framework="react"] .for-angular,
+[data-framework="angular"] .for-react {
+  display: none;
+}
+
+/* Header */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  height: var(--header);
+  padding: 0 1.5rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--nexa-color-surface);
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: inherit;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.header__nav {
+  display: flex;
+  gap: 1.25rem;
+}
+.header__nav a,
+.header__github {
+  color: var(--nexa-color-text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.header__nav a:hover,
+.header__github:hover,
+.header__nav a[aria-current] {
+  color: var(--nexa-color-text);
+}
+.header__tools {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+.search-button.nexa-button {
+  font-weight: 500;
+}
+.search-button kbd {
+  padding: 0 0.35rem;
+  border: 1px solid var(--nexa-color-border-hover);
+  border-radius: var(--nexa-radius-sm);
+  font-size: 0.6875rem;
+}
+.search {
+  min-height: 4rem;
+}
+.segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: calc(var(--nexa-radius-md) + 2px);
+  background: var(--nexa-color-surface-muted);
+}
+.segmented .nexa-button {
+  color: var(--muted-on-grey);
+}
+.segmented .nexa-button[aria-pressed="true"] {
+  background: var(--nexa-color-primary);
+  color: var(--nexa-color-primary-contrast);
+}
+.theme-button svg:last-child,
+[data-nexa-theme="dark"] .theme-button svg:first-child {
+  display: none;
+}
+[data-nexa-theme="dark"] .theme-button svg:last-child {
+  display: block;
+}
+.menu-button.nexa-button {
+  display: none;
+}
+
+/* Docs: sidebar, content, contents of this page */
+.docs {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr) 13rem;
+  max-width: 88rem;
+  margin: 0 auto;
+}
+.sidebar:not(.sidebar--drawer),
+.toc {
+  position: sticky;
+  top: var(--header);
+  align-self: start;
+  max-height: calc(100vh - var(--header));
+  padding: 1.75rem 1.5rem 3rem;
+  overflow-y: auto;
+}
+.sidebar h2,
+.toc h2 {
+  margin: 1.5rem 0 0.4rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.sidebar > h2:first-child,
+.toc h2 {
+  margin-top: 0;
+}
+.sidebar ul,
+.toc ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sidebar a,
+.toc a {
+  display: block;
+  padding: 0.25rem 0.75rem;
+  border-left: 1px solid var(--line);
+  color: var(--nexa-color-text-muted);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+.sidebar a:hover,
+.toc a:hover {
+  color: var(--nexa-color-text);
+}
+.sidebar a[aria-current],
+.toc a[aria-current] {
+  border-left-color: var(--nexa-color-primary);
+  box-shadow: inset 1px 0 var(--nexa-color-primary);
+  color: var(--nexa-color-primary-text);
+  font-weight: 500;
+}
+.sidebar--drawer a {
+  padding-block: 0.5rem;
+  font-size: 1rem;
+}
+.toc a {
+  font-size: 0.8125rem;
+}
+.toc .nested a {
+  padding-left: 1.5rem;
+}
+.content {
+  min-width: 0;
+  max-width: 56rem;
+  padding: 2.5rem 2.5rem 4rem;
+}
+
+/* Text. Only direct children, so nothing leaks into the examples. */
+.prose h1 {
+  margin: 0;
+  font-size: 2.25rem;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.prose > .lead {
+  max-width: 42rem;
+  margin: 0.625rem 0 1.75rem;
+  color: var(--nexa-color-text-muted);
+  font-size: 1.125rem;
+}
+.prose > h2 {
+  margin: 3rem 0 0.75rem;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+.prose > h3,
+.api h3 {
+  margin: 2.25rem 0 0.5rem;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+.prose > :is(p, ul, ol),
+.prose > .for-react > :is(p, ul, ol),
+.prose > .for-angular > :is(p, ul, ol),
+.api > p {
+  max-width: 42rem;
+  margin: 0 0 1rem;
+}
+.prose li + li {
+  margin-top: 0.25rem;
+}
+:is(.prose > :is(p, ul, ol, table), .prose > :is(.for-react, .for-angular) > :is(p, ul, ol), .api)
+  :not(pre)
+  > code {
+  padding: 0.1em 0.35em;
+  border-radius: var(--nexa-radius-sm);
+  background: var(--nexa-color-surface-muted);
+  font-size: 0.875em;
+}
+.prose kbd {
+  padding: 0.1em 0.45em;
+  border: 1px solid var(--nexa-color-border);
+  border-bottom-width: 2px;
+  border-radius: var(--nexa-radius-sm);
+  font-size: 0.8125em;
+  white-space: nowrap;
+}
+
+/* Tables of the docs, not of the kit */
+.prose > table,
+.api table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.prose > table {
+  max-width: 42rem;
+  margin-bottom: 1rem;
+}
+.prose > table :is(th, td),
+.api :is(th, td) {
+  padding: 0.5rem 1rem 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+}
+.prose > table thead th,
+.api thead th {
+  color: var(--nexa-color-text-muted);
+  font-size: 0.8125rem;
+}
+.prose > table td:first-child {
+  width: 13rem;
+}
+.table-scroll {
+  overflow-x: auto;
+}
+.api table {
+  min-width: 40rem;
+}
+.api tbody th {
+  white-space: nowrap;
+}
+.api td:nth-child(2) {
+  width: 34%;
+}
+.api .type {
+  background: none !important;
+  padding: 0 !important;
+  overflow-wrap: anywhere;
+}
+.api__required {
+  display: block;
+  color: var(--nexa-color-danger-text);
+  font-size: 0.75rem;
+}
+
+/* Code */
+.codebox,
+.prose > pre,
+.prose > :is(.for-react, .for-angular) > pre {
+  margin: 0 0 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: var(--nexa-radius-lg);
+  background: var(--nexa-color-surface-muted) !important;
+}
+.prose pre {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  background: transparent !important;
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  tab-size: 2;
+}
+.astro-code,
+.astro-code span {
+  color: var(--shiki-light);
+}
+[data-nexa-theme="dark"] :is(.astro-code, .astro-code span) {
+  color: var(--shiki-dark);
+}
+.codebox {
+  position: relative;
+  overflow: hidden;
+}
+.codebox__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0.5rem 0 1.25rem;
+  color: var(--muted-on-grey);
+  font-size: 0.8125rem;
+}
+[data-codebox="closed"] .codebox__code {
+  max-height: 17rem;
+  overflow: hidden;
+  mask-image: linear-gradient(#000 70%, transparent);
+}
+.codebox__more.nexa-button:not([hidden]) {
+  display: flex;
+  margin: 0 auto 0.5rem;
+}
+.codebox__more[hidden] {
+  display: none;
+}
+
+/* Examples */
+.example {
+  margin: 1rem 0 2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--nexa-radius-lg);
+}
+.example__preview {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  min-height: 7rem;
+  padding: 2rem 1.5rem;
+}
+.example__preview > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.example__preview--wide {
+  justify-items: stretch;
+  min-height: 9rem;
+  padding: 1.25rem;
+}
+.example .codebox {
+  margin: 0;
+  border-width: 1px 0 0;
+  border-radius: 0 0 var(--nexa-radius-lg) var(--nexa-radius-lg);
+}
+/* Layout for the examples, so their code can be about the component. */
+.demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.demo-stack {
+  display: grid;
+  gap: 1rem;
+}
+.demo-field {
+  display: grid;
+  gap: 1rem;
+  width: 20rem;
+  max-width: 100%;
+}
+
+/* Playground */
+.playground {
+  display: grid;
+  grid-template: "preview controls" 1fr "code code" auto / minmax(0, 1fr) 16rem;
+  border: 1px solid var(--line);
+  border-radius: var(--nexa-radius-lg);
+}
+.playground__preview {
+  grid-area: preview;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 16rem;
+  padding: 2rem 1.5rem;
+}
+.playground__preview > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.playground__preview--wide {
+  align-items: start;
+  justify-items: stretch;
+  padding: 1.25rem;
+}
+.playground--wide {
+  grid-template: "preview" auto "controls" auto "code" auto / minmax(0, 1fr);
+}
+.playground__controls {
+  grid-area: controls;
+  display: grid;
+  align-content: start;
+  gap: 0.875rem;
+  max-height: 30rem;
+  padding: 1.25rem;
+  overflow-y: auto;
+  border-left: 1px solid var(--line);
+}
+.playground__controls > .nexa-button {
+  justify-self: start;
+  margin-left: -0.75rem;
+}
+.playground--wide .playground__controls {
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  align-items: end;
+  column-gap: 1.25rem;
+  max-height: none;
+  border-left: 0;
+  border-top: 1px solid var(--line);
+}
+.playground__code {
+  grid-area: code;
+  position: relative;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 var(--nexa-radius-lg) var(--nexa-radius-lg);
+  background: var(--nexa-color-surface-muted);
+}
+.playground__code .copy {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+}
+.playground__code pre {
+  margin-right: 5rem;
+}
+.code-tag {
+  color: var(--code-tag);
+}
+.code-string,
+.code-value {
+  color: var(--code-string);
+}
+.code-attribute {
+  color: var(--code-attribute);
+}
+
+/* Previous and next */
+.page-footer {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.page-footer nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.page-footer nav a {
+  font-weight: 600;
+  text-decoration: none;
+}
+.page-footer nav a:hover {
+  text-decoration: underline;
+}
+.page-footer small {
+  display: block;
+  color: var(--nexa-color-text-muted);
+  font-weight: 400;
+}
+.page-footer .next {
+  margin-left: auto;
+  text-align: right;
+}
+.edit {
+  color: var(--nexa-color-text-muted);
+  font-size: 0.875rem;
+}
+
+/* Home */
+.home {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0 1.5rem 5rem;
+}
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 3.5rem;
+  align-items: center;
+  padding: 5rem 0;
+}
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.25rem, 4.6vw, 3.5rem);
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+.hero h1 span {
+  display: block;
+}
+.hero p {
+  max-width: 30rem;
+  margin: 1.25rem 0 1.75rem;
+  color: var(--nexa-color-text-muted);
+  font-size: 1.125rem;
+}
+.hero__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+a.nexa-button {
+  text-decoration: none;
+}
+.twins {
+  border: 1px solid var(--line);
+  border-radius: var(--nexa-radius-lg);
+  background: var(--nexa-color-surface-muted);
+}
+.twins__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  color: var(--muted-on-grey);
+  font-size: 0.875rem;
+}
+.twins__demo {
+  padding: 1.5rem;
+  background: var(--nexa-color-surface);
+  border-block: 1px solid var(--line);
+}
+.twins pre {
+  height: 13rem;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  overflow: auto;
+  background: transparent !important;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+.home h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+  letter-spacing: -0.03em;
+}
+.home__section {
+  padding: 3.5rem 0 0;
+}
+.home__section > p {
+  max-width: 42rem;
+  margin: 0 0 1.75rem;
+  color: var(--nexa-color-text-muted);
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 2rem;
+  margin: 0;
+}
+.facts dt {
+  font-weight: 600;
+}
+.facts dd {
+  margin: 0.25rem 0 0;
+  color: var(--nexa-color-text-muted);
+}
+
+/* Overview of the components */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin: 0 0 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+.gallery li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: var(--nexa-radius-lg);
+  overflow: hidden;
+}
+.gallery li:hover {
+  border-color: var(--nexa-color-primary);
+}
+.gallery__preview {
+  display: grid;
+  place-items: center;
+  height: 9rem;
+  padding: 1rem;
+  overflow: hidden;
+  background: var(--nexa-color-surface-muted);
+}
+.gallery a {
+  padding: 0.75rem 1rem 0;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+.gallery a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.gallery a:focus-visible {
+  outline: none;
+}
+.gallery li:has(a:focus-visible) {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 2px;
+}
+.gallery p {
+  margin: 0.125rem 0 0;
+  padding: 0 1rem 1rem;
+  color: var(--nexa-color-text-muted);
+  font-size: 0.875rem;
+}
+.overview {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+.overview h2 {
+  margin: 0 0 1rem;
+  font-size: 1.25rem;
+}
+
+.overview h1 {
+  margin: 0;
+  font-size: 2.25rem;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.overview h1 + p {
+  margin: 0.5rem 0 2rem;
+}
+.gallery__panel,
+.gallery__drawer {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--nexa-radius-lg);
+  background: var(--nexa-color-surface-raised);
+  box-shadow: var(--nexa-shadow-md);
+  font-size: 0.875rem;
+}
+.gallery__drawer {
+  align-content: start;
+  justify-self: end;
+  width: 45%;
+  height: calc(100% + 2rem);
+  margin: -1rem;
+  border-radius: 0;
+}
+.gallery__tooltip {
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--nexa-radius-sm);
+  background: var(--nexa-color-text);
+  color: var(--nexa-color-surface);
+  font-size: 0.8125rem;
+}
+.gallery__table {
+  border-collapse: collapse;
+  background: var(--nexa-color-surface);
+  font-size: 0.75rem;
+}
+.gallery__table td {
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+/* Theming page */
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.5rem 1.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+.swatches li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  font-size: 0.8125rem;
+}
+.swatches i {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--nexa-radius-md);
+}
+
+@media (max-width: 80rem) {
+  .docs {
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+  .toc {
+    display: none;
+  }
+}
+@media (max-width: 60rem) {
+  .docs {
+    display: block;
+  }
+  .docs > .sidebar,
+  .header__nav,
+  .header__github {
+    display: none;
+  }
+  .menu-button.nexa-button {
+    display: inline-flex;
+  }
+  .content {
+    margin: 0 auto;
+    padding: 1.75rem 1.25rem 3rem;
+  }
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    padding: 3rem 0 2rem;
+  }
+}
+@media (max-width: 45rem) {
+  .header {
+    gap: 0.75rem;
+    padding: 0 1rem;
+  }
+  .header__tools {
+    gap: 0.25rem;
+  }
+  .search-button :is(span, kbd) {
+    display: none;
+  }
+  .playground {
+    display: block;
+  }
+  .playground__preview {
+    min-height: 12rem;
+    padding: 1.5rem 1rem;
+  }
+  .playground__controls {
+    max-height: none;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .example__preview {
+    padding: 1.5rem 1rem;
+  }
+  .prose h1 {
+    font-size: 1.875rem;
+  }
+}
+@media (max-width: 26rem) {
+  .header .segmented {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

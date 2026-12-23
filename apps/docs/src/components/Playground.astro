@@ -1,0 +1,15 @@
+---
+/** The playground of a component: plain HTML first, brought to life by src/runtime/demos.ts. */
+import { Playground, type PlaygroundSpec } from "../playgrounds/playground";
+
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+const specs = import.meta.glob<{ default: PlaygroundSpec }>("../playgrounds/specs/*.tsx", { eager: true });
+const angular = import.meta.glob("../playgrounds/angular/*.ng.ts", { query: "?raw" });
+const spec = specs[`../playgrounds/specs/${slug}.tsx`]?.default;
+if (!spec || !angular[`../playgrounds/angular/${slug}.ng.ts`]) throw new Error(`No complete playground for "${slug}".`);
+---
+
+<div class="playground-host" data-playground={slug}><Playground slug={slug} spec={spec} /></div>

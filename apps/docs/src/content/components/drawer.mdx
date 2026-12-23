@@ -1,0 +1,30 @@
+---
+title: Drawer
+description: A panel that slides in from a side of the screen.
+group: Overlays
+react:
+  [Drawer, DrawerTrigger, DrawerContent, DrawerTitle, DrawerDescription, DrawerBody, DrawerFooter, DrawerClose]
+angular: [NEXA_DRAWER]
+angularApi: [NexaDrawer, NexaDrawerTrigger, NexaDrawerClose]
+keywords: [sheet, sidebar, panel, bottom sheet, offcanvas]
+---
+
+## Examples
+
+### A bottom sheet
+
+<Example name="drawer/bottom-sheet" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> and <kbd>Shift</kbd> <kbd>Tab</kbd> | Move through the drawer, and stay inside it when it is `modal` |
+| <kbd>Escape</kbd> | Closes it |
+
+## Accessibility
+
+- It behaves as a Dialog: the focus moves in when it opens, and back when it closes.
+- Swiping is an extra. There is always a button or <kbd>Escape</kbd> to close it.
+- "start" and "end" follow the reading direction, so they swap sides in Arabic or Hebrew.
+- Without `modal`, the page behind it stays usable.

@@ -1,0 +1,40 @@
+---
+title: Input
+description: A field for one line of text, with a label, help and an error.
+group: Inputs
+react: [Input]
+angular: [NexaInput]
+keywords: [text field, textbox, form, email, search]
+---
+
+## Examples
+
+### Keep the value
+
+<Example name="input/controlled" />
+
+### Text around the value, and a counter
+
+<Example name="input/prefix-suffix" />
+
+### Checking what was typed
+
+<Only for="react">You decide when the field is `invalid`. The error then takes the place of the helper text.</Only>
+<Only for="angular">
+With a form control, the error shows by itself once the field was touched. It takes the place of the helper text.
+</Only>
+
+<Example name="input/validation" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves to the field |
+| <kbd>Escape</kbd> | Empties it, when it is `clearable` |
+
+## Accessibility
+
+- The label is a real `<label>`: clicking it moves to the field.
+- Screen readers read the helper text or the error together with the field.
+- Always give a `label`. A placeholder disappears while typing, so it can't replace one.

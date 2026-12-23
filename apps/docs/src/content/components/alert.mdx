@@ -1,0 +1,36 @@
+---
+title: Alert
+description: A message in the page about something that happened or needs attention.
+group: Feedback
+react: [Alert]
+angular: [NexaAlert]
+keywords: [banner, notification, message, callout, error, warning]
+wide: true
+---
+
+## Examples
+
+### With a button
+
+<Example name="alert/action" wide />
+
+### After an action
+
+An alert that appears later is read out by screen readers.
+
+<Example name="alert/after-save" wide />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves to the buttons in the alert |
+| <kbd>Enter</kbd> or <kbd>Space</kbd> | Presses them |
+
+## Accessibility
+
+- Urgent messages get the role "alert", which interrupts a screen reader. Others get "status", which waits its turn. Set
+  <span class="for-react">`role`</span><span class="for-angular">`alertRole`</span> to change it, or use "none" for an
+  alert that is always on the page.
+- The icon differs per status, so the message doesn't depend on colour alone.
+- For a short message that goes away by itself, use a Toast.

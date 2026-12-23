@@ -1,0 +1,53 @@
+---
+/** All design tokens, straight from the package. */
+import { tokens } from "@nexa-ui/tokens";
+
+const { color, ...rest } = tokens;
+const titles: Record<string, string> = {
+  space: "Space",
+  radius: "Corners",
+  font: "Text",
+  motion: "Motion",
+  shadow: "Shadows",
+  z: "Stacking order",
+};
+---
+
+<h3 id="colours">Colours</h3>
+<ul class="swatches">
+  {
+    Object.keys(color).map((name) => (
+      <li>
+        <i style={`background: var(--nexa-color-${name})`} />
+        <code>--nexa-color-{name}</code>
+      </li>
+    ))
+  }
+</ul>
+{
+  Object.entries(rest).map(([group, values]) => (
+    <>
+      <h3>{titles[group] ?? group}</h3>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Variable</th>
+            <th scope="col">Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          {Object.entries(values).map(([name, value]) => (
+            <tr>
+              <td>
+                <code>
+                  --nexa-{group}-{name}
+                </code>
+              </td>
+              <td>{value}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  ))
+}

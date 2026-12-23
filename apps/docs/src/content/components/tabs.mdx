@@ -1,0 +1,31 @@
+---
+title: Tabs
+description: Parts of a page that take turns in the same place.
+group: Navigation
+react: [Tabs, TabsList, TabsTrigger, TabsPanel]
+angular: [NEXA_TABS]
+angularApi: [NexaTabs, NexaTab, NexaTabPanel]
+keywords: [tab bar, sections, panels, pills]
+wide: true
+---
+
+## Examples
+
+### Icons and numbers
+
+<Example name="tabs/icons" wide />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves to the open tab, then into its content |
+| <kbd>←</kbd> and <kbd>→</kbd>, or <kbd>↑</kbd> and <kbd>↓</kbd> when vertical | Moves between the tabs |
+| <kbd>Home</kbd> and <kbd>End</kbd> | Moves to the first or last tab |
+| <kbd>Enter</kbd> or <kbd>Space</kbd> | Opens the tab, with `activationMode="manual"` |
+
+## Accessibility
+
+- Name the list of tabs with an `aria-label`.
+- Tabs open while you move over them with the arrow keys. When that loads something slow, use "manual".
+- For a tab with only an icon, give it an `aria-label`.

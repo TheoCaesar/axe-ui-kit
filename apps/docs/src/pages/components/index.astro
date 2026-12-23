@@ -1,0 +1,23 @@
+---
+import { getCollection } from "astro:content";
+import Gallery from "../../components/Gallery.astro";
+import { GROUPS } from "../../content.config";
+import Base from "../../layouts/Base.astro";
+
+const pages = (await getCollection("components")).sort((a, b) => a.data.title.localeCompare(b.data.title));
+---
+
+<Base title="Components" description={`All ${pages.length} components of nexa-ui, for React and Angular.`}>
+  <main id="content" class="overview" tabindex="-1">
+    <h1>Components</h1>
+    <p class="muted">All {pages.length} of them, for React and for Angular.</p>
+    {
+      GROUPS.map((group) => (
+        <section>
+          <h2>{group}</h2>
+          <Gallery pages={pages.filter((page) => page.data.group === group)} />
+        </section>
+      ))
+    }
+  </main>
+</Base>

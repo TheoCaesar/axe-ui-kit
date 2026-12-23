@@ -1,0 +1,36 @@
+---
+title: Dialog
+description: A window on top of the page that asks for attention.
+group: Overlays
+react: [Dialog, DialogTrigger, DialogContent, DialogTitle, DialogDescription, DialogBody, DialogFooter, DialogClose]
+angular: [NEXA_DIALOG]
+angularApi: [NexaDialog, NexaDialogTrigger, NexaDialogClose]
+keywords: [modal, popup, alert dialog, confirm]
+---
+
+## Examples
+
+### Asking for a decision
+
+An "alertdialog" can't be dismissed by accident: people have to choose. Put the focus on the safe button with
+`data-autofocus`.
+
+<Example name="dialog/confirm" />
+
+### Opening from code
+
+<Example name="dialog/controlled" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> and <kbd>Shift</kbd> <kbd>Tab</kbd> | Move through the dialog, and stay inside it |
+| <kbd>Escape</kbd> | Closes the top dialog |
+
+## Accessibility
+
+- The focus moves into the dialog when it opens, and back to the button when it closes.
+- The title is its name, and the description is read along with it. Always give a title.
+- The page behind it doesn't scroll and can't be reached until it is closed.
+- With dialogs on top of each other, only the top one reacts to <kbd>Escape</kbd>.

@@ -2,6 +2,8 @@ pnpm-lock.yaml
 dist
 storybook-static
 .angular
+.astro
+apps/docs/src/generated
 coverage
 .turbo
 .vscode

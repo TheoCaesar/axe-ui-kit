@@ -1,0 +1,74 @@
+---
+title: DataTable
+description: A table to sort, search, filter, group, select, page through and rearrange.
+group: Display
+react: [DataTable]
+angular: [NEXA_DATA_TABLE]
+angularApi:
+  [
+    NexaDataTable,
+    NexaTableCell,
+    NexaTableHeader,
+    NexaTableFooter,
+    NexaTableDetail,
+    NexaTableToolbar,
+    NexaTableBulkActions,
+    NexaTableEmpty,
+  ]
+types: [DataTableColumn, DataTableState]
+keywords: [grid, spreadsheet, rows, columns, csv, export, virtual, tree]
+wide: true
+---
+
+## Examples
+
+### Columns, search and filters
+
+A column needs an `id` and a `header`. The `id` is also the property of the row to show. Click a header to sort, and
+<kbd>Shift</kbd> click another one to sort on both.
+
+<Example name="data-table/basic" wide />
+
+### Actions for one row and for many
+
+Give a column `actions: true` for buttons per row. When people can select rows, also show what they can do with them.
+
+<Example name="data-table/actions" wide />
+
+### Groups and totals
+
+`aggregate` gives a column a total, per group and for the whole table.
+
+<Example name="data-table/groups" wide />
+
+### Details below a row
+
+<Example name="data-table/details" wide />
+
+### Ten thousand rows
+
+With `virtual`, only the rows in view are drawn. It needs a `maxHeight` to scroll in.
+
+<Example name="data-table/virtual" wide />
+
+### Rows from a server
+
+With `manual`, the table shows the rows as they come. You get its state after every change, and load the rows for it.
+
+<Example name="data-table/server" wide />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves through the headers, buttons and links |
+| <kbd>Enter</kbd> or <kbd>Space</kbd> | Sorts on a header, opens a row, selects a row |
+| <kbd>←</kbd> and <kbd>→</kbd> on the line between two headers | Make the column narrower or wider |
+
+Everything that works by dragging is in the menu of a column too, with `columnMenu`.
+
+## Accessibility
+
+- It is a real `<table>`, so the commands of screen readers for tables work.
+- Always name it, with <span class="for-react">`aria-label`</span><span class="for-angular">`ariaLabel`</span> or a `caption`.
+- `getRowLabel` names the checkbox of a row: "Select Zoë Jansen" says more than "Select row".

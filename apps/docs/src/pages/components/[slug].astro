@@ -1,0 +1,52 @@
+---
+import { getCollection, render } from "astro:content";
+import { Code } from "astro:components";
+import ApiTable from "../../components/ApiTable.astro";
+import CodeBox from "../../components/CodeBox.astro";
+import Example from "../../components/Example.astro";
+import Only from "../../components/Only.astro";
+import Playground from "../../components/Playground.astro";
+import Docs from "../../layouts/Docs.astro";
+
+export async function getStaticPaths() {
+  const pages = await getCollection("components");
+  return pages.map((page) => ({ params: { slug: page.id }, props: { page } }));
+}
+const { page } = Astro.props;
+const { title, description, react, angular, reactApi = react, angularApi = angular, types } = page.data;
+const { Content, headings } = await render(page);
+const imports = (names: string[], from: string) => {
+  const line = `import { ${names.join(", ")} } from "${from}";`;
+  return line.length <= 90 ? line : `import {\n${names.map((name) => `  ${name},\n`).join("")}} from "${from}";`;
+};
+const themes = { light: "github-light-high-contrast", dark: "github-dark-default" } as const;
+const toc = [
+  { depth: 2, slug: "try-it", text: "Try it" },
+  ...headings,
+  { depth: 2, slug: "options", text: "All options" },
+];
+---
+
+<Docs title={title} description={description} headings={toc} source={`src/content/components/${page.id}.mdx`}>
+  <CodeBox class="for-react" label="React">
+    <Code code={imports(react, "@nexa-ui/react")} lang="tsx" themes={themes} defaultColor={false} />
+  </CodeBox>
+  <CodeBox class="for-angular" label="Angular">
+    <Code code={imports(angular, "@nexa-ui/angular")} lang="ts" themes={themes} defaultColor={false} />
+  </CodeBox>
+  <h2 id="try-it">Try it</h2>
+  <Playground slug={page.id} />
+  <Content components={{ Example, Only }} />
+  <h2 id="options">All options</h2>
+  <div class="for-react">
+    <p>Attributes of the HTML element itself, such as <code>className</code> and <code>id</code>, work too.</p>
+    {reactApi.map((name) => <ApiTable kind="react" name={name} />)}
+  </div>
+  <div class="for-angular">
+    <p>
+      <code>[(name)]</code> can be bound both ways, and <code>(name)</code> is an output.
+    </p>
+    {angularApi.map((name) => <ApiTable kind="angular" name={name} />)}
+  </div>
+  {types.map((name) => <ApiTable kind="types" name={name} />)}
+</Docs>

@@ -1,0 +1,12 @@
+---
+import Base from "../layouts/Base.astro";
+import { url } from "../lib/site";
+---
+
+<Base title="Page not found" description="This page does not exist.">
+  <main id="content" class="overview" tabindex="-1">
+    <h1>This page doesn't exist</h1>
+    <p class="muted">Maybe it moved. Search with Ctrl K, or look through the components.</p>
+    <p><a class="nexa-button nexa-button--primary nexa-button--md" href={url("components/")}>All components</a></p>
+  </main>
+</Base>

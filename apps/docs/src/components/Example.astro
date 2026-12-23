@@ -1,0 +1,38 @@
+---
+/**
+ * A live example with its code. `name` is a pair of files:
+ *   src/examples/<name>.tsx     React
+ *   src/examples/<name>.ng.ts   Angular
+ */
+import { Code } from "astro:components";
+import type { ComponentType } from "react";
+import CodeBox from "./CodeBox.astro";
+
+interface Props {
+  name: string;
+  /** Use the full width, for tables and the like. */
+  wide?: boolean;
+}
+const { name, wide = false } = Astro.props;
+
+const components = import.meta.glob<{ default: ComponentType }>("../examples/*/*.tsx", { eager: true });
+const sources = import.meta.glob<string>("../examples/*/*.ts*", { eager: true, query: "?raw", import: "default" });
+
+const Demo = components[`../examples/${name}.tsx`]?.default;
+const react = sources[`../examples/${name}.tsx`];
+const angular = sources[`../examples/${name}.ng.ts`];
+if (!Demo || !react || !angular) throw new Error(`Example "${name}" needs both a .tsx and a .ng.ts file.`);
+const themes = { light: "github-light-high-contrast", dark: "github-dark-default" } as const;
+---
+
+<div class="example">
+  <div class:list={["example__preview", { "example__preview--wide": wide }]}>
+    <div data-example={name}><Demo /></div>
+  </div>
+  <CodeBox class="for-react" label="React">
+    <Code code={react.trim()} lang="tsx" themes={themes} defaultColor={false} />
+  </CodeBox>
+  <CodeBox class="for-angular" label="Angular">
+    <Code code={angular.trim()} lang="angular-ts" themes={themes} defaultColor={false} />
+  </CodeBox>
+</div>

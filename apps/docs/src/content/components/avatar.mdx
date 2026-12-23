@@ -1,0 +1,27 @@
+---
+title: Avatar
+description: A photo of a person, or their initials.
+group: Display
+react: [Avatar, AvatarGroup]
+angular: [NexaAvatar, NexaAvatarGroup]
+keywords: [user, profile, photo, initials, picture]
+---
+
+## Examples
+
+### Without a photo
+
+A photo that can't be loaded makes place for the initials, and without a name you get an icon. The colour comes from the
+name, so the same person always has the same one.
+
+<Example name="avatar/fallback" />
+
+### A group
+
+<Example name="avatar/group" />
+
+## Accessibility
+
+- The `name` is read out, also when there is a photo.
+- The status is read as text ("online"), so it doesn't depend on the colour of the dot. Use `statusLabel` to translate it.
+- Give a group an `aria-label` that says who these people are.

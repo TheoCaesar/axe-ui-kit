@@ -1,0 +1,23 @@
+---
+/** Code with a copy button. Long code is cut off until you ask for the rest (src/runtime/page.ts). */
+interface Props {
+  class?: string;
+  label: string;
+}
+const { class: className, label } = Astro.props;
+---
+
+<div class:list={["codebox", className]} data-codebox>
+  <div class="codebox__bar">
+    <span>{label}</span>
+    <button type="button" class="nexa-button nexa-button--secondary nexa-button--sm" data-copy>Copy</button>
+  </div>
+  <div class="codebox__code"><slot /></div>
+  <button
+    type="button"
+    class="codebox__more nexa-button nexa-button--ghost nexa-button--sm"
+    aria-expanded="false"
+    data-more
+    hidden>Show all code</button
+  >
+</div>

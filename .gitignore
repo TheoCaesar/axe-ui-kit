@@ -43,6 +43,10 @@ storybook-static
 # Angular CLI cache
 .angular
 
+# Docs site: Astro's own files, and the option tables made from the packages
+.astro
+apps/docs/src/generated
+
 # Packed tarballs (pnpm pack)
 *.tgz
 *.tsbuildinfo

@@ -1,0 +1,26 @@
+---
+title: Progress
+description: How far along something is, as a bar or a circle.
+group: Feedback
+react: [Progress, CircularProgress]
+angular: [NexaProgress, NexaCircularProgress]
+keywords: [loading, bar, upload, percent, circular]
+---
+
+## Examples
+
+### A circle
+
+<Example name="progress/circular" />
+
+### When you don't know how long it takes
+
+Leave out the `value`.
+
+<Example name="progress/unknown" />
+
+## Accessibility
+
+- Always give a `label`, or an `aria-label` for a circle.
+- Screen readers read the percentage. `formatValue` changes the text, such as "3 of 10 files".
+- The movement calms down for people who asked their computer for less motion.

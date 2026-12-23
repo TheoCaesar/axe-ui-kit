@@ -1,0 +1,8 @@
+---
+/** Content for readers of one framework: <Only for="angular">…</Only>. */
+interface Props {
+  for: "react" | "angular";
+}
+---
+
+<div class={`for-${Astro.props.for}`}><slot /></div>

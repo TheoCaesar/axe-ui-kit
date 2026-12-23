@@ -1,0 +1,70 @@
+---
+import "@nexa-ui/tokens/nexa-ui.css";
+import "../styles/site.css";
+import { HeaderTools } from "../islands/header-tools";
+import { GITHUB, getNavigation, url } from "../lib/site";
+
+interface Props {
+  title?: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const navigation = await getNavigation();
+const path = Astro.url.pathname;
+const main = [
+  { title: "Docs", href: url("docs/introduction/"), active: path.startsWith(url("docs/")) },
+  { title: "Components", href: url("components/"), active: path.startsWith(url("components/")) },
+];
+---
+
+<!doctype html>
+<html lang="en" data-framework="react">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title ? `${title} · nexa-ui` : "nexa-ui · UI components for React and Angular"}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={url("favicon.svg")} />
+    <script is:inline>
+      // Before the first paint, so the page never flashes in the wrong theme or framework.
+      (() => {
+        const root = document.documentElement;
+        let theme, framework;
+        try {
+          theme = localStorage.getItem("nexa-docs-theme");
+          framework = localStorage.getItem("nexa-docs-framework");
+        } catch {}
+        theme ??= matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        if (theme === "dark") root.dataset.nexaTheme = "dark";
+        if (framework === "angular") root.dataset.framework = "angular";
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="header">
+      <a class="logo" href={url("")}>
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <rect width="11" height="24" rx="3" fill="var(--nexa-color-primary)"></rect>
+          <rect x="13" width="11" height="24" rx="3" fill="var(--nexa-color-primary)" opacity="0.45"></rect>
+        </svg>
+        nexa-ui
+      </a>
+      <nav class="header__nav" aria-label="Main">
+        {
+          main.map((link) => (
+            <a href={link.href} aria-current={link.active ? "true" : undefined}>
+              {link.title}
+            </a>
+          ))
+        }
+      </nav>
+      <HeaderTools client:load navigation={navigation} path={path} base={url("")} github={GITHUB} />
+    </header>
+    <slot />
+    <script>
+      import "../runtime/demos";
+      import "../runtime/page";
+    </script>
+  </body>
+</html>

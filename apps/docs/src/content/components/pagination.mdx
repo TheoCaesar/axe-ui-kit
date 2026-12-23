@@ -1,0 +1,37 @@
+---
+title: Pagination
+description: Buttons to go through the pages of a long list.
+group: Navigation
+react: [Pagination]
+angular: [NexaPagination]
+keywords: [pager, pages, next, previous, table]
+wide: true
+---
+
+## Examples
+
+### Below a table
+
+Give the `total` number of rows, and it works out the pages.
+
+<Example name="pagination/table" wide />
+
+### Real links
+
+With `getHref` the pages are links, so people can open one in a new tab. A plain click still only changes the page, unless
+you set `followLinks`.
+
+<Example name="pagination/links" wide />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves through the buttons |
+| <kbd>Enter</kbd> or <kbd>Space</kbd> | Goes to that page |
+
+## Accessibility
+
+- It is a `<nav>` with a list, and the current page is marked as such.
+- On the last page, "next" keeps the focus, so people don't lose their place.
+- With several on one page, give each its own name with `labels`.

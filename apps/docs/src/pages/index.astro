@@ -1,0 +1,77 @@
+---
+import { Code } from "astro:components";
+import { getCollection } from "astro:content";
+import Gallery from "../components/Gallery.astro";
+import Task from "../examples/home/task";
+import angular from "../examples/home/task.ng.ts?raw";
+import react from "../examples/home/task.tsx?raw";
+import { FrameworkSwitch } from "../islands/header-tools";
+import Base from "../layouts/Base.astro";
+import { url } from "../lib/site";
+
+const pages = await getCollection("components");
+const shown = ["button", "date-picker", "select", "tabs", "dialog", "slider", "toast", "data-table"];
+const picks = shown.map((id) => pages.find((page) => page.id === id)!);
+const themes = { light: "github-light-high-contrast", dark: "github-dark-default" } as const;
+---
+
+<Base description={`${pages.length} accessible UI components with the same look and behaviour in React and Angular.`}>
+  <main id="content" class="home" tabindex="-1">
+    <section class="hero">
+      <div>
+        <h1>One UI kit. <span>React and Angular.</span></h1>
+        <p>
+          {pages.length} components that look and work the same in both, so your next project can use either one. Free and open
+          source.
+        </p>
+        <div class="hero__links">
+          <a class="nexa-button nexa-button--primary nexa-button--lg" href={url("docs/introduction/")}>Get started</a>
+          <a class="nexa-button nexa-button--secondary nexa-button--lg" href={url("components/")}>All components</a>
+        </div>
+      </div>
+      <div class="twins">
+        <div class="twins__bar">
+          <span class="for-react">Now running in React</span>
+          <span class="for-angular">Now running in Angular</span>
+          <FrameworkSwitch client:load />
+        </div>
+        <div class="twins__demo"><div data-example="home/task"><Task /></div></div>
+        <div class="for-react"><Code code={react.trim()} lang="tsx" themes={themes} defaultColor={false} /></div>
+        <div class="for-angular">
+          <Code code={angular.trim()} lang="angular-ts" themes={themes} defaultColor={false} />
+        </div>
+      </div>
+    </section>
+
+    <section class="home__section">
+      <h2>Try them</h2>
+      <p>Every page has live examples, options to play with, and code to copy.</p>
+      <Gallery pages={picks} />
+      <a href={url("components/")}>All {pages.length} components</a>
+    </section>
+
+    <section class="home__section">
+      <h2>What you get</h2>
+      <dl class="facts">
+        <div>
+          <dt>Works without a mouse</dt>
+          <dd>Keyboard and screen reader support in every component, with the keys listed on its page.</dd>
+        </div>
+        <div>
+          <dt>Your colours</dt>
+          <dd>The look is made of CSS variables. <a href={url("docs/theming/")}>Try your own theme.</a></dd>
+        </div>
+        <div>
+          <dt>Light and dark</dt>
+          <dd>One attribute switches the whole page, or a part of it.</dd>
+        </div>
+        <div>
+          <dt>A real data table</dt>
+          <dd>
+            Sorting, filters, groups, totals and thousands of rows. <a href={url("components/data-table/")}>See it work.</a>
+          </dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+</Base>
