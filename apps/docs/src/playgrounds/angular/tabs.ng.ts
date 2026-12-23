@@ -10,6 +10,7 @@ import { Play } from "../play.ng";
       value="profile"
       [variant]="args().variant"
       [size]="args().size"
+      [radius]="args().radius"
       [orientation]="args().orientation"
       [activationMode]="args().activationMode"
       [fitted]="args().fitted"

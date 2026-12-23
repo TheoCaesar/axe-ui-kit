@@ -10,6 +10,7 @@ import {
   getTabPanelAttributes,
   getTabsClassName,
   getTabsKeyAction,
+  getTabsRadius,
 } from "./tabs";
 
 describe("class names and attributes", () => {
@@ -18,6 +19,17 @@ describe("class names and attributes", () => {
     expect(getTabsClassName({ variant: "pills", orientation: "vertical", fitted: true, size: "sm" })).toBe(
       "nexa-tabs nexa-tabs--pills nexa-tabs--sm nexa-tabs--vertical nexa-tabs--fitted",
     );
+  });
+
+  it("turns a radius into CSS", () => {
+    expect(["none", "md", 6, "6", "0.4rem", undefined].map(getTabsRadius)).toEqual([
+      "0px",
+      "var(--nexa-radius-md)",
+      "6px",
+      "6px",
+      "0.4rem",
+      undefined,
+    ]);
   });
 
   it("links tab and panel", () => {

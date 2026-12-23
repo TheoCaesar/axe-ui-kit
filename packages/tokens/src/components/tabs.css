@@ -131,7 +131,8 @@
 .nexa-tabs--enclosed .nexa-tabs__tab {
   margin-bottom: -1px;
   border: 1px solid transparent;
-  border-radius: var(--nexa-radius-md) var(--nexa-radius-md) 0 0;
+  border-radius: var(--nexa-tabs-radius, var(--nexa-radius-md)) var(--nexa-tabs-radius, var(--nexa-radius-md))
+    0 0;
 }
 .nexa-tabs--enclosed .nexa-tabs__tab--selected {
   border-color: var(--nexa-color-border);
@@ -146,7 +147,9 @@
   justify-content: flex-start;
   margin-bottom: 0;
   margin-inline-end: -1px;
-  border-radius: var(--nexa-radius-md) 0 0 var(--nexa-radius-md);
+  border-radius: 0;
+  border-start-start-radius: var(--nexa-tabs-radius, var(--nexa-radius-md));
+  border-end-start-radius: var(--nexa-tabs-radius, var(--nexa-radius-md));
 }
 .nexa-tabs--enclosed.nexa-tabs--vertical .nexa-tabs__tab--selected {
   border-bottom-color: var(--nexa-color-border);
@@ -155,7 +158,7 @@
 
 /* Pills: the selected tab gets a filled, rounded background. */
 .nexa-tabs--pills .nexa-tabs__tab {
-  border-radius: var(--nexa-radius-full);
+  border-radius: var(--nexa-tabs-radius, var(--nexa-radius-full));
 }
 .nexa-tabs--pills .nexa-tabs__tab:hover:not(:disabled) {
   background: var(--nexa-color-surface-muted);
@@ -166,6 +169,29 @@
   color: var(--nexa-color-primary-contrast);
 }
 .nexa-tabs--pills.nexa-tabs--vertical .nexa-tabs__tab {
+  justify-content: flex-start;
+}
+
+/* Square: every tab is a box with a border, the selected one is filled. */
+.nexa-tabs--square .nexa-tabs__list {
+  gap: var(--nexa-space-2);
+}
+.nexa-tabs--square .nexa-tabs__tab {
+  border: 1px solid var(--nexa-color-border);
+  border-radius: var(--nexa-tabs-radius, var(--nexa-radius-sm));
+  background: var(--nexa-color-surface);
+}
+.nexa-tabs--square .nexa-tabs__tab:hover:not(:disabled) {
+  border-color: var(--nexa-color-border-hover);
+  background: var(--nexa-color-surface-muted);
+}
+.nexa-tabs--square .nexa-tabs__tab--selected,
+.nexa-tabs--square .nexa-tabs__tab--selected:hover:not(:disabled) {
+  border-color: var(--_accent);
+  background: var(--_accent);
+  color: var(--nexa-color-primary-contrast);
+}
+.nexa-tabs--square.nexa-tabs--vertical .nexa-tabs__tab {
   justify-content: flex-start;
 }
 
@@ -204,7 +230,7 @@
   background: var(--_accent);
   color: var(--nexa-color-primary-contrast);
 }
-.nexa-tabs--pills .nexa-tabs__tab--selected .nexa-tabs__badge {
+:is(.nexa-tabs--pills, .nexa-tabs--square) .nexa-tabs__tab--selected .nexa-tabs__badge {
   background: var(--nexa-color-primary-contrast);
   color: var(--_accent);
 }

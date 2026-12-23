@@ -24,13 +24,15 @@ import { resolveOptions } from "../utils/resolve";
  * presses Enter or Space (a native button click) to select.
  */
 
-export const TABS_VARIANTS = ["line", "enclosed", "pills"] as const;
+export const TABS_VARIANTS = ["line", "enclosed", "pills", "square"] as const;
+export const TABS_RADII = ["none", "sm", "md", "lg", "full"] as const;
 export const TABS_SIZES = ["sm", "md", "lg"] as const;
 export const TABS_ORIENTATIONS = ["horizontal", "vertical"] as const;
 export const TABS_ACTIVATION_MODES = ["automatic", "manual"] as const;
 export const TABS_ICON_POSITIONS = ["start", "end", "top", "bottom"] as const;
 
 export type TabsVariant = (typeof TABS_VARIANTS)[number];
+export type TabsRadius = (typeof TABS_RADII)[number];
 export type TabsSize = (typeof TABS_SIZES)[number];
 export type TabsOrientation = (typeof TABS_ORIENTATIONS)[number];
 export type TabsActivationMode = (typeof TABS_ACTIVATION_MODES)[number];
@@ -92,6 +94,17 @@ export function getTabListAttributes(options: TabsOptions = {}) {
     "aria-orientation": o.orientation,
     "data-orientation": o.orientation,
   };
+}
+
+/**
+ * The rounding of the tabs as a CSS value: a name from the kit, a number of px,
+ * or a CSS size such as "0.4rem". Undefined leaves it to the variant.
+ */
+export function getTabsRadius(radius: TabsRadius | (string & {}) | number | undefined): string | undefined {
+  if (radius === undefined || radius === "") return undefined;
+  if (radius === "none") return "0px";
+  if ((TABS_RADII as readonly unknown[]).includes(radius)) return `var(--nexa-radius-${radius})`;
+  return Number.isNaN(Number(radius)) ? String(radius) : `${radius}px`;
 }
 
 /** Makes a tab value safe to use inside an id ("Account settings" → "Account-settings"). */

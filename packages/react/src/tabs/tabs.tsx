@@ -10,8 +10,10 @@ import {
   getTabPanelAttributes,
   getTabsClassName,
   getTabsKeyAction,
+  getTabsRadius,
   resolveTabsOptions,
   type TabsOptions,
+  type TabsRadius,
 } from "@nexa-ui/core";
 import {
   createContext,
@@ -21,6 +23,7 @@ import {
   useRef,
   useState,
   type ButtonHTMLAttributes,
+  type CSSProperties,
   type HTMLAttributes,
   type KeyboardEvent,
   type ReactNode,
@@ -67,6 +70,8 @@ export interface TabsProps extends TabsOptions, Omit<HTMLAttributes<HTMLDivEleme
   /** Starting value when uncontrolled. Default: the first enabled tab. */
   defaultValue?: string;
   onValueChange?: (value: string) => void;
+  /** Rounding of the corners: "none", "sm", "md", "lg", "full", a number of px, or a size such as "0.4rem". Not for "line". */
+  radius?: TabsRadius | (string & {}) | number;
   ref?: Ref<HTMLDivElement>;
 }
 
@@ -92,7 +97,9 @@ export function Tabs({
   value: valueProp,
   defaultValue,
   onValueChange,
+  radius,
   className,
+  style,
   ref,
   ...rest
 }: TabsProps) {
@@ -140,6 +147,7 @@ export function Tabs({
         ref={mergeRefs(rootRef, ref)}
         dir={dir}
         className={cx(getTabsClassName(options), className)}
+        style={{ "--nexa-tabs-radius": getTabsRadius(radius), ...style } as CSSProperties}
         data-orientation={resolveTabsOptions(options).orientation}
       />
     </TabsContext.Provider>

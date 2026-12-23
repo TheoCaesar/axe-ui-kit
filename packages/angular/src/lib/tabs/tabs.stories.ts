@@ -2,6 +2,7 @@ import {
   TABS_ACTIVATION_MODES,
   TABS_ICON_POSITIONS,
   TABS_ORIENTATIONS,
+  TABS_RADII,
   TABS_SIZES,
   TABS_VARIANTS,
 } from "@nexa-ui/core";
@@ -9,6 +10,7 @@ import type { Meta, StoryObj } from "@analogjs/storybook-angular";
 import { NEXA_TABS } from "./tabs";
 
 type Args = {
+  radius?: string | number;
   variant: (typeof TABS_VARIANTS)[number];
   size: (typeof TABS_SIZES)[number];
   orientation: (typeof TABS_ORIENTATIONS)[number];
@@ -35,16 +37,17 @@ const meta: Meta<Args> = {
   argTypes: {
     variant: { control: "select", options: TABS_VARIANTS },
     size: { control: "select", options: TABS_SIZES },
+    radius: { control: "select", options: TABS_RADII },
     orientation: { control: "inline-radio", options: TABS_ORIENTATIONS },
     activationMode: { control: "inline-radio", options: TABS_ACTIVATION_MODES },
     dir: { control: "inline-radio", options: ["ltr", "rtl"] },
     iconPosition: { control: "inline-radio", options: TABS_ICON_POSITIONS },
   },
   render: (args) => ({
-    props: { ...args, value: undefined },
+    props: { radius: undefined, ...args, value: undefined },
     moduleMetadata: { imports: [NEXA_TABS] },
     template: `
-      <nexa-tabs [(value)]="value" [variant]="variant" [size]="size" [orientation]="orientation"
+      <nexa-tabs [(value)]="value" [variant]="variant" [size]="size" [radius]="radius" [orientation]="orientation"
         [activationMode]="activationMode" [fitted]="fitted" [loop]="loop" [dir]="dir">
         <div nexaTabList aria-label="Account settings">
           <button nexaTab value="profile">Profile</button>
@@ -67,6 +70,10 @@ type Story = StoryObj<Args>;
 export const Line: Story = {};
 export const Enclosed: Story = { args: { variant: "enclosed" } };
 export const Pills: Story = { args: { variant: "pills" } };
+export const Square: Story = { args: { variant: "square" } };
+/** `radius` takes a name, a number of px, or a CSS size. */
+export const SquareSharp: Story = { args: { variant: "square", radius: "none" } };
+export const SquareRounder: Story = { args: { variant: "square", radius: 12 } };
 export const Vertical: Story = { args: { orientation: "vertical" } };
 export const Fitted: Story = { args: { fitted: true } };
 /** Arrow keys only move focus; press Enter or Space to open a tab. */

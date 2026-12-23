@@ -1,4 +1,10 @@
-import { TABS_ACTIVATION_MODES, TABS_ORIENTATIONS, TABS_SIZES, TABS_VARIANTS } from "@nexa-ui/core";
+import {
+  TABS_ACTIVATION_MODES,
+  TABS_ORIENTATIONS,
+  TABS_RADII,
+  TABS_SIZES,
+  TABS_VARIANTS,
+} from "@nexa-ui/core";
 import { Tabs, TabsList, TabsPanel, TabsTrigger } from "@nexa-ui/react";
 import { bool, oneOf } from "../controls";
 import type { PlaygroundSpec } from "../playground";
@@ -8,6 +14,7 @@ export default {
   controls: {
     variant: oneOf(TABS_VARIANTS, "line"),
     size: oneOf(TABS_SIZES, "md"),
+    radius: oneOf(TABS_RADII),
     orientation: oneOf(TABS_ORIENTATIONS, "horizontal"),
     activationMode: oneOf(TABS_ACTIVATION_MODES, "automatic"),
     fitted: bool(),

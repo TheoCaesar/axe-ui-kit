@@ -22,11 +22,13 @@ import {
   getTabPanelAttributes,
   getTabsClassName,
   getTabsKeyAction,
+  getTabsRadius,
   resolveTabsOptions,
   type TabsActivationMode,
   type TabsIconPosition,
   type TabsOptions,
   type TabsOrientation,
+  type TabsRadius,
   type TabsSize,
   type TabsVariant,
   type TextDirection,
@@ -50,6 +52,7 @@ import {
   template: "<ng-content />",
   host: {
     "[class]": "className()",
+    "[style.--nexa-tabs-radius]": "radiusValue()",
     "[attr.data-orientation]": "resolved().orientation",
     "[attr.dir]": "dir() ?? null",
   },
@@ -57,6 +60,8 @@ import {
 export class NexaTabs {
   readonly variant = input<TabsVariant>();
   readonly size = input<TabsSize>();
+  /** Rounding of the corners: "none", "sm", "md", "lg", "full", a number of px, or a size such as "0.4rem". Not for "line". */
+  readonly radius = input<TabsRadius | (string & {}) | number>();
   readonly orientation = input<TabsOrientation>();
   readonly activationMode = input<TabsActivationMode>();
   readonly fitted = input(false, { transform: booleanAttribute });
@@ -73,7 +78,10 @@ export class NexaTabs {
 
   // forwardRef: NexaTab is declared further down this file. Without it, a dev
   // build (Storybook) reads NexaTab before the class exists and throws.
-  private readonly allTabs = contentChildren(forwardRef(() => NexaTab), { descendants: true });
+  private readonly allTabs = contentChildren(
+    forwardRef(() => NexaTab),
+    { descendants: true },
+  );
   /** This component's tabs, in order (nested <nexa-tabs> have their own). */
   private readonly tabs = computed(() => this.allTabs().filter((tab) => tab.root === this));
   private readonly tabInfo = computed(() =>
@@ -93,6 +101,7 @@ export class NexaTabs {
   /** @internal */
   readonly resolved = computed(() => resolveTabsOptions(this.options()));
   protected readonly className = computed(() => getTabsClassName(this.options()));
+  protected readonly radiusValue = computed(() => getTabsRadius(this.radius()));
 
   /** @internal The value whose tab and panel are active. */
   readonly selected = computed(() => this.value() ?? getFocusableTabValue(this.tabInfo(), undefined));

@@ -3,6 +3,7 @@ import {
   TABS_ACTIVATION_MODES,
   TABS_ICON_POSITIONS,
   TABS_ORIENTATIONS,
+  TABS_RADII,
   TABS_SIZES,
   TABS_VARIANTS,
 } from "@nexa-ui/core";
@@ -24,6 +25,7 @@ const meta = {
   argTypes: {
     variant: { control: "select", options: TABS_VARIANTS },
     size: { control: "select", options: TABS_SIZES },
+    radius: { control: "select", options: TABS_RADII },
     orientation: { control: "inline-radio", options: TABS_ORIENTATIONS },
     activationMode: { control: "inline-radio", options: TABS_ACTIVATION_MODES },
     dir: { control: "inline-radio", options: ["ltr", "rtl"] },
@@ -53,6 +55,10 @@ type Story = StoryObj<typeof meta>;
 export const Line: Story = {};
 export const Enclosed: Story = { args: { variant: "enclosed" } };
 export const Pills: Story = { args: { variant: "pills" } };
+export const Square: Story = { args: { variant: "square" } };
+/** `radius` takes a name, a number of px, or a CSS size. */
+export const SquareSharp: Story = { args: { variant: "square", radius: "none" } };
+export const SquareRounder: Story = { args: { variant: "square", radius: 12 } };
 export const Vertical: Story = { args: { orientation: "vertical" } };
 export const Fitted: Story = { args: { fitted: true } };
 /** Arrow keys only move focus; press Enter or Space to open a tab. */
