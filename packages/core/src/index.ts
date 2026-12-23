@@ -13,6 +13,7 @@ export * from "./code-input/code-input";
 export * from "./color-picker/color";
 export * from "./color-picker/color-picker";
 export * from "./combobox/combobox";
+export * from "./command-palette/command-palette";
 export * from "./data-table/attach";
 export * from "./data-table/data-table";
 export {

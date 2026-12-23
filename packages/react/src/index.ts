@@ -206,3 +206,9 @@ export type {
   SidebarSubmenuProps,
   SidebarTriggerProps,
 } from "./sidebar/sidebar";
+export { CommandMenu, CommandPalette, ShortcutKeys } from "./command-palette/command-palette";
+export type {
+  CommandMenuProps,
+  CommandPaletteProps,
+  ShortcutKeysProps,
+} from "./command-palette/command-palette";

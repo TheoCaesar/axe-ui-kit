@@ -171,3 +171,12 @@ export {
   NexaSidebarSubmenu,
   NexaSidebarTrigger,
 } from "./lib/sidebar/sidebar";
+export {
+  NEXA_COMMAND_PALETTE,
+  NexaCommandFooter,
+  NexaCommandItem,
+  NexaCommandMenu,
+  NexaCommandPalette,
+  NexaShortcutKeys,
+  type CommandSelectEvent,
+} from "./lib/command-palette/command-palette";

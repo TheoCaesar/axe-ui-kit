@@ -1,0 +1,253 @@
+/*
+ * Command palette styles. Class names come from @nexa-ui/core
+ * (getCommandClassName). The dialog around it uses dialog.css.
+ */
+
+.nexa-command,
+.nexa-command *,
+.nexa-command *::before,
+.nexa-command *::after {
+  box-sizing: border-box;
+}
+
+.nexa-command {
+  --_row-py: var(--nexa-space-2);
+  --_list-height: 22rem;
+
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--nexa-color-border);
+  border-radius: var(--nexa-radius-lg);
+  background: var(--nexa-color-surface-raised);
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+  font-size: var(--nexa-font-size-sm);
+  line-height: 1.4;
+}
+.nexa-command--sm {
+  --_row-py: var(--nexa-space-1);
+  --_list-height: 16rem;
+}
+.nexa-command--lg {
+  --_row-py: var(--nexa-space-3);
+  --_list-height: 28rem;
+
+  font-size: var(--nexa-font-size-md);
+}
+
+.nexa-command__search {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--nexa-space-2);
+  padding-inline: var(--nexa-space-3);
+  border-bottom: 1px solid var(--nexa-color-border);
+}
+.nexa-command__search > svg {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--nexa-color-text-muted);
+}
+.nexa-command__input {
+  flex: 1;
+  min-width: 0;
+  height: 3rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  /* iPhones zoom in on fields with smaller text. */
+  font-size: var(--nexa-font-size-md);
+  outline: none;
+}
+.nexa-command__input::placeholder {
+  color: var(--nexa-color-text-muted);
+  opacity: 1;
+}
+.nexa-command__back {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--nexa-space-1);
+  max-width: 50%;
+  min-height: 1.75rem;
+  margin: 0;
+  padding: 0 var(--nexa-space-2);
+  border: 0;
+  border-radius: var(--nexa-radius-sm);
+  background: var(--nexa-color-secondary);
+  color: var(--nexa-color-secondary-contrast);
+  font: inherit;
+  cursor: pointer;
+}
+.nexa-command__back:hover {
+  background: var(--nexa-color-secondary-hover);
+}
+.nexa-command__back:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 1px;
+}
+.nexa-command__back > svg {
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+}
+[dir="rtl"] .nexa-command__back > svg {
+  transform: scaleX(-1);
+}
+.nexa-command__back > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nexa-command__list {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: var(--_list-height);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--nexa-space-1);
+}
+.nexa-command__list:empty {
+  display: none;
+}
+.nexa-command__heading {
+  padding: var(--nexa-space-2) var(--nexa-space-2) var(--nexa-space-1);
+  color: var(--nexa-color-text-muted);
+  font-size: var(--nexa-font-size-xs);
+  font-weight: var(--nexa-font-weight-semibold);
+}
+.nexa-command__group + .nexa-command__group {
+  margin-top: var(--nexa-space-1);
+}
+
+.nexa-command__item {
+  display: flex;
+  align-items: center;
+  gap: var(--nexa-space-3);
+  padding: var(--_row-py) var(--nexa-space-2);
+  border-radius: var(--nexa-radius-md);
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+}
+.nexa-command__item[data-active] {
+  background: color-mix(in srgb, var(--nexa-color-text) 9%, transparent);
+}
+.nexa-command__item[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.nexa-command__item > svg {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--nexa-color-text-muted);
+}
+.nexa-command__item > .nexa-command__more {
+  width: 1rem;
+  height: 1rem;
+}
+[dir="rtl"] .nexa-command__item > .nexa-command__more {
+  transform: scaleX(-1);
+}
+.nexa-command__text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.nexa-command__description {
+  display: block;
+  color: var(--nexa-color-text-muted);
+  font-size: var(--nexa-font-size-xs);
+}
+.nexa-command__item[data-active] .nexa-command__description {
+  color: color-mix(in srgb, var(--nexa-color-text-muted) 75%, var(--nexa-color-text));
+}
+.nexa-command__match {
+  background: transparent;
+  color: var(--nexa-color-primary-text);
+  font-weight: var(--nexa-font-weight-semibold);
+}
+
+.nexa-command__keys {
+  /* Ctrl comes first in every language. */
+  direction: ltr;
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 0.1875rem;
+}
+.nexa-command__key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.375rem;
+  height: 1.375rem;
+  padding-inline: 0.3125rem;
+  border: 1px solid var(--nexa-color-border);
+  border-radius: var(--nexa-radius-sm);
+  background: var(--nexa-color-surface);
+  color: color-mix(in srgb, var(--nexa-color-text-muted) 75%, var(--nexa-color-text));
+  font: inherit;
+  font-size: 0.6875rem;
+  line-height: 1;
+}
+
+.nexa-command__status {
+  padding: var(--nexa-space-6) var(--nexa-space-4);
+  color: var(--nexa-color-text-muted);
+  text-align: center;
+}
+.nexa-command__status:empty {
+  display: none;
+}
+.nexa-command__footer {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nexa-space-1) var(--nexa-space-4);
+  padding: var(--nexa-space-2) var(--nexa-space-3);
+  border-top: 1px solid var(--nexa-color-border);
+  color: var(--nexa-color-text-muted);
+  font-size: var(--nexa-font-size-xs);
+}
+.nexa-command__footer:empty {
+  display: none;
+}
+.nexa-command__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nexa-space-1);
+}
+
+/* In a dialog, which has the box already */
+.nexa-command-dialog.nexa-dialog {
+  max-width: 40rem;
+  padding: 0;
+  overflow: hidden;
+}
+.nexa-dialog-overlay--scroll-inside > .nexa-command-dialog.nexa-dialog {
+  max-height: 80dvh;
+}
+.nexa-command-dialog .nexa-command {
+  border: 0;
+  border-radius: 0;
+}
+
+/* Windows high contrast mode drops backgrounds; an outline stays visible. */
+@media (forced-colors: active) {
+  .nexa-command__item[data-active] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
