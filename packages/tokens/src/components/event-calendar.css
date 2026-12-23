@@ -272,6 +272,9 @@ button.nexa-event-calendar__event:hover {
 .nexa-event-calendar [data-slots] {
   cursor: pointer;
 }
+.nexa-event-calendar__cell[data-slots]:hover:not(:has(button:hover)) {
+  background: color-mix(in srgb, var(--nexa-color-primary) 6%, var(--nexa-color-surface));
+}
 
 /* Week and day */
 .nexa-event-calendar__time {

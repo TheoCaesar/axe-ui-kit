@@ -1,6 +1,12 @@
-import { signal } from "@angular/core";
+import { Component, computed, signal } from "@angular/core";
 import type { Meta, StoryObj } from "@analogjs/storybook-angular";
-import type { CalendarEventInput, EventCalendarView } from "@nexa-ui/core";
+import type { CalendarEventInput, EventCalendarSlot, EventCalendarView } from "@nexa-ui/core";
+import { NexaButton } from "../button/button";
+import { NexaDatePicker } from "../date-picker/date-picker";
+import { NEXA_DIALOG } from "../dialog/dialog";
+import { NexaInput } from "../input/input";
+import { NexaSwitch } from "../switch/switch";
+import { NexaTimePicker } from "../time-picker/time-picker";
 import { NEXA_EVENT_CALENDAR } from "./event-calendar";
 
 const now = "2026-12-23T14:20";
@@ -52,6 +58,113 @@ const events: readonly CalendarEventInput[] = [
   { value: "invoices", title: "Send the invoices", start: "2026-12-01", color: "neutral" },
 ];
 
+/** For the examples where you change something. */
+const few: readonly CalendarEventInput[] = [
+  { value: "standup", title: "Standup", start: "2026-12-21T09:00", color: "neutral" },
+  { value: "sync", title: "Design sync", start: "2026-12-22T10:00" },
+  { value: "lunch", title: "Lunch with Ada", start: "2026-12-23T12:00", color: "warning" },
+  { value: "demo", title: "Product demo", start: "2026-12-24T14:00", color: "success" },
+];
+const extra: Record<string, { icon: string; place: string }> = {
+  standup: { icon: "☕", place: "Kitchen" },
+  sync: { icon: "🎨", place: "Room 4" },
+  lunch: { icon: "🥗", place: "Downstairs" },
+  demo: { icon: "🚀", place: "Online" },
+};
+
+@Component({
+  selector: "story-add-and-edit",
+  imports: [NEXA_DIALOG, NEXA_EVENT_CALENDAR, NexaButton, NexaDatePicker, NexaInput, NexaTimePicker],
+  template: `
+    <div style="display: grid; gap: 1rem">
+      <nexa-event-calendar
+        view="week"
+        height="32rem"
+        [now]="now"
+        [events]="events()"
+        addable
+        (eventAdd)="addNew($event)"
+        pressable
+        (eventPress)="draft.set($event)"
+      />
+      <span role="status">{{ last() }}</span>
+
+      <nexa-dialog size="sm" [open]="!!draft()" (openChange)="$event || draft.set(null)">
+        <h2 nexaDialogTitle>{{ draft()?.value ? "Edit event" : "New event" }}</h2>
+        <form nexaDialogBody id="event-form" style="display: grid; gap: 1rem" (submit)="save($event)">
+          <nexa-input
+            label="Title"
+            fullWidth
+            [value]="draft()?.title ?? ''"
+            (valueChange)="change({ title: $event })"
+          />
+          <nexa-date-picker
+            label="Date"
+            fullWidth
+            [value]="date()"
+            (valueChange)="setStart($event, time())"
+          />
+          <nexa-time-picker
+            label="Time"
+            helperText="Leave empty for the whole day"
+            fullWidth
+            clearable
+            [step]="15"
+            [value]="time()"
+            (valueChange)="setStart(date(), $event)"
+          />
+        </form>
+        <div nexaDialogFooter>
+          @if (draft()?.value) {
+            <button nexaButton variant="ghost" color="danger" (click)="remove()">Delete</button>
+          }
+          <button nexaButton variant="secondary" nexaDialogClose>Cancel</button>
+          <button nexaButton type="submit" form="event-form">Save</button>
+        </div>
+      </nexa-dialog>
+    </div>
+  `,
+})
+class AddAndEditStory {
+  readonly now = now;
+  readonly events = signal(few);
+  /** The event in the form. A new one has no `value` yet. */
+  readonly draft = signal<CalendarEventInput | null>(null);
+  readonly last = signal("Press an empty place, an event, or “Add event”.");
+  readonly date = computed(() => this.draft()?.start.split("T")[0] ?? "");
+  readonly time = computed(() => this.draft()?.start.split("T")[1] ?? null);
+
+  addNew({ start }: EventCalendarSlot) {
+    this.draft.set({ value: "", title: "", start, color: "success" });
+  }
+
+  change(part: Partial<CalendarEventInput>) {
+    this.draft.update((draft) => draft && { ...draft, ...part });
+  }
+
+  setStart(date: unknown, time: string | null) {
+    if (typeof date === "string") this.change({ start: time ? `${date}T${time}` : date });
+  }
+
+  save(event: Event) {
+    event.preventDefault();
+    const draft = this.draft();
+    if (!draft) return;
+    const saved = { ...draft, title: draft.title || "No title" };
+    if (saved.value) this.events.update((all) => all.map((old) => (old.value === saved.value ? saved : old)));
+    else this.events.update((all) => [...all, { ...saved, value: crypto.randomUUID() }]);
+    this.last.set(`Saved “${saved.title}”.`);
+    this.draft.set(null);
+  }
+
+  remove() {
+    const draft = this.draft();
+    this.events.update((all) => all.filter((old) => old.value !== draft?.value));
+    this.last.set(`Deleted “${draft?.title}”.`);
+    this.draft.set(null);
+  }
+}
+
 interface Args {
   view: EventCalendarView;
   views: readonly EventCalendarView[];
@@ -69,7 +182,7 @@ const meta: Meta<Args> = {
   args: {
     view: "month",
     views: ["month", "week", "day", "agenda"],
-    pressable: true,
+    pressable: false,
     showWeekends: true,
     showWeekNumbers: false,
     startHour: 0,
@@ -111,42 +224,62 @@ export const OfficeHours: Story = {
   },
 };
 
-/** Press an empty place, or the button. */
-export const Adding: Story = {
+/**
+ * Press an empty place, an event or "Add event": a form opens, and what you save is on the calendar.
+ * The calendar only tells where somebody pressed. The form and the list of events belong to your app.
+ */
+export const AddAndEdit: Story = {
+  render: () => ({
+    moduleMetadata: { imports: [AddAndEditStory] },
+    template: "<story-add-and-edit />",
+  }),
+};
+
+/** You decide what is inside an event. The place, the size and the color stay the same. Compare with the switch. */
+export const CustomEventLook: Story = {
+  render: () => ({
+    moduleMetadata: { imports: [NEXA_EVENT_CALENDAR, NexaSwitch] },
+    props: { events: few, extra, now, custom: signal(true) },
+    template: `
+      <div style="display: grid; gap: 1rem">
+        <nexa-switch [checked]="custom()" (checkedChange)="custom.set($event)">
+          Custom event look (switch it off to see the default)
+        </nexa-switch>
+        <nexa-event-calendar [events]="events" [now]="now" view="week" startHour="8" endHour="17">
+          @if (custom()) {
+            <ng-template nexaCalendarEvent let-event let-view="view">
+              <strong>{{ extra[event.value]?.icon }} {{ event.title }}</strong>
+              @if (view !== "month") {
+                <span>{{ extra[event.value]?.place }}</span>
+              }
+            </ng-template>
+          }
+        </nexa-event-calendar>
+      </div>`,
+  }),
+};
+
+/** Something extra in the header, here a search field. Your app filters the events. */
+export const SearchInHeader: Story = {
   render: () => {
-    const all = signal(events);
-    const add = (start: string) =>
-      all.update((old) => [
-        ...old,
-        { value: `new-${old.length}`, title: "New event", start, color: "warning" as const },
-      ]);
+    const search = signal("");
+    const found = computed(() =>
+      few.filter((event) => event.title.toLowerCase().includes(search().toLowerCase())),
+    );
     return {
-      moduleMetadata: { imports: [NEXA_EVENT_CALENDAR] },
-      props: { all, add, now },
+      moduleMetadata: { imports: [NEXA_EVENT_CALENDAR, NexaInput] },
+      props: { found, search, now },
       template: `
-        <nexa-event-calendar
-          [events]="all()" [now]="now" view="week" pressable selectable addable
-          (eventAdd)="add($event)"
-          (slotPress)="add($event.time ? $event.date + 'T' + $event.time : $event.date)"
-        />`,
+        <nexa-event-calendar [events]="found()" [now]="now" view="agenda">
+          <nexa-input type="search" size="sm" ariaLabel="Search events" placeholder="Search events"
+            [value]="search()" (valueChange)="search.set($event)" />
+        </nexa-event-calendar>`,
     };
   },
 };
 
-export const OwnEvents: Story = {
-  render: () => ({
-    moduleMetadata: { imports: [NEXA_EVENT_CALENDAR] },
-    props: { events, now },
-    template: `
-      <nexa-event-calendar [events]="events" [now]="now" pressable>
-        <span>13 events</span>
-        <ng-template nexaCalendarEvent let-event><em>{{ event.title }}</em></ng-template>
-      </nexa-event-calendar>`,
-  }),
-};
-
 /** Without the day and list views, a day shows all of its events. */
-export const OnlyMonth: Story = { args: { views: ["month"], pressable: false } };
+export const OnlyMonth: Story = { args: { views: ["month"] } };
 
 export const RightToLeft: Story = {
   render: () => ({

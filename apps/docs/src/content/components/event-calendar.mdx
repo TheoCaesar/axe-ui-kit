@@ -18,16 +18,43 @@ An event has a `start` and an `end`, such as `"2026-12-23T09:00"`. Without a tim
 is then the last day. These are times on the clock without a time zone, so turn the times from your server into the user's own
 time first.
 
-### Adding and opening events
+### Adding and editing events
 
-The calendar shows what you give it and tells you what was pressed. The form is yours, for example in a
-[Dialog](../dialog/).
+The calendar shows the events and tells your app where somebody pressed. The rest is your app's work, so the form can ask
+exactly what you need.
 
-<span class="for-react">`onSlotPress`</span><span class="for-angular">`selectable` with `(slotPress)`</span> is for the mouse
-and for touch. Also use <span class="for-react">`onAddEvent`</span><span class="for-angular">`addable` with
-`(eventAdd)`</span>: its button does the same for people with a keyboard.
+| The calendar does this                                                                     | Your app does this                       |
+| ------------------------------------------------------------------------------------------ | ---------------------------------------- |
+| Shows the "Add event" button, and makes empty places react to a press                      | Opens a form                             |
+| Gives you the `start` for the new event: the chosen day, or the half hour that was pressed | Puts the saved event in `events`         |
+| Tells you which event was pressed                                                          | Opens that event, to change or delete it |
 
-<Example name="event-calendar/add-and-open" wide />
+<span class="for-react">
+  Use `onAddEvent` for a new event and `onEventPress` for an event that is already there.
+</span>
+<span class="for-angular">
+  Use `addable` with `(eventAdd)` for a new event, and `pressable` with `(eventPress)` for an event that is
+  already there.
+</span>
+Try it below. The form is made with the [Dialog](../dialog/) and the fields of this kit.
+
+<Example name="event-calendar/add-and-edit" wide />
+
+### Changing how an event looks
+
+Normally an event shows its title and its time. With <span class="for-react">`renderEvent`</span><span class="for-angular">a
+`nexaCalendarEvent` template</span> you choose what is inside it, such as an icon and a room. The calendar still decides the
+place, the size and the color. Use the switch to compare the two.
+
+<Example name="event-calendar/custom-event-look" wide />
+
+### Something extra in the header
+
+<span class="for-react">What you give to `actions`</span>
+<span class="for-angular">What you put between the tags</span> goes in the header. Here it is a search field,
+and the app filters the events.
+
+<Example name="event-calendar/search-in-header" wide />
 
 ### Office hours
 
@@ -45,14 +72,14 @@ Leave out the weekend and the night, and choose which views there are. Events ou
 
 ## Keyboard
 
-| Key | What it does |
-| --- | --- |
-| <kbd>Tab</kbd> | Goes to the chosen day, and then to the events of that day |
-| <kbd>←</kbd> <kbd>→</kbd> | Previous or next day |
-| <kbd>↑</kbd> <kbd>↓</kbd> | The same day a week earlier or later, in the month view |
-| <kbd>Home</kbd> <kbd>End</kbd> | First or last day of the week |
-| <kbd>Page Up</kbd> <kbd>Page Down</kbd> | Previous or next month, or week in the week view |
-| <kbd>Enter</kbd> | Opens the day or the event |
+| Key                                     | What it does                                               |
+| --------------------------------------- | ---------------------------------------------------------- |
+| <kbd>Tab</kbd>                          | Goes to the chosen day, and then to the events of that day |
+| <kbd>←</kbd> <kbd>→</kbd>               | Previous or next day                                       |
+| <kbd>↑</kbd> <kbd>↓</kbd>               | The same day a week earlier or later, in the month view    |
+| <kbd>Home</kbd> <kbd>End</kbd>          | First or last day of the week                              |
+| <kbd>Page Up</kbd> <kbd>Page Down</kbd> | Previous or next month, or week in the week view           |
+| <kbd>Enter</kbd>                        | Opens the day or the event                                 |
 
 ## Accessibility
 

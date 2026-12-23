@@ -66,7 +66,10 @@ function toLength(value: number | string | undefined): string | undefined {
 }
 const optionalNumber = (value: unknown) => (value === undefined ? undefined : numberAttribute(value));
 
-/** Draws the inside of an event: `<ng-template nexaCalendarEvent let-event let-view="view">`. */
+/**
+ * Draws the inside of an event: `<ng-template nexaCalendarEvent let-event let-view="view">`. The place, the size and
+ * the color stay as they are.
+ */
 @Directive({ selector: "ng-template[nexaCalendarEvent]" })
 export class NexaCalendarEvent {
   readonly template =
@@ -132,7 +135,7 @@ export class NexaCalendarEvent {
         </nexa-toggle-group>
       }
       @if (addable()) {
-        <button nexaButton size="sm" (click)="eventAdd.emit(shownDate())">
+        <button nexaButton size="sm" (click)="add(shownDate())">
           <svg nexaPathIcon [d]="addPath" />{{ texts().add }}
         </button>
       }
@@ -170,7 +173,7 @@ export class NexaCalendarEvent {
                   class="nexa-event-calendar__cell"
                   [attr.data-outside]="day.outside ? '' : null"
                   [attr.data-today]="day.today ? '' : null"
-                  [attr.data-slots]="selectable() ? '' : null"
+                  [attr.data-slots]="addable() ? '' : null"
                   (click)="pressSlot($event, day.date, false)"
                 >
                   <ng-container
@@ -281,7 +284,7 @@ export class NexaCalendarEvent {
             <ul
               class="nexa-event-calendar__column"
               [attr.aria-label]="day.label"
-              [attr.data-slots]="selectable() ? '' : null"
+              [attr.data-slots]="addable() ? '' : null"
               (click)="pressSlot($event, day.date, true)"
             >
               @for (item of day.timed; track item.event.value) {
@@ -396,11 +399,9 @@ export class NexaEventCalendar {
   readonly date = model<ISODate>();
   /** What counts as now, such as "2026-12-23T14:30". Default: the user's clock. */
   readonly now = input<ISODateTime>();
-  /** Events can be pressed: listen to `(eventPress)`. */
+  /** Events can be pressed: listen to `(eventPress)`. Without this, events are only text. */
   readonly pressable = input(false, { transform: booleanAttribute });
-  /** Empty days and half hours can be pressed: listen to `(slotPress)`. Also use `addable`, for the keyboard. */
-  readonly selectable = input(false, { transform: booleanAttribute });
-  /** An "Add event" button: listen to `(eventAdd)`. */
+  /** People can add events, with a button or by pressing an empty place: listen to `(eventAdd)`. */
   readonly addable = input(false, { transform: booleanAttribute });
   /** Saturday and Sunday. */
   readonly showWeekends = input(true, { transform: booleanAttribute });
@@ -424,10 +425,11 @@ export class NexaEventCalendar {
 
   /** An event was pressed. Needs `pressable`. */
   readonly eventPress = output<CalendarEventInput>();
-  /** An empty day or half hour was pressed. Needs `selectable`. */
-  readonly slotPress = output<EventCalendarSlot>();
-  /** "Add event" was pressed. Sends the chosen day. Needs `addable`. */
-  readonly eventAdd = output<ISODate>();
+  /**
+   * Somebody wants to add an event. Open your own form, and put the new event in `events`. The calendar doesn't add
+   * anything by itself. Needs `addable`.
+   */
+  readonly eventAdd = output<EventCalendarSlot>();
 
   protected readonly ownEvent = contentChild(NexaCalendarEvent);
   protected readonly baseId = createId("nexa-event-calendar");
@@ -548,12 +550,13 @@ export class NexaEventCalendar {
   }
 
   protected pressSlot(event: MouseEvent, date: ISODate, timed: boolean): void {
-    if (!this.selectable() || (event.target as Element).closest("button, [data-event]")) return;
+    if (!this.addable() || (event.target as Element).closest("button, [data-event]")) return;
     const box = (event.currentTarget as HTMLElement).getBoundingClientRect();
-    this.slotPress.emit({
-      date,
-      ...(timed && { time: getEventCalendarSlot((event.clientY - box.top) / box.height, this.options()) }),
-    });
+    this.add(date, timed ? (event.clientY - box.top) / box.height : undefined);
+  }
+
+  protected add(date: ISODate, offset?: number): void {
+    this.eventAdd.emit(getEventCalendarSlot(date, offset, this.options()));
   }
 
   /** After the next render: another day or view has new elements. */

@@ -72,13 +72,14 @@ export interface EventCalendarProps
   onDateChange?: (date: ISODate) => void;
   /** What counts as now, such as "2026-12-23T14:30". Default: the user's clock. */
   now?: ISODateTime;
-  /** An event was pressed. */
+  /** An event was pressed, for example to show or change it in your own form. Without this, events are only text. */
   onEventPress?: (event: CalendarEventInput) => void;
-  /** An empty day or half hour was pressed with the mouse or a finger. Also use `onAddEvent`, for the keyboard. */
-  onSlotPress?: (slot: EventCalendarSlot) => void;
-  /** Adds an "Add event" button. Gets the chosen day. */
-  onAddEvent?: (date: ISODate) => void;
-  /** Draws the inside of an event. */
+  /**
+   * Somebody wants to add an event: they pressed an empty place, or the "Add event" button that this gives you. Open
+   * your own form, and put the new event in `events`. The calendar doesn't add anything by itself.
+   */
+  onAddEvent?: (slot: EventCalendarSlot) => void;
+  /** Draws the inside of an event. The place, the size and the color stay as they are. */
   renderEvent?: (event: CalendarEventInput, view: EventCalendarView) => ReactNode;
   /** Something of your own in the header, such as a search field. */
   actions?: ReactNode;
@@ -107,7 +108,6 @@ export function EventCalendar({
   onDateChange,
   now: nowProp,
   onEventPress,
-  onSlotPress,
   onAddEvent,
   renderEvent,
   actions,
@@ -199,10 +199,8 @@ export function EventCalendar({
   const pressSlot = (event: MouseEvent<HTMLElement>, day: ISODate, timed: boolean) => {
     if ((event.target as Element).closest("button, [data-event]")) return;
     const box = event.currentTarget.getBoundingClientRect();
-    onSlotPress?.({
-      date: day,
-      ...(timed && { time: getEventCalendarSlot((event.clientY - box.top) / box.height, options) }),
-    });
+    const offset = timed ? (event.clientY - box.top) / box.height : undefined;
+    onAddEvent?.(getEventCalendarSlot(day, offset, options));
   };
 
   const renderOne = (event: CalendarEventInput, from: ISODate, until: ISODate, full: boolean) => {
@@ -315,8 +313,8 @@ export function EventCalendar({
                   className="nexa-event-calendar__cell"
                   data-outside={day.outside ? "" : undefined}
                   data-today={day.today ? "" : undefined}
-                  data-slots={onSlotPress ? "" : undefined}
-                  onClick={onSlotPress && ((event) => pressSlot(event, day.date, false))}
+                  data-slots={onAddEvent ? "" : undefined}
+                  onClick={onAddEvent && ((event) => pressSlot(event, day.date, false))}
                 >
                   {renderDay(day, day.day)}
                   <ul className="nexa-event-calendar__lanes">
@@ -388,8 +386,8 @@ export function EventCalendar({
               key={day.date}
               className="nexa-event-calendar__column"
               aria-label={day.label}
-              data-slots={onSlotPress ? "" : undefined}
-              onClick={onSlotPress && ((event) => pressSlot(event, day.date, true))}
+              data-slots={onAddEvent ? "" : undefined}
+              onClick={onAddEvent && ((event) => pressSlot(event, day.date, true))}
             >
               {day.timed.map((item) => (
                 <li
@@ -503,7 +501,7 @@ export function EventCalendar({
           </ToggleGroup>
         )}
         {onAddEvent && (
-          <Button size="sm" onClick={() => onAddEvent(date)}>
+          <Button size="sm" onClick={() => onAddEvent(getEventCalendarSlot(date))}>
             <PathIcon d={EVENT_CALENDAR_ADD_ICON_PATH} />
             {texts.add}
           </Button>

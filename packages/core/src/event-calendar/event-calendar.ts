@@ -649,9 +649,12 @@ export function getEventCalendarScrollOffset(
   return Math.min(1, Math.max(0, (hour - startHour) / (endHour - startHour)));
 }
 
-/** An empty place that was pressed. In the month view there is no time. */
+/** Where a new event goes: an empty place that was pressed, or the chosen day after "Add event". */
 export interface EventCalendarSlot {
+  /** Ready to use as the `start` of your event: "2026-12-23T13:30", or "2026-12-23" when there is no time. */
+  start: ISODateTime;
   date: ISODate;
+  /** Only after a press between the hours, in the week and day views. */
   time?: ISOTime;
 }
 
@@ -676,12 +679,18 @@ export function scrollEventCalendar(box: ScrollBox, offset: number, dayIndex: nu
   box.scrollLeft += rtl ? column.right - axis.left : column.left - axis.right;
 }
 
-/** The half hour at a place in a column (0 to 1), after a click there. */
-export function getEventCalendarSlot(offset: number, options: EventCalendarOptions = {}): ISOTime {
+/** What `onAddEvent` gets. With `offset` (0 to 1), the half hour at that place in a column. */
+export function getEventCalendarSlot(
+  date: ISODate,
+  offset?: number,
+  options: EventCalendarOptions = {},
+): EventCalendarSlot {
+  if (offset === undefined) return { start: date, date };
   const { startHour, endHour } = resolveEventCalendarOptions(options);
   const halves = Math.floor(offset * (endHour - startHour) * 2);
   const last = (endHour - startHour) * 2 - 1;
-  return toClock(startHour * HOUR + Math.min(last, Math.max(0, halves)) * 30);
+  const time = toClock(startHour * HOUR + Math.min(last, Math.max(0, halves)) * 30);
+  return { start: `${date}T${time}`, date, time };
 }
 
 /* ---------- List ---------- */

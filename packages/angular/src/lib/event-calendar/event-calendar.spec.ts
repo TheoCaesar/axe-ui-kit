@@ -12,11 +12,9 @@ import { NEXA_EVENT_CALENDAR } from "./event-calendar";
       [(view)]="view"
       [(date)]="date"
       pressable
-      selectable
       addable
       (eventPress)="log.push($event.value)"
-      (slotPress)="slots.push($event)"
-      (eventAdd)="log.push('add ' + $event)"
+      (eventAdd)="slots.push($event)"
     />
   `,
 })
@@ -86,8 +84,10 @@ describe("NexaEventCalendar", () => {
     column.getBoundingClientRect = () => ({ top: 0, height: 2400 }) as DOMRect;
     column.dispatchEvent(new MouseEvent("click", { bubbles: true, clientY: 1360 }));
     button("Add event").click();
-    expect(host.slots).toEqual([{ date: "2026-12-23", time: "13:30" }]);
-    expect(host.log).toEqual(["add 2026-12-23"]);
+    expect(host.slots).toEqual([
+      { start: "2026-12-23T13:30", date: "2026-12-23", time: "13:30" },
+      { start: "2026-12-23", date: "2026-12-23" },
+    ]);
   });
 
   it("changes view and period", async () => {

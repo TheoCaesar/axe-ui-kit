@@ -2480,13 +2480,13 @@ git push -u origin dev
 
 **Why:** the first real test round of the new components gave a list of wishes. Each one has its own commit.
 
-| What | How you use it |
-| --- | --- |
-| Carousel | `autoplay` is on or off, for every kind. `interval` is the time a slide stays, `speed` the time of the move, both in milliseconds |
-| Date pickers | Only the presets scroll. They are as high as the calendar |
-| Tabs | `variant="square"`, and `radius` for the corners: `none` to `full`, or a number of pixels |
-| Scrollbars | Thin in the whole kit. `--nexa-scrollbar-size` changes them, the class `nexa-scrollbar` gives them to your own box |
-| File upload | `view`: `list`, `names`, `gallery` or `table`. `preview` opens a file. With `maxFiles` it shows "2 of 5 files" |
+| What         | How you use it                                                                                                                    |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------- |
+| Carousel     | `autoplay` is on or off, for every kind. `interval` is the time a slide stays, `speed` the time of the move, both in milliseconds |
+| Date pickers | Only the presets scroll. They are as high as the calendar                                                                         |
+| Tabs         | `variant="square"`, and `radius` for the corners: `none` to `full`, or a number of pixels                                         |
+| Scrollbars   | Thin in the whole kit. `--nexa-scrollbar-size` changes them, the class `nexa-scrollbar` gives them to your own box                |
+| File upload  | `view`: `list`, `names`, `gallery` or `table`. `preview` opens a file. With `maxFiles` it shows "2 of 5 files"                    |
 
 **How and why:**
 
@@ -2505,12 +2505,12 @@ git push -u origin dev
 
 **Why:** the Calendar picks a date. This one shows what happens on it: a month, a week, a day or a list.
 
-| | React | Angular |
-| --- | --- | --- |
-| Show events | `<EventCalendar events={…} />` | `<nexa-event-calendar [events]="…" />` |
-| Press an event | `onEventPress` | `pressable` with `(eventPress)` |
-| Press an empty place | `onSlotPress` | `selectable` with `(slotPress)` |
-| "Add event" button | `onAddEvent` | `addable` with `(eventAdd)` |
+|                      | React                          | Angular                                |
+| -------------------- | ------------------------------ | -------------------------------------- |
+| Show events          | `<EventCalendar events={…} />` | `<nexa-event-calendar [events]="…" />` |
+| Press an event       | `onEventPress`                 | `pressable` with `(eventPress)`        |
+| Press an empty place | `onSlotPress`                  | `selectable` with `(slotPress)`        |
+| "Add event" button   | `onAddEvent`                   | `addable` with `(eventAdd)`            |
 
 **How and why:**
 
@@ -2607,8 +2607,8 @@ start.
 
 **Button group** joins buttons that belong together:
 
-| React | Angular |
-| --- | --- |
+| React                                        | Angular                                                       |
+| -------------------------------------------- | ------------------------------------------------------------- |
 | `<ButtonGroup variant="secondary"><Button>…` | `<nexa-button-group variant="secondary"><button nexaButton>…` |
 
 - **The group gives its look to the buttons**, so you write `variant`, `color`, `size` and `disabled` once. In React that goes
@@ -2667,4 +2667,32 @@ kit's real CSS in a browser.
 
 ```powershell
 pnpm docs:dev   # then open http://localhost:4321/docs/theming/
+```
+
+## Step 72. Event calendar: examples that show what happens
+
+**Why:** in the "Adding" example nothing seemed to happen, and nobody could tell what "Own Events" was about. Adding did work, but the
+new event was only a small line at the top. Pressing an event did nothing at all.
+
+**What changed:**
+
+- **"Add And Edit"** opens a real form. What you save is on the calendar, and you can change or delete it.
+- **"Custom Event Look"** (was "Own Events") has a switch, so you can compare your look with the default.
+- **"Search In Header"** is a separate example, because it is another idea.
+- **One way to add, not two.** There was one thing for the button and another for an empty place, and every app had to handle both.
+
+|        | React                           | Angular                                                          |
+| ------ | ------------------------------- | ---------------------------------------------------------------- |
+| Before | `onAddEvent` and `onSlotPress`  | `addable` with `(eventAdd)`, and `selectable` with `(slotPress)` |
+| Now    | `onAddEvent={({ start }) => …}` | `addable` with `(eventAdd)="add($event.start)"`                  |
+
+`start` is ready to use for the new event: `"2026-12-23T13:30"` between the hours, or `"2026-12-23"` for a whole day. Changing this is
+fine now, because the calendar is not on npm yet.
+
+**Who does what:** the calendar shows events and tells where somebody pressed. Your app opens the form and keeps the list of events.
+
+**Check:** the pipeline, and adding, changing and deleting an event in a real browser, in React and Angular.
+
+```powershell
+pnpm turbo run build test lint check-types build-storybook --concurrency=2
 ```

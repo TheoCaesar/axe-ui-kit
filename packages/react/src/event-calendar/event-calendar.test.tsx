@@ -69,24 +69,27 @@ describe("<EventCalendar>", () => {
     ]);
   });
 
-  it("tells which empty place was pressed, and adds on the chosen day", () => {
-    const onSlotPress = vi.fn();
+  it("tells where to add an event: an empty place, or the chosen day", () => {
     const onAddEvent = vi.fn();
     const onEventPress = vi.fn();
-    const props = { events, now, onSlotPress, onAddEvent, onEventPress };
+    const props = { events, now, onAddEvent, onEventPress };
     const { rerender } = render(<EventCalendar {...props} view="month" />);
     fireEvent.click(day(/^Tuesday, December 22/).closest("td")!);
-    expect(onSlotPress).toHaveBeenLastCalledWith({ date: "2026-12-22" });
+    expect(onAddEvent).toHaveBeenLastCalledWith({ start: "2026-12-22", date: "2026-12-22" });
     fireEvent.click(day(/^Demo/));
-    expect(onSlotPress).toHaveBeenCalledTimes(1);
+    expect(onAddEvent).toHaveBeenCalledTimes(1);
 
     rerender(<EventCalendar {...props} view="day" />);
     const column = screen.getByRole("list", { name: "Wednesday, December 23" });
     column.getBoundingClientRect = () => ({ top: 0, height: 2400 }) as DOMRect;
     fireEvent.click(column, { clientY: 1360 });
-    expect(onSlotPress).toHaveBeenLastCalledWith({ date: "2026-12-23", time: "13:30" });
+    expect(onAddEvent).toHaveBeenLastCalledWith({
+      start: "2026-12-23T13:30",
+      date: "2026-12-23",
+      time: "13:30",
+    });
     fireEvent.click(day(/^Add event$/));
-    expect(onAddEvent).toHaveBeenCalledWith("2026-12-23");
+    expect(onAddEvent).toHaveBeenLastCalledWith({ start: "2026-12-23", date: "2026-12-23" });
   });
 
   it("shows every event when there is no day to open", () => {

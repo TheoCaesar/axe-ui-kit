@@ -115,6 +115,11 @@ describe("month", () => {
   });
 });
 
+it("gives a start for a new event", () => {
+  expect(getEventCalendarSlot(today)).toEqual({ start: today, date: today });
+  expect(getEventCalendarSlot(today, 0.5)).toEqual({ start: `${today}T12:00`, date: today, time: "12:00" });
+});
+
 describe("week and day", () => {
   const place = (events: CalendarEventInput[], options = {}) =>
     getEventCalendarTimes(events, "day", today, today, options).days[0]!.timed.map((one) => [
@@ -152,7 +157,7 @@ describe("week and day", () => {
     expect([hours[0]!.text, hours.at(-1)!.text]).toEqual(["8 AM", "5 PM"]);
     expect(getEventCalendarTimeOffset("2026-12-23T13:00", options)).toBe(0.5);
     expect(getEventCalendarTimeOffset("2026-12-23T07:00", options)).toBeNull();
-    expect([0, 0.52, 1].map((offset) => getEventCalendarSlot(offset, options))).toEqual([
+    expect([0, 0.52, 1].map((offset) => getEventCalendarSlot(today, offset, options).time)).toEqual([
       "08:00",
       "13:00",
       "17:30",
