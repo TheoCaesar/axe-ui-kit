@@ -1901,3 +1901,38 @@ pnpm turbo run build test lint check-types build-storybook --concurrency=3
 git add packages docs/BUILD_LOG.md .changeset/add-data-table.md
 git commit -m "Add action columns to DataTable" -- packages docs/BUILD_LOG.md .changeset/add-data-table.md
 ```
+
+## Step 55. Modes of the DataTable together
+
+**What:** a story "Combined" with stripes, details, grouping, pinned columns, totals and selecting in one table. Trying
+that showed two flaws, which are fixed.
+
+**How and why:**
+
+- **Modes are separate props**, so you turn on what you need: `striped groupable pinnable` plus `renderDetail` (React) or
+  `<ng-template axeTableDetail>` (Angular). What is grouped, pinned and open is in the state.
+- **The name of a group wrapped** when the first column was pinned: its cell was only as wide as the column with the
+  arrows. Now it spreads over all columns pinned at the start, and it stays on one line.
+- **Details scrolled away sideways** with the table. They now stay in view with `position: sticky`. That needs a width, and
+  CSS can't ask for the width of what is visible, so `attachDataTable` measures it and passes it on as the CSS variable
+  `--axe-view-width`. A container query could do it too, but then the table would no longer size itself to its content.
+
+**What doesn't go together:**
+
+| Together                          | What happens                                                 |
+| --------------------------------- | ------------------------------------------------------------ |
+| `virtual` and details             | `virtual` is off: it needs rows of one height                |
+| a tree and grouping               | the tree wins, grouping is ignored                           |
+| grouping and pages                | a page counts groups, so an open group makes the page longer |
+| grouping and `manual` (a server)  | only the rows that were sent are grouped and added up        |
+| grouping and `selection="single"` | groups have no checkbox                                      |
+| `expanded: "all"`                 | opens groups and details, because they share one list        |
+
+**Check:** the pipeline (18 of 18 tasks, 565 unit tests), and the story in a real browser, scrolled sideways, also
+right-to-left.
+
+```powershell
+pnpm turbo run build test lint check-types build-storybook --concurrency=3
+git add packages docs/BUILD_LOG.md
+git commit -m "Let DataTable modes work together better" -- packages docs/BUILD_LOG.md
+```

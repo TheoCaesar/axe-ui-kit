@@ -429,6 +429,11 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* Pinned columns are often narrow. This makes them wide enough for the name of a group. */
+.axe-data-table__row--group > .axe-data-table__cell--pinned .axe-data-table__lead-text {
+  max-width: 20rem;
+  white-space: nowrap;
+}
 .axe-data-table__toggle > svg {
   transition: transform var(--axe-motion-duration-fast) var(--axe-motion-easing);
 }
@@ -442,6 +447,15 @@
   --_cell-bg: color-mix(in srgb, var(--axe-color-surface-muted) 40%, var(--_bg));
 
   padding: var(--_px);
+  overflow: visible;
+  white-space: normal;
+}
+/* Stays in view while the table scrolls sideways. */
+.axe-data-table__detail-content {
+  position: sticky;
+  inset-inline-start: var(--_px);
+  box-sizing: border-box;
+  width: calc(var(--axe-view-width, 100%) - 2 * var(--_px));
 }
 
 /* Totals */

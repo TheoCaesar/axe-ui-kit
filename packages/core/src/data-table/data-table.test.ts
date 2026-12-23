@@ -196,6 +196,24 @@ describe("columns", () => {
       [false, 1, ""],
     ]);
   });
+
+  it("spreads the name of a group over columns pinned at the start, up to their edge", () => {
+    const pinned = state({ pinned: { start: ["a"], end: ["d"] } });
+    const cells = getGroupCells(getColumnViews(columns, pinned, { expand: true }), {
+      id: "g",
+      original: {},
+      depth: 0,
+      hasChildren: true,
+      expanded: false,
+      group: { columnId: "x", leaves: [] },
+    });
+    expect(cells.map(({ label, span, view }) => [label, span, view.pin, !!view.pinEdge])).toEqual([
+      [true, 2, "start", true],
+      [false, 1, null, false],
+      [false, 1, null, false],
+      [false, 1, "end", true],
+    ]);
+  });
 });
 
 describe("values", () => {

@@ -73,7 +73,7 @@ export function DataTableBody<T>(props: DataTableBodyProps<T>) {
               {detail && open && (
                 <tr className="axe-data-table__detail">
                   <td className="axe-data-table__cell" colSpan={views.length}>
-                    {renderDetail(row.original)}
+                    <div className="axe-data-table__detail-content">{renderDetail(row.original)}</div>
                   </td>
                 </tr>
               )}

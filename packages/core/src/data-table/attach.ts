@@ -10,6 +10,8 @@ import { DATA_TABLE_DEFAULT_MIN_WIDTH } from "./data-table";
  *   th[data-pin="start|end"]          pinned: gets --axe-pin-<index>
  *   th[data-reorder]                  can be dragged to another place
  *   [data-resize="name"]              the handle at the end of a header
+ *
+ * The scroller itself gets --axe-view-width.
  */
 
 interface Rect {
@@ -104,6 +106,8 @@ export function attachDataTable(
     options.onViewport?.({ scrollTop: scroller.scrollTop, height: scroller.clientHeight });
 
   const update = () => {
+    // Details below a row are as wide as what you see, not as the whole table.
+    scroller.style.setProperty("--axe-view-width", `${scroller.clientWidth}px`);
     const heads = getHeads();
     const widths = heads.map((head) => head.getBoundingClientRect().width);
     const place = (pin: "start" | "end", indexes: number[]) => {

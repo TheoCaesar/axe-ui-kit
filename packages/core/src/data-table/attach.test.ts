@@ -96,6 +96,7 @@ describe("attachDataTable", () => {
   it("measures pinned columns and marks what is out of view", () => {
     const { scroller, heads, options } = setup();
     expect([...scroller.style.values]).toEqual([
+      ["--axe-view-width", "300px"],
       ["--axe-pin-0", "0px"],
       ["--axe-pin-1", "100px"],
     ]);

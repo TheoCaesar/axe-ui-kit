@@ -390,10 +390,12 @@ function byColumn(
                     @if (isOpen(row.id) && hasDetail()(row.original)) {
                       <tr class="axe-data-table__detail">
                         <td class="axe-data-table__cell" [attr.colspan]="views().length">
-                          <ng-container
-                            [ngTemplateOutlet]="detail.template"
-                            [ngTemplateOutletContext]="{ $implicit: row.original }"
-                          />
+                          <div class="axe-data-table__detail-content">
+                            <ng-container
+                              [ngTemplateOutlet]="detail.template"
+                              [ngTemplateOutletContext]="{ $implicit: row.original }"
+                            />
+                          </div>
                         </td>
                       </tr>
                     }

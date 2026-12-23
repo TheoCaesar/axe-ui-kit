@@ -183,6 +183,34 @@ export const Grouped: Story = {
   },
 };
 
+/**
+ * Modes can be combined: stripes, details, grouping, pinned columns, totals and selecting in one table. Two pairs
+ * can't: `virtual` is off with details, and a tree isn't grouped.
+ */
+export const Combined: Story = {
+  args: {
+    striped: true,
+    groupable: true,
+    pinnable: true,
+    columnMenu: true,
+    showTotals: true,
+    selection: "multiple",
+    getRowLabel: (row) => row.name,
+    renderDetail: Details.args!.renderDetail,
+    columns: plainColumns.map((column) => ({ ...column, minWidth: 180 })),
+    defaultState: {
+      groupBy: ["team"],
+      pinned: { start: ["name"], end: ["salary"] },
+      expanded: ["team:Design", "1"],
+    },
+  },
+  render: (args) => (
+    <div style={{ maxWidth: "48rem" }}>
+      <DataTable {...args} />
+    </div>
+  ),
+};
+
 interface FileRow {
   id: string;
   name: string;

@@ -191,19 +191,16 @@ export const SelectRows: Story = {
 };
 export const SelectOne: Story = { args: { selection: "single", getRowLabel } };
 
+const detail = `
+  <ng-template axeTableDetail let-row>
+    <p style="margin: 0">
+      {{ row.name }} works in {{ row.city }} and can be reached at
+      <a [href]="'mailto:' + row.email">{{ row.email }}</a>.
+    </p>
+  </ng-template>`;
 export const Details: Story = {
   args: { hasDetail: (row: Person) => row.status !== "blocked" },
-  render: (args) =>
-    table(
-      args,
-      `
-      <ng-template axeTableDetail let-row>
-        <p style="margin: 0">
-          {{ row.name }} works in {{ row.city }} and can be reached at
-          <a [href]="'mailto:' + row.email">{{ row.email }}</a>.
-        </p>
-      </ng-template>`,
-    ),
+  render: (args) => table(args, detail),
 };
 
 export const Grouped: Story = {
@@ -213,6 +210,32 @@ export const Grouped: Story = {
     showTotals: true,
     selection: "multiple",
     state: { groupBy: ["team"], sort: [{ id: "salary", direction: "desc" }] },
+  },
+};
+
+/**
+ * Modes can be combined: stripes, details, grouping, pinned columns, totals and selecting in one table. Two pairs
+ * can't: `virtual` is off with details, and a tree isn't grouped.
+ */
+export const Combined: Story = {
+  args: {
+    striped: true,
+    groupable: true,
+    pinnable: true,
+    columnMenu: true,
+    showTotals: true,
+    selection: "multiple",
+    getRowLabel,
+    columns: plainColumns.map((column) => ({ ...column, minWidth: 180 })),
+    state: {
+      groupBy: ["team"],
+      pinned: { start: ["name"], end: ["salary"] },
+      expanded: ["team:Design", "1"],
+    },
+  },
+  render: (args) => {
+    const story = table(args, detail);
+    return { ...story, template: `<div style="max-width: 48rem">${story.template}</div>` };
   },
 };
 

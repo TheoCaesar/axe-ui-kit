@@ -480,8 +480,10 @@ export function getGroupCells<T>(
     }
     const last = cells[cells.length - 1];
     // Only over neighbours that move along when scrolling sideways.
-    if (last?.label && !view.column?.aggregate && view.pin === last.view.pin && !view.pin) {
+    // Not at the end: there a pinned cell is placed by its last column, and this one has the place of its first.
+    if (last?.label && !view.column?.aggregate && view.pin === last.view.pin && view.pin !== "end") {
       last.span += 1;
+      last.view = { ...last.view, pinEdge: view.pinEdge };
       continue;
     }
     const label = !labelled;
