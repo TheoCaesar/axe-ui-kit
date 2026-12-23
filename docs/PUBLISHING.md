@@ -5,18 +5,21 @@ and every later one. Checked against the npm, pnpm and Changesets docs on 23 Dec
 
 ## Where things stand
 
-| Step                                        | Who      | Status                                                     |
-| ------------------------------------------- | -------- | ---------------------------------------------------------- |
-| 1. Create an npm account                    | You      | Done                                                       |
-| 2. Create the free organization `nexa-ui`   | You      | Done                                                       |
-| 3. Turn on two-factor sign-in               | You      | **To do**, unless you did it when you created your account |
-| 4. Prepare the packages (names, licence, …) | Claude   | Done                                                       |
-| 5. Check the packages                       | Claude   | Done, see step 58 of the [build log](BUILD_LOG.md)         |
-| 6. Push to GitHub and see the checks pass   | You      | **To do**                                                  |
-| 7. Publish version 0.1.0                    | You      | **To do**                                                  |
-| 8. Let GitHub publish later versions        | Together | Optional, only possible after step 7                       |
+Version 0.1.0 of all four packages went live on 23 December 2026.
 
-**In a hurry?** Turn on two-factor sign-in, then do steps 6 and 7.
+| Step                                        | Who    | Status                                             |
+| ------------------------------------------- | ------ | -------------------------------------------------- |
+| 1. Create an npm account                    | You    | Done                                               |
+| 2. Create the free organization `nexa-ui`   | You    | Done                                               |
+| 3. Turn on two-factor sign-in               | You    | Needed for step 8, so check that it's on           |
+| 4. Prepare the packages (names, licence, …) | Claude | Done                                               |
+| 5. Check the packages                       | Claude | Done, see step 58 of the [build log](BUILD_LOG.md) |
+| 6. Push to GitHub and see the checks pass   | You    | Done                                               |
+| 7. Publish version 0.1.0                    | You    | Done                                               |
+| 8. Let GitHub publish later versions        | Both   | The workflow is ready. Your settings: **to do**    |
+
+**Releasing a new version?** Go to [Releasing later versions](#releasing-later-versions). Steps 1 to 7 explain how the first
+release was made.
 
 ## The words you'll meet
 
@@ -145,67 +148,141 @@ belongs to which version.
 git push --follow-tags
 ```
 
-**e. Look at the result:** [npmjs.com/package/@nexa-ui/react](https://www.npmjs.com/package/@nexa-ui/react). A new
-package can take a few minutes to appear. Then try it in an app:
+**e. Look at the result:** [npmjs.com/package/@nexa-ui/react](https://www.npmjs.com/package/@nexa-ui/react). Then try it
+in an app:
 
 ```powershell
 npm install @nexa-ui/react @nexa-ui/tokens
 ```
 
+### What happened at our first publish
+
+- **Each package first got a version `0.0.0-stage`**, "Temporary package placeholder for staged publishing". npm makes that
+  when a package that doesn't exist yet is _staged_: uploaded, but held back until its owner approves it. It stays in the
+  list of versions and does no harm, because `npm install` takes the version labelled `latest`, and that is 0.1.0.
+- **The packages didn't go live together.** Each followed its placeholder by 1 to 4 minutes. React was last, at 01:54
+  UTC, about two minutes after Angular. So for a moment it looked as if React had been missed.
+- **Installing failed for a few more minutes** with `404 Not Found`, as npm had not yet spread the files to all its servers.
+
+So wait about ten minutes before you decide that something went wrong. Then check:
+
+```powershell
+pnpm exec changeset publish-plan
+```
+
+It should say "No projects to publish or tag". If it lists a package, that one is not on npm. See if it's waiting for
+your approval:
+
+```powershell
+pnpm stage list
+```
+
+If it's in that list, `pnpm stage approve` lets you pick it, and asks for your second factor. If it isn't, run
+`pnpm release` again.
+
 ### If something goes wrong
 
-| What you see                                     | What it means                                                                                             |
-| ------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
-| `You must be logged in` or `401`                 | The sign-in expired. Run `pnpm login` again                                                               |
-| `403` or `404` while publishing                  | Your account isn't a member of `nexa-ui`, or has no two-factor sign-in. Check `pnpm whoami`               |
-| Some packages went out and others didn't         | Run `pnpm release` again. It skips the ones that are already on npm                                       |
-| `cannot publish over the previously published …` | That version exists. Make a changeset and a new version (below)                                           |
-| You published something wrong                    | Publish a fix as a new version. Within 72 hours you can also remove it, if no other package depends on it |
+| What you see                                       | What it means                                                                                             |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `You must be logged in` or `401`                   | The sign-in expired. Run `pnpm login` again                                                               |
+| `403` or `404` while publishing                    | Your account isn't a member of `nexa-ui`, or has no two-factor sign-in. Check `pnpm whoami`               |
+| Some packages went out and others didn't           | Wait ten minutes, then check as described above                                                           |
+| `404` when you install a version that is brand new | npm is still spreading the files. Try again in a few minutes                                              |
+| `cannot publish over the previously published …`   | That version exists. Make a changeset and a new version (below)                                           |
+| You published something wrong                      | Publish a fix as a new version. Within 72 hours you can also remove it, if no other package depends on it |
+
+## 8. Let GitHub publish
+
+**Why:** nothing goes out if a test fails, no package gets forgotten, and you don't need to sign in on your laptop.
+
+**How GitHub may publish without a password:** npm calls it _trusted publishing_. You tell npm: "trust the file
+`release.yml` in the repo `TheoCaesar/axe-ui-kit`". At a release, GitHub proves to npm that it is running that file. There is
+no password or token that can leak. It also adds _provenance_: proof on the npm page of which code a version was built from.
+
+The file is [.github/workflows/release.yml](../.github/workflows/release.yml). Only you can change the settings below.
+
+### a. Once, on GitHub: let it open pull requests
+
+1. Open the repo's [Actions settings](https://github.com/TheoCaesar/axe-ui-kit/settings/actions).
+2. At the bottom, under **Workflow permissions**, tick **Allow GitHub Actions to create and approve pull requests**.
+3. Click **Save**.
+
+Without it, the release stops with "GitHub Actions is not permitted to create or approve pull requests".
+
+### b. Once per package, on npm: trust the workflow
+
+**When:** just before the first automatic release of that package, not earlier. npm drops the setup if no release
+follows within 2 days. Then you'd have to make it again.
+
+Open the settings of the package:
+[core](https://www.npmjs.com/package/@nexa-ui/core/access),
+[tokens](https://www.npmjs.com/package/@nexa-ui/tokens/access),
+[react](https://www.npmjs.com/package/@nexa-ui/react/access),
+[angular](https://www.npmjs.com/package/@nexa-ui/angular/access). Under **Trusted Publisher**, choose **GitHub Actions**, and
+fill in exactly this, with the same capitals:
+
+| Field                | Value                                                        |
+| -------------------- | ------------------------------------------------------------ |
+| Organization or user | `TheoCaesar`                                                 |
+| Repository           | `axe-ui-kit`                                                 |
+| Workflow filename    | `release.yml`                                                |
+| Environment name     | Leave empty                                                  |
+| Allowed actions      | Also allow `npm publish`. Without it, the release is refused |
+
+npm doesn't check these when you save. A typing mistake only shows up at the release.
+
+### c. Afterwards, for more safety
+
+When a package has had one automatic release, set it to **Require two-factor authentication and disallow tokens**, on the same
+page. Then nobody can publish it with a stolen token. GitHub's way in keeps working.
+
+If you ever rename the GitHub repo or `release.yml`, change it on npm too, and the repo also in every `package.json`.
 
 ## Releasing later versions
 
-1. **Change the code**, then write down what changed. Pick the packages, and patch, minor or major:
+1. **Change the code**, then write down what changed. It asks which packages, and patch, minor or major:
 
    ```powershell
    pnpm changeset
    ```
 
-2. **Commit** the change together with the new note in `.changeset/`. Repeat 1 and 2 as often as you like. The notes
-   pile up until you release.
-3. **Set the versions**, when you want to release. Read the changelogs it writes, and commit them:
+2. **Commit** the change together with the new note in `.changeset/`, and push. No note means no release, which is right for
+   a change that users won't notice.
 
    ```powershell
-   pnpm version-packages
+   git push
    ```
 
-4. **Push, sign in and publish**, as in steps 6 and 7.
+3. **GitHub runs all the checks**, then opens a pull request called **Version Packages**. It raises the versions and writes
+   the changelogs. Push more changes and it updates itself, so you can collect several in one release.
+4. **Read it** when you want to release. If it shows **Approve workflows to run**, click that to run the checks on it too.
+   Does it raise a package that never had an automatic release? Then do step 8b for that package now.
+5. **Merge it.** That is your approval: GitHub runs the checks once more and publishes to npm. It also adds the version tags
+   and a page per version under [Releases](https://github.com/TheoCaesar/axe-ui-kit/releases).
+6. **Get the new versions on your laptop**, so your next change starts from them:
+
+   ```powershell
+   git pull
+   ```
+
+Follow it on the [Actions page](https://github.com/TheoCaesar/axe-ui-kit/actions), under "Release".
+
+**If the publish job fails:** nothing is lost. Usually step 8b was missed or has a typing mistake. Fix that, open the failed
+run and click **Re-run failed jobs**. Packages that did go out are skipped.
+
+**By hand still works**, for example when GitHub is down: `pnpm version-packages`, commit, then steps 6 and 7. You sign in
+as yourself there, so it also works after step 8c.
 
 Only packages with a note get a new version, plus those that need the new version of another one. That is why React and
 Angular can end up with different numbers.
-
-## 8. Later: let GitHub publish
-
-**Trusted publishing** lets a GitHub workflow publish in place of your laptop. npm trusts one workflow file in one repo,
-so there is no password or token that can leak. It also adds _provenance_: proof on the npm page of which code a version
-was built from.
-
-It can't be used for the first version, because npm only lets you set it up on a package that exists. So after step 7:
-
-1. Add a release workflow to the repo, such as `.github/workflows/release.yml`. This doesn't exist yet.
-2. On npmjs.com, for each of the four packages: **Settings**, then **Trusted publisher**, then **GitHub Actions**. Fill
-   in user `TheoCaesar`, repository `axe-ui-kit` and workflow file `release.yml`. Under allowed actions, choose whether
-   it may publish directly, or only prepare a version that you then approve with your second factor (the default, and
-   the safer one).
-3. Release a version within 2 days. An unused setup expires, and then you make it again.
-4. When it works, set each package to **Require two-factor authentication and disallow tokens**.
-
-If you ever rename the GitHub repo, change `repository` in every `package.json` and the settings from point 2 too.
 
 ## Read more
 
 - [npm: scoped public packages](https://docs.npmjs.com/creating-and-publishing-scoped-public-packages)
 - [npm: two-factor authentication](https://docs.npmjs.com/configuring-two-factor-authentication)
 - [npm: trusted publishers](https://docs.npmjs.com/trusted-publishers)
+- [npm: staged publishing](https://docs.npmjs.com/staged-publishing)
+- [Changesets: automating releases](https://changesets.dev/guide/automating)
 - [npm: removing a package](https://docs.npmjs.com/policies/unpublish)
 - [pnpm publish](https://pnpm.io/cli/publish)
 - [Changesets](https://github.com/changesets/changesets)

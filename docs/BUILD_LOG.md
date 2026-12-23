@@ -2080,3 +2080,37 @@ pnpm check-pack
 git add .changeset .github docs packages CONTRIBUTING.md LICENSE README.md package.json pnpm-lock.yaml
 git commit -m "Rename to nexa-ui and prepare version 0.1.0"
 ```
+
+## Step 59. GitHub publishes new versions
+
+**What:** version 0.1.0 is on npm, published by hand. From now on GitHub can do it: push a change with a note, merge the pull
+request "Version Packages", and the new version goes to npm. The steps and the settings are in [PUBLISHING.md](PUBLISHING.md).
+
+**How:** `.github/workflows/release.yml` runs on every push to `main`, as five jobs:
+
+| Job       | What it does                                                   | Its rights                   |
+| --------- | -------------------------------------------------------------- | ---------------------------- |
+| `check`   | Everything in `ci.yml`. If it fails, the rest is skipped       | Read                         |
+| `plan`    | Asks Changesets if there is something to version or to publish | Read                         |
+| `version` | Opens or updates the pull request "Version Packages"           | Write code and pull requests |
+| `pack`    | Builds the packages that aren't on npm yet, and packs them     | Read                         |
+| `publish` | Uploads those files to npm, adds tags and a GitHub release     | Write code, sign in to npm   |
+
+**Why like this:**
+
+- **Several small jobs**, so the one that can publish does as little as possible. Building runs code from hundreds of
+  packages. If one of those were ever bad, it could not publish in our name.
+- **No npm token.** npm trusts this workflow file in this repo ("trusted publishing"). A token can leak and expires.
+- **The Changesets action is pinned** to one exact commit, not only to a version, because a version label can be moved to
+  other code. `# v2.2.0` behind it says which version it is.
+- **`ci.yml` no longer runs by itself on `main`**, as `release.yml` starts it. It does run on the "Version Packages" pull
+  request, after you click "Approve workflows to run": GitHub doesn't start checks by itself for its own pull requests.
+
+**Check:** both files against the official schema for workflows. In a copy of the repo, a test note gave tokens 0.1.1 and left
+the other packages alone, the plan listed only tokens, and packing made only that file. The upload itself can't be
+tried without releasing something, so the first real release is its test.
+
+```powershell
+git add .github/workflows docs/PUBLISHING.md docs/BUILD_LOG.md CONTRIBUTING.md
+git commit -m "Let GitHub publish new versions to npm" -- .github/workflows docs/PUBLISHING.md docs/BUILD_LOG.md CONTRIBUTING.md
+```

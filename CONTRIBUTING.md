@@ -63,10 +63,9 @@ one line for the changelog. Commit the generated `.changeset/*.md` file with you
 
 ## Releasing to npm
 
-1. `pnpm version-packages` – applies the changesets: bumps versions, updates `CHANGELOG.md` files and internal
-   dependency ranges. Review and commit.
-2. `pnpm release` – builds, lints, tests and type-checks everything, then publishes every package whose version
-   is not on npm yet. It asks you to confirm in the browser.
+1. Push to `main` with a changeset. GitHub runs the checks and opens the pull request "Version Packages", which raises
+   the versions and writes the changelogs.
+2. Merge that pull request. GitHub runs the checks again and publishes to npm (`.github/workflows/release.yml`).
 
 [docs/PUBLISHING.md](docs/PUBLISHING.md) explains every step, from the npm account to later versions.
 

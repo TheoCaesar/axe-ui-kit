@@ -4,7 +4,10 @@ name: CI
 
 on:
   push:
+    # Pushes to main are checked by release.yml, which runs this file as its first step.
+    branches-ignore: [main]
   pull_request:
+  workflow_call:
 
 permissions:
   contents: read
@@ -17,8 +20,12 @@ concurrency:
 jobs:
   check:
     name: Build, test, lint and types
-    # A pull request from this repo is already checked by its push.
-    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name != github.repository
+    # A pull request from this repo is already checked by its push. Except the "Version Packages" one: GitHub makes that
+    # one itself, and its own pushes don't start checks.
+    if: >-
+      github.event_name == 'push' ||
+      github.event.pull_request.head.repo.full_name != github.repository ||
+      startsWith(github.head_ref, 'changeset-release/')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
