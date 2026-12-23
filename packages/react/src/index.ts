@@ -214,3 +214,5 @@ export type {
 } from "./command-palette/command-palette";
 export { TreeView } from "./tree-view/tree-view";
 export type { TreeViewProps } from "./tree-view/tree-view";
+export { Carousel, CarouselSlide } from "./carousel/carousel";
+export type { CarouselProps, CarouselSlideProps } from "./carousel/carousel";

@@ -1,0 +1,302 @@
+/*
+ * Carousel styles. Class names come from @nexa-ui/core (getCarouselClassName).
+ * The viewport really scrolls; scroll snapping makes it stop at the slides.
+ */
+
+.nexa-carousel,
+.nexa-carousel *,
+.nexa-carousel *::before,
+.nexa-carousel *::after {
+  box-sizing: border-box;
+}
+
+.nexa-carousel {
+  /* Set by the component. */
+  --_view: var(--nexa-carousel-view, 1);
+  --_gap: var(--nexa-carousel-gap, 0px);
+  --_slide: var(--nexa-carousel-slide-width, calc((100% - var(--_gap) * (var(--_view) - 1)) / var(--_view)));
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--nexa-space-3);
+  width: 100%;
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+  font-size: var(--nexa-font-size-sm);
+}
+
+/* The strip */
+.nexa-carousel__viewport {
+  grid-row: 1;
+  grid-column: 1;
+  display: flex;
+  gap: var(--_gap);
+  min-width: 0;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: var(--nexa-radius-lg);
+}
+.nexa-carousel__viewport::-webkit-scrollbar {
+  display: none;
+}
+.nexa-carousel__viewport:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 2px;
+}
+.nexa-carousel__slide {
+  flex: 0 0 min(100%, var(--_slide));
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.nexa-carousel--align-center .nexa-carousel__slide {
+  scroll-snap-align: center;
+}
+.nexa-carousel__slide > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The mouse moves it itself. */
+.nexa-carousel--draggable .nexa-carousel__viewport {
+  cursor: grab;
+}
+.nexa-carousel__viewport[data-dragging] {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+
+/* Up and down */
+.nexa-carousel--vertical .nexa-carousel__viewport {
+  flex-direction: column;
+  height: var(--nexa-carousel-height, 20rem);
+  overflow: hidden auto;
+  overscroll-behavior: auto contain;
+  scroll-snap-type: y mandatory;
+}
+.nexa-carousel--vertical .nexa-carousel__slide {
+  min-height: 0;
+}
+
+/* On the same spot */
+.nexa-carousel--fade .nexa-carousel__viewport {
+  display: grid;
+  height: auto;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.nexa-carousel--fade.nexa-carousel--vertical .nexa-carousel__viewport {
+  touch-action: pan-x;
+}
+.nexa-carousel--fade .nexa-carousel__slide {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 400ms var(--nexa-motion-easing),
+    visibility 0s 400ms;
+}
+.nexa-carousel--fade .nexa-carousel__slide[data-active],
+/* Before the script has started */
+.nexa-carousel--fade .nexa-carousel__viewport:not(:has(> [data-active])) > :first-child {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+/* Buttons */
+.nexa-carousel :is(.nexa-carousel__arrow, .nexa-carousel__play) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--nexa-color-border);
+  border-radius: 50%;
+  background: var(--nexa-color-surface-raised);
+  color: var(--nexa-color-text);
+  box-shadow: var(--nexa-shadow-sm);
+  cursor: pointer;
+}
+.nexa-carousel :is(.nexa-carousel__arrow, .nexa-carousel__play) > svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.nexa-carousel :is(.nexa-carousel__arrow, .nexa-carousel__play):not([aria-disabled="true"]):hover {
+  background: var(--nexa-color-secondary);
+  color: var(--nexa-color-secondary-contrast);
+}
+.nexa-carousel :is(.nexa-carousel__arrow, .nexa-carousel__play, .nexa-carousel__dot):focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 2px;
+}
+.nexa-carousel__arrow[aria-disabled="true"] {
+  color: color-mix(in srgb, var(--nexa-color-text) 40%, var(--nexa-color-surface-raised));
+  cursor: default;
+}
+[dir="rtl"] .nexa-carousel--horizontal > .nexa-carousel__arrow > svg {
+  transform: scaleX(-1);
+}
+.nexa-carousel--vertical > .nexa-carousel__arrow > svg {
+  transform: rotate(90deg);
+}
+
+.nexa-carousel__arrow {
+  z-index: 2;
+  grid-row: 1;
+  align-self: center;
+}
+.nexa-carousel--arrows-inside > .nexa-carousel__arrow {
+  grid-column: 1;
+  margin: var(--nexa-space-3);
+}
+.nexa-carousel--arrows-inside > .nexa-carousel__arrow--previous {
+  justify-self: start;
+}
+.nexa-carousel--arrows-inside > .nexa-carousel__arrow--next {
+  justify-self: end;
+}
+.nexa-carousel--arrows-outside {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+}
+.nexa-carousel--arrows-outside > :is(.nexa-carousel__viewport, .nexa-carousel__footer) {
+  grid-column: 2;
+}
+.nexa-carousel--arrows-outside > .nexa-carousel__arrow--previous {
+  grid-column: 1;
+}
+.nexa-carousel--arrows-outside > .nexa-carousel__arrow--next {
+  grid-column: 3;
+}
+.nexa-carousel--vertical.nexa-carousel--arrows-inside > .nexa-carousel__arrow {
+  justify-self: center;
+}
+.nexa-carousel--vertical.nexa-carousel--arrows-inside > .nexa-carousel__arrow--previous {
+  align-self: start;
+}
+.nexa-carousel--vertical.nexa-carousel--arrows-inside > .nexa-carousel__arrow--next {
+  align-self: end;
+}
+/* Above and below the strip */
+.nexa-carousel--vertical.nexa-carousel--arrows-outside {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+.nexa-carousel--vertical.nexa-carousel--arrows-outside > * {
+  grid-column: 1;
+}
+.nexa-carousel--vertical.nexa-carousel--arrows-outside > .nexa-carousel__viewport {
+  grid-row: 2;
+  width: 100%;
+}
+.nexa-carousel--vertical.nexa-carousel--arrows-outside > .nexa-carousel__arrow--next {
+  grid-row: 3;
+}
+.nexa-carousel--vertical.nexa-carousel--arrows-outside > .nexa-carousel__footer {
+  grid-row: 4;
+}
+
+.nexa-carousel__play {
+  position: absolute;
+  z-index: 2;
+  top: var(--nexa-space-3);
+  inset-inline-end: var(--nexa-space-3);
+}
+.nexa-carousel--arrows-outside:not(.nexa-carousel--vertical) > .nexa-carousel__play {
+  inset-inline-end: calc(2.5rem + var(--nexa-space-3) * 2);
+}
+.nexa-carousel--vertical > .nexa-carousel__play {
+  z-index: 3;
+}
+
+/* Below the strip */
+.nexa-carousel__footer {
+  grid-row: 2;
+  grid-column: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+}
+.nexa-carousel__numbers {
+  color: var(--nexa-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+/* The button is bigger than the dot, so a finger can hit it. */
+.nexa-carousel__dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5rem;
+  min-height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--nexa-radius-full);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.nexa-carousel__dot:empty::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--nexa-radius-full);
+  background: var(--nexa-color-text-muted);
+  opacity: 0.6;
+  transition:
+    width var(--nexa-motion-duration-normal) var(--nexa-motion-easing),
+    background-color var(--nexa-motion-duration-normal) var(--nexa-motion-easing);
+}
+.nexa-carousel__dot:empty:hover::before {
+  opacity: 1;
+}
+.nexa-carousel__dot[aria-current="true"]:empty::before {
+  width: 1.25rem;
+  background: var(--nexa-color-primary);
+  opacity: 1;
+}
+/* With content of your own, such as a small picture */
+.nexa-carousel__dot:not(:empty) {
+  margin: var(--nexa-space-1);
+  overflow: hidden;
+  border-radius: var(--nexa-radius-md);
+  opacity: 0.65;
+}
+.nexa-carousel__dot:not(:empty):is(:hover, [aria-current="true"]) {
+  opacity: 1;
+}
+.nexa-carousel__dot[aria-current="true"]:not(:empty) {
+  box-shadow: 0 0 0 2px var(--nexa-color-primary);
+}
+.nexa-carousel__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexa-carousel--fade .nexa-carousel__slide,
+  .nexa-carousel__dot:empty::before {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .nexa-carousel__dot:empty::before {
+    background: ButtonText;
+  }
+  .nexa-carousel__dot[aria-current="true"]:empty::before {
+    background: Highlight;
+  }
+}

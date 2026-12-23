@@ -181,3 +181,4 @@ export {
   type CommandSelectEvent,
 } from "./lib/command-palette/command-palette";
 export { NEXA_TREE_VIEW, NexaTreeItem, NexaTreeView } from "./lib/tree-view/tree-view";
+export { NEXA_CAROUSEL, NexaCarousel, NexaCarouselDot, NexaCarouselSlide } from "./lib/carousel/carousel";
