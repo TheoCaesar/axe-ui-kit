@@ -72,8 +72,14 @@ export const Filled: Story = { args: { variant: "filled" } };
 export const Chosen: Story = { args: { clearable: true, value: { start: addDays(today, -6), end: today } } };
 export const Invalid: Story = { args: { invalid: true, required: true } };
 export const Disabled: Story = { args: { disabled: true } };
-export const Open: Story = { args: { open: true, value: { start: addDays(today, -6), end: today } } };
-export const EveryPreset: Story = { args: { presets: DATE_RANGE_PRESETS, open: true } };
+export const Open: Story = {
+  parameters: { layout: "padded" },
+  args: { open: true, value: { start: addDays(today, -6), end: today } },
+};
+export const EveryPreset: Story = {
+  parameters: { layout: "padded" },
+  args: { presets: DATE_RANGE_PRESETS, open: true },
+};
 export const HotelStay: Story = {
   render: () => ({
     props: { today },

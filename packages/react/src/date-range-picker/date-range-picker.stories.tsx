@@ -40,9 +40,13 @@ export const Chosen: Story = {
 export const Invalid: Story = { args: { invalid: true, required: true } };
 export const Disabled: Story = { args: { disabled: true } };
 export const Open: Story = {
+  parameters: { layout: "padded" },
   args: { defaultOpen: true, defaultValue: { start: addDays(today, -6), end: today } },
 };
-export const EveryPreset: Story = { args: { presets: DATE_RANGE_PRESETS, defaultOpen: true } };
+export const EveryPreset: Story = {
+  parameters: { layout: "padded" },
+  args: { presets: DATE_RANGE_PRESETS, defaultOpen: true },
+};
 export const HotelStay: Story = {
   args: { label: "Stay", helperText: "At least two nights.", presets: [], min: today, minDays: 3 },
 };

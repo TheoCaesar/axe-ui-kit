@@ -75,17 +75,28 @@
   overscroll-behavior: contain;
 }
 .nexa-date-picker__panel {
-  display: flex;
+  display: grid;
+  grid-auto-flow: column;
+  justify-content: start;
   gap: var(--nexa-space-4);
 }
 .nexa-date-picker__presets {
   display: flex;
   flex-direction: column;
   gap: var(--nexa-space-1);
-  padding-inline-end: var(--nexa-space-4);
+  /* As high as the calendar, never higher: a long list scrolls by itself. */
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 0;
+  min-height: min(100%, var(--nexa-available-height, 100vh) - 2 * var(--nexa-space-4));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-inline-end: var(--nexa-space-3);
   border-inline-end: 1px solid var(--nexa-color-border);
 }
 .nexa-date-picker__preset {
+  flex-shrink: 0;
   padding: var(--nexa-space-2) var(--nexa-space-3);
   border: 0;
   border-radius: var(--nexa-radius-sm);
@@ -106,25 +117,31 @@
 }
 .nexa-date-picker__preset:focus-visible {
   outline: 2px solid var(--nexa-color-focus);
-  outline-offset: 1px;
+  /* Inside: the scrolling list would cut it off. */
+  outline-offset: -2px;
 }
 .nexa-date-picker__preset:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 
-/* Phones: the ready-made choices go above the calendar. */
+/* Phones: the ready-made choices are one row above the calendar, which scrolls sideways. */
 @media (max-width: 40rem) {
   .nexa-date-picker--range .nexa-input__native {
     flex: 1 1 5.25rem;
     width: 5.25rem;
   }
   .nexa-date-picker__panel {
-    flex-direction: column;
+    grid-auto-flow: row;
   }
   .nexa-date-picker__presets {
-    flex-flow: row wrap;
-    max-width: 16rem;
+    flex-direction: row;
+    width: 0;
+    min-width: 100%;
+    position: static;
+    height: auto;
+    min-height: 0;
+    overflow: auto hidden;
     padding: 0 0 var(--nexa-space-3);
     border-inline-end: 0;
     border-bottom: 1px solid var(--nexa-color-border);
