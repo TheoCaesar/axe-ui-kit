@@ -1,0 +1,242 @@
+/*
+ * Chip styles. Class names come from @nexa-ui/core (getChipClassName). Each
+ * colour sets private variables; each variant picks the ones it needs.
+ */
+
+.nexa-chip,
+.nexa-chip *,
+.nexa-chip-group {
+  box-sizing: border-box;
+}
+
+.nexa-chip {
+  /* Colour (set per colour below; neutral by default) */
+  --_solid-bg: color-mix(in srgb, var(--nexa-color-text-muted), var(--nexa-color-text) 25%);
+  --_solid-fg: var(--nexa-color-surface);
+  --_subtle-bg: var(--nexa-color-surface-muted);
+  --_subtle-fg: var(--nexa-color-text);
+  --_edge: var(--nexa-color-border);
+  /* Size */
+  --_height: 1.75rem;
+  --_px: 0.625rem;
+  --_font-size: var(--nexa-font-size-sm);
+
+  display: inline-flex;
+  align-items: stretch;
+  max-width: 100%;
+  height: var(--_height);
+  border: 1px solid var(--_border, transparent);
+  border-radius: var(--nexa-radius-full);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--nexa-font-family);
+  font-size: var(--_font-size);
+  font-weight: var(--nexa-font-weight-medium);
+  line-height: 1;
+  vertical-align: middle;
+}
+.nexa-chip--rounded {
+  border-radius: var(--nexa-radius-sm);
+}
+
+.nexa-chip__main {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.375em;
+  min-width: 0;
+  margin: 0;
+  padding: 0 var(--_px);
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+}
+.nexa-chip--removable .nexa-chip__main {
+  padding-inline-end: 0.125rem;
+}
+
+.nexa-chip__label {
+  overflow: hidden;
+  /* Room for letters with a tail, which overflow would cut off. */
+  padding-block: 0.2em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nexa-chip__label > svg {
+  display: block;
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.nexa-chip__start {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+.nexa-chip__start:empty {
+  display: none;
+}
+.nexa-chip__start > svg:not([width]),
+.nexa-chip__check {
+  flex-shrink: 0;
+  width: 1.1em;
+  height: 1.1em;
+}
+/* A picture fills the height and sits against the round end. */
+.nexa-chip__start > :is(.nexa-avatar, img) {
+  width: calc(var(--_height) - 0.5rem);
+  height: calc(var(--_height) - 0.5rem);
+  margin-inline-start: calc(0.1875rem - var(--_px));
+  border-radius: inherit;
+  font-size: 0.625rem;
+}
+.nexa-chip--pill .nexa-chip__start > :is(.nexa-avatar, img) {
+  border-radius: var(--nexa-radius-full);
+}
+
+.nexa-chip__remove {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  /* 24px is the smallest that is easy to hit (WCAG 2.5.8). */
+  width: max(1.5rem, calc(var(--_height) - 0.25rem));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.nexa-chip__remove > svg {
+  width: 1em;
+  height: 1em;
+}
+
+/* Variants */
+.nexa-chip--subtle {
+  --_bg: var(--_subtle-bg);
+  --_fg: var(--_subtle-fg);
+}
+.nexa-chip--solid {
+  --_bg: var(--_solid-bg);
+  --_fg: var(--_solid-fg);
+}
+.nexa-chip--outline {
+  --_bg: transparent;
+  --_fg: var(--_subtle-fg);
+  --_border: var(--_edge);
+}
+
+/* Colours. Green and blue are mixed with their text colour, as in Button, for the contrast. */
+.nexa-chip--primary {
+  --_solid-bg: var(--nexa-color-primary);
+  --_solid-fg: var(--nexa-color-primary-contrast);
+  --_subtle-bg: var(--nexa-color-primary-subtle);
+  --_subtle-fg: var(--nexa-color-primary-text);
+  --_edge: var(--nexa-color-primary);
+}
+.nexa-chip--success {
+  --_solid-bg: color-mix(in srgb, var(--nexa-color-success), var(--nexa-color-success-text));
+  --_solid-fg: var(--nexa-color-success-contrast);
+  --_subtle-bg: var(--nexa-color-success-subtle);
+  --_subtle-fg: var(--nexa-color-success-text);
+  --_edge: var(--nexa-color-success);
+}
+.nexa-chip--warning {
+  --_solid-bg: var(--nexa-color-warning);
+  --_solid-fg: var(--nexa-color-warning-contrast);
+  --_subtle-bg: var(--nexa-color-warning-subtle);
+  --_subtle-fg: var(--nexa-color-warning-text);
+  --_edge: var(--nexa-color-warning);
+}
+.nexa-chip--danger {
+  --_solid-bg: var(--nexa-color-danger);
+  --_solid-fg: var(--nexa-color-danger-contrast);
+  --_subtle-bg: var(--nexa-color-danger-subtle);
+  --_subtle-fg: var(--nexa-color-danger-text);
+  --_edge: var(--nexa-color-danger);
+}
+.nexa-chip--info {
+  --_solid-bg: color-mix(in srgb, var(--nexa-color-info), var(--nexa-color-info-text));
+  --_solid-fg: var(--nexa-color-info-contrast);
+  --_subtle-bg: var(--nexa-color-info-subtle);
+  --_subtle-fg: var(--nexa-color-info-text);
+  --_edge: var(--nexa-color-info);
+}
+
+/* A chosen filter: a border in its colour, next to the tick. Grey ones turn into the main colour. */
+.nexa-chip--selected {
+  --_bg: var(--_subtle-bg);
+  --_fg: var(--_subtle-fg);
+  --_border: var(--_edge);
+}
+.nexa-chip--selected.nexa-chip--neutral {
+  --_solid-bg: var(--nexa-color-primary);
+  --_solid-fg: var(--nexa-color-primary-contrast);
+  --_subtle-bg: var(--nexa-color-primary-subtle);
+  --_subtle-fg: var(--nexa-color-primary-text);
+  --_edge: var(--nexa-color-primary);
+}
+.nexa-chip--selected.nexa-chip--solid {
+  --_bg: var(--_solid-bg);
+  --_fg: var(--_solid-fg);
+}
+
+/* Sizes */
+.nexa-chip--sm {
+  --_height: 1.5rem;
+  --_px: 0.5rem;
+  --_font-size: var(--nexa-font-size-xs);
+}
+.nexa-chip--lg {
+  --_height: 2.25rem;
+  --_px: 0.875rem;
+  --_font-size: var(--nexa-font-size-md);
+}
+
+/* States */
+.nexa-chip--interactive > .nexa-chip__main {
+  cursor: pointer;
+}
+.nexa-chip--interactive:not(.nexa-chip--disabled) > .nexa-chip__main:hover,
+.nexa-chip__remove:not(:disabled):hover {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+.nexa-chip :is(.nexa-chip__main, .nexa-chip__remove):focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 1px;
+}
+.nexa-chip--disabled {
+  opacity: 0.55;
+}
+.nexa-chip--disabled > * {
+  cursor: not-allowed;
+}
+
+/* ---------- Group ---------- */
+
+.nexa-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nexa-space-2);
+  min-width: 0;
+}
+.nexa-chip-group:focus {
+  outline: none;
+}
+.nexa-chip-group--scroll {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  /* Room for the focus ring, which scrolling would cut off. */
+  margin: -0.25rem;
+  padding: 0.25rem;
+  scrollbar-width: thin;
+}
+.nexa-chip-group--scroll > * {
+  flex-shrink: 0;
+}

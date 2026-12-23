@@ -7,6 +7,7 @@ export * from "./calendar/calendar";
 export * from "./calendar/dates";
 export * from "./card/card";
 export * from "./checkbox/checkbox";
+export * from "./chip/chip";
 export * from "./combobox/combobox";
 export * from "./data-table/attach";
 export * from "./data-table/data-table";

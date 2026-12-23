@@ -108,3 +108,4 @@ export {
   NexaCardTitle,
 } from "./lib/card/card";
 export { NexaDivider, NexaDividerLabel } from "./lib/divider/divider";
+export { NEXA_CHIP, NexaChip, NexaChipGroup, NexaChipStart } from "./lib/chip/chip";

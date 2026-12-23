@@ -143,3 +143,5 @@ export type {
 } from "./card/card";
 export { Divider } from "./divider/divider";
 export type { DividerProps } from "./divider/divider";
+export { Chip, ChipGroup } from "./chip/chip";
+export type { ChipGroupProps, ChipProps } from "./chip/chip";
