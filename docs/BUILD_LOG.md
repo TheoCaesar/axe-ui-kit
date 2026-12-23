@@ -1865,3 +1865,39 @@ The last row is the most work to get right. The rest are short functions, as com
 
 Editing cells, dragging rows, filters with a choice of "contains" or "is not", rows of different heights with `virtual`,
 rows as cards on phones, opening a tree by itself to show what a search found, and copying a range of cells.
+
+## Step 54. Actions in the DataTable: for a row, and for the selected rows
+
+**What:** a new story "Row Actions", actions in the story "Pinned Columns", and one new option for a column: `actions: true`.
+
+**How and why:**
+
+- **Buttons per row** were possible already, as a cell can hold anything. But such a column still counted as data: it could
+  be sorted and grouped on, and it was an empty column in the CSV file. `actions: true` says that there are only buttons
+  in it. That also puts them next to each other, at the end.
+
+  ```tsx
+  // React: a column. Angular: <ng-template axeTableCell="actions" let-row> … </ng-template>
+  { id: "actions", header: "Actions", actions: true, cell: (row) => (
+    <>
+      <Button size="sm" disabled={row.status === "blocked"}>Edit</Button>
+      {row.status === "invited" && <Button size="sm">Resend</Button>}
+    </>
+  ) }
+  ```
+
+- **Depending on the status** needs no option of its own. You get the row, so a plain `if` decides what is shown or
+  disabled. Our own list of rules would be harder to read and could do less.
+- **For the selected rows** there is `bulkActions` (React) or `axeTableBulkActions` (Angular). It gets the rows too, so
+  "Block 3" can count only the ones that can be blocked. "Pinned Columns" had checkboxes but forgot to show this.
+- **More than two or three buttons?** Keep the main one visible and put the rest in a Menu, as in the story. Give the
+  "⋯" button a name with the row in it, for screen readers.
+- **Pin it:** `pinned: { end: ["actions"] }` keeps the buttons in view while scrolling sideways.
+
+**Check:** the pipeline (18 of 18 tasks, 564 unit tests), and both stories used in a real browser.
+
+```powershell
+pnpm turbo run build test lint check-types build-storybook --concurrency=3
+git add packages docs/BUILD_LOG.md .changeset/add-data-table.md
+git commit -m "Add action columns to DataTable" -- packages docs/BUILD_LOG.md .changeset/add-data-table.md
+```

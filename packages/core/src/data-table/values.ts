@@ -148,10 +148,11 @@ export function aggregateColumn<T>(column: DataTableColumn<T>, rows: readonly T[
 
 /** The rows as a CSV file, in the order and with the columns given. */
 export function getDataTableCsv<T>(
-  columns: ReadonlyArray<DataTableColumn<T>>,
+  allColumns: ReadonlyArray<DataTableColumn<T>>,
   rows: readonly T[],
   separator = ",",
 ): string {
+  const columns = allColumns.filter((column) => !column.actions);
   const quote = (text: string) =>
     /["\r\n]/.test(text) || text.includes(separator) ? `"${text.replaceAll('"', '""')}"` : text;
   const cell = (column: DataTableColumn<T>, row: T) => {

@@ -193,7 +193,9 @@ export function createDataTableEngine<T>(): DataTableEngine<T> {
       const query = normalizeSearch(text.trim());
       if (!query) return undefined;
       // A match in a hidden column would show a row without a visible reason.
-      const shown = columns.filter(({ id, searchable }) => searchable !== false && !hidden.includes(id));
+      const shown = columns.filter(
+        ({ id, searchable, actions }) => searchable !== false && !actions && !hidden.includes(id),
+      );
       return { query, ids: new Set(shown.map(({ id }) => id)) };
     },
   );

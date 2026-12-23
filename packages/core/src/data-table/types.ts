@@ -36,6 +36,11 @@ export interface DataTableColumn<T> {
   /** Value to text: what is shown, searched and grouped on. */
   format?: (value: DataTableValue, row: T) => string;
   align?: DataTableAlign;
+  /**
+   * This column has no data but buttons for the row. They stand next to each other at the end, and the
+   * column can't be sorted, searched or grouped on, and isn't in the CSV file.
+   */
+  actions?: boolean;
   /** In px. Without it the browser divides the room. */
   width?: number;
   /** In px. Default: 60. */

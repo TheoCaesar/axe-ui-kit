@@ -413,7 +413,7 @@ export function getHeaderGroups<T>(views: ReadonlyArray<DataTableColumnView<T>>)
 
 export function getCellClassName<T>(view: DataTableColumnView<T>, part: "head" | "cell" = "cell"): string {
   const base = `${DATA_TABLE_CLASS}__${part}`;
-  const align = view.column?.align ?? "start";
+  const align = view.column?.align ?? (view.column?.actions ? "end" : "start");
   return cx(
     base,
     view.kind !== "data" && `${DATA_TABLE_CLASS}__control`,
@@ -434,13 +434,13 @@ export function getAriaSort(state: DataTableState, id: string): "ascending" | "d
 export function getColumnAbilities<T>(column: DataTableColumn<T>, options: DataTableOptions, tree = false) {
   const o = resolveDataTableOptions(options);
   return {
-    sort: o.sortable && column.sortable !== false,
+    sort: o.sortable && column.sortable !== false && !column.actions,
     filter: column.filter !== undefined,
     resize: o.resizable && column.resizable !== false,
     reorder: o.reorderable && column.reorderable !== false,
     pin: o.pinnable && column.pinnable !== false,
     hide: o.hideable && column.hideable !== false,
-    group: o.groupable && column.groupable !== false && !tree,
+    group: o.groupable && column.groupable !== false && !column.actions && !tree,
   };
 }
 

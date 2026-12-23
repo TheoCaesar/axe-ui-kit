@@ -279,6 +279,32 @@ describe("<DataTable>", () => {
     expect(document.querySelector("th em")!.textContent).toBe("Years");
   });
 
+  it("has buttons per row that depend on the row", () => {
+    const onRowClick = vi.fn();
+    const edit = vi.fn();
+    const actions: DataTableColumnDef<Person> = {
+      id: "actions",
+      header: "Actions",
+      actions: true,
+      cell: (row) => (
+        <>
+          <button disabled={row.team === "Design"} onClick={() => edit(row.name)}>
+            Edit {row.name}
+          </button>
+          {row.age > 40 && <button>Retire {row.name}</button>}
+        </>
+      ),
+    };
+    setup({ columns: [...columns, actions], onRowClick });
+    const cells = [...document.querySelectorAll("td > .axe-data-table__actions")];
+    expect(cells.map((cell) => cell.childElementCount)).toEqual([2, 1, 1]);
+    expect(screen.getByRole<HTMLButtonElement>("button", { name: "Edit Adam" }).disabled).toBe(true);
+    click("Edit Bo");
+    expect(edit).toHaveBeenCalledWith("Bo");
+    expect(onRowClick).not.toHaveBeenCalled();
+    expect(screen.queryByRole("button", { name: "Actions" })).toBeNull();
+  });
+
   it("exports every matching row, not only this page", async () => {
     const create = vi.fn<(blob: Blob) => string>(() => "blob:x");
     vi.stubGlobal("URL", Object.assign(URL, { createObjectURL: create, revokeObjectURL: vi.fn() }));

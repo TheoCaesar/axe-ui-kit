@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Avatar } from "../avatar/avatar";
 import { Badge } from "../badge/badge";
 import { Button } from "../button/button";
+import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from "../menu/menu";
 import { DataTable, type DataTableColumnDef, type DataTableProps } from "./data-table";
 
 interface Person {
@@ -224,22 +225,123 @@ export const Tree: Story = {
   ),
 };
 
-/** Scroll sideways: the first and the last column stay. */
+/**
+ * Several buttons per row, and which ones depends on the status: somebody who is invited can be invited again,
+ * who is blocked can't be edited, and so on. The bar above the table changes all selected rows at once.
+ */
+export const RowActions: Story = {
+  render: (args) => <PeopleWithActions {...args} />,
+  args: { selection: "multiple", columns, getRowLabel: (row) => row.name },
+};
+function PeopleWithActions({ columns, ...props }: DataTableProps<Person>) {
+  const [rows, setRows] = useState(people);
+  const [last, setLast] = useState("");
+  const setStatus = (ids: readonly string[], status: Person["status"]) => {
+    setRows((rows) => rows.map((row) => (ids.includes(row.id) ? { ...row, status } : row)));
+    setLast(`${ids.length} now ${status}`);
+  };
+  const remove = (ids: readonly string[]) => {
+    setRows((rows) => rows.filter((row) => !ids.includes(row.id)));
+    setLast(`Deleted ${ids.length}`);
+  };
+
+  const actions: DataTableColumnDef<Person> = {
+    id: "actions",
+    header: "Actions",
+    actions: true,
+    cell: (row) => (
+      <>
+        {row.status === "invited" ? (
+          <Button size="sm" variant="secondary" onClick={() => setLast(`Invited ${row.name} again`)}>
+            Resend
+          </Button>
+        ) : (
+          <Button
+            size="sm"
+            variant="secondary"
+            disabled={row.status === "blocked"}
+            onClick={() => setLast(`Edit ${row.name}`)}
+          >
+            Edit
+          </Button>
+        )}
+        <Menu>
+          <MenuTrigger asChild>
+            <Button size="sm" variant="ghost" aria-label={`More actions for ${row.name}`}>
+              ⋯
+            </Button>
+          </MenuTrigger>
+          <MenuContent size="sm" placement="bottom-end">
+            <MenuItem onClick={() => setLast(`Mail ${row.name}`)}>Send mail</MenuItem>
+            {row.status === "active" && (
+              <MenuItem onClick={() => setStatus([row.id], "blocked")}>Block</MenuItem>
+            )}
+            {row.status === "blocked" && (
+              <MenuItem onClick={() => setStatus([row.id], "active")}>Unblock</MenuItem>
+            )}
+            <MenuSeparator />
+            <MenuItem color="danger" disabled={row.status === "active"} onClick={() => remove([row.id])}>
+              {row.status === "invited" ? "Cancel invitation" : "Delete"}
+            </MenuItem>
+          </MenuContent>
+        </Menu>
+      </>
+    ),
+  };
+
+  return (
+    <>
+      <DataTable
+        {...props}
+        columns={[...columns, actions]}
+        data={rows}
+        bulkActions={({ rows }) => {
+          const idsOf = (status: Person["status"]) =>
+            rows.filter((row) => row.status === status).map((row) => row.id);
+          const active = idsOf("active");
+          const blocked = idsOf("blocked");
+          return (
+            <>
+              <Button size="sm" variant="secondary" onClick={() => setLast(`Mail ${rows.length}`)}>
+                Send mail
+              </Button>
+              {blocked.length > 0 && (
+                <Button size="sm" variant="secondary" onClick={() => setStatus(blocked, "active")}>
+                  Unblock {blocked.length}
+                </Button>
+              )}
+              <Button
+                size="sm"
+                variant="danger"
+                disabled={active.length === 0}
+                onClick={() => setStatus(active, "blocked")}
+              >
+                Block {active.length}
+              </Button>
+            </>
+          );
+        }}
+      />
+      <p role="status">Last action: {last || "–"}</p>
+    </>
+  );
+}
+
+/** Scroll sideways: the name and the buttons stay. Select rows for what can be done with all of them. */
 export const PinnedColumns: Story = {
+  render: (args) => (
+    <div style={{ maxWidth: "44rem" }}>
+      <PeopleWithActions {...args} />
+    </div>
+  ),
   args: {
     pinnable: true,
     columnMenu: true,
     selection: "multiple",
-    columns: plainColumns.map((column) => ({ ...column, minWidth: 220 })),
-    defaultState: { pinned: { start: ["name"], end: ["salary"] } },
+    getRowLabel: (row) => row.name,
+    columns: plainColumns.map((column) => ({ ...column, minWidth: 180 })),
+    defaultState: { pinned: { start: ["name"], end: ["actions"] } },
   },
-  decorators: [
-    (Story) => (
-      <div style={{ maxWidth: "44rem" }}>
-        <Story />
-      </div>
-    ),
-  ],
 };
 
 /** Drag the line between two headers, or use the arrow keys on it. Drag a header to move the column. */
@@ -284,9 +386,7 @@ export const CustomCells: Story = {
       {
         id: "actions",
         header: "Actions",
-        align: "end",
-        sortable: false,
-        searchable: false,
+        actions: true,
         cell: () => (
           <Button size="sm" variant="ghost">
             Edit

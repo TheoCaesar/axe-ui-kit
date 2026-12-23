@@ -472,10 +472,16 @@ function byColumn(
 
     <ng-template #cell let-row="row" let-column="column">
       @if (cellTemplates().get(column.id); as custom) {
-        <ng-container
-          [ngTemplateOutlet]="custom"
-          [ngTemplateOutletContext]="{ $implicit: row, value: valueOf(column, row) }"
-        />
+        @if (column.actions) {
+          <div class="axe-data-table__actions">
+            <ng-container [ngTemplateOutlet]="custom" [ngTemplateOutletContext]="{ $implicit: row }" />
+          </div>
+        } @else {
+          <ng-container
+            [ngTemplateOutlet]="custom"
+            [ngTemplateOutletContext]="{ $implicit: row, value: valueOf(column, row) }"
+          />
+        }
       } @else {
         {{ textOf(column, row) }}
       }

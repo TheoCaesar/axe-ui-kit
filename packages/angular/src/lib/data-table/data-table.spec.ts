@@ -110,6 +110,37 @@ class TemplatesHost {
   readonly clicked: string[] = [];
 }
 
+@Component({
+  imports: [AXE_DATA_TABLE],
+  template: `
+    <axe-data-table
+      ariaLabel="People"
+      clickableRows
+      [columns]="columns"
+      [data]="data"
+      (rowClick)="rowClicks = rowClicks + 1"
+    >
+      <ng-template axeTableCell="actions" let-row>
+        <button [disabled]="row.team === 'Design'" (click)="edited.push(row.name)">
+          Edit {{ row.name }}
+        </button>
+        @if (row.age > 40) {
+          <button>Retire {{ row.name }}</button>
+        }
+      </ng-template>
+    </axe-data-table>
+  `,
+})
+class ActionsHost {
+  readonly columns: DataTableColumn<Person>[] = [
+    { id: "name", header: "Name" },
+    { id: "actions", header: "Actions", actions: true },
+  ];
+  readonly data = people;
+  readonly edited: string[] = [];
+  rowClicks = 0;
+}
+
 let fixture: ComponentFixture<unknown>;
 async function setup<H>(type: new () => H, prepare?: (host: H) => void): Promise<H> {
   const created = TestBed.createComponent(type);
@@ -363,6 +394,16 @@ describe("AxeDataTable", () => {
     });
     expect(get("Zoeken", "input")).toBeTruthy();
     expect(text(document.querySelector("axe-pagination"))).toContain("Rijen per pagina");
+  });
+
+  it("has buttons per row that depend on the row", async () => {
+    const host = await setup(ActionsHost);
+    expect(all("td > .axe-data-table__actions").map((cell) => cell.childElementCount)).toEqual([2, 1, 1]);
+    expect((get("Edit Adam") as HTMLButtonElement).disabled).toBe(true);
+    await click("Edit Bo");
+    expect(host.edited).toEqual(["Bo"]);
+    expect(host.rowClicks).toBe(0);
+    expect(all("button").map(text)).not.toContain("Actions");
   });
 
   it("draws everything with your templates", async () => {

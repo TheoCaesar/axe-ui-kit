@@ -154,6 +154,7 @@ function DataRow<T>({
     const content = column.cell
       ? column.cell(original, getColumnValue(column, original))
       : getColumnText(column, original);
+    if (column.actions) return <div className="axe-data-table__actions">{content}</div>;
     if (column.id !== firstData || (!tree && row.depth === 0)) return content;
     return (
       <Lead depth={row.depth}>

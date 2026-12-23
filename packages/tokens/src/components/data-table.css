@@ -185,6 +185,17 @@
   border: 0;
 }
 
+/* Buttons for one row */
+.axe-data-table__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--axe-space-1);
+}
+.axe-data-table__cell--center > .axe-data-table__actions {
+  justify-content: center;
+}
+
 /* Header */
 .axe-data-table__head {
   position: relative;

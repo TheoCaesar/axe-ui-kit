@@ -1,4 +1,4 @@
-import { Component, computed, effect, signal } from "@angular/core";
+import { Component, booleanAttribute, computed, effect, input, signal } from "@angular/core";
 import type { Meta, StoryObj } from "@analogjs/storybook-angular";
 import {
   DATA_TABLE_SIZES,
@@ -10,6 +10,7 @@ import {
 import { AxeAvatar } from "../avatar/avatar";
 import { AxeBadge } from "../badge/badge";
 import { AxeButton } from "../button/button";
+import { AXE_MENU } from "../menu/menu";
 import { AXE_DATA_TABLE, AxeDataTable } from "./data-table";
 
 interface Person {
@@ -254,19 +255,138 @@ export const Tree: Story = {
   },
 };
 
-/** Scroll sideways: the first and the last column stay. */
+@Component({
+  selector: "story-people-with-actions",
+  imports: [AXE_DATA_TABLE, AXE_MENU, AxeBadge, AxeButton],
+  template: `
+    <axe-data-table
+      ariaLabel="People"
+      selection="multiple"
+      [columns]="allColumns()"
+      [data]="rows()"
+      [getRowLabel]="getRowLabel"
+      [pinnable]="pinned()"
+      [columnMenu]="pinned()"
+      [state]="pinned() ? { pinned: { start: ['name'], end: ['actions'] } } : {}"
+    >
+      <ng-template axeTableCell="status" let-row>
+        <span axeBadge variant="subtle" [color]="$any(colors)[row.status]">{{ row.status }}</span>
+      </ng-template>
+
+      <ng-template axeTableCell="actions" let-row>
+        @if (row.status === "invited") {
+          <button
+            axeButton
+            size="sm"
+            variant="secondary"
+            (click)="last.set('Invited ' + row.name + ' again')"
+          >
+            Resend
+          </button>
+        } @else {
+          <button
+            axeButton
+            size="sm"
+            variant="secondary"
+            [disabled]="row.status === 'blocked'"
+            (click)="last.set('Edit ' + row.name)"
+          >
+            Edit
+          </button>
+        }
+        <button
+          axeButton
+          size="sm"
+          variant="ghost"
+          [axeMenuTrigger]="more"
+          [attr.aria-label]="'More actions for ' + row.name"
+        >
+          ⋯
+        </button>
+        <axe-menu #more size="sm" placement="bottom-end">
+          <button axeMenuItem (click)="last.set('Mail ' + row.name)">Send mail</button>
+          @if (row.status === "active") {
+            <button axeMenuItem (click)="setStatus([row.id], 'blocked')">Block</button>
+          }
+          @if (row.status === "blocked") {
+            <button axeMenuItem (click)="setStatus([row.id], 'active')">Unblock</button>
+          }
+          <axe-menu-separator />
+          <button axeMenuItem color="danger" [disabled]="row.status === 'active'" (click)="remove([row.id])">
+            {{ row.status === "invited" ? "Cancel invitation" : "Delete" }}
+          </button>
+        </axe-menu>
+      </ng-template>
+
+      <ng-template axeTableBulkActions let-rows>
+        @let active = idsOf(rows, "active");
+        @let blocked = idsOf(rows, "blocked");
+        <button axeButton size="sm" variant="secondary" (click)="last.set('Mail ' + rows.length)">
+          Send mail
+        </button>
+        @if (blocked.length > 0) {
+          <button axeButton size="sm" variant="secondary" (click)="setStatus(blocked, 'active')">
+            Unblock {{ blocked.length }}
+          </button>
+        }
+        <button
+          axeButton
+          size="sm"
+          variant="danger"
+          [disabled]="active.length === 0"
+          (click)="setStatus(active, 'blocked')"
+        >
+          Block {{ active.length }}
+        </button>
+      </ng-template>
+    </axe-data-table>
+    <p role="status">Last action: {{ last() || "–" }}</p>
+  `,
+})
+class PeopleWithActions {
+  readonly columns = input<DataTableColumn<Person>[]>(columns);
+  readonly pinned = input(false, { transform: booleanAttribute });
+  readonly rows = signal(people);
+  readonly last = signal("");
+  readonly allColumns = computed<DataTableColumn<Person>[]>(() => [
+    ...this.columns(),
+    { id: "actions", header: "Actions", actions: true },
+  ]);
+  readonly colors = { active: "success", invited: "info", blocked: "danger" } as const;
+  readonly getRowLabel = getRowLabel;
+
+  idsOf(rows: Person[], status: Person["status"]): string[] {
+    return rows.filter((row) => row.status === status).map((row) => row.id);
+  }
+  setStatus(ids: string[], status: Person["status"]): void {
+    this.rows.update((rows) => rows.map((row) => (ids.includes(row.id) ? { ...row, status } : row)));
+    this.last.set(`${ids.length} now ${status}`);
+  }
+  remove(ids: string[]): void {
+    this.rows.update((rows) => rows.filter((row) => !ids.includes(row.id)));
+    this.last.set(`Deleted ${ids.length}`);
+  }
+}
+
+/**
+ * Several buttons per row, and which ones depends on the status: somebody who is invited can be invited again,
+ * who is blocked can't be edited, and so on. The bar above the table changes all selected rows at once.
+ */
+export const RowActions: Story = {
+  render: () => ({
+    moduleMetadata: { imports: [PeopleWithActions] },
+    template: `<story-people-with-actions />`,
+  }),
+};
+
+/** Scroll sideways: the name and the buttons stay. Select rows for what can be done with all of them. */
 export const PinnedColumns: Story = {
-  args: {
-    pinnable: true,
-    columnMenu: true,
-    selection: "multiple",
-    columns: plainColumns.map((column) => ({ ...column, minWidth: 220 })),
-    state: { pinned: { start: ["name"], end: ["salary"] } },
-  },
-  render: (args) => {
-    const story = table(args);
-    return { ...story, template: `<div style="max-width: 44rem">${story.template}</div>` };
-  },
+  render: () => ({
+    props: { columns: plainColumns.map((column) => ({ ...column, minWidth: 180 })) },
+    moduleMetadata: { imports: [PeopleWithActions] },
+    template: `
+      <div style="max-width: 44rem"><story-people-with-actions pinned [columns]="columns" /></div>`,
+  }),
 };
 
 /** Drag the line between two headers, or use the arrow keys on it. Drag a header to move the column. */
@@ -294,10 +414,7 @@ export const TenThousandRows: Story = {
 
 export const CustomCells: Story = {
   args: {
-    columns: [
-      ...plainColumns.slice(0, 4),
-      { id: "actions", header: "Actions", align: "end", sortable: false, searchable: false },
-    ],
+    columns: [...plainColumns.slice(0, 4), { id: "actions", header: "Actions", actions: true }],
   },
   render: (args) =>
     table(

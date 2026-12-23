@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
+import { createDataTableEngine } from "./engine";
 import {
   getAriaSort,
+  getCellClassName,
+  getColumnAbilities,
   getColumnViews,
   getDataTableClassName,
   getGroupCells,
@@ -147,6 +150,30 @@ describe("columns", () => {
     expect(getDataTableClassName({ size: "lg", striped: true }, sorted)).toBe(
       "axe-data-table axe-data-table--outline axe-data-table--sm axe-data-table--striped axe-data-table--hover axe-data-table--sticky-header",
     );
+  });
+
+  it("leaves a column with buttons out of all that is about data", () => {
+    const actions: DataTableColumn<Row> = { id: "x", header: "Actions", actions: true, accessor: () => "z" };
+    const all = { groupable: true, pinnable: true, resizable: true };
+    expect(getColumnAbilities(actions, all)).toMatchObject({
+      sort: false,
+      group: false,
+      pin: true,
+      hide: true,
+    });
+    const view = getColumnViews([actions], state()).at(-1)!;
+    expect(getCellClassName(view)).toBe("axe-data-table__cell axe-data-table__cell--end");
+    const data = [{ a: "y" }];
+    expect(getDataTableCsv([columns[0]!, actions], data)).toBe("A\r\ny");
+    const found = createDataTableEngine<Row>().compute({
+      data,
+      columns: [columns[0]!, actions],
+      state: state({ search: "z" }),
+      getRowId: () => "1",
+      pagination: true,
+      manual: false,
+    });
+    expect(found.total).toBe(0);
   });
 
   it("spreads the name of a group over the columns without a total", () => {
