@@ -1,6 +1,11 @@
 import { Component, computed, signal } from "@angular/core";
 import type { Meta, StoryObj } from "@analogjs/storybook-angular";
-import type { CalendarEventInput, EventCalendarSlot, EventCalendarView } from "@nexa-ui/core";
+import type {
+  CalendarEventInput,
+  EventCalendarMove,
+  EventCalendarSlot,
+  EventCalendarView,
+} from "@nexa-ui/core";
 import { NexaButton } from "../button/button";
 import { NexaDatePicker } from "../date-picker/date-picker";
 import { NEXA_DIALOG } from "../dialog/dialog";
@@ -71,6 +76,10 @@ const extra: Record<string, { icon: string; place: string }> = {
   lunch: { icon: "🥗", place: "Downstairs" },
   demo: { icon: "🚀", place: "Online" },
 };
+const draggable: readonly CalendarEventInput[] = [
+  ...events,
+  { value: "payday", title: "Payday", start: "2026-12-25", color: "neutral", locked: true },
+];
 
 @Component({
   selector: "story-add-and-edit",
@@ -233,6 +242,22 @@ export const AddAndEdit: Story = {
     moduleMetadata: { imports: [AddAndEditStory] },
     template: "<story-add-and-edit />",
   }),
+};
+
+/** Drag an event to another day. In the week and day views also to another time. Payday is locked. */
+export const DragAndDrop: Story = {
+  args: { view: "month" },
+  render: ({ view }) => {
+    const all = signal(draggable);
+    const move = ({ event }: EventCalendarMove) =>
+      all.update((old) => old.map((one) => (one.value === event.value ? event : one)));
+    return {
+      moduleMetadata: { imports: [NEXA_EVENT_CALENDAR] },
+      props: { all, move, now, view },
+      template: `
+        <nexa-event-calendar [events]="all()" [now]="now" [view]="view" movable (eventMove)="move($event)" />`,
+    };
+  },
 };
 
 /** You decide what is inside an event. The place, the size and the color stay the same. Compare with the switch. */

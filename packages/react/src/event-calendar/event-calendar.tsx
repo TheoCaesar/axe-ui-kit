@@ -5,6 +5,17 @@ import {
   EVENT_CALENDAR_LABELS,
   EVENT_CALENDAR_VIEWS,
   attachEventCalendarClock,
+  attachEventCalendarDrag,
+  canDragCalendarEvent,
+  getDraggedCalendarEvent,
+  getEventCalendarDraft,
+  getEventCalendarDragKey,
+  isEventCalendarDropDay,
+  moveEventCalendarDrag,
+  startEventCalendarDrag,
+  type EventCalendarDrag,
+  type EventCalendarMove,
+  type EventCalendarSpot,
   cx,
   getCalendarEventClassName,
   getCurrentDateTime,
@@ -55,6 +66,7 @@ import { ToggleGroup, ToggleGroupItem } from "../toggle-group/toggle-group";
 import { PathIcon } from "../utils/icon";
 import { mergeRefs } from "../utils/merge-refs";
 import { useControllableState } from "../utils/use-controllable-state";
+import { useLatest } from "../utils/use-latest";
 
 const NONE: readonly CalendarEventInput[] = [];
 
@@ -79,6 +91,11 @@ export interface EventCalendarProps
    * your own form, and put the new event in `events`. The calendar doesn't add anything by itself.
    */
   onAddEvent?: (slot: EventCalendarSlot) => void;
+  /**
+   * Events can be dragged to another day, and in the week and day views to another time. Put the `event` you get in
+   * `events`, or it goes back to its old place.
+   */
+  onEventMove?: (move: EventCalendarMove) => void;
   /** Draws the inside of an event. The place, the size and the color stay as they are. */
   renderEvent?: (event: CalendarEventInput, view: EventCalendarView) => ReactNode;
   /** Something of your own in the header, such as a search field. */
@@ -109,6 +126,7 @@ export function EventCalendar({
   now: nowProp,
   onEventPress,
   onAddEvent,
+  onEventMove,
   renderEvent,
   actions,
   height,
@@ -182,6 +200,107 @@ export function EventCalendar({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [view]);
 
+  const [drag, setDragState] = useState<EventCalendarDrag | null>(null);
+  /** The same, but up to date between two renders: a mouse is faster than React. */
+  const dragRef = useRef<EventCalendarDrag | null>(null);
+  const [status, setStatus] = useState("");
+  /** Value of the event that needs the focus after the next render: on another day it is a new element. */
+  const refocusEvent = useRef<string | null>(null);
+  const shown = getEventCalendarDraft(events, drag);
+  const setDrag = (next: EventCalendarDrag | null) => {
+    dragRef.current = next;
+    setDragState(next);
+  };
+  const isRtl = () => !!rootRef.current && getComputedStyle(rootRef.current).direction === "rtl";
+  const canDrag = (event: CalendarEventInput | undefined) =>
+    !!onEventMove && view !== "agenda" && canDragCalendarEvent(event);
+  const say = (kind: "picked" | "moved" | "dropped" | "cancelled", event: CalendarEventInput) =>
+    setStatus(texts[kind](getEventLabel(event, options, texts)));
+
+  const startDrag = (value: string, spot?: EventCalendarSpot) => {
+    const event = events.find((one) => one.value === value);
+    if (!event || !canDrag(event)) return;
+    setDrag(startEventCalendarDrag(event, spot));
+    say("picked", event);
+  };
+  const moveDrag = (next: EventCalendarDrag) => {
+    if (next === dragRef.current) return;
+    const event = getDraggedCalendarEvent(next);
+    setDrag(next);
+    say("moved", event);
+    if (!next.keyboard) return;
+    // The view goes along, also to another week or month.
+    refocusEvent.current = event.value;
+    setDate(event.start.slice(0, 10));
+  };
+  const endDrag = (drop: boolean, focus = true) => {
+    const now = dragRef.current;
+    if (!now) return;
+    const event = getDraggedCalendarEvent(now);
+    setDrag(null);
+    say(drop ? "dropped" : "cancelled", drop ? event : now.event);
+    if (now.keyboard && focus) refocusEvent.current = event.value;
+    if (drop && event !== now.event) onEventMove?.({ event, previous: now.event });
+    if (!drop && now.keyboard && event !== now.event) setDate(now.event.start.slice(0, 10));
+  };
+
+  const latest = useLatest({ events, canDrag, startDrag, moveDrag, endDrag, options });
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    return attachEventCalendarDrag(root, document, {
+      canDrag: (value) => latest.current.canDrag(latest.current.events.find((one) => one.value === value)),
+      onStart: (value, spot) => latest.current.startDrag(value, spot),
+      onMove: (spot) => {
+        const now = dragRef.current;
+        if (now) latest.current.moveDrag(moveEventCalendarDrag(now, spot, latest.current.options));
+      },
+      onEnd: (drop) => latest.current.endDrag(drop),
+    });
+  }, [latest]);
+
+  useLayoutEffect(() => {
+    const value = refocusEvent.current;
+    refocusEvent.current = null;
+    if (value === null) return;
+    const root = rootRef.current;
+    const all = Array.from(root?.querySelectorAll<HTMLElement>("[data-event]") ?? []);
+    const target =
+      all.find((element) => element.dataset.event === value) ??
+      root?.querySelector<HTMLElement>(`[data-event-day="${date}"]`);
+    target?.focus();
+  });
+
+  /** Keys on an event. */
+  const onEventKey = (event: KeyboardEvent, value: string) => {
+    if (event.target !== event.currentTarget || event.ctrlKey || event.metaKey || event.altKey) return;
+    const now = dragRef.current;
+    const isSpace = event.key === " ";
+    if (!now?.keyboard) {
+      // With something to open, Enter does that.
+      if (!isSpace && (event.key !== "Enter" || onEventPress)) return;
+      event.preventDefault();
+      if (!event.repeat) startDrag(value);
+      return;
+    }
+    if (event.key === "Tab") {
+      // Walking away is cancelling.
+      endDrag(false, false);
+      return;
+    }
+    if (isSpace || event.key === "Enter") {
+      if (!event.repeat) endDrag(true);
+    } else if (event.key === "Escape") {
+      event.stopPropagation();
+      endDrag(false);
+    } else {
+      const next = getEventCalendarDragKey(event.key, view, now, { ...options, rtl: isRtl() });
+      if (!next) return;
+      moveDrag(next);
+    }
+    event.preventDefault();
+  };
+
   const openDay = (day: ISODate) => {
     refocus.current = day !== date || (!!dayView && dayView !== view);
     setDate(day);
@@ -189,8 +308,7 @@ export function EventCalendar({
   };
   const onDayKey = (event: KeyboardEvent, day: ISODate) => {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
-    const rtl = !!rootRef.current && getComputedStyle(rootRef.current).direction === "rtl";
-    const next = getEventCalendarKeyDate(event.key, view, day, { ...options, rtl });
+    const next = getEventCalendarKeyDate(event.key, view, day, { ...options, rtl: isRtl() });
     if (!next) return;
     event.preventDefault();
     refocus.current = next !== date;
@@ -216,8 +334,18 @@ export function EventCalendar({
         )}
       </>
     );
-    const common = { className: getCalendarEventClassName(event), title: name, "data-event": event.value };
-    if (!onEventPress) return <div {...common}>{body}</div>;
+    const movable = canDrag(event);
+    const common = {
+      className: getCalendarEventClassName(event),
+      title: name,
+      "data-event": event.value,
+      "data-full": full ? "" : undefined,
+      "data-movable": movable ? "" : undefined,
+      "data-pressable": onEventPress ? "" : undefined,
+      "data-dragging":
+        drag?.event.value === event.value ? (drag.keyboard ? "keyboard" : "pointer") : undefined,
+    };
+    if (!onEventPress && !movable) return <div {...common}>{body}</div>;
     const roving = view === "month" || view === "week";
     return (
       <button
@@ -225,7 +353,11 @@ export function EventCalendar({
         type="button"
         aria-label={name}
         tabIndex={!roving || (from <= tabStop && until >= tabStop) ? 0 : -1}
-        onClick={() => onEventPress(event)}
+        aria-describedby={movable ? `${id}-drag-help` : undefined}
+        onKeyDown={movable ? (key) => onEventKey(key, event.value) : undefined}
+        // Some browsers click a button when the space bar comes up again.
+        onKeyUp={movable ? (key) => key.key === " " && key.preventDefault() : undefined}
+        onClick={() => onEventPress?.(event)}
       >
         {body}
       </button>
@@ -277,7 +409,7 @@ export function EventCalendar({
   );
 
   const renderMonth = () => {
-    const weeks = getEventCalendarMonth(events, date, today, options);
+    const weeks = getEventCalendarMonth(shown, date, today, options, drag?.event.value);
     return (
       <table className="nexa-event-calendar__month" aria-labelledby={`${id}-title`}>
         <thead>
@@ -314,6 +446,8 @@ export function EventCalendar({
                   data-outside={day.outside ? "" : undefined}
                   data-today={day.today ? "" : undefined}
                   data-slots={onAddEvent ? "" : undefined}
+                  data-drop-day={day.date}
+                  data-drop={isEventCalendarDropDay(drag, day.date) ? "" : undefined}
                   onClick={onAddEvent && ((event) => pressSlot(event, day.date, false))}
                 >
                   {renderDay(day, day.day)}
@@ -331,7 +465,7 @@ export function EventCalendar({
   };
 
   const renderTimes = (kind: "week" | "day") => {
-    const times = getEventCalendarTimes(events, kind, date, today, options);
+    const times = getEventCalendarTimes(shown, kind, date, today, options);
     const nowAt = now ? getEventCalendarTimeOffset(now, options) : null;
     return (
       <div
@@ -349,7 +483,7 @@ export function EventCalendar({
         tabIndex={kind === "day" ? 0 : undefined}
       >
         {(kind === "week" || times.lanes > 0) && (
-          <div className="nexa-event-calendar__heads">
+          <div className="nexa-event-calendar__heads" data-event-heads="">
             <div className="nexa-event-calendar__corner">{times.lanes > 0 && texts.allDay}</div>
             {times.days.map((day) => (
               <div
@@ -387,6 +521,8 @@ export function EventCalendar({
               className="nexa-event-calendar__column"
               aria-label={day.label}
               data-slots={onAddEvent ? "" : undefined}
+              data-drop-day={day.date}
+              data-drop={isEventCalendarDropDay(drag, day.date) ? "" : undefined}
               onClick={onAddEvent && ((event) => pressSlot(event, day.date, true))}
             >
               {day.timed.map((item) => (
@@ -451,6 +587,11 @@ export function EventCalendar({
       aria-labelledby={rest["aria-label"] ? undefined : `${id}-title`}
       {...rest}
       ref={merged}
+      onPointerDown={(event) => {
+        rest.onPointerDown?.(event);
+        // The mouse takes over from the keyboard.
+        if (dragRef.current?.keyboard) endDrag(false, false);
+      }}
       className={cx(getEventCalendarClassName(view), className)}
       style={{
         ...vars({ "--nexa-event-calendar-height": typeof height === "number" ? `${height}px` : height }),
@@ -511,6 +652,16 @@ export function EventCalendar({
       <p className="nexa-event-calendar__hidden" id={`${id}-help`}>
         {texts.instructions}
       </p>
+      {onEventMove && (
+        <>
+          <p className="nexa-event-calendar__hidden" id={`${id}-drag-help`}>
+            {texts.dragInstructions}
+          </p>
+          <div className="nexa-event-calendar__hidden" role="status" aria-live="assertive">
+            {status}
+          </div>
+        </>
+      )}
     </div>
   );
 }

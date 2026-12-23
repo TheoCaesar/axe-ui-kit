@@ -1,4 +1,4 @@
-import { NgTemplateOutlet } from "@angular/common";
+import { DOCUMENT, NgTemplateOutlet } from "@angular/common";
 import {
   Component,
   DestroyRef,
@@ -27,6 +27,17 @@ import {
   EVENT_CALENDAR_LABELS,
   EVENT_CALENDAR_VIEWS,
   attachEventCalendarClock,
+  attachEventCalendarDrag,
+  canDragCalendarEvent,
+  getDraggedCalendarEvent,
+  getEventCalendarDraft,
+  getEventCalendarDragKey,
+  isEventCalendarDropDay,
+  moveEventCalendarDrag,
+  startEventCalendarDrag,
+  type EventCalendarDrag,
+  type EventCalendarMove,
+  type EventCalendarSpot,
   createId,
   getCalendarEventClassName,
   getCurrentDateTime,
@@ -87,6 +98,7 @@ export class NexaCalendarEvent {
   imports: [NgTemplateOutlet, NexaButton, NEXA_TOGGLE_GROUP, NexaPathIcon],
   host: {
     role: "group",
+    "(pointerdown)": "onPointerDown()",
     "[class]": "className()",
     "[style.--nexa-event-calendar-height]": "height()",
     "[attr.aria-label]": "ariaLabel() ?? null",
@@ -174,6 +186,8 @@ export class NexaCalendarEvent {
                   [attr.data-outside]="day.outside ? '' : null"
                   [attr.data-today]="day.today ? '' : null"
                   [attr.data-slots]="addable() ? '' : null"
+                  [attr.data-drop-day]="day.date"
+                  [attr.data-drop]="isDrop(day.date) ? '' : null"
                   (click)="pressSlot($event, day.date, false)"
                 >
                   <ng-container
@@ -248,7 +262,7 @@ export class NexaCalendarEvent {
         [attr.tabindex]="week ? null : 0"
       >
         @if (week || shown.lanes > 0) {
-          <div class="nexa-event-calendar__heads">
+          <div class="nexa-event-calendar__heads" data-event-heads>
             <div class="nexa-event-calendar__corner">{{ shown.lanes > 0 ? texts().allDay : "" }}</div>
             @for (day of shown.days; track day.date) {
               <div class="nexa-event-calendar__head" [attr.data-today]="day.today ? '' : null">
@@ -285,6 +299,8 @@ export class NexaCalendarEvent {
               class="nexa-event-calendar__column"
               [attr.aria-label]="day.label"
               [attr.data-slots]="addable() ? '' : null"
+              [attr.data-drop-day]="day.date"
+              [attr.data-drop]="isDrop(day.date) ? '' : null"
               (click)="pressSlot($event, day.date, true)"
             >
               @for (item of day.timed; track item.event.value) {
@@ -317,6 +333,10 @@ export class NexaCalendarEvent {
     }
 
     <p class="nexa-event-calendar__hidden" [id]="baseId + '-help'">{{ texts().instructions }}</p>
+    @if (movable()) {
+      <p class="nexa-event-calendar__hidden" [id]="baseId + '-drag-help'">{{ texts().dragInstructions }}</p>
+      <div class="nexa-event-calendar__hidden" role="status" aria-live="assertive">{{ status() }}</div>
+    }
 
     <ng-template #dayButton let-day let-week="week">
       <button
@@ -354,7 +374,8 @@ export class NexaCalendarEvent {
     </ng-template>
 
     <ng-template #one let-event let-from="from" let-until="until" let-full="full">
-      @if (pressable()) {
+      @let movable = canDrag(event);
+      @if (pressable() || movable) {
         <button
           type="button"
           [class]="eventClass(event)"
@@ -362,7 +383,14 @@ export class NexaCalendarEvent {
           [attr.aria-label]="label(event)"
           [attr.data-event]="event.value"
           [attr.tabindex]="hasTab(from, until) ? 0 : -1"
-          (click)="eventPress.emit(event)"
+          [attr.data-full]="full ? '' : null"
+          [attr.data-movable]="movable ? '' : null"
+          [attr.data-pressable]="pressable() ? '' : null"
+          [attr.data-dragging]="dragState(event)"
+          [attr.aria-describedby]="movable ? baseId + '-drag-help' : null"
+          (keydown)="onEventKey($event, event)"
+          (keyup.space)="movable && $event.preventDefault()"
+          (click)="pressEvent(event)"
         >
           <ng-container [ngTemplateOutlet]="inside" [ngTemplateOutletContext]="{ $implicit: event, full }" />
         </button>
@@ -403,6 +431,8 @@ export class NexaEventCalendar {
   readonly pressable = input(false, { transform: booleanAttribute });
   /** People can add events, with a button or by pressing an empty place: listen to `(eventAdd)`. */
   readonly addable = input(false, { transform: booleanAttribute });
+  /** Events can be dragged to another day, and in the week and day views to another time: listen to `(eventMove)`. */
+  readonly movable = input(false, { transform: booleanAttribute });
   /** Saturday and Sunday. */
   readonly showWeekends = input(true, { transform: booleanAttribute });
   /** The number of the week, in the month view. */
@@ -430,6 +460,12 @@ export class NexaEventCalendar {
    * anything by itself. Needs `addable`.
    */
   readonly eventAdd = output<EventCalendarSlot>();
+
+  /**
+   * An event was dropped in another place. Put the `event` you get in `events`, or it goes back to its old place.
+   * Needs `movable`.
+   */
+  readonly eventMove = output<EventCalendarMove>();
 
   protected readonly ownEvent = contentChild(NexaCalendarEvent);
   protected readonly baseId = createId("nexa-event-calendar");
@@ -466,15 +502,26 @@ export class NexaEventCalendar {
   private readonly days = computed(() => getEventCalendarDays(this.view(), this.shownDate(), this.options()));
   protected readonly tabStop = computed(() => getEventCalendarTabStop(this.days(), this.shownDate())!);
 
+  private readonly drag = signal<EventCalendarDrag | null>(null);
+  protected readonly status = signal("");
+  /** The events, with the one that is dragged in its new place. */
+  private readonly shown = computed(() => getEventCalendarDraft(this.events(), this.drag()));
+
   protected readonly heading = computed(() =>
     getEventCalendarTitle(this.view(), this.shownDate(), this.options()),
   );
   protected readonly month = computed(() =>
-    getEventCalendarMonth(this.events(), this.shownDate(), this.today(), this.options()),
+    getEventCalendarMonth(
+      this.shown(),
+      this.shownDate(),
+      this.today(),
+      this.options(),
+      this.drag()?.event.value,
+    ),
   );
   protected readonly times = computed(() =>
     getEventCalendarTimes(
-      this.events(),
+      this.shown(),
       this.view() === "day" ? "day" : "week",
       this.shownDate(),
       this.today(),
@@ -490,6 +537,20 @@ export class NexaEventCalendar {
 
   constructor() {
     const destroyRef = inject(DestroyRef);
+    const doc = inject(DOCUMENT);
+    afterNextRender(() =>
+      destroyRef.onDestroy(
+        attachEventCalendarDrag(this.host, doc as Document & { defaultView: Window }, {
+          canDrag: (value) => this.canDrag(this.events().find((event) => event.value === value)),
+          onStart: (value, spot) => this.startDrag(value, spot),
+          onMove: (spot) => {
+            const now = this.drag();
+            if (now) this.moveDrag(moveEventCalendarDrag(now, spot, this.options()));
+          },
+          onEnd: (drop) => this.endDrag(drop),
+        }),
+      ),
+    );
     afterNextRender(() => destroyRef.onDestroy(attachEventCalendarClock((now) => this.clock.set(now))));
     // Night is not the best place to start. Only for another view: after that, the place is the user's.
     afterRenderEffect(() => {
@@ -557,6 +618,106 @@ export class NexaEventCalendar {
 
   protected add(date: ISODate, offset?: number): void {
     this.eventAdd.emit(getEventCalendarSlot(date, offset, this.options()));
+  }
+
+  protected canDrag(event: CalendarEventInput | undefined): boolean {
+    return this.movable() && this.view() !== "agenda" && canDragCalendarEvent(event);
+  }
+
+  protected isDrop(day: ISODate): boolean {
+    return isEventCalendarDropDay(this.drag(), day);
+  }
+
+  protected dragState(event: CalendarEventInput): "keyboard" | "pointer" | null {
+    const drag = this.drag();
+    if (drag?.event.value !== event.value) return null;
+    return drag.keyboard ? "keyboard" : "pointer";
+  }
+
+  protected pressEvent(event: CalendarEventInput): void {
+    if (this.pressable()) this.eventPress.emit(event);
+  }
+
+  protected onPointerDown(): void {
+    // The mouse takes over from the keyboard.
+    if (this.drag()?.keyboard) this.endDrag(false, false);
+  }
+
+  /** Keys on an event. */
+  protected onEventKey(key: KeyboardEvent, event: CalendarEventInput): void {
+    if (key.target !== key.currentTarget || key.ctrlKey || key.metaKey || key.altKey) return;
+    if (!this.canDrag(event)) return;
+    const now = this.drag();
+    const isSpace = key.key === " ";
+    if (!now?.keyboard) {
+      // With something to open, Enter does that.
+      if (!isSpace && (key.key !== "Enter" || this.pressable())) return;
+      key.preventDefault();
+      if (!key.repeat) this.startDrag(event.value);
+      return;
+    }
+    if (key.key === "Tab") {
+      // Walking away is cancelling.
+      this.endDrag(false, false);
+      return;
+    }
+    if (isSpace || key.key === "Enter") {
+      if (!key.repeat) this.endDrag(true);
+    } else if (key.key === "Escape") {
+      key.stopPropagation();
+      this.endDrag(false);
+    } else {
+      const rtl = getComputedStyle(this.host).direction === "rtl";
+      const next = getEventCalendarDragKey(key.key, this.view(), now, { ...this.options(), rtl });
+      if (!next) return;
+      this.moveDrag(next);
+    }
+    key.preventDefault();
+  }
+
+  private startDrag(value: string, spot?: EventCalendarSpot): void {
+    const event = this.events().find((one) => one.value === value);
+    if (!event || !this.canDrag(event)) return;
+    this.drag.set(startEventCalendarDrag(event, spot));
+    this.say("picked", event);
+  }
+
+  private moveDrag(next: EventCalendarDrag): void {
+    if (next === this.drag()) return;
+    const event = getDraggedCalendarEvent(next);
+    this.drag.set(next);
+    this.say("moved", event);
+    if (!next.keyboard) return;
+    // The view goes along, also to another week or month.
+    this.date.set(event.start.slice(0, 10));
+    this.refocusEvent(event.value);
+  }
+
+  private endDrag(drop: boolean, focus = true): void {
+    const now = this.drag();
+    if (!now) return;
+    const event = getDraggedCalendarEvent(now);
+    this.drag.set(null);
+    this.say(drop ? "dropped" : "cancelled", drop ? event : now.event);
+    if (drop && event !== now.event) this.eventMove.emit({ event, previous: now.event });
+    if (!drop && now.keyboard && event !== now.event) this.date.set(now.event.start.slice(0, 10));
+    if (now.keyboard && focus) this.refocusEvent(event.value);
+  }
+
+  private say(kind: "picked" | "moved" | "dropped" | "cancelled", event: CalendarEventInput): void {
+    this.status.set(this.texts()[kind](this.label(event)));
+  }
+
+  /** After the next render: on another day the event is a new element. */
+  private refocusEvent(value: string): void {
+    afterNextRender(
+      () => {
+        const all = Array.from(this.host.querySelectorAll<HTMLElement>("[data-event]"));
+        const day = this.host.querySelector<HTMLElement>(`[data-event-day="${this.shownDate()}"]`);
+        (all.find((element) => element.dataset["event"] === value) ?? day)?.focus();
+      },
+      { injector: this.injector },
+    );
   }
 
   /** After the next render: another day or view has new elements. */

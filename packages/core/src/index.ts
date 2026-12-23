@@ -36,6 +36,7 @@ export * from "./dialog/dialog";
 export * from "./divider/divider";
 export * from "./drawer/drawer";
 export * from "./empty-state/empty-state";
+export * from "./event-calendar/attach";
 export * from "./event-calendar/event-calendar";
 export * from "./file-upload/file-upload";
 export * from "./form-field/form-field";

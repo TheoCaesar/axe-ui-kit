@@ -2696,3 +2696,37 @@ fine now, because the calendar is not on npm yet.
 ```powershell
 pnpm turbo run build test lint check-types build-storybook --concurrency=2
 ```
+
+## Step 73. Event calendar: drag an event to another day or time
+
+**Why:** you asked to move an event to another day by dragging. Between the hours of the week and day views, it now also goes to
+another time, in steps of 15 minutes.
+
+| React | Angular |
+| --- | --- |
+| `onEventMove={({ event }) => …}` | `movable` with `(eventMove)="move($event.event)"` |
+
+`event` has its new `start` and `end`. Your app puts it in `events`, in place of the old one. `locked: true` keeps an event where it
+is.
+
+**How and why:**
+
+- **The Kanban board and the calendar share one file for dragging**, `packages/core/src/utils/drag.ts`: when a drag starts, the
+  picture under the pointer, scrolling near an edge, and Escape. Each component only says what can be dragged and what a place means.
+- **Not the browser's own drag and drop,** because that doesn't work with a finger.
+- **A finger has to rest for a moment first.** Otherwise you could not scroll the page any more.
+- **The keyboard can do it too:** the space bar picks up and drops, the arrow keys move, and Escape puts the event back. The view goes
+  along to the next week or month.
+- **What you drag is always on the first line of a day,** or it could disappear behind "2 more" while you hold it.
+
+**Found in a real browser:** an event of several days could only be pressed on its first day, because the box of the next day lay on
+top of it. Fixed, also for calendars without dragging.
+
+**Not in it:** dragging in the list, making an event longer by dragging its edge, and dragging between "All day" and the hours.
+
+**Check:** the pipeline. In a real browser, in React and Angular: dragging in the month and week views, scrolling at the edge, Escape,
+the keyboard, touch on a 360 px wide screen (made by the browser, not a real phone), and a card on the Kanban board.
+
+```powershell
+pnpm turbo run build test lint check-types build-storybook --concurrency=2
+```

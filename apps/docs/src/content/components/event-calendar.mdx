@@ -5,7 +5,7 @@ group: Display
 react: [EventCalendar]
 angular: [NEXA_EVENT_CALENDAR]
 angularApi: [NexaEventCalendar, NexaCalendarEvent]
-types: [CalendarEventInput, EventCalendarSlot]
+types: [CalendarEventInput, EventCalendarSlot, EventCalendarMove]
 keywords: [agenda, schedule, appointments, planner, month, week, day, full calendar]
 wide: true
 ---
@@ -40,6 +40,22 @@ Try it below. The form is made with the [Dialog](../dialog/) and the fields of t
 
 <Example name="event-calendar/add-and-edit" wide />
 
+### Dragging events
+
+Drag an event to another day. In the week and day views you can also drag it to another time, in steps of 15 minutes. It lasts as
+long as before.
+
+Turn it on with <span class="for-react">`onEventMove`</span><span class="for-angular">`movable` and `(eventMove)`</span>. You get
+the `event` with its new `start` and `end`, and your app puts it in `events`. If your app doesn't, the event goes back to its old
+place. Set `locked` on an event that has to stay where it is.
+
+- **Touch:** hold your finger on the event for a moment, then drag. Moving right away scrolls the page. On a phone this is easier in the
+  week and day views, because a month shows thin bars.
+- **Keyboard:** go to an event with Tab, and pick it up with the space bar. The arrow keys move it, the space bar drops it, and
+  Escape puts it back.
+
+<Example name="event-calendar/drag" wide />
+
 ### Changing how an event looks
 
 Normally an event shows its title and its time. With <span class="for-react">`renderEvent`</span><span class="for-angular">a
@@ -68,7 +84,8 @@ Leave out the weekend and the night, and choose which views there are. Events ou
 - In a month, a day shows three events and then "2 more", which opens the day. Change the number with `maxPerDay`.
 - On a phone the month shows bars instead of names. Press a day to read them.
 - Give `events` only what is in view when you have thousands of them, and load more when the date changes.
-- Events can't be dragged to another time.
+- The list has no dragging, because it only shows days on which something happens. An event for the whole day can't be dragged
+  between the hours, or the other way around.
 
 ## Keyboard
 

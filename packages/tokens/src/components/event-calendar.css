@@ -88,7 +88,12 @@
   font-size: var(--nexa-font-size-xs, 0.75rem);
   text-align: start;
 }
-button.nexa-event-calendar__event {
+button.nexa-event-calendar__event[data-movable] {
+  cursor: grab;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+button.nexa-event-calendar__event[data-pressable] {
   cursor: pointer;
 }
 button.nexa-event-calendar__event:hover {
@@ -138,11 +143,55 @@ button.nexa-event-calendar__event:hover {
   outline: none;
 }
 
+/* While dragging: the place where it would land… */
+.nexa-event-calendar__event[data-dragging="pointer"] {
+  outline: 2px dashed var(--_accent);
+  outline-offset: -2px;
+  opacity: 0.6;
+}
+/* …an event that the keyboard picked up… */
+.nexa-event-calendar__event[data-dragging="keyboard"] {
+  box-shadow:
+    inset 0 0 0 2px var(--_accent),
+    var(--nexa-shadow-md);
+}
+/* …and the picture under the pointer. */
+.nexa-event-calendar > [data-ghost] {
+  position: fixed;
+  z-index: var(--nexa-z-overlay);
+  top: 0;
+  left: 0;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  box-shadow: var(--nexa-shadow-lg);
+  line-height: var(--_event);
+  pointer-events: none;
+}
+/* Between the hours the event itself moves along, with its new time. */
+.nexa-event-calendar > [data-ghost][data-full] {
+  visibility: hidden;
+}
+.nexa-event-calendar__event[data-dragging="pointer"][data-full] {
+  outline: none;
+  box-shadow: var(--nexa-shadow-lg);
+  opacity: 1;
+}
+.nexa-event-calendar[data-dragging],
+.nexa-event-calendar[data-dragging] * {
+  cursor: grabbing;
+  user-select: none;
+}
+
 /* Lines with events: in the month, and for whole days above the hours. */
 .nexa-event-calendar__lanes {
   position: relative;
   z-index: 1;
   height: calc(var(--_lines, 0) * var(--_step));
+  /* An event of several days lies below the lists of the next days, and must still be pressed there. */
+  pointer-events: none;
+}
+.nexa-event-calendar__lane > * {
+  pointer-events: auto;
 }
 .nexa-event-calendar__lane {
   position: absolute;
@@ -275,6 +324,9 @@ button.nexa-event-calendar__event:hover {
 .nexa-event-calendar__cell[data-slots]:hover:not(:has(button:hover)) {
   background: color-mix(in srgb, var(--nexa-color-primary) 6%, var(--nexa-color-surface));
 }
+.nexa-event-calendar__cell[data-drop] {
+  background: color-mix(in srgb, var(--nexa-color-primary) 12%, var(--nexa-color-surface));
+}
 
 /* Week and day */
 .nexa-event-calendar__time {
@@ -340,6 +392,9 @@ button.nexa-event-calendar__event:hover {
     var(--nexa-color-border) 0 1px,
     transparent 1px var(--_hour)
   );
+}
+.nexa-event-calendar__column[data-drop] {
+  background-color: color-mix(in srgb, var(--nexa-color-primary) 6%, var(--nexa-color-surface));
 }
 .nexa-event-calendar__timed {
   position: absolute;
@@ -455,6 +510,12 @@ button.nexa-event-calendar__event:hover {
   }
   .nexa-event-calendar__month .nexa-event-calendar__event > * {
     display: none;
+  }
+  /* The bars are thin, so show the name above the finger. */
+  .nexa-event-calendar--month > [data-ghost] {
+    min-width: 6rem;
+    min-height: 1.5rem;
+    margin-top: -2.5rem;
   }
   .nexa-event-calendar__month .nexa-event-calendar__lane:has(.nexa-event-calendar__more) {
     height: 1.25rem;

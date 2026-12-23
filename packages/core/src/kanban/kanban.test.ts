@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getEdgeScroll } from "./attach";
+import { getEdgeScroll } from "../utils/drag";
 import {
   KANBAN_LABELS,
   canDragKanban,

@@ -3,6 +3,7 @@ import { cx } from "../utils/cx";
 import { Keys } from "../utils/keys";
 import { resolveOptions } from "../utils/resolve";
 import { delay } from "../utils/timer";
+import type { EventCalendarSpot } from "./attach";
 import {
   addDays,
   addMonths,
@@ -38,7 +39,8 @@ import {
  *
  * Keyboard: the days are one Tab stop, and the arrow keys go to another day.
  * From a day, Tab goes on to the events of that day only, so nobody has to go
- * through a whole month of them.
+ * through a whole month of them. An event that can be dragged is picked up with
+ * the space bar, moved with the arrow keys, and dropped with the space bar.
  *
  * Times are strings on the clock ("2026-12-23T09:00") without a time zone, for
  * the same reason as in dates.ts. Your app turns them into the user's own time.
@@ -63,6 +65,8 @@ export interface CalendarEventInput {
   color?: EventCalendarColor;
   /** Shown in the day and list views, such as a place. */
   description?: string;
+  /** Can't be dragged, when the others can. */
+  locked?: boolean;
 }
 
 export interface EventCalendarOptions {
@@ -114,6 +118,13 @@ export interface EventCalendarLabels {
   empty: string;
   /** For screen readers: how the keyboard works. */
   instructions: string;
+  /** For screen readers, on an event that can be dragged. */
+  dragInstructions: string;
+  /** Said while an event is dragged. `event` is its name with the day and time. */
+  picked: (event: string) => string;
+  moved: (event: string) => string;
+  dropped: (event: string) => string;
+  cancelled: (event: string) => string;
 }
 
 export const EVENT_CALENDAR_LABELS: EventCalendarLabels = {
@@ -134,6 +145,12 @@ export const EVENT_CALENDAR_LABELS: EventCalendarLabels = {
   events: (count) => (count === 1 ? "1 event" : `${count || "no"} events`),
   empty: "No events this month",
   instructions: "Use the arrow keys to go to another day, and Tab to go to the events of that day.",
+  dragInstructions:
+    "Press the space bar to pick up, the arrow keys to move, the space bar again to drop, or Escape to cancel.",
+  picked: (event) => `Picked up ${event}.`,
+  moved: (event) => `${event}.`,
+  dropped: (event) => `Dropped. ${event}.`,
+  cancelled: (event) => `Cancelled. ${event}.`,
 };
 
 export const EVENT_CALENDAR_CLASS = "nexa-event-calendar";
@@ -441,12 +458,13 @@ export interface PlacedEvent {
 }
 
 /** Gives every event the first free line. An event of several days keeps one line in the whole row. */
-function placeRow(days: readonly ISODate[], spans: readonly Span[], max = Infinity) {
+function placeRow(days: readonly ISODate[], spans: readonly Span[], max = Infinity, top?: string) {
   const placed: PlacedEvent[][] = days.map(() => []);
   const more = days.map(() => 0);
   const taken: boolean[][] = days.map(() => []);
   let lanes = 0;
-  for (const span of [...spans].sort(compare)) {
+  const isTop = (span: Span) => Number(span.event.value === top);
+  for (const span of [...spans].sort((a, b) => isTop(b) - isTop(a) || compare(a, b))) {
     const from = days.findIndex((day) => day >= span.startDay && day <= span.endDay);
     if (from === -1) continue;
     let to = from;
@@ -492,6 +510,8 @@ export function getEventCalendarMonth(
   date: ISODate,
   today: ISODate,
   options: EventCalendarOptions = {},
+  /** Value of the event on the first line, so that what is dragged is never behind "2 more". */
+  top?: string,
 ): EventCalendarWeek[] {
   const { showWeekends, maxPerDay } = resolveEventCalendarOptions(options);
   const days = getEventCalendarDays("month", date, options);
@@ -499,7 +519,7 @@ export function getEventCalendarMonth(
   const width = showWeekends ? 7 : 5;
   return Array.from({ length: days.length / width }, (_, week) => {
     const row = days.slice(week * width, (week + 1) * width);
-    const { placed, more, lanes } = placeRow(row, spans, maxPerDay);
+    const { placed, more, lanes } = placeRow(row, spans, maxPerDay, top);
     return {
       number: getWeekNumber(row[Math.floor(width / 2)]!),
       lines: Number.isFinite(maxPerDay) ? maxPerDay + 1 : Math.max(3, lanes),
@@ -691,6 +711,128 @@ export function getEventCalendarSlot(
   const last = (endHour - startHour) * 2 - 1;
   const time = toClock(startHour * HOUR + Math.min(last, Math.max(0, halves)) * 30);
   return { start: `${date}T${time}`, date, time };
+}
+
+/* ---------- Dragging ---------- */
+
+/** An event was dropped in another place. */
+export interface EventCalendarMove {
+  /** The event with its new `start` and `end`: put it in `events` in place of the old one. */
+  event: CalendarEventInput;
+  previous: CalendarEventInput;
+}
+
+/** An event that is picked up. */
+export interface EventCalendarDrag {
+  /** As it was before. */
+  event: CalendarEventInput;
+  keyboard: boolean;
+  /** Where the pointer grabbed it. */
+  spot: EventCalendarSpot | null;
+  /** How far it is from its old place. */
+  days: number;
+  minutes: number;
+}
+
+/** Dragging goes in steps of this many minutes. */
+const STEP = 15;
+
+export function canDragCalendarEvent(event: CalendarEventInput | undefined): boolean {
+  return !!event && !event.locked && read(event.start) !== null;
+}
+
+/** The same event, some days and minutes later (or earlier, below 0). It lasts as long as before. */
+export function shiftCalendarEvent(event: CalendarEventInput, days: number, minutes = 0): CalendarEventInput {
+  const start = read(event.start);
+  if (!start || (!days && !minutes)) return event;
+  const shift = (value: ISODateTime) => {
+    const time = read(value);
+    if (!time) return value;
+    // Whole days have no minutes to move, and other times keep how they are written.
+    if (start.minute === null || !minutes) return addDays(time.day, days) + value.slice(10);
+    const total = (time.minute ?? DAY) + minutes;
+    const over = Math.floor(total / DAY);
+    return `${addDays(time.day, days + over)}T${toClock(total - over * DAY)}`;
+  };
+  return { ...event, start: shift(event.start), ...(event.end !== undefined && { end: shift(event.end) }) };
+}
+
+export function startEventCalendarDrag(
+  event: CalendarEventInput,
+  spot: EventCalendarSpot | null = null,
+): EventCalendarDrag {
+  return { event, keyboard: spot === null, spot, days: 0, minutes: 0 };
+}
+
+/** The event in the place where it is now. */
+export const getDraggedCalendarEvent = (drag: EventCalendarDrag): CalendarEventInput =>
+  shiftCalendarEvent(drag.event, drag.days, drag.minutes);
+
+/** The events as they are while one is dragged. */
+export function getEventCalendarDraft(
+  events: readonly CalendarEventInput[],
+  drag: EventCalendarDrag | null,
+): readonly CalendarEventInput[] {
+  if (!drag || (!drag.days && !drag.minutes)) return events;
+  const moved = getDraggedCalendarEvent(drag);
+  return events.map((event) => (event.value === moved.value ? moved : event));
+}
+
+/** Keeps the start between the hours in view, unless it was outside them already. */
+function limitMinutes(drag: EventCalendarDrag, minutes: number, options: EventCalendarOptions): number {
+  const { startHour, endHour } = resolveEventCalendarOptions(options);
+  const start = read(drag.event.start)?.minute ?? 0;
+  const [first, last] = [startHour * HOUR, endHour * HOUR - STEP];
+  if (start < first || start > last) return minutes;
+  return Math.min(last, Math.max(first, start + minutes)) - start;
+}
+
+/** The drag with the pointer in another place. Returns the same object when the event stays where it is. */
+export function moveEventCalendarDrag(
+  drag: EventCalendarDrag,
+  to: EventCalendarSpot,
+  options: EventCalendarOptions = {},
+): EventCalendarDrag {
+  if (!drag.spot) return drag;
+  const days = getDaysBetween(drag.spot.day, to.day);
+  let minutes = 0;
+  if (to.offset !== null && drag.spot.offset !== null) {
+    const { startHour, endHour } = resolveEventCalendarOptions(options);
+    const start = read(drag.event.start)?.minute ?? 0;
+    const moved = (to.offset - drag.spot.offset) * (endHour - startHour) * HOUR;
+    // On a quarter of an hour, also when it didn't start on one. A small move is no move.
+    if (Math.abs(moved) >= STEP / 2)
+      minutes = limitMinutes(drag, Math.round((start + moved) / STEP) * STEP - start, options);
+  }
+  return days === drag.days && minutes === drag.minutes ? drag : { ...drag, days, minutes };
+}
+
+/** The drag after an arrow key, or null for other keys. In a month up and down is a week, else a quarter. */
+export function getEventCalendarDragKey(
+  key: string,
+  view: EventCalendarView,
+  drag: EventCalendarDrag,
+  options: EventCalendarOptions & { rtl?: boolean } = {},
+): EventCalendarDrag | null {
+  const start = read(getDraggedCalendarEvent(drag).start);
+  if (!start) return null;
+  if (key === Keys.ArrowUp || key === Keys.ArrowDown) {
+    const direction = key === Keys.ArrowDown ? 1 : -1;
+    if (view === "month") return { ...drag, days: drag.days + 7 * direction };
+    if (start.minute === null) return drag;
+    return { ...drag, minutes: limitMinutes(drag, drag.minutes + STEP * direction, options) };
+  }
+  if (key !== Keys.ArrowLeft && key !== Keys.ArrowRight) return null;
+  const direction = (key === Keys.ArrowRight) !== !!options.rtl ? 1 : -1;
+  const { showWeekends } = resolveEventCalendarOptions(options);
+  const next = skipWeekend(addDays(start.day, direction), direction, showWeekends);
+  return { ...drag, days: drag.days + getDaysBetween(start.day, next) };
+}
+
+/** Whether a day gets the dragged event. */
+export function isEventCalendarDropDay(drag: EventCalendarDrag | null, day: ISODate): boolean {
+  const span = drag && toSpan(getDraggedCalendarEvent(drag));
+  return !!span && isOn(span, day);
 }
 
 /* ---------- List ---------- */

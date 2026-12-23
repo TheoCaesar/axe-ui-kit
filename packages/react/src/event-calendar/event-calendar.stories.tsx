@@ -1,4 +1,4 @@
-import type { CalendarEventInput } from "@nexa-ui/core";
+import type { CalendarEventInput, EventCalendarMove } from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState, type FormEvent } from "react";
 import { Button } from "../button/button";
@@ -71,6 +71,10 @@ const extra: Record<string, { icon: string; place: string }> = {
   lunch: { icon: "🥗", place: "Downstairs" },
   demo: { icon: "🚀", place: "Online" },
 };
+const draggable: readonly CalendarEventInput[] = [
+  ...events,
+  { value: "payday", title: "Payday", start: "2026-12-25", color: "neutral", locked: true },
+];
 
 const meta = {
   title: "Components/Event Calendar",
@@ -182,6 +186,16 @@ export const AddAndEdit: Story = {
         </Dialog>
       </div>
     );
+  },
+};
+
+/** Drag an event to another day. In the week and day views also to another time. Payday is locked. */
+export const DragAndDrop: Story = {
+  render: function Render(args) {
+    const [all, setAll] = useState(draggable);
+    const move = ({ event }: EventCalendarMove) =>
+      setAll(all.map((old) => (old.value === event.value ? event : old)));
+    return <EventCalendar {...args} events={all} onEventMove={move} />;
   },
 };
 

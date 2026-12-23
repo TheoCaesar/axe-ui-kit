@@ -1,6 +1,11 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
-import type { CalendarEventInput, EventCalendarSlot, EventCalendarView } from "@nexa-ui/core";
+import type {
+  CalendarEventInput,
+  EventCalendarMove,
+  EventCalendarSlot,
+  EventCalendarView,
+} from "@nexa-ui/core";
 import { NEXA_EVENT_CALENDAR } from "./event-calendar";
 
 @Component({
@@ -13,6 +18,8 @@ import { NEXA_EVENT_CALENDAR } from "./event-calendar";
       [(date)]="date"
       pressable
       addable
+      [movable]="movable()"
+      (eventMove)="move($event)"
       (eventPress)="log.push($event.value)"
       (eventAdd)="slots.push($event)"
     />
@@ -22,6 +29,10 @@ class Host {
   readonly view = signal<EventCalendarView>("month");
   readonly date = signal<string | undefined>(undefined);
   readonly log: string[] = [];
+  readonly movable = signal(false);
+  move({ event }: EventCalendarMove) {
+    this.log.push("move " + event.start);
+  }
   readonly slots: EventCalendarSlot[] = [];
   readonly events: readonly CalendarEventInput[] = [
     { value: "demo", title: "Demo", start: "2026-12-23T09:00", color: "success" },
@@ -88,6 +99,30 @@ describe("NexaEventCalendar", () => {
       { start: "2026-12-23T13:30", date: "2026-12-23", time: "13:30" },
       { start: "2026-12-23", date: "2026-12-23" },
     ]);
+  });
+
+  it("moves an event with the keyboard, and the focus goes along", async () => {
+    const { fixture, button, title, host } = await setup();
+    host.movable.set(true);
+    await fixture.whenStable();
+    const press = async (key: string) => {
+      document.activeElement!.dispatchEvent(
+        new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true }),
+      );
+      await fixture.whenStable();
+    };
+    button("Trip").focus();
+    await press(" ");
+    await press("ArrowDown");
+    expect(document.activeElement).toBe(button("Trip, Dec 31 – Jan 1"));
+    await press("ArrowRight");
+    expect(title()).toBe("January 2027");
+    await press("Escape");
+    expect(document.activeElement).toBe(button("Trip, Dec 24 – Dec 25"));
+    await press(" ");
+    await press("ArrowLeft");
+    await press(" ");
+    expect(host.log).toEqual(["move 2026-12-23"]);
   });
 
   it("changes view and period", async () => {
