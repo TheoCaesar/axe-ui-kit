@@ -1,28 +1,28 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
-import { AXE_MENU } from "./menu";
+import { NEXA_MENU } from "./menu";
 
 @Component({
-  imports: [AXE_MENU],
+  imports: [NEXA_MENU],
   template: `
-    <button [axeMenuTrigger]="menu">Actions</button>
+    <button [nexaMenuTrigger]="menu">Actions</button>
     <button>After</button>
-    <axe-menu #menu>
-      <button axeMenuItem shortcut="Ctrl+E" (click)="log.push('edit')">Edit</button>
-      <button axeMenuItem disabled (click)="log.push('archive')">Archive</button>
-      <button axeMenuItem [axeMenuTrigger]="share">Share</button>
-      <button axeMenuCheckboxItem [(checked)]="grid">Grid</button>
-      <axe-menu-group label="Sort" axeMenuRadioGroup [(value)]="sort">
-        <button axeMenuRadioItem value="name">Name</button>
-        <button axeMenuRadioItem value="date">Date</button>
-      </axe-menu-group>
-    </axe-menu>
-    <axe-menu #share>
-      <button axeMenuItem>Email</button>
-      <button axeMenuItem (click)="log.push('link')">Link</button>
-    </axe-menu>
-    <div [axeContextMenuTrigger]="context">Area</div>
-    <axe-menu #context ariaLabel="Canvas"><button axeMenuItem>Paste</button></axe-menu>
+    <nexa-menu #menu>
+      <button nexaMenuItem shortcut="Ctrl+E" (click)="log.push('edit')">Edit</button>
+      <button nexaMenuItem disabled (click)="log.push('archive')">Archive</button>
+      <button nexaMenuItem [nexaMenuTrigger]="share">Share</button>
+      <button nexaMenuCheckboxItem [(checked)]="grid">Grid</button>
+      <nexa-menu-group label="Sort" nexaMenuRadioGroup [(value)]="sort">
+        <button nexaMenuRadioItem value="name">Name</button>
+        <button nexaMenuRadioItem value="date">Date</button>
+      </nexa-menu-group>
+    </nexa-menu>
+    <nexa-menu #share>
+      <button nexaMenuItem>Email</button>
+      <button nexaMenuItem (click)="log.push('link')">Link</button>
+    </nexa-menu>
+    <div [nexaContextMenuTrigger]="context">Area</div>
+    <nexa-menu #context ariaLabel="Canvas"><button nexaMenuItem>Paste</button></nexa-menu>
   `,
 })
 class Host {
@@ -34,7 +34,7 @@ class Host {
 const menus = () => document.querySelectorAll("[role=menu]").length;
 const item = (name: string) =>
   [...document.querySelectorAll<HTMLElement>("[role^=menuitem]")].find(
-    (el) => el.querySelector(".axe-menu__item-label")?.textContent?.trim() === name,
+    (el) => el.querySelector(".nexa-menu__item-label")?.textContent?.trim() === name,
   )!;
 
 async function setup() {
@@ -60,7 +60,7 @@ async function setup() {
   return { fixture, host: fixture.componentInstance, root, trigger, press, click, open };
 }
 
-describe("AxeMenu", () => {
+describe("NexaMenu", () => {
   it("opens from the keyboard on the first item, with ARIA wiring", async () => {
     const { trigger, open, press } = await setup();
     expect(trigger.getAttribute("aria-haspopup")).toBe("menu");

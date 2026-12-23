@@ -55,13 +55,15 @@ describe("getProgressAttributes", () => {
 
 describe("classes and geometry", () => {
   it("builds linear and circular classes", () => {
-    expect(getProgressClassName({ value: 10 })).toBe("axe-progress axe-progress--md axe-progress--primary");
+    expect(getProgressClassName({ value: 10 })).toBe(
+      "nexa-progress nexa-progress--md nexa-progress--primary",
+    );
     expect(getProgressClassName({ size: "lg", color: "success", striped: true, animated: true })).toBe(
-      "axe-progress axe-progress--lg axe-progress--success axe-progress--indeterminate axe-progress--striped axe-progress--animated",
+      "nexa-progress nexa-progress--lg nexa-progress--success nexa-progress--indeterminate nexa-progress--striped nexa-progress--animated",
     );
     expect(getProgressClassName({ value: 1, animated: true })).not.toContain("animated");
     expect(getCircularProgressClassName({ value: null, size: "sm" })).toBe(
-      "axe-progress-circle axe-progress-circle--sm axe-progress-circle--primary axe-progress-circle--indeterminate",
+      "nexa-progress-circle nexa-progress-circle--sm nexa-progress-circle--primary nexa-progress-circle--indeterminate",
     );
   });
 

@@ -25,7 +25,7 @@ import {
   type DatePreset,
   type FloatingOptions,
   type ISODate,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import {
   useId,
   useRef,
@@ -315,7 +315,7 @@ export function DatePicker({
         id={inputId}
         ref={index === 0 ? ref : undefined}
         type="text"
-        className="axe-input__native"
+        className="nexa-input__native"
         aria-label={
           own
             ? label == null && ariaLabel
@@ -360,26 +360,31 @@ export function DatePicker({
           else setOpen(false);
         }}
       >
-        <PopoverAnchor ref={controlRef} className="axe-input__control" onBlur={leaveControl}>
-          {prefix != null && <span className="axe-input__prefix">{prefix}</span>}
+        <PopoverAnchor ref={controlRef} className="nexa-input__control" onBlur={leaveControl}>
+          {prefix != null && <span className="nexa-input__prefix">{prefix}</span>}
           {renderInput(0)}
           {range && (
             <>
-              <span className="axe-date-picker__separator" aria-hidden="true">
+              <span className="nexa-date-picker__separator" aria-hidden="true">
                 –
               </span>
               {renderInput(1)}
             </>
           )}
           {clearable && !locked && fields.some(Boolean) && (
-            <button type="button" className="axe-date-picker__clear" aria-label={texts.clear} onClick={clear}>
+            <button
+              type="button"
+              className="nexa-date-picker__clear"
+              aria-label={texts.clear}
+              onClick={clear}
+            >
               <PathIcon d={LISTBOX_CLEAR_ICON_PATH} />
             </button>
           )}
           <PopoverTrigger asChild>
             <button
               type="button"
-              className="axe-date-picker__toggle"
+              className="nexa-date-picker__toggle"
               aria-label={texts.open}
               disabled={locked}
             >
@@ -390,7 +395,7 @@ export function DatePicker({
         <PopoverContent
           size="auto"
           modal
-          className="axe-date-picker__popover"
+          className="nexa-date-picker__popover"
           aria-label={texts.open}
           autoFocus={!keepFocus}
           finalFocus={openerRef}
@@ -404,14 +409,14 @@ export function DatePicker({
           collisionPadding={collisionPadding}
           strategy={strategy}
         >
-          <div className="axe-date-picker__panel" ref={panelRef}>
+          <div className="nexa-date-picker__panel" ref={panelRef}>
             {presets && presets.length > 0 && (
-              <div className="axe-date-picker__presets" role="group" aria-label={texts.presets}>
+              <div className="nexa-date-picker__presets" role="group" aria-label={texts.presets}>
                 {presets.map((preset) => (
                   <button
                     key={preset.label}
                     type="button"
-                    className="axe-date-picker__preset"
+                    className="nexa-date-picker__preset"
                     aria-pressed={isPresetActive(preset, dates, options)}
                     disabled={getPresetDates(preset, options) === null}
                     onClick={() => choosePreset(preset)}

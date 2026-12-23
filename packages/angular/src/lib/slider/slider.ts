@@ -35,21 +35,21 @@ import {
   type SliderOptions,
   type SliderSize,
   type SliderTrack,
-} from "@axe-ui/core";
-import { AxeFormControl } from "../utils/form-control";
+} from "@nexa-ui/core";
+import { NexaFormControl } from "../utils/form-control";
 import { optionalNumber } from "../utils/floating";
 
 /**
  * Pick a number by dragging, or a range with two or more thumbs.
  *
- *   <axe-slider label="Volume" [(value)]="volume" />            volume = 40
- *   <axe-slider label="Price" [(value)]="price" showValue />    price = [20, 80]
- *   <axe-slider label="Price" [formControl]="priceControl" />
+ *   <nexa-slider label="Volume" [(value)]="volume" />            volume = 40
+ *   <nexa-slider label="Price" [(value)]="price" showValue />    price = [20, 80]
+ *   <nexa-slider label="Price" [formControl]="priceControl" />
  *
- * `axePrefix` and `axeSuffix` on an element put it before or after the slider.
+ * `nexaPrefix` and `nexaSuffix` on an element put it before or after the slider.
  */
 @Component({
-  selector: "axe-slider",
+  selector: "nexa-slider",
   host: {
     "[class]": "className()",
     "[attr.role]": "values().length > 1 ? 'group' : null",
@@ -58,22 +58,22 @@ import { optionalNumber } from "../utils/floating";
   },
   template: `
     @if (label() || showValue()) {
-      <div class="axe-slider__header">
+      <div class="nexa-slider__header">
         @if (label()) {
-          <span class="axe-slider__label" [id]="ids.label">{{ label() }}</span>
+          <span class="nexa-slider__label" [id]="ids.label">{{ label() }}</span>
         }
         @if (showValue()) {
-          <span class="axe-slider__value" aria-hidden="true">{{ valueText() }}</span>
+          <span class="nexa-slider__value" aria-hidden="true">{{ valueText() }}</span>
         }
       </div>
     }
-    <div class="axe-slider__row">
-      <span class="axe-slider__prefix"><ng-content select="[axePrefix]" /></span>
-      <div class="axe-slider__control" #control>
-        <div class="axe-slider__rail" #rail>
-          <div class="axe-slider__track" [attr.data-inverted]="inverted()"></div>
+    <div class="nexa-slider__row">
+      <span class="nexa-slider__prefix"><ng-content select="[nexaPrefix]" /></span>
+      <div class="nexa-slider__control" #control>
+        <div class="nexa-slider__rail" #rail>
+          <div class="nexa-slider__track" [attr.data-inverted]="inverted()"></div>
           <div
-            class="axe-slider__range"
+            class="nexa-slider__range"
             [attr.data-inverted]="inverted()"
             [attr.data-edge-start]="range()['data-edge-start'] ?? null"
             [attr.data-edge-end]="range()['data-edge-end'] ?? null"
@@ -81,20 +81,20 @@ import { optionalNumber } from "../utils/floating";
           ></div>
           @for (mark of marksShown(); track mark.value) {
             <span
-              class="axe-slider__mark"
+              class="nexa-slider__mark"
               aria-hidden="true"
               [attr.data-active]="mark.active ? '' : null"
-              [style.--axe-slider-position]="mark.position + '%'"
+              [style.--nexa-slider-position]="mark.position + '%'"
             >
               @if (mark.label) {
-                <span class="axe-slider__mark-label">{{ mark.label }}</span>
+                <span class="nexa-slider__mark-label">{{ mark.label }}</span>
               }
             </span>
           }
           @for (thumb of thumbs(); track $index) {
             <div
               #thumbElement
-              class="axe-slider__thumb"
+              class="nexa-slider__thumb"
               [id]="thumb.attrs.id"
               [attr.role]="thumb.attrs.role"
               [attr.tabindex]="thumb.attrs.tabIndex ?? null"
@@ -110,26 +110,26 @@ import { optionalNumber } from "../utils/floating";
               [attr.aria-readonly]="thumb.attrs['aria-readonly'] ?? null"
               [attr.aria-invalid]="thumb.attrs['aria-invalid'] ?? null"
               [attr.data-dragging]="dragging() === $index ? '' : null"
-              [style.--axe-slider-position]="thumb.position + '%'"
+              [style.--nexa-slider-position]="thumb.position + '%'"
               (keydown)="onKeyDown($event, $index)"
               (blur)="onTouched()"
             >
               @if (bubble() !== "off") {
-                <span class="axe-slider__bubble" aria-hidden="true">{{ thumb.text }}</span>
+                <span class="nexa-slider__bubble" aria-hidden="true">{{ thumb.text }}</span>
               }
             </div>
           }
         </div>
       </div>
-      <span class="axe-slider__suffix"><ng-content select="[axeSuffix]" /></span>
+      <span class="nexa-slider__suffix"><ng-content select="[nexaSuffix]" /></span>
     </div>
     @if (showError()) {
-      <div class="axe-slider__footer">
-        <p class="axe-slider__error" [id]="ids.error">{{ errorText() }}</p>
+      <div class="nexa-slider__footer">
+        <p class="nexa-slider__error" [id]="ids.error">{{ errorText() }}</p>
       </div>
     } @else if (helperText()) {
-      <div class="axe-slider__footer">
-        <p class="axe-slider__helper" [id]="ids.helper">{{ helperText() }}</p>
+      <div class="nexa-slider__footer">
+        <p class="nexa-slider__helper" [id]="ids.helper">{{ helperText() }}</p>
       </div>
     }
     @if (name()) {
@@ -139,7 +139,7 @@ import { optionalNumber } from "../utils/floating";
     }
   `,
 })
-export class AxeSlider extends AxeFormControl {
+export class NexaSlider extends NexaFormControl {
   readonly min = input(undefined, { transform: optionalNumber });
   readonly max = input(undefined, { transform: optionalNumber });
   /** Distance between values. `null`: only the values of `marks` can be chosen. */
@@ -191,7 +191,7 @@ export class AxeSlider extends AxeFormControl {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   readonly valueCommit = output<any>();
 
-  protected readonly ids = getSliderIds(createId("axe-slider"));
+  protected readonly ids = getSliderIds(createId("nexa-slider"));
   private readonly baseId = this.ids.label.replace(/-label$/, "");
   protected readonly dragging = signal<number | null>(null);
   private readonly view = inject(DOCUMENT).defaultView;

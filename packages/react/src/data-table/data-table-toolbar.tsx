@@ -12,7 +12,7 @@ import {
   type DataTableSize,
   type DataTableState,
   type ResolvedDataTableOptions,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import type { ReactNode } from "react";
 import { Button } from "../button/button";
 import { Input } from "../input/input";
@@ -57,9 +57,9 @@ export function DataTableToolbar<T>({
   return (
     <>
       {show && (
-        <div className="axe-data-table__toolbar">
+        <div className="nexa-data-table__toolbar">
           {showSearch && (
-            <div className="axe-data-table__search">
+            <div className="nexa-data-table__search">
               <Input
                 type="search"
                 size="sm"
@@ -78,7 +78,7 @@ export function DataTableToolbar<T>({
               {labels.clearFilters}
             </Button>
           )}
-          <span className="axe-data-table__spacer" />
+          <span className="nexa-data-table__spacer" />
           {children}
           {showColumns && (
             <Menu>
@@ -135,12 +135,12 @@ export function DataTableToolbar<T>({
         </div>
       )}
       {grouped.length > 0 && (
-        <div className="axe-data-table__groups">
+        <div className="nexa-data-table__groups">
           {grouped.map(({ id, header }) => (
             <button
               key={id}
               type="button"
-              className="axe-data-table__chip"
+              className="nexa-data-table__chip"
               aria-label={labels.ungroup(header)}
               onClick={() => change((old) => toggleGroupBy(old, id))}
             >

@@ -20,7 +20,7 @@ describe("<Switch>", () => {
     const sw = screen.getByRole<HTMLInputElement>("switch");
     fireEvent.click(sw);
     expect(sw.checked).toBe(true);
-    expect(sw.closest(".axe-switch")?.getAttribute("data-state")).toBe("checked");
+    expect(sw.closest(".nexa-switch")?.getAttribute("data-state")).toBe("checked");
     expect(onCheckedChange).toHaveBeenLastCalledWith(true);
 
     fireEvent.keyDown(sw, { key: "Enter" });
@@ -76,6 +76,6 @@ describe("<Switch>", () => {
     expect(sw.getAttribute("aria-describedby")).toBe(screen.getByText("Required").id);
     expect(sw.name).toBe("tos");
     expect(sw.required).toBe(true);
-    expect(sw.closest(".axe-switch")?.className).toContain("axe-switch--success");
+    expect(sw.closest(".nexa-switch")?.className).toContain("nexa-switch--success");
   });
 });

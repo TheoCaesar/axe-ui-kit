@@ -21,11 +21,11 @@ describe("resolveInputOptions", () => {
 
 describe("getInputClassName", () => {
   it("builds BEM classes", () => {
-    expect(getInputClassName()).toBe("axe-input axe-input--outline axe-input--md");
+    expect(getInputClassName()).toBe("nexa-input nexa-input--outline nexa-input--md");
     expect(
       getInputClassName({ variant: "filled", size: "lg", invalid: true, disabled: true, readOnly: true }),
     ).toBe(
-      "axe-input axe-input--filled axe-input--lg axe-input--invalid axe-input--disabled axe-input--readonly",
+      "nexa-input nexa-input--filled nexa-input--lg nexa-input--invalid nexa-input--disabled nexa-input--readonly",
     );
   });
 });

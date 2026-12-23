@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { DIALOG_PLACEMENTS, DIALOG_SCROLL_BEHAVIORS, DIALOG_SIZES } from "@axe-ui/core";
+import { DIALOG_PLACEMENTS, DIALOG_SCROLL_BEHAVIORS, DIALOG_SIZES } from "@nexa-ui/core";
 import { useState } from "react";
 import { Button } from "../button/button";
 import { Checkbox } from "../checkbox/checkbox";

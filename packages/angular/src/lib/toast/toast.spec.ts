@@ -1,10 +1,10 @@
 import { Component, inject } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
-import { AxeToast, AxeToaster } from "./toast";
+import { NexaToast, NexaToaster } from "./toast";
 
-@Component({ imports: [AxeToaster], template: `<button>App</button><axe-toaster [duration]="60000" />` })
+@Component({ imports: [NexaToaster], template: `<button>App</button><nexa-toaster [duration]="60000" />` })
 class Host {
-  readonly toast = inject(AxeToast);
+  readonly toast = inject(NexaToast);
 }
 
 async function setup() {
@@ -14,7 +14,7 @@ async function setup() {
   return { fixture, toast: fixture.componentInstance.toast, region: document.querySelector("section")! };
 }
 
-describe("AxeToaster", () => {
+describe("NexaToaster", () => {
   it("is a polite live region in <body> and draws toasts from the service", async () => {
     const { fixture, toast, region } = await setup();
     expect(region.parentElement).toBe(document.body);
@@ -22,7 +22,7 @@ describe("AxeToaster", () => {
     toast.success("Saved", { description: "All good" });
     await fixture.whenStable();
     const item = region.querySelector("li")!;
-    expect(item.classList.contains("axe-toast--success")).toBe(true);
+    expect(item.classList.contains("nexa-toast--success")).toBe(true);
     expect(item.textContent).toContain("All good");
     expect(region.querySelector("[role=alert]")).toBeNull();
     toast.error("Failed");
@@ -42,7 +42,7 @@ describe("AxeToaster", () => {
     await fixture.whenStable();
     document.dispatchEvent(new KeyboardEvent("keydown", { key: "F8", cancelable: true }));
     expect(document.activeElement).toBe(region);
-    region.querySelector<HTMLElement>(".axe-toast__action")!.click();
+    region.querySelector<HTMLElement>(".nexa-toast__action")!.click();
     await fixture.whenStable();
     expect(log).toEqual(["undo", "action"]);
     expect(region.querySelector("li")?.dataset["state"]).toBe("closing");

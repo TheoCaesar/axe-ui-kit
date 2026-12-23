@@ -39,8 +39,8 @@ describe("<RadioGroup>", () => {
     fireEvent.click(screen.getByRole("radio", { name: "Pro" }));
     expect(screen.getByRole<HTMLInputElement>("radio", { name: "Pro" }).checked).toBe(true);
     expect(onValueChange).toHaveBeenCalledWith("pro");
-    expect(screen.getByRole("radio", { name: "Pro" }).closest(".axe-radio")?.className).toContain(
-      "axe-radio--checked",
+    expect(screen.getByRole("radio", { name: "Pro" }).closest(".nexa-radio")?.className).toContain(
+      "nexa-radio--checked",
     );
   });
 

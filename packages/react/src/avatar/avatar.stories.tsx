@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { AVATAR_COLORS, AVATAR_SHAPES, AVATAR_SIZES, AVATAR_STATUSES } from "@axe-ui/core";
+import { AVATAR_COLORS, AVATAR_SHAPES, AVATAR_SIZES, AVATAR_STATUSES } from "@nexa-ui/core";
 import { Avatar, AvatarGroup } from "./avatar";
 
 // A small inline SVG "photo", so the stories work offline.

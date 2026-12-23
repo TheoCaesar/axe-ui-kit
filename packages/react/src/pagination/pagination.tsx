@@ -18,7 +18,7 @@ import {
   type PaginationControl,
   type PaginationLabels,
   type PaginationOptions,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import { useState, type HTMLAttributes, type MouseEvent, type ReactNode, type Ref } from "react";
 import { PathIcon } from "../utils/icon";
 import { useControllableState } from "../utils/use-controllable-state";
@@ -162,13 +162,13 @@ export function Pagination({
   return (
     <nav aria-label={labels.nav} {...rest} className={cx(getPaginationClassName(options), className)}>
       {options.showRange && total !== undefined && (
-        <span className="axe-pagination__range">{labels.range(range.from, range.to, total)}</span>
+        <span className="nexa-pagination__range">{labels.range(range.from, range.to, total)}</span>
       )}
-      <ul className="axe-pagination__list">
+      <ul className="nexa-pagination__list">
         {options.showFirstLast && renderControl("first")}
         {options.showPrevNext && renderControl("previous")}
         {options.compact ? (
-          <li className="axe-pagination__status" aria-live="polite">
+          <li className="nexa-pagination__status" aria-live="polite">
             {labels.pageOf(page, count)}
           </li>
         ) : (
@@ -177,7 +177,7 @@ export function Pagination({
               {typeof item === "number" ? (
                 renderItem(item, labels.page(item), item)
               ) : (
-                <span className="axe-pagination__ellipsis" aria-hidden="true">
+                <span className="nexa-pagination__ellipsis" aria-hidden="true">
                   …
                 </span>
               )}
@@ -188,10 +188,10 @@ export function Pagination({
         {options.showFirstLast && renderControl("last")}
       </ul>
       {pageSizeOptions && (
-        <label className="axe-pagination__size">
+        <label className="nexa-pagination__size">
           {labels.pageSize}
           <select
-            className="axe-pagination__select"
+            className="nexa-pagination__select"
             value={pageSize}
             disabled={options.disabled}
             onChange={(event) => {
@@ -207,10 +207,10 @@ export function Pagination({
         </label>
       )}
       {options.showJump && (
-        <label className="axe-pagination__jump">
+        <label className="nexa-pagination__jump">
           {labels.jump}
           <input
-            className="axe-pagination__input"
+            className="nexa-pagination__input"
             inputMode="numeric"
             value={jump}
             disabled={options.disabled}

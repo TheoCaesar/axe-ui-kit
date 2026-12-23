@@ -1,4 +1,4 @@
-import { resetHoverGroup } from "@axe-ui/core";
+import { resetHoverGroup } from "@nexa-ui/core";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { createRef } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";

@@ -36,7 +36,7 @@ import {
   type DataTableOptions,
   type DataTableState,
   type DataTableValue,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import {
   useLayoutEffect,
   useMemo,
@@ -351,8 +351,8 @@ export function DataTable<T>({
         {toolbar}
       </DataTableToolbar>
       {selectable && (!single || bulkActions) && state.selected.length > 0 && (
-        <div className="axe-data-table__bulk">
-          <span className="axe-data-table__count">{labels.selected(state.selected.length)}</span>
+        <div className="nexa-data-table__bulk">
+          <span className="nexa-data-table__count">{labels.selected(state.selected.length)}</span>
           {!single && !isManual(manual, "page") && matchingIds.some((id) => !selected.has(id)) && (
             <Button
               size="sm"
@@ -365,30 +365,30 @@ export function DataTable<T>({
           <Button size="sm" variant="ghost" onClick={() => change((old) => ({ ...old, selected: [] }))}>
             {labels.clearSelection}
           </Button>
-          <span className="axe-data-table__spacer" />
+          <span className="nexa-data-table__spacer" />
           {bulkActions && <BulkActions {...{ state, data, getRowId, getSubRows, bulkActions }} />}
         </div>
       )}
-      <div className="axe-data-table__frame">
+      <div className="nexa-data-table__frame">
         {loading && rows.length > 0 && (
-          <div className="axe-data-table__progress">
+          <div className="nexa-data-table__progress">
             <Progress size="sm" aria-label={labels.loading} />
           </div>
         )}
         <div
           ref={scrollerRef}
-          className="axe-data-table__scroller"
+          className="nexa-data-table__scroller"
           role="group"
           aria-label={ariaLabel}
           style={{ maxHeight }}
         >
           <table
-            className="axe-data-table__table"
+            className="nexa-data-table__table"
             aria-label={ariaLabel}
             aria-rowcount={options.virtual ? rows.length + 1 : undefined}
             style={{ width: getTableWidth(views, state) }}
           >
-            {caption != null && <caption className="axe-data-table__caption">{caption}</caption>}
+            {caption != null && <caption className="nexa-data-table__caption">{caption}</caption>}
             <colgroup>
               {views.map((view) => (
                 <col key={view.id} style={{ width: view.width }} />
@@ -406,7 +406,7 @@ export function DataTable<T>({
               change={change}
               selectAll={
                 single ? (
-                  <span className="axe-data-table__sr-only">{labels.selectRow}</span>
+                  <span className="nexa-data-table__sr-only">{labels.selectRow}</span>
                 ) : (
                   <Checkbox
                     size={checkboxSize}
@@ -444,7 +444,7 @@ export function DataTable<T>({
               getRowClassName={getRowClassName}
             />
             {totals && (
-              <tfoot className="axe-data-table__totals">
+              <tfoot className="nexa-data-table__totals">
                 <tr>
                   {views.map((view) => {
                     const column = view.column as DataTableColumnDef<T> | undefined;
@@ -462,11 +462,11 @@ export function DataTable<T>({
           </table>
         </div>
       </div>
-      <span className="axe-data-table__sr-only" role="status">
+      <span className="nexa-data-table__sr-only" role="status">
         {loading ? labels.loading : filtering ? labels.results(total) : ""}
       </span>
       {options.pagination && error == null && (
-        <div className="axe-data-table__footer">
+        <div className="nexa-data-table__footer">
           <Pagination
             size="sm"
             total={result.total}

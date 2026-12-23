@@ -3,9 +3,9 @@ import { getBadgeClassName, getBadgeIndicator, getBadgeText } from "./badge";
 
 describe("getBadgeClassName", () => {
   it("builds BEM classes", () => {
-    expect(getBadgeClassName()).toBe("axe-badge axe-badge--subtle axe-badge--neutral axe-badge--md");
+    expect(getBadgeClassName()).toBe("nexa-badge nexa-badge--subtle nexa-badge--neutral nexa-badge--md");
     expect(getBadgeClassName({ variant: "solid", color: "success", size: "lg", pill: true })).toBe(
-      "axe-badge axe-badge--solid axe-badge--success axe-badge--lg axe-badge--pill",
+      "nexa-badge nexa-badge--solid nexa-badge--success nexa-badge--lg nexa-badge--pill",
     );
   });
 });
@@ -29,13 +29,13 @@ describe("getBadgeIndicator", () => {
       text: "99+",
       visible: true,
       className:
-        "axe-badge axe-badge--solid axe-badge--danger axe-badge--sm axe-badge--floating axe-badge--top-end",
+        "nexa-badge nexa-badge--solid nexa-badge--danger nexa-badge--sm nexa-badge--floating nexa-badge--top-end",
     });
   });
 
   it("hides itself for nothing to show or when invisible", () => {
     expect(getBadgeIndicator({}, 0).visible).toBe(false);
-    expect(getBadgeIndicator({}, 0).className).toContain("axe-badge--hidden");
+    expect(getBadgeIndicator({}, 0).className).toContain("nexa-badge--hidden");
     expect(getBadgeIndicator({ invisible: true }, 3).visible).toBe(false);
     expect(getBadgeIndicator({ showZero: true }, 0).text).toBe("0");
   });
@@ -50,7 +50,7 @@ describe("getBadgeIndicator", () => {
     expect(dot.text).toBeNull();
     expect(dot.visible).toBe(true);
     expect(dot.className).toBe(
-      "axe-badge axe-badge--solid axe-badge--success axe-badge--sm axe-badge--floating axe-badge--bottom-start axe-badge--circular axe-badge--dot",
+      "nexa-badge nexa-badge--solid nexa-badge--success nexa-badge--sm nexa-badge--floating nexa-badge--bottom-start nexa-badge--circular nexa-badge--dot",
     );
   });
 });

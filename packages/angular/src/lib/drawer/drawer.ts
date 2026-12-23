@@ -21,37 +21,37 @@ import {
   type DrawerOptions,
   type DrawerPlacement,
   type DrawerSize,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import {
-  AxeDialogBase,
-  AxeDialogBody,
-  AxeDialogDescription,
-  AxeDialogFooter,
-  AxeDialogTitle,
+  NexaDialogBase,
+  NexaDialogBody,
+  NexaDialogDescription,
+  NexaDialogFooter,
+  NexaDialogTitle,
 } from "../dialog/dialog";
 
 /**
- * A dialog on an edge of the screen (a "sheet"). It behaves like AxeDialog and
- * uses the same parts under the name `axeDrawer…`:
+ * A dialog on an edge of the screen (a "sheet"). It behaves like NexaDialog and
+ * uses the same parts under the name `nexaDrawer…`:
  *
- *   <button axeButton [axeDrawerTrigger]="cart">Open cart</button>
- *   <axe-drawer #cart placement="end" size="sm" (closed)="onClosed($event)">
- *     <h2 axeDrawerTitle>Your cart</h2>
- *     <div axeDrawerBody>…</div>
- *     <div axeDrawerFooter><button axeButton axeDrawerClose="paid">Pay</button></div>
- *   </axe-drawer>
+ *   <button nexaButton [nexaDrawerTrigger]="cart">Open cart</button>
+ *   <nexa-drawer #cart placement="end" size="sm" (closed)="onClosed($event)">
+ *     <h2 nexaDrawerTitle>Your cart</h2>
+ *     <div nexaDrawerBody>…</div>
+ *     <div nexaDrawerFooter><button nexaButton nexaDrawerClose="paid">Pay</button></div>
+ *   </nexa-drawer>
  *
  * `animate.leave` keeps the overlay in the page with the "closing" class until
  * its exit animation has ended.
  */
 @Component({
-  selector: "axe-drawer",
-  providers: [{ provide: AxeDialogBase, useExisting: forwardRef(() => AxeDrawer) }],
+  selector: "nexa-drawer",
+  providers: [{ provide: NexaDialogBase, useExisting: forwardRef(() => NexaDrawer) }],
   template: `
     @if (open()) {
       <div
         #overlay
-        animate.leave="axe-drawer-overlay--closing"
+        animate.leave="nexa-drawer-overlay--closing"
         [class]="overlayClassName()"
         (pointerdown)="onOverlayPointerDown($event)"
         (click)="onOverlayClick($event)"
@@ -69,13 +69,13 @@ import {
           [attr.data-state]="attrs()['data-state']"
         >
           @if (handleVisible()) {
-            <span class="axe-drawer__handle" aria-hidden="true"></span>
+            <span class="nexa-drawer__handle" aria-hidden="true"></span>
           }
           @if (showCloseButton()) {
             <button
               #closeButton
               type="button"
-              class="axe-dialog__close"
+              class="nexa-dialog__close"
               [attr.aria-label]="closeLabel()"
               (click)="close()"
             >
@@ -88,7 +88,7 @@ import {
     }
   `,
 })
-export class AxeDrawer extends AxeDialogBase {
+export class NexaDrawer extends NexaDialogBase {
   /** The edge. "start" and "end" follow the reading direction. */
   readonly placement = input<DrawerPlacement>();
   /** Width of side drawers, largest height of top and bottom ones. */
@@ -131,9 +131,9 @@ export class AxeDrawer extends AxeDialogBase {
   }
 }
 
-/** Opens/closes the given drawer on click: `<button axeButton [axeDrawerTrigger]="drawer">`. */
+/** Opens/closes the given drawer on click: `<button nexaButton [nexaDrawerTrigger]="drawer">`. */
 @Directive({
-  selector: "[axeDrawerTrigger]",
+  selector: "[nexaDrawerTrigger]",
   host: {
     "(click)": "drawer().toggle()",
     "[attr.aria-haspopup]": "attrs()['aria-haspopup']",
@@ -141,18 +141,18 @@ export class AxeDrawer extends AxeDialogBase {
     "[attr.aria-controls]": "attrs()['aria-controls'] ?? null",
   },
 })
-export class AxeDrawerTrigger {
-  readonly drawer = input.required<AxeDrawer>({ alias: "axeDrawerTrigger" });
+export class NexaDrawerTrigger {
+  readonly drawer = input.required<NexaDrawer>({ alias: "nexaDrawerTrigger" });
   protected readonly attrs = computed(() =>
     getDialogTriggerAttributes(this.drawer().open(), this.drawer().ids),
   );
 }
 
 /** Closes the surrounding drawer; the value is emitted through `(closed)`. `closeAll` also closes what it is nested in. */
-@Directive({ selector: "[axeDrawerClose]", host: { "(click)": "onClick()" } })
-export class AxeDrawerClose {
-  private readonly drawer = inject(AxeDrawer);
-  readonly result = input<unknown>(undefined, { alias: "axeDrawerClose" });
+@Directive({ selector: "[nexaDrawerClose]", host: { "(click)": "onClick()" } })
+export class NexaDrawerClose {
+  private readonly drawer = inject(NexaDrawer);
+  readonly result = input<unknown>(undefined, { alias: "nexaDrawerClose" });
   readonly closeAll = input(false, { transform: booleanAttribute });
 
   protected onClick(): void {
@@ -162,12 +162,12 @@ export class AxeDrawerClose {
 }
 
 /** Everything needed for drawers, for one `imports` entry. */
-export const AXE_DRAWER = [
-  AxeDrawer,
-  AxeDrawerTrigger,
-  AxeDrawerClose,
-  AxeDialogTitle,
-  AxeDialogDescription,
-  AxeDialogBody,
-  AxeDialogFooter,
+export const NEXA_DRAWER = [
+  NexaDrawer,
+  NexaDrawerTrigger,
+  NexaDrawerClose,
+  NexaDialogTitle,
+  NexaDialogDescription,
+  NexaDialogBody,
+  NexaDialogFooter,
 ] as const;

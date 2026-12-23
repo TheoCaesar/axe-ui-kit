@@ -23,16 +23,16 @@ import {
   layerStack,
   sortByGroup,
   toggleListboxValue,
-} from "@axe-ui/core";
-import { AxeListboxField, AxeListboxPopup } from "../listbox/listbox";
+} from "@nexa-ui/core";
+import { NexaListboxField, NexaListboxPopup } from "../listbox/listbox";
 import { optionalNumber } from "../utils/floating";
 
 /**
  * Draws the chosen options in the field your own way:
- * `<ng-template axeSelectValue let-options>{{ options[0].label }}</ng-template>`
+ * `<ng-template nexaSelectValue let-options>{{ options[0].label }}</ng-template>`
  */
-@Directive({ selector: "ng-template[axeSelectValue]" })
-export class AxeSelectValue {
+@Directive({ selector: "ng-template[nexaSelectValue]" })
+export class NexaSelectValue {
   /** @internal */
   readonly template = inject<TemplateRef<unknown>>(TemplateRef);
 }
@@ -40,31 +40,31 @@ export class AxeSelectValue {
 /**
  * Pick one value, or several with `multiple`.
  *
- *   <axe-select label="Size" [options]="sizes" [(value)]="size" />
- *   <axe-select label="Size" [options]="sizes" [formControl]="sizeControl" />
+ *   <nexa-select label="Size" [options]="sizes" [(value)]="size" />
+ *   <nexa-select label="Size" [options]="sizes" [formControl]="sizeControl" />
  *
  * `options` is a list of `{ value, label }`, optionally with `description`,
  * `disabled` and `group`. For long lists that need searching use
- * <axe-combobox>. `axePrefix` on an element puts it before the text.
+ * <nexa-combobox>. `nexaPrefix` on an element puts it before the text.
  */
 @Component({
-  selector: "axe-select",
-  imports: [AxeListboxPopup, NgTemplateOutlet],
+  selector: "nexa-select",
+  imports: [NexaListboxPopup, NgTemplateOutlet],
   host: { "[class]": "className()" },
   template: `
     @if (label()) {
-      <span class="axe-input__label" [id]="ids().label" (click)="focus()">
+      <span class="nexa-input__label" [id]="ids().label" (click)="focus()">
         {{ label() }}
         @if (isRequired()) {
-          <span class="axe-input__required" aria-hidden="true">*</span>
+          <span class="nexa-input__required" aria-hidden="true">*</span>
         }
       </span>
     }
-    <div class="axe-input__control" #control>
-      <span class="axe-input__prefix"><ng-content select="[axePrefix]" /></span>
+    <div class="nexa-input__control" #control>
+      <span class="nexa-input__prefix"><ng-content select="[nexaPrefix]" /></span>
       <div
         #trigger
-        class="axe-select__trigger"
+        class="nexa-select__trigger"
         [id]="attrs().id"
         [attr.role]="attrs().role"
         [attr.tabindex]="attrs().tabIndex ?? null"
@@ -85,9 +85,9 @@ export class AxeSelectValue {
         (blur)="onBlur()"
       >
         @if (selected().length === 0) {
-          <span class="axe-select__placeholder">{{ placeholder() }}</span>
+          <span class="nexa-select__placeholder">{{ placeholder() }}</span>
         } @else {
-          <span class="axe-select__value">
+          <span class="nexa-select__value">
             @if (valueTemplate(); as custom) {
               <ng-container
                 [ngTemplateOutlet]="custom.template"
@@ -100,28 +100,28 @@ export class AxeSelectValue {
         }
       </div>
       @if (loading()) {
-        <span class="axe-input__spinner" aria-hidden="true"></span>
+        <span class="nexa-input__spinner" aria-hidden="true"></span>
       }
       @if (clearVisible()) {
-        <button type="button" class="axe-select__clear" [attr.aria-label]="clearLabel()" (click)="clear()">
+        <button type="button" class="nexa-select__clear" [attr.aria-label]="clearLabel()" (click)="clear()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <path [attr.d]="clearPath" />
           </svg>
         </button>
       }
-      <span class="axe-select__chevron" [attr.data-state]="open() ? 'open' : 'closed'" aria-hidden="true">
+      <span class="nexa-select__chevron" [attr.data-state]="open() ? 'open' : 'closed'" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <path [attr.d]="chevronPath" />
         </svg>
       </span>
     </div>
     @if (showError()) {
-      <div class="axe-input__footer">
-        <p class="axe-input__error" [id]="ids().error">{{ errorText() }}</p>
+      <div class="nexa-input__footer">
+        <p class="nexa-input__error" [id]="ids().error">{{ errorText() }}</p>
       </div>
     } @else if (helperText()) {
-      <div class="axe-input__footer">
-        <p class="axe-input__helper" [id]="ids().helper">{{ helperText() }}</p>
+      <div class="nexa-input__footer">
+        <p class="nexa-input__helper" [id]="ids().helper">{{ helperText() }}</p>
       </div>
     }
     @if (name()) {
@@ -130,7 +130,7 @@ export class AxeSelectValue {
       }
     }
     @if (open()) {
-      <axe-listbox-popup
+      <nexa-listbox-popup
         [baseId]="baseId"
         [anchor]="control"
         [options]="items()"
@@ -151,7 +151,7 @@ export class AxeSelectValue {
     }
   `,
 })
-export class AxeSelect extends AxeListboxField {
+export class NexaSelect extends NexaListboxField {
   readonly placeholder = input("Select…");
   /** With `multiple`: name at most this many in the field, then "& 2 more". */
   readonly maxShown = input(undefined, { transform: optionalNumber });
@@ -160,7 +160,7 @@ export class AxeSelect extends AxeListboxField {
   /** Shown when there are no options. */
   readonly emptyText = input("No options");
 
-  protected readonly valueTemplate = contentChild(AxeSelectValue);
+  protected readonly valueTemplate = contentChild(NexaSelectValue);
   protected readonly activeIndex = signal(-1);
   private readonly typeahead = createTypeahead();
   private readonly document = inject(DOCUMENT);

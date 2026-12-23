@@ -7,7 +7,7 @@ import { type ControlValueAccessor, NgControl, Validators } from "@angular/forms
  * `onTouched`; what the form knows about the field is in the signals.
  */
 @Directive()
-export abstract class AxeFormControl implements ControlValueAccessor, DoCheck {
+export abstract class NexaFormControl implements ControlValueAccessor, DoCheck {
   protected readonly formDisabled = signal(false);
   protected readonly controlInvalid = signal(false);
   protected readonly controlRequired = signal(false);

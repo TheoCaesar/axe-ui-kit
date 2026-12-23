@@ -6,15 +6,15 @@ import { resolveOptions } from "../utils/resolve";
  *
  * Anatomy:
  *
- *   div.axe-stepper                          root, modifier classes
- *     ol.axe-stepper__list                   an ordered list: "list with 3 items"
- *       li.axe-stepper__step                 --complete / --current / --upcoming, --error, --loading
- *         button|div.axe-stepper__header     aria-current="step" on the current one
- *           span.axe-stepper__indicator      number, check mark, icon or "!"
- *           span.axe-stepper__text           label, description, "Optional"
- *         span.axe-stepper__separator        the line to the next step
- *         div.axe-stepper__inline            optional content under a step (vertical steppers)
- *     div.axe-stepper__panel                 the content of one step, below the list
+ *   div.nexa-stepper                          root, modifier classes
+ *     ol.nexa-stepper__list                   an ordered list: "list with 3 items"
+ *       li.nexa-stepper__step                 --complete / --current / --upcoming, --error, --loading
+ *         button|div.nexa-stepper__header     aria-current="step" on the current one
+ *           span.nexa-stepper__indicator      number, check mark, icon or "!"
+ *           span.nexa-stepper__text           label, description, "Optional"
+ *         span.nexa-stepper__separator        the line to the next step
+ *         div.nexa-stepper__inline            optional content under a step (vertical steppers)
+ *     div.nexa-stepper__panel                 the content of one step, below the list
  *
  * The value is the index of the current step, from 0. When it equals the
  * number of steps, everything is done.
@@ -68,7 +68,7 @@ export const STEPPER_LABELS: StepperLabels = {
   optional: "Optional",
 };
 
-export const STEPPER_CLASS = "axe-stepper";
+export const STEPPER_CLASS = "nexa-stepper";
 /** SVG path data (24×24, 2px stroke). */
 export const STEPPER_CHECK_ICON_PATH = "M20 6 9 17l-5-5";
 export const STEPPER_ERROR_ICON_PATH = "M12 6v7m0 4.5v.01";

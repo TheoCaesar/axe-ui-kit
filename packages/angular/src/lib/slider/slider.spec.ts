@@ -1,12 +1,12 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { FormControl, ReactiveFormsModule, Validators } from "@angular/forms";
-import { AxeSlider } from "./slider";
+import { NexaSlider } from "./slider";
 
 @Component({
-  imports: [AxeSlider],
+  imports: [NexaSlider],
   template: `
-    <axe-slider
+    <nexa-slider
       label="Price"
       name="price"
       minDistance="10"
@@ -24,8 +24,8 @@ class RangeHost {
 }
 
 @Component({
-  imports: [AxeSlider, ReactiveFormsModule],
-  template: `<axe-slider label="Volume" errorText="Too loud" marks step="10" [formControl]="control" />`,
+  imports: [NexaSlider, ReactiveFormsModule],
+  template: `<nexa-slider label="Volume" errorText="Too loud" marks step="10" [formControl]="control" />`,
 })
 class FormHost {
   readonly control = new FormControl(40, Validators.max(50));
@@ -42,24 +42,24 @@ async function setup<T>(type: new () => T) {
     await fixture.whenStable();
   };
   // jsdom has no layout: pretend the rail is 100px wide, so 1px is 1%.
-  element.querySelector<HTMLElement>(".axe-slider__rail")!.getBoundingClientRect = () =>
+  element.querySelector<HTMLElement>(".nexa-slider__rail")!.getBoundingClientRect = () =>
     ({ left: 0, top: 0, width: 100, height: 100 }) as DOMRect;
   const pointer = async (name: string, clientX: number) => {
     const event = new MouseEvent(name, { bubbles: true, cancelable: true, clientX, button: 0 });
     Object.assign(event, { pointerId: 1, isPrimary: true });
-    element.querySelector(".axe-slider__control")!.dispatchEvent(event);
+    element.querySelector(".nexa-slider__control")!.dispatchEvent(event);
     await fixture.whenStable();
   };
   return { fixture, host: fixture.componentInstance, element, thumbs, press, pointer };
 }
 
-describe("AxeSlider", () => {
+describe("NexaSlider", () => {
   afterEach(() => TestBed.resetTestingModule());
 
   it("drags a range, with named thumbs", async () => {
     const { host, element, thumbs, pointer } = await setup(RangeHost);
-    expect(element.querySelector("axe-slider")!.getAttribute("role")).toBe("group");
-    expect(element.querySelector(".axe-slider__value")!.textContent).toBe("€20 – €60");
+    expect(element.querySelector("nexa-slider")!.getAttribute("role")).toBe("group");
+    expect(element.querySelector(".nexa-slider__value")!.textContent).toBe("€20 – €60");
     const [low] = thumbs();
     const name = low!.getAttribute("aria-labelledby")!.split(" ");
     expect(name.map((id) => document.getElementById(id)!.getAttribute("aria-label") ?? "Price")).toEqual([
@@ -74,14 +74,14 @@ describe("AxeSlider", () => {
     await pointer("pointerup", 90);
     expect(host.value()).toEqual([50, 60]);
     expect(host.committed).toEqual([[50, 60]]);
-    expect(low!.style.getPropertyValue("--axe-slider-position")).toBe("50%");
+    expect(low!.style.getPropertyValue("--nexa-slider-position")).toBe("50%");
     const inputs = [...element.querySelectorAll<HTMLInputElement>("input[name=price]")];
     expect(inputs.map((i) => i.value)).toEqual(["50", "60"]);
   });
 
   it("works with the keyboard and reactive forms", async () => {
     const { fixture, host, element, thumbs, press } = await setup(FormHost);
-    expect(element.querySelectorAll(".axe-slider__mark").length).toBe(11);
+    expect(element.querySelectorAll(".nexa-slider__mark").length).toBe(11);
     await press("ArrowRight");
     expect(host.control.value).toBe(50);
     expect(thumbs()[0]!.hasAttribute("aria-invalid")).toBe(false);

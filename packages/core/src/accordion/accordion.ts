@@ -9,16 +9,16 @@ import { resolveOptions } from "../utils/resolve";
  *
  * Anatomy:
  *
- *   div.axe-accordion                      root, modifier classes
- *     div.axe-accordion__item              data-state="open" | "closed"
- *       div.axe-accordion__heading         role="heading", so screen readers can jump between them
- *         button.axe-accordion__trigger    aria-expanded, aria-controls
- *           span.axe-accordion__icon       optional icon
- *           span.axe-accordion__text       the title, and .axe-accordion__description
- *           span.axe-accordion__chevron    turns when open
- *       div.axe-accordion__panel           role="region", named by its trigger; `inert` when closed
- *         div.axe-accordion__clip          hides the overflow while the height animates
- *           div.axe-accordion__content     the padding and your content
+ *   div.nexa-accordion                      root, modifier classes
+ *     div.nexa-accordion__item              data-state="open" | "closed"
+ *       div.nexa-accordion__heading         role="heading", so screen readers can jump between them
+ *         button.nexa-accordion__trigger    aria-expanded, aria-controls
+ *           span.nexa-accordion__icon       optional icon
+ *           span.nexa-accordion__text       the title, and .nexa-accordion__description
+ *           span.nexa-accordion__chevron    turns when open
+ *       div.nexa-accordion__panel           role="region", named by its trigger; `inert` when closed
+ *         div.nexa-accordion__clip          hides the overflow while the height animates
+ *           div.nexa-accordion__content     the padding and your content
  *
  * Closed panels stay in the page (their state survives). The value is always a
  * list of open items, also when only one can be open.
@@ -62,7 +62,7 @@ export const ACCORDION_DEFAULTS: ResolvedAccordionOptions = {
   headingLevel: 3,
 };
 
-export const ACCORDION_CLASS = "axe-accordion";
+export const ACCORDION_CLASS = "nexa-accordion";
 /** SVG path data (24×24, 2px stroke): a chevron pointing down. */
 export const ACCORDION_CHEVRON_ICON_PATH = "m6 9 6 6 6-6";
 

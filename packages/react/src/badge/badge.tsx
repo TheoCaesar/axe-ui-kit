@@ -5,7 +5,7 @@ import {
   getBadgeIndicator,
   type BadgeAnchorOptions,
   type BadgeOptions,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import type { HTMLAttributes, ReactNode, Ref } from "react";
 
 export interface BadgeProps extends BadgeOptions, Omit<HTMLAttributes<HTMLSpanElement>, "color"> {
@@ -79,7 +79,7 @@ export function BadgeAnchor({
       >
         {indicator.text}
       </span>
-      {label != null && indicator.visible && <span className="axe-badge-anchor__sr">{label}</span>}
+      {label != null && indicator.visible && <span className="nexa-badge-anchor__sr">{label}</span>}
     </span>
   );
 }

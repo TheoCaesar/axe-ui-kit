@@ -1,4 +1,4 @@
-import { cx } from "@axe-ui/core";
+import { cx } from "@nexa-ui/core";
 import { useCallback, type ElementType, type ReactElement, type Ref } from "react";
 import { mergeRefs } from "./merge-refs";
 

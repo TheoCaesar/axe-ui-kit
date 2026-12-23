@@ -1,29 +1,29 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
-import type { TabsActivationMode, TabsOrientation, TextDirection } from "@axe-ui/core";
-import { AXE_TABS } from "./tabs";
+import type { TabsActivationMode, TabsOrientation, TextDirection } from "@nexa-ui/core";
+import { NEXA_TABS } from "./tabs";
 
 @Component({
-  imports: [AXE_TABS],
+  imports: [NEXA_TABS],
   template: `
-    <axe-tabs
+    <nexa-tabs
       [(value)]="value"
       [activationMode]="mode()"
       [orientation]="orientation()"
       [dir]="dir()"
       [loop]="loop()"
     >
-      <div axeTabList aria-label="Settings">
-        <button axeTab value="account">Account</button>
-        <button axeTab value="billing" disabled>Billing</button>
-        <button axeTab value="password">Password</button>
-        <button axeTab value="team">Team</button>
+      <div nexaTabList aria-label="Settings">
+        <button nexaTab value="account">Account</button>
+        <button nexaTab value="billing" disabled>Billing</button>
+        <button nexaTab value="password">Password</button>
+        <button nexaTab value="team">Team</button>
       </div>
-      <div axeTabPanel value="account">Account panel</div>
-      <div axeTabPanel value="billing">Billing panel</div>
-      <div axeTabPanel value="password">Password panel</div>
-      <div axeTabPanel value="team">Team panel</div>
-    </axe-tabs>
+      <div nexaTabPanel value="account">Account panel</div>
+      <div nexaTabPanel value="billing">Billing panel</div>
+      <div nexaTabPanel value="password">Password panel</div>
+      <div nexaTabPanel value="team">Team panel</div>
+    </nexa-tabs>
   `,
 })
 class Host {
@@ -50,7 +50,7 @@ function setup(init?: (host: Host) => void) {
   return { fixture, host: fixture.componentInstance, root, tab, visiblePanel, key };
 }
 
-describe("AxeTabs", () => {
+describe("NexaTabs", () => {
   it("selects the first enabled tab by default and wires ARIA", () => {
     const { root, tab, visiblePanel } = setup();
     expect(root.querySelector("[role=tablist]")?.getAttribute("aria-orientation")).toBe("horizontal");
@@ -122,23 +122,23 @@ describe("AxeTabs", () => {
 });
 
 @Component({
-  imports: [AXE_TABS],
+  imports: [NEXA_TABS],
   template: `
-    <axe-tabs iconPosition="top">
-      <div axeTabList aria-label="Mail">
-        <button axeTab value="inbox">
-          <svg axeTabIcon></svg>Inbox<span axeTabBadge [count]="120"></span>
+    <nexa-tabs iconPosition="top">
+      <div nexaTabList aria-label="Mail">
+        <button nexaTab value="inbox">
+          <svg nexaTabIcon></svg>Inbox<span nexaTabBadge [count]="120"></span>
         </button>
-        <button axeTab value="home" iconOnly aria-label="Home"><svg axeTabIcon></svg></button>
-        <button axeTab value="spam">Spam<span axeTabBadge [count]="0"></span></button>
-        <button axeTab value="news">News<span axeTabBadge>New</span></button>
+        <button nexaTab value="home" iconOnly aria-label="Home"><svg nexaTabIcon></svg></button>
+        <button nexaTab value="spam">Spam<span nexaTabBadge [count]="0"></span></button>
+        <button nexaTab value="news">News<span nexaTabBadge>New</span></button>
       </div>
-    </axe-tabs>
+    </nexa-tabs>
   `,
 })
 class IconHost {}
 
-describe("AxeTab icons and badges", () => {
+describe("NexaTab icons and badges", () => {
   it("styles icons, caps counts, hides zero and marks icon-only tabs", () => {
     const fixture = TestBed.createComponent(IconHost);
     fixture.detectChanges();
@@ -151,17 +151,17 @@ describe("AxeTab icons and badges", () => {
       HTMLButtonElement,
     ];
 
-    expect(root.querySelector("axe-tabs")?.classList.contains("axe-tabs--icon-top")).toBe(true);
+    expect(root.querySelector("nexa-tabs")?.classList.contains("nexa-tabs--icon-top")).toBe(true);
     const icon = inbox.querySelector("svg");
-    expect(icon?.classList.contains("axe-tabs__icon")).toBe(true);
+    expect(icon?.classList.contains("nexa-tabs__icon")).toBe(true);
     expect(icon?.getAttribute("aria-hidden")).toBe("true");
     expect(inbox.textContent?.replace(/\s+/g, " ").trim()).toBe("Inbox 99+");
 
-    expect(home.classList.contains("axe-tabs__tab--icon-only")).toBe(true);
+    expect(home.classList.contains("nexa-tabs__tab--icon-only")).toBe(true);
     expect(home.getAttribute("aria-label")).toBe("Home");
 
-    expect(spam.querySelector<HTMLElement>(".axe-tabs__badge")?.hidden).toBe(true);
-    expect(news.querySelector<HTMLElement>(".axe-tabs__badge")?.hidden).toBe(false);
-    expect(news.querySelector(".axe-tabs__badge")?.textContent?.trim()).toBe("New");
+    expect(spam.querySelector<HTMLElement>(".nexa-tabs__badge")?.hidden).toBe(true);
+    expect(news.querySelector<HTMLElement>(".nexa-tabs__badge")?.hidden).toBe(false);
+    expect(news.querySelector(".nexa-tabs__badge")?.textContent?.trim()).toBe("New");
   });
 });

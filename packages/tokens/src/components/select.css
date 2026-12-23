@@ -3,37 +3,37 @@
  * input.css and the open list by listbox.css; only the differences are here.
  */
 
-.axe-select .axe-input__control {
+.nexa-select .nexa-input__control {
   position: relative;
 }
 
-.axe-select__trigger {
+.nexa-select__trigger {
   flex: 1;
   min-width: 0;
-  padding: var(--axe-space-2) 0;
+  padding: var(--nexa-space-2) 0;
   outline: none;
   cursor: pointer;
   user-select: none;
 }
 /* Stretches the trigger over the whole box, so a click anywhere opens the list. */
-.axe-select__trigger::after {
+.nexa-select__trigger::after {
   content: "";
   position: absolute;
   inset: 0;
 }
-.axe-select__value,
-.axe-select__placeholder {
+.nexa-select__value,
+.nexa-select__placeholder {
   display: block;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.axe-select__placeholder {
-  color: var(--axe-color-text-muted);
+.nexa-select__placeholder {
+  color: var(--nexa-color-text-muted);
 }
 
-.axe-select__clear,
-.axe-select__chevron {
+.nexa-select__clear,
+.nexa-select__chevron {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
@@ -42,48 +42,48 @@
   height: 1.25em;
   padding: 0;
   border: 0;
-  border-radius: var(--axe-radius-sm);
+  border-radius: var(--nexa-radius-sm);
   background: transparent;
-  color: var(--axe-color-text-muted);
+  color: var(--nexa-color-text-muted);
   font: inherit;
 }
-.axe-select__clear {
+.nexa-select__clear {
   position: relative;
   /* Above the stretched trigger. */
   z-index: 1;
   cursor: pointer;
 }
-.axe-select__clear:hover {
-  background: var(--axe-color-secondary);
-  color: var(--axe-color-text);
+.nexa-select__clear:hover {
+  background: var(--nexa-color-secondary);
+  color: var(--nexa-color-text);
 }
-.axe-select__clear:focus-visible {
-  outline: 2px solid var(--axe-color-focus);
+.nexa-select__clear:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
   outline-offset: 1px;
 }
-.axe-select__clear > svg {
+.nexa-select__clear > svg {
   width: 80%;
   height: 80%;
 }
-.axe-select__chevron > svg {
+.nexa-select__chevron > svg {
   width: 100%;
   height: 100%;
-  transition: rotate var(--axe-motion-duration-fast) var(--axe-motion-easing);
+  transition: rotate var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
 }
-.axe-select__chevron[data-state="open"] > svg {
+.nexa-select__chevron[data-state="open"] > svg {
   rotate: 180deg;
 }
 
-.axe-input--readonly .axe-select__trigger {
+.nexa-input--readonly .nexa-select__trigger {
   cursor: default;
 }
-.axe-input--disabled .axe-select__trigger,
-.axe-input--disabled .axe-select__chevron {
+.nexa-input--disabled .nexa-select__trigger,
+.nexa-input--disabled .nexa-select__chevron {
   cursor: not-allowed;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .axe-select__chevron > svg {
+  .nexa-select__chevron > svg {
     transition: none;
   }
 }

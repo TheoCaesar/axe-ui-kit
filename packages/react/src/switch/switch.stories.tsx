@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { SWITCH_COLORS, SWITCH_SIZES } from "@axe-ui/core";
+import { SWITCH_COLORS, SWITCH_SIZES } from "@nexa-ui/core";
 import { useState } from "react";
 import { Switch } from "./switch";
 

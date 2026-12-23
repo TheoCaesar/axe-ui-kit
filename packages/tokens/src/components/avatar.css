@@ -1,19 +1,19 @@
 /*
- * Avatar styles. Class names come from @axe-ui/core (getAvatarClassName).
+ * Avatar styles. Class names come from @nexa-ui/core (getAvatarClassName).
  */
 
-.axe-avatar,
-.axe-avatar *,
-.axe-avatar-group,
-.axe-avatar-group * {
+.nexa-avatar,
+.nexa-avatar *,
+.nexa-avatar-group,
+.nexa-avatar-group * {
   box-sizing: border-box;
 }
 
-.axe-avatar {
+.nexa-avatar {
   --_size: 2.5rem;
-  --_bg: var(--axe-color-surface-muted);
-  --_fg: var(--axe-color-text);
-  --_radius: var(--axe-radius-full);
+  --_bg: var(--nexa-color-surface-muted);
+  --_fg: var(--nexa-color-text);
+  --_radius: var(--nexa-radius-full);
 
   position: relative;
   display: inline-flex;
@@ -25,27 +25,27 @@
   border-radius: var(--_radius);
   background: var(--_bg);
   color: var(--_fg);
-  font-family: var(--axe-font-family);
+  font-family: var(--nexa-font-family);
   /* Initials scale with the avatar. */
   font-size: calc(var(--_size) * 0.4);
-  font-weight: var(--axe-font-weight-semibold);
+  font-weight: var(--nexa-font-weight-semibold);
   line-height: 1;
   vertical-align: middle;
   user-select: none;
 }
 
-.axe-avatar__image {
+.nexa-avatar__image {
   width: 100%;
   height: 100%;
   border-radius: inherit;
   object-fit: cover;
 }
 /* The image stays in the DOM while it loads, hidden; the fallback shows meanwhile. */
-.axe-avatar__image[hidden] {
+.nexa-avatar__image[hidden] {
   display: none;
 }
 
-.axe-avatar__icon {
+.nexa-avatar__icon {
   width: 60%;
   height: 60%;
   fill: currentColor;
@@ -53,98 +53,98 @@
 }
 
 /* Sizes */
-.axe-avatar--xs {
+.nexa-avatar--xs {
   --_size: 1.5rem;
 }
-.axe-avatar--sm {
+.nexa-avatar--sm {
   --_size: 2rem;
 }
-.axe-avatar--lg {
+.nexa-avatar--lg {
   --_size: 3.5rem;
 }
-.axe-avatar--xl {
+.nexa-avatar--xl {
   --_size: 5rem;
 }
 
 /* Shapes */
-.axe-avatar--square {
-  --_radius: var(--axe-radius-md);
+.nexa-avatar--square {
+  --_radius: var(--nexa-radius-md);
 }
 
 /* Colours (used by initials and the icon) */
-.axe-avatar--primary {
-  --_bg: var(--axe-color-primary-subtle);
-  --_fg: var(--axe-color-primary-text);
+.nexa-avatar--primary {
+  --_bg: var(--nexa-color-primary-subtle);
+  --_fg: var(--nexa-color-primary-text);
 }
-.axe-avatar--success {
-  --_bg: var(--axe-color-success-subtle);
-  --_fg: var(--axe-color-success-text);
+.nexa-avatar--success {
+  --_bg: var(--nexa-color-success-subtle);
+  --_fg: var(--nexa-color-success-text);
 }
-.axe-avatar--warning {
-  --_bg: var(--axe-color-warning-subtle);
-  --_fg: var(--axe-color-warning-text);
+.nexa-avatar--warning {
+  --_bg: var(--nexa-color-warning-subtle);
+  --_fg: var(--nexa-color-warning-text);
 }
-.axe-avatar--danger {
-  --_bg: var(--axe-color-danger-subtle);
-  --_fg: var(--axe-color-danger-text);
+.nexa-avatar--danger {
+  --_bg: var(--nexa-color-danger-subtle);
+  --_fg: var(--nexa-color-danger-text);
 }
-.axe-avatar--info {
-  --_bg: var(--axe-color-info-subtle);
-  --_fg: var(--axe-color-info-text);
+.nexa-avatar--info {
+  --_bg: var(--nexa-color-info-subtle);
+  --_fg: var(--nexa-color-info-text);
 }
 
 /* Presence dot, on the bottom-end corner with a ring in the page colour. */
-.axe-avatar__status {
+.nexa-avatar__status {
   position: absolute;
   inset-inline-end: 0;
   bottom: 0;
   width: max(0.5rem, calc(var(--_size) * 0.28));
   height: max(0.5rem, calc(var(--_size) * 0.28));
-  border-radius: var(--axe-radius-full);
-  box-shadow: 0 0 0 2px var(--axe-color-surface);
-  background: var(--axe-color-text-muted);
+  border-radius: var(--nexa-radius-full);
+  box-shadow: 0 0 0 2px var(--nexa-color-surface);
+  background: var(--nexa-color-text-muted);
 }
-.axe-avatar--circle .axe-avatar__status {
+.nexa-avatar--circle .nexa-avatar__status {
   /* On a circle the corner is empty; move the dot onto the edge. */
   inset-inline-end: 4%;
   bottom: 4%;
 }
-.axe-avatar__status--online {
-  background: var(--axe-color-success);
+.nexa-avatar__status--online {
+  background: var(--nexa-color-success);
 }
-.axe-avatar__status--away {
-  background: var(--axe-color-warning);
+.nexa-avatar__status--away {
+  background: var(--nexa-color-warning);
 }
-.axe-avatar__status--busy {
-  background: var(--axe-color-danger);
+.nexa-avatar__status--busy {
+  background: var(--nexa-color-danger);
 }
 
 /* ---------- Group ---------- */
 
-.axe-avatar-group {
+.nexa-avatar-group {
   --_overlap: -0.75rem;
 
   display: inline-flex;
   align-items: center;
 }
-.axe-avatar-group > * + * {
+.nexa-avatar-group > * + * {
   margin-inline-start: var(--_overlap);
 }
 /* A ring separates overlapping avatars. */
-.axe-avatar-group .axe-avatar {
-  box-shadow: 0 0 0 2px var(--axe-color-surface);
+.nexa-avatar-group .nexa-avatar {
+  box-shadow: 0 0 0 2px var(--nexa-color-surface);
 }
-.axe-avatar-group--sm {
+.nexa-avatar-group--sm {
   --_overlap: -0.5rem;
 }
-.axe-avatar-group--lg {
+.nexa-avatar-group--lg {
   --_overlap: -1rem;
 }
 /* Angular: avatars hidden by the group's `max`. */
-.axe-avatar-group [hidden] {
+.nexa-avatar-group [hidden] {
   display: none;
 }
 
-.axe-avatar--surplus {
+.nexa-avatar--surplus {
   font-size: calc(var(--_size) * 0.34);
 }

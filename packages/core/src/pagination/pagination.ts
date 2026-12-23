@@ -6,13 +6,13 @@ import { resolveOptions } from "../utils/resolve";
  *
  * Anatomy:
  *
- *   nav.axe-pagination                    aria-label="Pagination"
- *     span.axe-pagination__range          optional "11–20 of 97"
- *     ul.axe-pagination__list
- *       li > button.axe-pagination__item  first, previous, 1, 2, … , next, last
- *       li > span.axe-pagination__ellipsis
- *     label.axe-pagination__size          optional "Rows per page" select
- *     label.axe-pagination__jump          optional "Go to page" field
+ *   nav.nexa-pagination                    aria-label="Pagination"
+ *     span.nexa-pagination__range          optional "11–20 of 97"
+ *     ul.nexa-pagination__list
+ *       li > button.nexa-pagination__item  first, previous, 1, 2, … , next, last
+ *       li > span.nexa-pagination__ellipsis
+ *     label.nexa-pagination__size          optional "Rows per page" select
+ *     label.nexa-pagination__jump          optional "Go to page" field
  *
  * The current page has aria-current="page". Previous/next at the ends use
  * aria-disabled instead of `disabled`: a disabled button would drop keyboard
@@ -93,7 +93,7 @@ export const PAGINATION_LABELS: PaginationLabels = {
   jump: "Go to page",
 };
 
-export const PAGINATION_CLASS = "axe-pagination";
+export const PAGINATION_CLASS = "nexa-pagination";
 
 export type PaginationControl = "first" | "previous" | "next" | "last";
 /** SVG path data (24×24, 2px stroke). */

@@ -39,29 +39,29 @@ import {
   type MenuItemColor,
   type MenuItemType,
   type MenuSize,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import { repairFocus } from "../utils/dom";
-import { AxeFloatingInputs } from "../utils/floating";
+import { NexaFloatingInputs } from "../utils/floating";
 
 /**
  * A menu of actions, moved to <body> while open.
  *
- *   <button axeButton [axeMenuTrigger]="actions">Actions</button>
- *   <axe-menu #actions>
- *     <button axeMenuItem shortcut="Ctrl+E" (click)="edit()">Edit</button>
- *     <button axeMenuItem [axeMenuTrigger]="share">Share</button>
- *     <axe-menu-separator />
- *     <button axeMenuItem color="danger" (click)="remove()">Delete</button>
- *   </axe-menu>
- *   <axe-menu #share>…</axe-menu>
+ *   <button nexaButton [nexaMenuTrigger]="actions">Actions</button>
+ *   <nexa-menu #actions>
+ *     <button nexaMenuItem shortcut="Ctrl+E" (click)="edit()">Edit</button>
+ *     <button nexaMenuItem [nexaMenuTrigger]="share">Share</button>
+ *     <nexa-menu-separator />
+ *     <button nexaMenuItem color="danger" (click)="remove()">Delete</button>
+ *   </nexa-menu>
+ *   <nexa-menu #share>…</nexa-menu>
  *
  * A trigger inside another menu makes this menu its submenu. For a right-click
- * menu put `[axeContextMenuTrigger]="actions"` on an area. A menu is for
+ * menu put `[nexaContextMenuTrigger]="actions"` on an area. A menu is for
  * actions; to pick a form value use a select.
  */
 @Component({
-  selector: "axe-menu",
-  exportAs: "axeMenu",
+  selector: "nexa-menu",
+  exportAs: "nexaMenu",
   host: { style: "display: contents" },
   template: `
     @if (open()) {
@@ -81,7 +81,7 @@ import { AxeFloatingInputs } from "../utils/floating";
     }
   `,
 })
-export class AxeMenu extends AxeFloatingInputs {
+export class NexaMenu extends NexaFloatingInputs {
   readonly size = input<MenuSize>();
   /** Up/Down wrap around at the ends. */
   readonly loop = input(true, { transform: booleanAttribute });
@@ -94,13 +94,13 @@ export class AxeMenu extends AxeFloatingInputs {
   /** Emitted every time the menu closes. */
   readonly closed = output<void>();
 
-  readonly ids = getMenuIds(createId("axe-menu"));
-  /** @internal The button or item that opens it; set by AxeMenuTrigger. */
+  readonly ids = getMenuIds(createId("nexa-menu"));
+  /** @internal The button or item that opens it; set by NexaMenuTrigger. */
   readonly trigger = signal<HTMLElement | null>(null);
   /** @internal The menu this one is a submenu of. */
-  readonly parent = signal<AxeMenu | null>(null);
+  readonly parent = signal<NexaMenu | null>(null);
   /** @internal Submenus, by the id of the item that opens them. */
-  readonly submenus = new Map<string, AxeMenu>();
+  readonly submenus = new Map<string, NexaMenu>();
 
   /** How it was opened; a new object every time, so opening again moves focus again. */
   private readonly request = signal<{ focus: MenuInitialFocus; reference?: FloatingReference }>({
@@ -227,11 +227,11 @@ export class AxeMenu extends AxeFloatingInputs {
 }
 
 /**
- * Opens the given menu (click, Enter, Space, arrow down/up). On an
- * `axeMenuItem` it opens a submenu (hover, click, Enter, arrow right).
+ * Opens the given menu (click, Enter, Space, arrow down/up). On a
+ * `nexaMenuItem` it opens a submenu (hover, click, Enter, arrow right).
  */
 @Directive({
-  selector: "[axeMenuTrigger]",
+  selector: "[nexaMenuTrigger]",
   host: {
     "[attr.aria-haspopup]": "attrs()['aria-haspopup']",
     "[attr.aria-expanded]": "attrs()['aria-expanded']",
@@ -241,11 +241,11 @@ export class AxeMenu extends AxeFloatingInputs {
     "(keydown)": "onKeyDown($event)",
   },
 })
-export class AxeMenuTrigger implements OnInit {
-  readonly menu = input.required<AxeMenu>({ alias: "axeMenuTrigger" });
+export class NexaMenuTrigger implements OnInit {
+  readonly menu = input.required<NexaMenu>({ alias: "nexaMenuTrigger" });
   protected readonly attrs = computed(() => getMenuTriggerAttributes(this.menu().open(), this.menu().ids));
   /** The menu this trigger is an item of, which makes the other menu a submenu. */
-  private readonly parent = inject(AxeMenu, { optional: true });
+  private readonly parent = inject(NexaMenu, { optional: true });
   private readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly destroyRef = inject(DestroyRef);
 
@@ -278,9 +278,9 @@ export class AxeMenuTrigger implements OnInit {
 }
 
 /** An area whose right-click (or long press, or Shift+F10) opens the menu at the pointer. */
-@Directive({ selector: "[axeContextMenuTrigger]", host: { "(contextmenu)": "onContextMenu($event)" } })
-export class AxeContextMenuTrigger {
-  readonly menu = input.required<AxeMenu>({ alias: "axeContextMenuTrigger" });
+@Directive({ selector: "[nexaContextMenuTrigger]", host: { "(contextmenu)": "onContextMenu($event)" } })
+export class NexaContextMenuTrigger {
+  readonly menu = input.required<NexaMenu>({ alias: "nexaContextMenuTrigger" });
 
   protected onContextMenu(event: MouseEvent): void {
     event.preventDefault();
@@ -303,7 +303,7 @@ export class AxeContextMenuTrigger {
     "(click)": "onClick()",
   },
 })
-export abstract class AxeMenuItemBase {
+export abstract class NexaMenuItemBase {
   /** Hint at the end, e.g. "Ctrl+C". Only shown: listening for the keys is up to the app. */
   readonly shortcut = input<string>();
   readonly color = input<MenuItemColor>();
@@ -313,7 +313,7 @@ export abstract class AxeMenuItemBase {
   /** Text for jumping to the item by typing, when it differs from the visible text. */
   readonly textValue = input<string>();
 
-  protected readonly menu = inject(AxeMenu);
+  protected readonly menu = inject(NexaMenu);
   protected readonly type: MenuItemType = "item";
   protected readonly className = computed(() =>
     getMenuItemClassName({ color: this.color(), inset: this.inset() }),
@@ -341,21 +341,21 @@ export abstract class AxeMenuItemBase {
   protected abstract onClick(): void;
 }
 
-/** Decorative icon of an item: `<svg axeMenuIcon …>`. */
-@Directive({ selector: "[axeMenuIcon]" })
-export class AxeMenuIcon {}
+/** Decorative icon of an item: `<svg nexaMenuIcon …>`. */
+@Directive({ selector: "[nexaMenuIcon]" })
+export class NexaMenuIcon {}
 
-/** An action, on a real button or link: `<button axeMenuItem>`, `<a axeMenuItem href="…">`. */
+/** An action, on a real button or link: `<button nexaMenuItem>`, `<a nexaMenuItem href="…">`. */
 @Component({
-  selector: "button[axeMenuItem], a[axeMenuItem]",
+  selector: "button[nexaMenuItem], a[nexaMenuItem]",
   template: `
-    <span class="axe-menu__item-icon" aria-hidden="true"><ng-content select="[axeMenuIcon]" /></span>
-    <span class="axe-menu__item-label"><ng-content /></span>
+    <span class="nexa-menu__item-icon" aria-hidden="true"><ng-content select="[nexaMenuIcon]" /></span>
+    <span class="nexa-menu__item-label"><ng-content /></span>
     @if (shortcut()) {
-      <span class="axe-menu__item-shortcut">{{ shortcut() }}</span>
+      <span class="nexa-menu__item-shortcut">{{ shortcut() }}</span>
     }
     @if (submenu) {
-      <span class="axe-menu__item-chevron" aria-hidden="true">
+      <span class="nexa-menu__item-chevron" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <path [attr.d]="chevronPath" />
         </svg>
@@ -363,10 +363,10 @@ export class AxeMenuIcon {}
     }
   `,
 })
-export class AxeMenuItem extends AxeMenuItemBase {
+export class NexaMenuItem extends NexaMenuItemBase {
   /** Close the menu after the click. */
   readonly closeOnSelect = input(true, { transform: booleanAttribute });
-  protected readonly submenu = inject(AxeMenuTrigger, { self: true, optional: true });
+  protected readonly submenu = inject(NexaMenuTrigger, { self: true, optional: true });
   protected readonly chevronPath = MENU_CHEVRON_ICON_PATH;
 
   protected onClick(): void {
@@ -376,22 +376,22 @@ export class AxeMenuItem extends AxeMenuItemBase {
 
 /** A setting that is on or off, `[(checked)]`. The menu stays open, so several can be changed. */
 @Component({
-  selector: "button[axeMenuCheckboxItem]",
+  selector: "button[nexaMenuCheckboxItem]",
   template: `
-    <span class="axe-menu__item-indicator" aria-hidden="true">
+    <span class="nexa-menu__item-indicator" aria-hidden="true">
       @if (checked()) {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <path [attr.d]="checkPath" />
         </svg>
       }
     </span>
-    <span class="axe-menu__item-label"><ng-content /></span>
+    <span class="nexa-menu__item-label"><ng-content /></span>
     @if (shortcut()) {
-      <span class="axe-menu__item-shortcut">{{ shortcut() }}</span>
+      <span class="nexa-menu__item-shortcut">{{ shortcut() }}</span>
     }
   `,
 })
-export class AxeMenuCheckboxItem extends AxeMenuItemBase {
+export class NexaMenuCheckboxItem extends NexaMenuItemBase {
   readonly checked = model(false);
   readonly closeOnSelect = input(false, { transform: booleanAttribute });
   protected override readonly type = "checkbox";
@@ -407,9 +407,9 @@ export class AxeMenuCheckboxItem extends AxeMenuItemBase {
   }
 }
 
-/** Related items with an optional heading: `<axe-menu-group label="Sort by">`. */
+/** Related items with an optional heading: `<nexa-menu-group label="Sort by">`. */
 @Component({
-  selector: "axe-menu-group",
+  selector: "nexa-menu-group",
   host: {
     role: "group",
     style: "display: block",
@@ -417,42 +417,42 @@ export class AxeMenuCheckboxItem extends AxeMenuItemBase {
   },
   template: `
     @if (label()) {
-      <div class="axe-menu__group-label" [id]="labelId">{{ label() }}</div>
+      <div class="nexa-menu__group-label" [id]="labelId">{{ label() }}</div>
     }
     <ng-content />
   `,
 })
-export class AxeMenuGroup {
+export class NexaMenuGroup {
   readonly label = input<string>();
-  protected readonly labelId = createId("axe-menu-group");
+  protected readonly labelId = createId("nexa-menu-group");
 }
 
-/** Makes its radio items a choice of one, `[(value)]`. Also works on `axe-menu-group`. */
-@Directive({ selector: "[axeMenuRadioGroup]" })
-export class AxeMenuRadioGroup {
+/** Makes its radio items a choice of one, `[(value)]`. Also works on `nexa-menu-group`. */
+@Directive({ selector: "[nexaMenuRadioGroup]" })
+export class NexaMenuRadioGroup {
   readonly value = model<string | null>(null);
 }
 
-/** One choice of an `axeMenuRadioGroup`. The menu stays open unless `closeOnSelect` is set. */
+/** One choice of a `nexaMenuRadioGroup`. The menu stays open unless `closeOnSelect` is set. */
 @Component({
-  selector: "button[axeMenuRadioItem]",
+  selector: "button[nexaMenuRadioItem]",
   template: `
-    <span class="axe-menu__item-indicator" aria-hidden="true">
+    <span class="nexa-menu__item-indicator" aria-hidden="true">
       @if (isChecked()) {
-        <span class="axe-menu__item-dot"></span>
+        <span class="nexa-menu__item-dot"></span>
       }
     </span>
-    <span class="axe-menu__item-label"><ng-content /></span>
+    <span class="nexa-menu__item-label"><ng-content /></span>
     @if (shortcut()) {
-      <span class="axe-menu__item-shortcut">{{ shortcut() }}</span>
+      <span class="nexa-menu__item-shortcut">{{ shortcut() }}</span>
     }
   `,
 })
-export class AxeMenuRadioItem extends AxeMenuItemBase {
+export class NexaMenuRadioItem extends NexaMenuItemBase {
   readonly value = input.required<string>();
   readonly closeOnSelect = input(false, { transform: booleanAttribute });
   protected override readonly type = "radio";
-  private readonly group = inject(AxeMenuRadioGroup);
+  private readonly group = inject(NexaMenuRadioGroup);
 
   protected override isChecked(): boolean {
     return this.group.value() === this.value();
@@ -466,21 +466,21 @@ export class AxeMenuRadioItem extends AxeMenuItemBase {
 
 /** A line between groups of items. */
 @Directive({
-  selector: "axe-menu-separator",
-  host: { role: "separator", class: "axe-menu__separator", style: "display: block" },
+  selector: "nexa-menu-separator",
+  host: { role: "separator", class: "nexa-menu__separator", style: "display: block" },
 })
-export class AxeMenuSeparator {}
+export class NexaMenuSeparator {}
 
 /** Everything needed for menus, for one `imports` entry. */
-export const AXE_MENU = [
-  AxeMenu,
-  AxeMenuTrigger,
-  AxeContextMenuTrigger,
-  AxeMenuItem,
-  AxeMenuIcon,
-  AxeMenuCheckboxItem,
-  AxeMenuGroup,
-  AxeMenuRadioGroup,
-  AxeMenuRadioItem,
-  AxeMenuSeparator,
+export const NEXA_MENU = [
+  NexaMenu,
+  NexaMenuTrigger,
+  NexaContextMenuTrigger,
+  NexaMenuItem,
+  NexaMenuIcon,
+  NexaMenuCheckboxItem,
+  NexaMenuGroup,
+  NexaMenuRadioGroup,
+  NexaMenuRadioItem,
+  NexaMenuSeparator,
 ] as const;

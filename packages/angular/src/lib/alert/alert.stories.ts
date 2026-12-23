@@ -1,7 +1,7 @@
-import { ALERT_ROLES, ALERT_STATUSES, ALERT_VARIANTS } from "@axe-ui/core";
+import { ALERT_ROLES, ALERT_STATUSES, ALERT_VARIANTS } from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@analogjs/storybook-angular";
-import { AxeButton } from "../button/button";
-import { AXE_ALERT } from "./alert";
+import { NexaButton } from "../button/button";
+import { NEXA_ALERT } from "./alert";
 
 type Args = {
   alertTitle: string;
@@ -32,9 +32,9 @@ const meta: Meta<Args> = {
   parameters: { layout: "padded" },
   render: (args) => ({
     props: args,
-    moduleMetadata: { imports: [AXE_ALERT] },
-    template: `<axe-alert [status]="status" [variant]="variant" [alertRole]="alertRole" [alertTitle]="alertTitle"
-      [closable]="closable" [hideIcon]="hideIcon">{{ message }}</axe-alert>`,
+    moduleMetadata: { imports: [NEXA_ALERT] },
+    template: `<nexa-alert [status]="status" [variant]="variant" [alertRole]="alertRole" [alertTitle]="alertTitle"
+      [closable]="closable" [hideIcon]="hideIcon">{{ message }}</nexa-alert>`,
   }),
 };
 
@@ -45,12 +45,12 @@ export const Default: Story = {};
 export const Matrix: Story = {
   render: () => ({
     props: { variants: ALERT_VARIANTS, statuses: ALERT_STATUSES },
-    moduleMetadata: { imports: [AXE_ALERT] },
+    moduleMetadata: { imports: [NEXA_ALERT] },
     template: `<div style="display: grid; gap: 24px">
       @for (v of variants; track v) {
         <div style="display: grid; gap: 8px">
           @for (s of statuses; track s) {
-            <axe-alert [status]="s" [variant]="v" [alertTitle]="s + ' · ' + v" alertRole="none">Something you should know about.</axe-alert>
+            <nexa-alert [status]="s" [variant]="v" [alertTitle]="s + ' · ' + v" alertRole="none">Something you should know about.</nexa-alert>
           }
         </div>
       }
@@ -62,21 +62,21 @@ export const Closable: Story = { args: { closable: true } };
 export const NoIcon: Story = { args: { hideIcon: true } };
 export const WithAction: Story = {
   render: () => ({
-    moduleMetadata: { imports: [AXE_ALERT, AxeButton] },
-    template: `<axe-alert status="danger" alertTitle="Upload failed" closable>
+    moduleMetadata: { imports: [NEXA_ALERT, NexaButton] },
+    template: `<nexa-alert status="danger" alertTitle="Upload failed" closable>
       The server didn't respond.
-      <button axeButton axeAlertAction size="sm" variant="danger">Retry</button>
-    </axe-alert>`,
+      <button nexaButton nexaAlertAction size="sm" variant="danger">Retry</button>
+    </nexa-alert>`,
   }),
 };
 export const AnnouncedOnSave: Story = {
   render: () => ({
     props: { shown: false },
-    moduleMetadata: { imports: [AXE_ALERT, AxeButton] },
+    moduleMetadata: { imports: [NEXA_ALERT, NexaButton] },
     template: `<div style="display: grid; gap: 12px">
-      <button axeButton [disabled]="shown" (click)="shown = true">Save</button>
+      <button nexaButton [disabled]="shown" (click)="shown = true">Save</button>
       @if (shown) {
-        <axe-alert status="success" closable (openChange)="shown = $event">Settings saved.</axe-alert>
+        <nexa-alert status="success" closable (openChange)="shown = $event">Settings saved.</nexa-alert>
       }
     </div>`,
   }),

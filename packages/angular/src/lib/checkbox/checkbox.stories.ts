@@ -1,8 +1,8 @@
-import { CHECKBOX_SIZES, CHECKBOX_VARIANTS, getGroupCheckedState, type CheckedState } from "@axe-ui/core";
+import { CHECKBOX_SIZES, CHECKBOX_VARIANTS, getGroupCheckedState, type CheckedState } from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@analogjs/storybook-angular";
 import { Component, computed, signal } from "@angular/core";
 import { FormControl, ReactiveFormsModule, Validators } from "@angular/forms";
-import { AxeCheckbox } from "./checkbox";
+import { NexaCheckbox } from "./checkbox";
 
 type Args = {
   label: string;
@@ -39,10 +39,10 @@ const meta: Meta<Args> = {
   },
   render: (args) => ({
     props: args,
-    moduleMetadata: { imports: [AxeCheckbox] },
-    template: `<axe-checkbox [(checked)]="checked" [variant]="variant" [size]="size" [labelPosition]="labelPosition"
+    moduleMetadata: { imports: [NexaCheckbox] },
+    template: `<nexa-checkbox [(checked)]="checked" [variant]="variant" [size]="size" [labelPosition]="labelPosition"
       [disabled]="disabled" [readOnly]="readOnly" [invalid]="invalid" [helperText]="helperText" [errorText]="errorText"
-      >{{ label }}</axe-checkbox>`,
+      >{{ label }}</nexa-checkbox>`,
   }),
 };
 
@@ -64,23 +64,23 @@ export const ReadOnly: Story = { args: { readOnly: true, checked: true } };
 export const ReactiveForm: Story = {
   render: () => ({
     props: { control: new FormControl(false, { nonNullable: true, validators: [Validators.requiredTrue] }) },
-    moduleMetadata: { imports: [AxeCheckbox, ReactiveFormsModule] },
-    template: `<axe-checkbox [formControl]="control" errorText="You must accept the terms.">I accept the terms</axe-checkbox>
+    moduleMetadata: { imports: [NexaCheckbox, ReactiveFormsModule] },
+    template: `<nexa-checkbox [formControl]="control" errorText="You must accept the terms.">I accept the terms</nexa-checkbox>
       <p>value: {{ control.value }}, status: {{ control.status }}</p>`,
   }),
 };
 
 @Component({
-  selector: "axe-select-all-demo",
-  imports: [AxeCheckbox],
+  selector: "nexa-select-all-demo",
+  imports: [NexaCheckbox],
   template: `
     <div style="display: grid; gap: 8px">
-      <axe-checkbox [checked]="all()" (checkedChange)="setAll($event)">All toppings</axe-checkbox>
+      <nexa-checkbox [checked]="all()" (checkedChange)="setAll($event)">All toppings</nexa-checkbox>
       <div style="display: grid; gap: 8px; padding-inline-start: 24px">
         @for (name of names; track name; let i = $index) {
-          <axe-checkbox [checked]="selected()[i]" (checkedChange)="setOne(i, $event)">{{
+          <nexa-checkbox [checked]="selected()[i]" (checkedChange)="setOne(i, $event)">{{
             name
-          }}</axe-checkbox>
+          }}</nexa-checkbox>
         }
       </div>
     </div>
@@ -100,5 +100,5 @@ class SelectAllDemo {
 
 /** The classic use of indeterminate: a parent that reflects its children. */
 export const SelectAll: Story = {
-  render: () => ({ moduleMetadata: { imports: [SelectAllDemo] }, template: `<axe-select-all-demo />` }),
+  render: () => ({ moduleMetadata: { imports: [SelectAllDemo] }, template: `<nexa-select-all-demo />` }),
 };

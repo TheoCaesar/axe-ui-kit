@@ -6,21 +6,21 @@ import {
   getSkeletonStyle,
   type SkeletonAnimation,
   type SkeletonVariant,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 
 /**
  * A placeholder in the shape of content that is still loading.
  *
- *   <axe-skeleton variant="circular" width="40" />
- *   <axe-skeleton [lines]="3" />
- *   <axe-skeleton [loading]="!user()"><h2>{{ user()?.name }}</h2></axe-skeleton>
+ *   <nexa-skeleton variant="circular" width="40" />
+ *   <nexa-skeleton [lines]="3" />
+ *   <nexa-skeleton [loading]="!user()"><h2>{{ user()?.name }}</h2></nexa-skeleton>
  *
  * Wrapped content keeps its place and size but stays invisible while loading
  * (the CSS uses :has(> *), so wrap text in an element). With [loading]="false"
  * the host element gets display: contents and the content shows as if unwrapped.
  */
 @Component({
-  selector: "axe-skeleton",
+  selector: "nexa-skeleton",
   host: {
     "[class]": "className()",
     "[style.width]": "sizeStyle().width ?? null",
@@ -37,7 +37,7 @@ import {
     }
   `,
 })
-export class AxeSkeleton {
+export class NexaSkeleton {
   readonly variant = input<SkeletonVariant>();
   readonly animation = input<SkeletonAnimation>();
   /** Numbers are pixels; strings are CSS sizes ("50%", "12rem"). A bare "40" is read as pixels. */
@@ -59,7 +59,7 @@ export class AxeSkeleton {
   protected readonly lineClassName = computed(() => getSkeletonClassName(this.options()));
 
   protected readonly className = computed(() => {
-    if (!this.loading()) return "axe-skeleton-loaded";
+    if (!this.loading()) return "nexa-skeleton-loaded";
     return this.showLines() ? SKELETON_TEXT_CLASS : getSkeletonClassName(this.options());
   });
 

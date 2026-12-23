@@ -22,7 +22,7 @@ import {
   type MenuItemColor,
   type MenuItemType,
   type MenuOptions,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import {
   createContext,
   useCallback,
@@ -383,19 +383,19 @@ function BaseItem({
   const content = (
     <>
       {indicator !== undefined && (
-        <span className="axe-menu__item-indicator" aria-hidden="true">
+        <span className="nexa-menu__item-indicator" aria-hidden="true">
           {indicator}
         </span>
       )}
       {icon != null && (
-        <span className="axe-menu__item-icon" aria-hidden="true">
+        <span className="nexa-menu__item-icon" aria-hidden="true">
           {icon}
         </span>
       )}
-      <span className="axe-menu__item-label">{children}</span>
-      {shortcut != null && <span className="axe-menu__item-shortcut">{shortcut}</span>}
+      <span className="nexa-menu__item-label">{children}</span>
+      {shortcut != null && <span className="nexa-menu__item-shortcut">{shortcut}</span>}
       {chevron && (
-        <span className="axe-menu__item-chevron" aria-hidden="true">
+        <span className="nexa-menu__item-chevron" aria-hidden="true">
           <PathIcon d={MENU_CHEVRON_ICON_PATH} />
         </span>
       )}
@@ -476,7 +476,7 @@ export function MenuGroup({ label, children, ...props }: MenuGroupProps) {
   return (
     <div role="group" aria-labelledby={label != null ? labelId : undefined} {...props}>
       {label != null && (
-        <div id={labelId} className="axe-menu__group-label">
+        <div id={labelId} className="nexa-menu__group-label">
           {label}
         </div>
       )}
@@ -523,14 +523,14 @@ export function MenuRadioItem({ value, closeOnSelect = false, ...props }: MenuRa
       checked={checked}
       closeOnSelect={closeOnSelect}
       onSelected={() => group.setValue(value)}
-      indicator={checked ? <span className="axe-menu__item-dot" /> : null}
+      indicator={checked ? <span className="nexa-menu__item-dot" /> : null}
     />
   );
 }
 
 /** A line between groups of items. */
 export function MenuSeparator({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div role="separator" {...props} className={cx("axe-menu__separator", className)} />;
+  return <div role="separator" {...props} className={cx("nexa-menu__separator", className)} />;
 }
 
 /** Wraps a MenuSubTrigger and its MenuSubContent. Submenus can be nested further. */

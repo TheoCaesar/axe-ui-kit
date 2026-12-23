@@ -21,7 +21,7 @@ describe("<Toaster>", () => {
     const region = screen.getByRole("region", { name: /Notifications/ });
     expect(region.getAttribute("aria-live")).toBe("polite");
     act(() => void toast.success("Saved", { description: "All good" }));
-    expect(screen.getByText("Saved").closest("li")?.className).toContain("axe-toast--success");
+    expect(screen.getByText("Saved").closest("li")?.className).toContain("nexa-toast--success");
     expect(screen.queryByRole("alert")).toBeNull();
     wait(1000);
     expect(screen.getByText("Saved").closest("li")?.dataset.state).toBe("closing");

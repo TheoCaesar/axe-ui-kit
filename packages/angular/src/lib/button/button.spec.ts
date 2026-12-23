@@ -1,10 +1,10 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
-import { AxeButton } from "./button";
+import { NexaButton } from "./button";
 
 @Component({
-  imports: [AxeButton],
-  template: `<button axeButton [variant]="variant()" [loading]="loading()" (click)="clicks = clicks + 1">
+  imports: [NexaButton],
+  template: `<button nexaButton [variant]="variant()" [loading]="loading()" (click)="clicks = clicks + 1">
     Save
   </button>`,
 })
@@ -15,8 +15,8 @@ class Host {
 }
 
 @Component({
-  imports: [AxeButton],
-  template: `<button axeButton variant="ghost" color="danger" iconOnly aria-label="Delete">
+  imports: [NexaButton],
+  template: `<button nexaButton variant="ghost" color="danger" iconOnly aria-label="Delete">
     <svg></svg>
   </button>`,
 })
@@ -29,11 +29,11 @@ function setup() {
   return { fixture, host: fixture.componentInstance, button };
 }
 
-describe("AxeButton", () => {
+describe("NexaButton", () => {
   it("applies core classes and attributes", () => {
     const { button } = setup();
     // Angular may order classes differently, so compare as a set.
-    expect([...button.classList].sort()).toEqual(["axe-button", "axe-button--md", "axe-button--primary"]);
+    expect([...button.classList].sort()).toEqual(["nexa-button", "nexa-button--md", "nexa-button--primary"]);
     expect(button.getAttribute("type")).toBe("button");
   });
 
@@ -41,8 +41,8 @@ describe("AxeButton", () => {
     const fixture = TestBed.createComponent(IconHost);
     fixture.detectChanges();
     const button: HTMLButtonElement = fixture.nativeElement.querySelector("button");
-    expect(button.classList.contains("axe-button--color-danger")).toBe(true);
-    expect(button.classList.contains("axe-button--icon-only")).toBe(true);
+    expect(button.classList.contains("nexa-button--color-danger")).toBe(true);
+    expect(button.classList.contains("nexa-button--icon-only")).toBe(true);
     expect(button.getAttribute("aria-label")).toBe("Delete");
   });
 
@@ -50,7 +50,7 @@ describe("AxeButton", () => {
     const { fixture, host, button } = setup();
     host.variant.set("secondary");
     fixture.detectChanges();
-    expect(button.classList.contains("axe-button--secondary")).toBe(true);
+    expect(button.classList.contains("nexa-button--secondary")).toBe(true);
   });
 
   it("forwards clicks", () => {

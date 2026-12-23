@@ -12,17 +12,17 @@ import { resolveOptions } from "../utils/resolve";
  *
  * Anatomy. The field looks like an Input, so it uses the Input's classes:
  *
- *   div.axe-input.axe-select
- *     span.axe-input__label
- *     div.axe-input__control                the visible box
- *       span.axe-input__prefix              optional slot
- *       div.axe-select__trigger             role="combobox", the focusable part; covers the whole box
- *         span.axe-select__value | span.axe-select__placeholder
- *       span.axe-input__spinner             while loading
- *       button.axe-select__clear            when clearable and there is a value
- *       span.axe-select__chevron
- *     div.axe-input__footer                 helper or error text
- *   div.axe-listbox                         see listbox.ts
+ *   div.nexa-input.nexa-select
+ *     span.nexa-input__label
+ *     div.nexa-input__control                the visible box
+ *       span.nexa-input__prefix              optional slot
+ *       div.nexa-select__trigger             role="combobox", the focusable part; covers the whole box
+ *         span.nexa-select__value | span.nexa-select__placeholder
+ *       span.nexa-input__spinner             while loading
+ *       button.nexa-select__clear            when clearable and there is a value
+ *       span.nexa-select__chevron
+ *     div.nexa-input__footer                 helper or error text
+ *   div.nexa-listbox                         see listbox.ts
  *
  * Keyboard, closed: Enter, Space and arrows open; typing opens and jumps.
  * Open: arrows, Home/End, PageUp/PageDown and typing move; Enter/Space choose;
@@ -58,7 +58,7 @@ export const SELECT_DEFAULTS: ResolvedSelectOptions = {
   multiple: false,
 };
 
-export const SELECT_CLASS = "axe-select";
+export const SELECT_CLASS = "nexa-select";
 
 export function resolveSelectOptions(options: SelectOptions = {}): ResolvedSelectOptions {
   return resolveOptions(SELECT_DEFAULTS, options);

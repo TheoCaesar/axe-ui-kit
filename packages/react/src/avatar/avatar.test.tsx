@@ -9,7 +9,7 @@ describe("<Avatar>", () => {
     render(<Avatar name="Ada Lovelace" color="info" />);
     const avatar = screen.getByRole("img", { name: "Ada Lovelace" });
     expect(avatar.textContent).toBe("AL");
-    expect(avatar.className).toBe("axe-avatar axe-avatar--md axe-avatar--circle axe-avatar--info");
+    expect(avatar.className).toBe("nexa-avatar nexa-avatar--md nexa-avatar--circle nexa-avatar--info");
   });
 
   it("shows the image once it loads, and falls back when it fails", () => {
@@ -32,8 +32,8 @@ describe("<Avatar>", () => {
 
   it("falls back to an icon, or custom content, and can be decorative", () => {
     const { container, rerender } = render(<Avatar />);
-    expect(container.querySelector(".axe-avatar__icon")).not.toBeNull();
-    expect(container.querySelector(".axe-avatar")?.getAttribute("aria-hidden")).toBe("true");
+    expect(container.querySelector(".nexa-avatar__icon")).not.toBeNull();
+    expect(container.querySelector(".nexa-avatar")?.getAttribute("aria-hidden")).toBe("true");
 
     rerender(
       <Avatar name="Design team">
@@ -46,7 +46,7 @@ describe("<Avatar>", () => {
   it("adds the presence status to the name", () => {
     const { container } = render(<Avatar name="Ada" status="busy" statusLabel="do not disturb" />);
     expect(screen.getByRole("img", { name: "Ada, do not disturb" })).toBeTruthy();
-    expect(container.querySelector(".axe-avatar__status--busy")).not.toBeNull();
+    expect(container.querySelector(".nexa-avatar__status--busy")).not.toBeNull();
   });
 });
 
@@ -61,7 +61,7 @@ describe("<AvatarGroup>", () => {
       </AvatarGroup>,
     );
     expect(screen.getByRole("group", { name: "Team" })).toBeTruthy();
-    expect(screen.getByRole("img", { name: "Ada Lovelace" }).className).toContain("axe-avatar--sm");
+    expect(screen.getByRole("img", { name: "Ada Lovelace" }).className).toContain("nexa-avatar--sm");
     expect(screen.queryByRole("img", { name: "Grace Hopper" })).toBeNull();
     const surplus = screen.getByRole("img", { name: "2 more" });
     expect(surplus.textContent).toBe("+2");

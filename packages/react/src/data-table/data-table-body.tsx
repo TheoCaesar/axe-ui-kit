@@ -16,7 +16,7 @@ import {
   type DataTableEngineRow,
   type DataTableLabels,
   type DataTableState,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import { Fragment, useRef, type CSSProperties, type ReactNode } from "react";
 import { Checkbox } from "../checkbox/checkbox";
 import { Skeleton } from "../skeleton/skeleton";
@@ -71,9 +71,9 @@ export function DataTableBody<T>(props: DataTableBodyProps<T>) {
             <Fragment key={row.id}>
               <DataRow {...props} row={row} index={index} detail={detail} open={open} />
               {detail && open && (
-                <tr className="axe-data-table__detail">
-                  <td className="axe-data-table__cell" colSpan={views.length}>
-                    <div className="axe-data-table__detail-content">{renderDetail(row.original)}</div>
+                <tr className="nexa-data-table__detail">
+                  <td className="nexa-data-table__cell" colSpan={views.length}>
+                    <div className="nexa-data-table__detail-content">{renderDetail(row.original)}</div>
                   </td>
                 </tr>
               )}
@@ -94,14 +94,14 @@ export function DataTableBody<T>(props: DataTableBodyProps<T>) {
         ))}
       </tr>
     ));
-  return <tbody className="axe-data-table__body">{content}</tbody>;
+  return <tbody className="nexa-data-table__body">{content}</tbody>;
 }
 
 /** Takes the room of the rows that are not drawn, so the scrollbar is right. */
 function Spacer({ span, height }: { span: number; height: number }) {
   if (height === 0) return null;
   return (
-    <tr className="axe-data-table__spacer-row" aria-hidden="true">
+    <tr className="nexa-data-table__spacer-row" aria-hidden="true">
       <td colSpan={span} style={{ height }} />
     </tr>
   );
@@ -112,7 +112,7 @@ function Message({ span, text, isError = false }: { span: number; text: ReactNod
     <tr>
       <td colSpan={span}>
         <div
-          className={cx("axe-data-table__message", isError && "axe-data-table__message--error")}
+          className={cx("nexa-data-table__message", isError && "nexa-data-table__message--error")}
           role={isError ? "alert" : undefined}
         >
           {text}
@@ -154,23 +154,23 @@ function DataRow<T>({
     const content = column.cell
       ? column.cell(original, getColumnValue(column, original))
       : getColumnText(column, original);
-    if (column.actions) return <div className="axe-data-table__actions">{content}</div>;
+    if (column.actions) return <div className="nexa-data-table__actions">{content}</div>;
     if (column.id !== firstData || (!tree && row.depth === 0)) return content;
     return (
       <Lead depth={row.depth}>
         {row.hasChildren ? (
           <Toggle open={row.expanded} labels={labels} onClick={() => toggle(id)} />
         ) : (
-          tree && <span className="axe-data-table__lead-space" />
+          tree && <span className="nexa-data-table__lead-space" />
         )}
-        <span className="axe-data-table__lead-text">{content}</span>
+        <span className="nexa-data-table__lead-text">{content}</span>
       </Lead>
     );
   };
 
   return (
     <tr
-      className={cx("axe-data-table__row", getRowClassName?.(original))}
+      className={cx("nexa-data-table__row", getRowClassName?.(original))}
       style={rowHeight ? { height: rowHeight } : undefined}
       // Only useful to a screen reader when some rows are not in the page.
       aria-rowindex={rowHeight ? index + 2 : undefined}
@@ -224,7 +224,7 @@ function GroupRow<T>({
   const text = labels.group(header, value || labels.emptyValue, row.group?.leaves.length ?? 0);
   return (
     <tr
-      className="axe-data-table__row axe-data-table__row--group"
+      className="nexa-data-table__row nexa-data-table__row--group"
       style={rowHeight ? { height: rowHeight } : undefined}
       aria-rowindex={rowHeight ? index + 2 : undefined}
     >
@@ -239,7 +239,7 @@ function GroupRow<T>({
           {cell.label ? (
             <Lead depth={row.depth}>
               <Toggle open={row.expanded} labels={labels} onClick={() => toggle(row.id)} />
-              <span className="axe-data-table__lead-text">{text}</span>
+              <span className="nexa-data-table__lead-text">{text}</span>
             </Lead>
           ) : cell.view.kind === "select" && !single ? (
             <RowCheckbox
@@ -261,7 +261,7 @@ function GroupRow<T>({
 /** Indents the first cell of a row in a tree or a group. */
 function Lead({ depth, children }: { depth: number; children: ReactNode }) {
   return (
-    <span className="axe-data-table__lead" style={{ "--_depth": depth } as CSSProperties}>
+    <span className="nexa-data-table__lead" style={{ "--_depth": depth } as CSSProperties}>
       {children}
     </span>
   );
@@ -271,7 +271,7 @@ function Toggle({ open, labels, onClick }: { open: boolean; labels: DataTableLab
   return (
     <button
       type="button"
-      className="axe-data-table__icon-button axe-data-table__toggle"
+      className="nexa-data-table__icon-button nexa-data-table__toggle"
       aria-expanded={open}
       aria-label={open ? labels.collapseRow : labels.expandRow}
       onClick={onClick}

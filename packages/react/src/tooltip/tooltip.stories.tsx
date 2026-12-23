@@ -1,4 +1,4 @@
-import { FLOATING_PLACEMENTS, TOOLTIP_SIZES, TOOLTIP_VARIANTS } from "@axe-ui/core";
+import { FLOATING_PLACEMENTS, TOOLTIP_SIZES, TOOLTIP_VARIANTS } from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { Button } from "../button/button";

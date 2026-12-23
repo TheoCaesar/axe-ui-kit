@@ -1,7 +1,7 @@
 import { Component, signal } from "@angular/core";
 import { TestBed, type ComponentFixture } from "@angular/core/testing";
-import type { DataTableColumn, DataTableLabels, DataTableManual, DataTableState } from "@axe-ui/core";
-import { AXE_DATA_TABLE } from "./data-table";
+import type { DataTableColumn, DataTableLabels, DataTableManual, DataTableState } from "@nexa-ui/core";
+import { NEXA_DATA_TABLE } from "./data-table";
 
 interface Person {
   id: string;
@@ -19,9 +19,9 @@ const makeMany = (count: number): Person[] =>
   Array.from({ length: count }, (_, i) => ({ id: `${i + 1}`, name: `Person ${i + 1}`, team: "A", age: i }));
 
 @Component({
-  imports: [AXE_DATA_TABLE],
+  imports: [NEXA_DATA_TABLE],
   template: `
-    <axe-data-table
+    <nexa-data-table
       ariaLabel="People"
       [columns]="columns"
       [data]="data()"
@@ -73,9 +73,9 @@ class Host {
 }
 
 @Component({
-  imports: [AXE_DATA_TABLE],
+  imports: [NEXA_DATA_TABLE],
   template: `
-    <axe-data-table
+    <nexa-data-table
       caption="People"
       [selection]="selection()"
       clickableRows
@@ -84,20 +84,20 @@ class Host {
       [hasDetail]="hasDetail"
       (rowClick)="clicked.push($event.row.name)"
     >
-      <ng-template axeTableCell="name" let-row let-value="value"
+      <ng-template nexaTableCell="name" let-row let-value="value"
         ><button>{{ value }}, {{ row.age }}</button></ng-template
       >
-      <ng-template axeTableHeader="team"><em>Group</em></ng-template>
-      <ng-template axeTableFooter="name" let-rows>{{ rows.length }} people</ng-template>
-      <ng-template axeTableDetail let-row
+      <ng-template nexaTableHeader="team"><em>Group</em></ng-template>
+      <ng-template nexaTableFooter="name" let-rows>{{ rows.length }} people</ng-template>
+      <ng-template nexaTableDetail let-row
         ><p>About {{ row.name }}</p></ng-template
       >
-      <ng-template axeTableToolbar><button>Invite</button></ng-template>
-      <ng-template axeTableBulkActions let-rows let-ids="ids"
+      <ng-template nexaTableToolbar><button>Invite</button></ng-template>
+      <ng-template nexaTableBulkActions let-rows let-ids="ids"
         ><button>Mail {{ rows[0]?.name }} ({{ ids.length }})</button></ng-template
       >
-      <ng-template axeTableEmpty>Nobody yet</ng-template>
-    </axe-data-table>
+      <ng-template nexaTableEmpty>Nobody yet</ng-template>
+    </nexa-data-table>
   `,
 })
 class TemplatesHost {
@@ -112,16 +112,16 @@ class TemplatesHost {
 }
 
 @Component({
-  imports: [AXE_DATA_TABLE],
+  imports: [NEXA_DATA_TABLE],
   template: `
-    <axe-data-table
+    <nexa-data-table
       ariaLabel="People"
       clickableRows
       [columns]="columns"
       [data]="data"
       (rowClick)="rowClicks = rowClicks + 1"
     >
-      <ng-template axeTableCell="actions" let-row>
+      <ng-template nexaTableCell="actions" let-row>
         <button [disabled]="row.team === 'Design'" (click)="edited.push(row.name)">
           Edit {{ row.name }}
         </button>
@@ -129,7 +129,7 @@ class TemplatesHost {
           <button>Retire {{ row.name }}</button>
         }
       </ng-template>
-    </axe-data-table>
+    </nexa-data-table>
   `,
 })
 class ActionsHost {
@@ -157,7 +157,7 @@ const all = <E extends Element = HTMLElement>(selector: string) => [
 const text = (element: Element | null | undefined) => element?.textContent?.replace(/\s+/g, " ").trim();
 const nameOf = (element: Element) => element.getAttribute("aria-label") ?? text(element);
 const bodyRows = () => all("tbody > tr");
-const names = () => bodyRows().map((row) => text(row.querySelector("td:not(.axe-data-table__control)")));
+const names = () => bodyRows().map((row) => text(row.querySelector("td:not(.nexa-data-table__control)")));
 const heads = () => all("th[data-column]").map((head) => head.dataset["column"]);
 function get(name: string, selector = "button"): HTMLElement {
   const found = all(selector).find((element) => nameOf(element) === name);
@@ -179,7 +179,7 @@ async function menuItem(menu: string, item: string) {
   await click(item);
 }
 
-describe("AxeDataTable", () => {
+describe("NexaDataTable", () => {
   it("is a real table with a name", async () => {
     await setup(Host);
     expect(document.querySelector("table")!.getAttribute("aria-label")).toBe("People");
@@ -212,7 +212,7 @@ describe("AxeDataTable", () => {
     const field = document.querySelector("input[type=search]")!;
     await type(field, "sales");
     expect(names()).toEqual(["Cleo", "Bo"]);
-    expect(text(document.querySelector("axe-data-table > [role=status]"))).toBe("2 results");
+    expect(text(document.querySelector("nexa-data-table > [role=status]"))).toBe("2 results");
     await type(field, "xyz");
     expect(text(document.querySelector("tbody"))).toBe("No results found");
   });
@@ -220,7 +220,7 @@ describe("AxeDataTable", () => {
   it("filters from the header", async () => {
     await setup(Host);
     await click("Filter Team");
-    const design = all("axe-checkbox").find((box) => text(box) === "Design")!;
+    const design = all("nexa-checkbox").find((box) => text(box) === "Design")!;
     await click(design.querySelector("input")!);
     expect(names()).toEqual(["Adam"]);
     await click("Clear filters");
@@ -240,7 +240,7 @@ describe("AxeDataTable", () => {
     expect(names()).toHaveLength(10);
     await click("Page 3");
     expect(names()[0]).toBe("Person 21");
-    const size = document.querySelector<HTMLSelectElement>("axe-pagination select")!;
+    const size = document.querySelector<HTMLSelectElement>("nexa-pagination select")!;
     size.value = "25";
     size.dispatchEvent(new Event("change", { bubbles: true }));
     await fixture.whenStable();
@@ -332,7 +332,7 @@ describe("AxeDataTable", () => {
       host.virtual.set(true);
     });
     expect(bodyRows().length).toBeLessThan(40);
-    const scroller = document.querySelector(".axe-data-table__scroller")!;
+    const scroller = document.querySelector(".nexa-data-table__scroller")!;
     Object.defineProperty(scroller, "clientHeight", { value: 400, configurable: true });
     Object.defineProperty(scroller, "scrollTop", { value: 24_000, configurable: true, writable: true });
     scroller.dispatchEvent(new Event("scroll"));
@@ -347,10 +347,10 @@ describe("AxeDataTable", () => {
       host.data.set([]);
       host.loading.set(true);
     });
-    expect(all("tbody axe-skeleton")).toHaveLength(30);
+    expect(all("tbody nexa-skeleton")).toHaveLength(30);
     host.data.set(people);
     await fixture.whenStable();
-    expect(all(".axe-data-table__progress [role=progressbar]")).toHaveLength(1);
+    expect(all(".nexa-data-table__progress [role=progressbar]")).toHaveLength(1);
     expect(names()).toHaveLength(3);
     host.loading.set(false);
     host.error.set("Offline");
@@ -364,7 +364,7 @@ describe("AxeDataTable", () => {
       host.rowCount.set(40);
       host.state.set({ page: 2 });
     });
-    expect(text(document.querySelector("axe-pagination"))).toContain("11–20 of 40");
+    expect(text(document.querySelector("nexa-pagination"))).toContain("11–20 of 40");
     await click("Name");
     expect(host.state()).toMatchObject({ page: 1, sort: [{ id: "name", direction: "asc" }] });
     expect(names()).toEqual(["Cleo", "Adam", "Bo"]);
@@ -394,12 +394,12 @@ describe("AxeDataTable", () => {
       host.labels.set({ search: "Zoeken", pagination: { pageSize: "Rijen per pagina" } });
     });
     expect(get("Zoeken", "input")).toBeTruthy();
-    expect(text(document.querySelector("axe-pagination"))).toContain("Rijen per pagina");
+    expect(text(document.querySelector("nexa-pagination"))).toContain("Rijen per pagina");
   });
 
   it("has buttons per row that depend on the row", async () => {
     const host = await setup(ActionsHost);
-    expect(all("td > .axe-data-table__actions").map((cell) => cell.childElementCount)).toEqual([2, 1, 1]);
+    expect(all("td > .nexa-data-table__actions").map((cell) => cell.childElementCount)).toEqual([2, 1, 1]);
     expect((get("Edit Adam") as HTMLButtonElement).disabled).toBe(true);
     await click("Edit Bo");
     expect(host.edited).toEqual(["Bo"]);
@@ -413,7 +413,7 @@ describe("AxeDataTable", () => {
     expect(get("Mail Adam (1)")).toBeTruthy();
     expect(all("button").filter((button) => text(button)?.startsWith("Select all"))).toHaveLength(0);
     await click("Clear selection");
-    expect(all(".axe-data-table__bulk")).toHaveLength(0);
+    expect(all(".nexa-data-table__bulk")).toHaveLength(0);
   });
 
   it("draws everything with your templates", async () => {
@@ -424,9 +424,9 @@ describe("AxeDataTable", () => {
     expect(text(document.querySelector("tfoot"))).toBe("3 people");
     expect(get("Invite")).toBeTruthy();
 
-    expect(all(".axe-data-table__toggle")).toHaveLength(2);
+    expect(all(".nexa-data-table__toggle")).toHaveLength(2);
     await click("Show more");
-    expect(text(document.querySelector(".axe-data-table__detail"))).toBe("About Cleo");
+    expect(text(document.querySelector(".nexa-data-table__detail"))).toBe("About Cleo");
 
     await click(get("Select row", "tbody input"));
     expect(get("Mail Cleo (1)")).toBeTruthy();

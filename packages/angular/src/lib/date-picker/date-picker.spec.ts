@@ -1,14 +1,14 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { FormControl, ReactiveFormsModule, Validators } from "@angular/forms";
-import { AxeCalendarDay } from "../calendar/calendar";
-import { AXE_DIALOG } from "../dialog/dialog";
-import { AxeDatePicker } from "./date-picker";
+import { NexaCalendarDay } from "../calendar/calendar";
+import { NEXA_DIALOG } from "../dialog/dialog";
+import { NexaDatePicker } from "./date-picker";
 
 @Component({
-  imports: [AxeDatePicker, AxeCalendarDay],
+  imports: [NexaDatePicker, NexaCalendarDay],
   template: `
-    <axe-date-picker
+    <nexa-date-picker
       label="Date"
       today="2026-12-22"
       max="2026-12-31"
@@ -17,8 +17,8 @@ import { AxeDatePicker } from "./date-picker";
       [(value)]="value"
       (valueChange)="changes.push($event)"
     >
-      <ng-template axeCalendarDay let-day>{{ day.text }}!</ng-template>
-    </axe-date-picker>
+      <ng-template nexaCalendarDay let-day>{{ day.text }}!</ng-template>
+    </nexa-date-picker>
   `,
 })
 class SingleHost {
@@ -32,9 +32,9 @@ class SingleHost {
 }
 
 @Component({
-  imports: [AxeDatePicker, ReactiveFormsModule],
+  imports: [NexaDatePicker, ReactiveFormsModule],
   template: `
-    <axe-date-picker
+    <nexa-date-picker
       label="Stay"
       mode="range"
       name="from"
@@ -51,8 +51,8 @@ class RangeHost {
 }
 
 @Component({
-  imports: [AxeDatePicker],
-  template: `<axe-date-picker label="Days" mode="multiple" [labels]="labels()" [value]="value" />`,
+  imports: [NexaDatePicker],
+  template: `<nexa-date-picker label="Days" mode="multiple" [labels]="labels()" [value]="value" />`,
 })
 class MultipleHost {
   readonly value = ["2026-12-24", "2026-12-25", "2026-12-28"];
@@ -60,12 +60,12 @@ class MultipleHost {
 }
 
 @Component({
-  imports: [AxeDatePicker, ...AXE_DIALOG],
+  imports: [NexaDatePicker, ...NEXA_DIALOG],
   template: `
-    <axe-dialog [(open)]="open">
-      <h2 axeDialogTitle>Order</h2>
-      <axe-date-picker label="Date" today="2026-12-22" />
-    </axe-dialog>
+    <nexa-dialog [(open)]="open">
+      <h2 nexaDialogTitle>Order</h2>
+      <nexa-date-picker label="Date" today="2026-12-22" />
+    </nexa-dialog>
   `,
 })
 class DialogHost {
@@ -76,9 +76,9 @@ async function setup<T>(type: new () => T) {
   const fixture = TestBed.createComponent(type);
   document.body.append(fixture.nativeElement);
   await fixture.whenStable();
-  const fields = () => [...document.querySelectorAll<HTMLInputElement>("axe-date-picker input[type=text]")];
-  const toggle = () => document.querySelector<HTMLButtonElement>(".axe-date-picker__toggle")!;
-  const panel = () => document.querySelector(".axe-date-picker__panel");
+  const fields = () => [...document.querySelectorAll<HTMLInputElement>("nexa-date-picker input[type=text]")];
+  const toggle = () => document.querySelector<HTMLButtonElement>(".nexa-date-picker__toggle")!;
+  const panel = () => document.querySelector(".nexa-date-picker__panel");
   const button = (name: string) =>
     [...document.querySelectorAll<HTMLButtonElement>("button")].find((b) =>
       (b.getAttribute("aria-label") ?? b.textContent)!.includes(name),
@@ -117,7 +117,7 @@ async function setup<T>(type: new () => T) {
   };
 }
 
-describe("AxeDatePicker", () => {
+describe("NexaDatePicker", () => {
   afterEach(() => TestBed.resetTestingModule());
 
   it("picks a date and gives focus back", async () => {
@@ -188,7 +188,7 @@ describe("AxeDatePicker", () => {
     // Half a period is no value.
     expect(start!.value).toBe("");
     expect(host.control.touched).toBe(true);
-    expect(document.querySelector(".axe-input__error")!.textContent).toBe("Choose your stay");
+    expect(document.querySelector(".nexa-input__error")!.textContent).toBe("Choose your stay");
     await type(start!, "12/24");
     end!.focus();
     await fixture.whenStable();
@@ -196,7 +196,7 @@ describe("AxeDatePicker", () => {
     await type(end!, "12/28");
     await blur();
     expect(host.control.value).toEqual({ start: "2026-12-24", end: "2026-12-28" });
-    const sent = [...document.querySelectorAll<HTMLInputElement>("axe-date-picker input[type=hidden]")];
+    const sent = [...document.querySelectorAll<HTMLInputElement>("nexa-date-picker input[type=hidden]")];
     expect(sent.map((i) => `${i.name}=${i.value}`)).toEqual(["from=2026-12-24", "to=2026-12-28"]);
     await click(toggle());
     await click(button("December 1,"));

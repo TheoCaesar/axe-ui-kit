@@ -1,9 +1,9 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { FormControl, ReactiveFormsModule, Validators } from "@angular/forms";
-import { AXE_DIALOG } from "../dialog/dialog";
-import { AxeOption } from "../listbox/listbox";
-import { AxeSelect } from "./select";
+import { NEXA_DIALOG } from "../dialog/dialog";
+import { NexaOption } from "../listbox/listbox";
+import { NexaSelect } from "./select";
 
 const sizes = [
   { value: "s", label: "Small", group: "Common" },
@@ -13,8 +13,8 @@ const sizes = [
 ];
 
 @Component({
-  imports: [AxeSelect],
-  template: `<axe-select label="Size" [options]="sizes" [(value)]="value" clearable />`,
+  imports: [NexaSelect],
+  template: `<nexa-select label="Size" [options]="sizes" [(value)]="value" clearable />`,
 })
 class SingleHost {
   readonly sizes = sizes;
@@ -22,9 +22,9 @@ class SingleHost {
 }
 
 @Component({
-  imports: [AxeSelect, AxeOption],
+  imports: [NexaSelect, NexaOption],
   template: `
-    <axe-select
+    <nexa-select
       ariaLabel="Sizes"
       name="size"
       multiple
@@ -33,10 +33,10 @@ class SingleHost {
       [options]="sizes"
       [(value)]="value"
     >
-      <ng-template axeOption let-option let-selected="selected"
+      <ng-template nexaOption let-option let-selected="selected"
         >{{ option.label }}{{ selected ? "!" : "" }}</ng-template
       >
-    </axe-select>
+    </nexa-select>
   `,
 })
 class MultipleHost {
@@ -46,8 +46,8 @@ class MultipleHost {
 }
 
 @Component({
-  imports: [AxeSelect, ReactiveFormsModule],
-  template: `<axe-select label="Size" errorText="Pick one" [options]="sizes" [formControl]="control" />`,
+  imports: [NexaSelect, ReactiveFormsModule],
+  template: `<nexa-select label="Size" errorText="Pick one" [options]="sizes" [formControl]="control" />`,
 })
 class FormHost {
   readonly sizes = sizes;
@@ -55,11 +55,11 @@ class FormHost {
 }
 
 @Component({
-  imports: [AxeSelect, AXE_DIALOG],
+  imports: [NexaSelect, NEXA_DIALOG],
   template: `
-    <axe-dialog [(open)]="open"
-      ><button>First</button><axe-select label="Size" [options]="sizes"
-    /></axe-dialog>
+    <nexa-dialog [(open)]="open"
+      ><button>First</button><nexa-select label="Size" [options]="sizes"
+    /></nexa-dialog>
   `,
 })
 class DialogHost {
@@ -89,7 +89,7 @@ async function setup<T>(type: new () => T) {
   return { fixture, host: fixture.componentInstance, field, press, click, options, active, text };
 }
 
-describe("AxeSelect", () => {
+describe("NexaSelect", () => {
   afterEach(() => TestBed.resetTestingModule());
 
   it("works from the keyboard", async () => {
@@ -99,7 +99,7 @@ describe("AxeSelect", () => {
     await press("ArrowDown");
     const list = document.querySelector("[role=listbox]")!;
     expect(field().getAttribute("aria-controls")).toBe(list.id);
-    expect(list.closest(".axe-listbox")!.parentElement).toBe(document.body);
+    expect(list.closest(".nexa-listbox")!.parentElement).toBe(document.body);
     expect(document.querySelectorAll("[role=group]").length).toBe(2);
     expect(active()).toBe("Medium");
     await press("ArrowDown");
@@ -120,7 +120,7 @@ describe("AxeSelect", () => {
     expect(host.value()).toBe("m"); // disabled
     await click(options()[0]!);
     expect(host.value()).toBe("s");
-    await click(document.querySelector<HTMLElement>(".axe-select__clear")!);
+    await click(document.querySelector<HTMLElement>(".nexa-select__clear")!);
     expect(host.value()).toBeNull();
     await click(field());
     field().blur();
@@ -151,7 +151,7 @@ describe("AxeSelect", () => {
     await fixture.whenStable();
     expect(host.control.touched).toBe(true);
     expect(field().getAttribute("aria-invalid")).toBe("true");
-    expect(document.querySelector(".axe-input__error")!.textContent).toBe("Pick one");
+    expect(document.querySelector(".nexa-input__error")!.textContent).toBe("Pick one");
     await press("Enter");
     await press("Enter");
     expect(host.control.value).toBe("s");

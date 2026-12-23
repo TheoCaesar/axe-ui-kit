@@ -49,8 +49,8 @@ export const BUTTON_DEFAULTS: ResolvedButtonOptions = {
   iconOnly: false,
 };
 
-/** Root CSS class shared by every framework. Styles live in @axe-ui/tokens. */
-export const BUTTON_CLASS = "axe-button";
+/** Root CSS class shared by every framework. Styles live in @nexa-ui/tokens. */
+export const BUTTON_CLASS = "nexa-button";
 
 /** Fills in defaults, ignoring keys that are explicitly `undefined`. */
 export function resolveButtonOptions(options: ButtonOptions = {}): ResolvedButtonOptions {
@@ -70,7 +70,7 @@ export function isButtonInert(options: ButtonOptions = {}): boolean {
   return disabled || loading;
 }
 
-/** BEM-style class list, e.g. "axe-button axe-button--primary axe-button--md". */
+/** BEM-style class list, e.g. "nexa-button nexa-button--primary nexa-button--md". */
 export function getButtonClassName(options: ButtonOptions = {}): string {
   const o = resolveButtonOptions(options);
   return cx(

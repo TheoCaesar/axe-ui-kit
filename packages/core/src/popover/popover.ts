@@ -18,11 +18,11 @@ import { resolveOptions } from "../utils/resolve";
  * Anatomy:
  *
  *   button                          the trigger, aria-expanded, aria-controls
- *   div.axe-popover                 role="dialog", in <body>, placed by positionFloating
- *     span.axe-floating-arrow       optional arrow
- *     button.axe-popover__close     optional ×
- *     h2.axe-popover__title         → aria-labelledby
- *     p.axe-popover__description    → aria-describedby
+ *   div.nexa-popover                 role="dialog", in <body>, placed by positionFloating
+ *     span.nexa-floating-arrow       optional arrow
+ *     button.nexa-popover__close     optional ×
+ *     h2.nexa-popover__title         → aria-labelledby
+ *     p.nexa-popover__description    → aria-describedby
  *     …                             anything
  *
  * Focus moves in on open and back to the trigger on close. Tab past the last
@@ -66,7 +66,7 @@ export const POPOVER_DEFAULTS: ResolvedPopoverOptions = {
 export const POPOVER_OPEN_DELAY = 300;
 export const POPOVER_CLOSE_DELAY = 200;
 
-export const POPOVER_CLASS = "axe-popover";
+export const POPOVER_CLASS = "nexa-popover";
 
 export function resolvePopoverOptions(options: PopoverOptions = {}): ResolvedPopoverOptions {
   return resolveOptions(POPOVER_DEFAULTS, options);

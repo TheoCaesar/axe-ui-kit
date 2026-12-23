@@ -39,14 +39,14 @@ import {
   type DialogRole,
   type DialogScrollBehavior,
   type DialogSize,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 
 /**
  * Everything a dialog does, without its looks: open state, focus, scroll
- * lock, Escape, backdrop and nesting. AxeDialog and AxeDrawer extend it.
+ * lock, Escape, backdrop and nesting. NexaDialog and NexaDrawer extend it.
  */
 @Directive()
-export abstract class AxeDialogBase {
+export abstract class NexaDialogBase {
   /** "alertdialog" for confirmations. (Not called "role": a static role attribute would also land on the host.) */
   readonly dialogRole = input<DialogRole>();
   readonly modal = input(true, { transform: booleanAttribute });
@@ -54,29 +54,29 @@ export abstract class AxeDialogBase {
   readonly closeOnBackdropClick = input(true, { transform: booleanAttribute });
   readonly showCloseButton = input(true, { transform: booleanAttribute });
   readonly closeLabel = input("Close");
-  /** Accessible name when there is no axeDialogTitle. */
+  /** Accessible name when there is no nexaDialogTitle. */
   readonly ariaLabel = input<string>();
 
   /** Supports `[(open)]`. */
   readonly open = model(false);
-  /** Emitted every time the dialog closes, with the value of the `axeDialogClose` that closed it (if any). */
+  /** Emitted every time the dialog closes, with the value of the `nexaDialogClose` that closed it (if any). */
   readonly closed = output<unknown>();
 
   /** Ids of the parts; used by the trigger, title and description directives. */
-  readonly ids = getDialogIds(createId("axe-dialog"));
+  readonly ids = getDialogIds(createId("nexa-dialog"));
 
   private readonly titles = signal(0);
   private readonly descriptions = signal(0);
   private readonly document = inject(DOCUMENT);
   /** The dialog this one is declared inside, if any. */
-  private readonly parent = inject(AxeDialogBase, { skipSelf: true, optional: true });
+  private readonly parent = inject(NexaDialogBase, { skipSelf: true, optional: true });
   private readonly overlay = viewChild<ElementRef<HTMLDivElement>>("overlay");
   private readonly panel = viewChild<ElementRef<HTMLDivElement>>("panel");
   private readonly closeButton = viewChild<ElementRef<HTMLButtonElement>>("closeButton");
   private pointerDownTarget: EventTarget | null = null;
   private movedOverlay: HTMLElement | null = null;
 
-  /** What the kind of dialog decides; see AxeDialog and AxeDrawer. */
+  /** What the kind of dialog decides; see NexaDialog and NexaDrawer. */
   protected abstract readonly options: Signal<DialogOptions>;
   protected abstract readonly overlayClassName: Signal<string>;
   protected abstract readonly panelClassName: Signal<string>;
@@ -134,7 +134,7 @@ export abstract class AxeDialogBase {
     this.parent?.closeAll(result);
   }
 
-  /** @internal Used by AxeDialogTitle / AxeDialogDescription. */
+  /** @internal Used by NexaDialogTitle / NexaDialogDescription. */
   register(part: "title" | "description"): () => void {
     const counter = part === "title" ? this.titles : this.descriptions;
     counter.update((n) => n + 1);
@@ -231,16 +231,16 @@ export abstract class AxeDialogBase {
  * Modal (or non-modal) dialog. Declared in the template where it is used and
  * moved to <body> while open, so no parent's overflow or z-index can clip it.
  *
- *   <button axeButton [axeDialogTrigger]="profile">Edit profile</button>
- *   <axe-dialog #profile [(open)]="isOpen" (closed)="onClosed($event)">
- *     <h2 axeDialogTitle>Edit profile</h2>
- *     <p axeDialogDescription>Changes are saved when you click Save.</p>
- *     <div axeDialogBody>…</div>
- *     <div axeDialogFooter>
- *       <button axeButton variant="secondary" axeDialogClose>Cancel</button>
- *       <button axeButton axeDialogClose="save">Save</button>
+ *   <button nexaButton [nexaDialogTrigger]="profile">Edit profile</button>
+ *   <nexa-dialog #profile [(open)]="isOpen" (closed)="onClosed($event)">
+ *     <h2 nexaDialogTitle>Edit profile</h2>
+ *     <p nexaDialogDescription>Changes are saved when you click Save.</p>
+ *     <div nexaDialogBody>…</div>
+ *     <div nexaDialogFooter>
+ *       <button nexaButton variant="secondary" nexaDialogClose>Cancel</button>
+ *       <button nexaButton nexaDialogClose="save">Save</button>
  *     </div>
- *   </axe-dialog>
+ *   </nexa-dialog>
  *
  * Focus moves into the dialog on open (an element with `data-autofocus`, else
  * the first focusable one) and back to where it was on close; Tab is trapped;
@@ -248,8 +248,8 @@ export abstract class AxeDialogBase {
  * only the topmost one reacts.
  */
 @Component({
-  selector: "axe-dialog",
-  providers: [{ provide: AxeDialogBase, useExisting: forwardRef(() => AxeDialog) }],
+  selector: "nexa-dialog",
+  providers: [{ provide: NexaDialogBase, useExisting: forwardRef(() => NexaDialog) }],
   template: `
     @if (open()) {
       <div
@@ -274,7 +274,7 @@ export abstract class AxeDialogBase {
             <button
               #closeButton
               type="button"
-              class="axe-dialog__close"
+              class="nexa-dialog__close"
               [attr.aria-label]="closeLabel()"
               (click)="close()"
             >
@@ -287,7 +287,7 @@ export abstract class AxeDialogBase {
     }
   `,
 })
-export class AxeDialog extends AxeDialogBase {
+export class NexaDialog extends NexaDialogBase {
   readonly size = input<DialogSize>();
   readonly placement = input<DialogPlacement>();
   readonly scrollBehavior = input<DialogScrollBehavior>();
@@ -305,9 +305,9 @@ export class AxeDialog extends AxeDialogBase {
   protected readonly panelClassName = computed(() => getDialogClassName(this.options()));
 }
 
-/** Opens/closes the given dialog on click: `<button axeButton [axeDialogTrigger]="dlg">`. */
+/** Opens/closes the given dialog on click: `<button nexaButton [nexaDialogTrigger]="dlg">`. */
 @Directive({
-  selector: "[axeDialogTrigger]",
+  selector: "[nexaDialogTrigger]",
   host: {
     "(click)": "dialog().toggle()",
     "[attr.aria-haspopup]": "attrs()['aria-haspopup']",
@@ -315,24 +315,24 @@ export class AxeDialog extends AxeDialogBase {
     "[attr.aria-controls]": "attrs()['aria-controls'] ?? null",
   },
 })
-export class AxeDialogTrigger {
-  readonly dialog = input.required<AxeDialogBase>({ alias: "axeDialogTrigger" });
+export class NexaDialogTrigger {
+  readonly dialog = input.required<NexaDialogBase>({ alias: "nexaDialogTrigger" });
   protected readonly attrs = computed(() =>
     getDialogTriggerAttributes(this.dialog().open(), this.dialog().ids),
   );
 }
 
 /**
- * Closes the surrounding dialog on click. `axeDialogClose="value"` is emitted
+ * Closes the surrounding dialog on click. `nexaDialogClose="value"` is emitted
  * through `(closed)`. Add `closeAll` to close the dialogs it is nested in too.
  */
 @Directive({
-  selector: "[axeDialogClose]",
+  selector: "[nexaDialogClose]",
   host: { "(click)": "onClick()" },
 })
-export class AxeDialogClose {
-  protected readonly dialog = inject(AxeDialogBase);
-  readonly result = input<unknown>(undefined, { alias: "axeDialogClose" });
+export class NexaDialogClose {
+  protected readonly dialog = inject(NexaDialogBase);
+  readonly result = input<unknown>(undefined, { alias: "nexaDialogClose" });
   /** Also close every dialog this one is nested in. Default: only this dialog. */
   readonly closeAll = input(false, { transform: booleanAttribute });
 
@@ -344,11 +344,11 @@ export class AxeDialogClose {
 
 /** The dialog's heading; names the dialog (aria-labelledby). */
 @Directive({
-  selector: "[axeDialogTitle], [axeDrawerTitle]",
-  host: { class: "axe-dialog__title", "[id]": "dialog.ids.title" },
+  selector: "[nexaDialogTitle], [nexaDrawerTitle]",
+  host: { class: "nexa-dialog__title", "[id]": "dialog.ids.title" },
 })
-export class AxeDialogTitle {
-  protected readonly dialog = inject(AxeDialogBase);
+export class NexaDialogTitle {
+  protected readonly dialog = inject(NexaDialogBase);
   constructor() {
     inject(DestroyRef).onDestroy(this.dialog.register("title"));
   }
@@ -356,31 +356,31 @@ export class AxeDialogTitle {
 
 /** Supporting text; describes the dialog (aria-describedby). */
 @Directive({
-  selector: "[axeDialogDescription], [axeDrawerDescription]",
-  host: { class: "axe-dialog__description", "[id]": "dialog.ids.description" },
+  selector: "[nexaDialogDescription], [nexaDrawerDescription]",
+  host: { class: "nexa-dialog__description", "[id]": "dialog.ids.description" },
 })
-export class AxeDialogDescription {
-  protected readonly dialog = inject(AxeDialogBase);
+export class NexaDialogDescription {
+  protected readonly dialog = inject(NexaDialogBase);
   constructor() {
     inject(DestroyRef).onDestroy(this.dialog.register("description"));
   }
 }
 
 /** The main content; scrolls when the dialog is taller than the screen. */
-@Directive({ selector: "[axeDialogBody], [axeDrawerBody]", host: { class: "axe-dialog__body" } })
-export class AxeDialogBody {}
+@Directive({ selector: "[nexaDialogBody], [nexaDrawerBody]", host: { class: "nexa-dialog__body" } })
+export class NexaDialogBody {}
 
 /** Row of actions at the bottom. */
-@Directive({ selector: "[axeDialogFooter], [axeDrawerFooter]", host: { class: "axe-dialog__footer" } })
-export class AxeDialogFooter {}
+@Directive({ selector: "[nexaDialogFooter], [nexaDrawerFooter]", host: { class: "nexa-dialog__footer" } })
+export class NexaDialogFooter {}
 
 /** Everything needed for dialogs, for one `imports` entry. */
-export const AXE_DIALOG = [
-  AxeDialog,
-  AxeDialogTrigger,
-  AxeDialogClose,
-  AxeDialogTitle,
-  AxeDialogDescription,
-  AxeDialogBody,
-  AxeDialogFooter,
+export const NEXA_DIALOG = [
+  NexaDialog,
+  NexaDialogTrigger,
+  NexaDialogClose,
+  NexaDialogTitle,
+  NexaDialogDescription,
+  NexaDialogBody,
+  NexaDialogFooter,
 ] as const;

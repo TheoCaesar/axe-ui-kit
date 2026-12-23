@@ -1,9 +1,9 @@
 import { Directive, booleanAttribute, computed, input, numberAttribute } from "@angular/core";
-import type { FloatingOptions, FloatingPlacement } from "@axe-ui/core";
+import type { FloatingOptions, FloatingPlacement } from "@nexa-ui/core";
 
 /** The positioning inputs shared by popovers and menus. */
 @Directive()
-export abstract class AxeFloatingInputs {
+export abstract class NexaFloatingInputs {
   /** Preferred side and alignment; flips when there is no room. */
   readonly placement = input<FloatingPlacement>();
   /** Gap to the trigger, in px. */

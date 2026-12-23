@@ -1,8 +1,27 @@
 {
-  "name": "@axe-ui/react",
-  "version": "0.0.0",
-  "description": "React components for axe-ui, built on @axe-ui/core and styled by @axe-ui/tokens.",
+  "name": "@nexa-ui/react",
+  "version": "0.1.0",
+  "description": "React components for nexa-ui, built on @nexa-ui/core and styled by @nexa-ui/tokens.",
+  "keywords": [
+    "react",
+    "react-components",
+    "components",
+    "ui",
+    "ui-kit",
+    "design-system",
+    "accessibility",
+    "data-table"
+  ],
   "license": "MIT",
+  "homepage": "https://github.com/TheoCaesar/axe-ui-kit#readme",
+  "bugs": {
+    "url": "https://github.com/TheoCaesar/axe-ui-kit/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TheoCaesar/axe-ui-kit.git",
+    "directory": "packages/react"
+  },
   "type": "module",
   "sideEffects": false,
   "exports": {
@@ -16,7 +35,8 @@
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "CHANGELOG.md"
   ],
   "publishConfig": {
     "access": "public"
@@ -32,16 +52,16 @@
     "build-storybook": "storybook build"
   },
   "dependencies": {
-    "@axe-ui/core": "workspace:^",
-    "@axe-ui/tokens": "workspace:^"
+    "@nexa-ui/core": "workspace:^",
+    "@nexa-ui/tokens": "workspace:^"
   },
   "peerDependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@axe-ui/eslint-config": "workspace:*",
-    "@axe-ui/typescript-config": "workspace:*",
+    "@nexa-ui/eslint-config": "workspace:*",
+    "@nexa-ui/typescript-config": "workspace:*",
     "@storybook/react-vite": "11.0.6",
     "@testing-library/dom": "10.4.1",
     "@testing-library/react": "16.3.3",

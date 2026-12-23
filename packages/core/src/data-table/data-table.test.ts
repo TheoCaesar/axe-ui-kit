@@ -107,7 +107,7 @@ describe("columns", () => {
       [null, false],
       ["end", true],
     ]);
-    expect(views[1]!.style).toEqual({ "inset-inline-start": "var(--axe-pin-1, 0px)" });
+    expect(views[1]!.style).toEqual({ "inset-inline-start": "var(--nexa-pin-1, 0px)" });
     expect(getMoveTarget(views, "a", -1)).toBeNull();
     expect(getMoveTarget(views, "a", 1)).toBe("c");
   });
@@ -148,7 +148,7 @@ describe("columns", () => {
     expect(getAriaSort(sorted, "a")).toBe("descending");
     expect(getAriaSort(sorted, "b")).toBeUndefined();
     expect(getDataTableClassName({ size: "lg", striped: true }, sorted)).toBe(
-      "axe-data-table axe-data-table--outline axe-data-table--sm axe-data-table--striped axe-data-table--hover axe-data-table--sticky-header",
+      "nexa-data-table nexa-data-table--outline nexa-data-table--sm nexa-data-table--striped nexa-data-table--hover nexa-data-table--sticky-header",
     );
   });
 
@@ -162,7 +162,7 @@ describe("columns", () => {
       hide: true,
     });
     const view = getColumnViews([actions], state()).at(-1)!;
-    expect(getCellClassName(view)).toBe("axe-data-table__cell axe-data-table__cell--end");
+    expect(getCellClassName(view)).toBe("nexa-data-table__cell nexa-data-table__cell--end");
     const data = [{ a: "y" }];
     expect(getDataTableCsv([columns[0]!, actions], data)).toBe("A\r\ny");
     const found = createDataTableEngine<Row>().compute({

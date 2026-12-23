@@ -134,14 +134,14 @@ describe("<TabsTrigger> icons and badges", () => {
       </Tabs>,
     );
     const inbox = screen.getByRole("tab", { name: "Inbox 99+" });
-    expect(inbox.querySelector(".axe-tabs__icon")?.getAttribute("aria-hidden")).toBe("true");
-    expect(inbox.querySelector(".axe-tabs__badge")?.textContent).toBe("99+");
-    expect(inbox.closest(".axe-tabs")?.classList.contains("axe-tabs--icon-top")).toBe(true);
+    expect(inbox.querySelector(".nexa-tabs__icon")?.getAttribute("aria-hidden")).toBe("true");
+    expect(inbox.querySelector(".nexa-tabs__badge")?.textContent).toBe("99+");
+    expect(inbox.closest(".nexa-tabs")?.classList.contains("nexa-tabs--icon-top")).toBe(true);
 
     const home = screen.getByRole("tab", { name: "Home" });
-    expect(home.classList.contains("axe-tabs__tab--icon-only")).toBe(true);
-    expect(home.querySelector(".axe-tabs__label")).toBeNull();
+    expect(home.classList.contains("nexa-tabs__tab--icon-only")).toBe(true);
+    expect(home.querySelector(".nexa-tabs__label")).toBeNull();
 
-    expect(screen.getByRole("tab", { name: "Spam" }).querySelector(".axe-tabs__badge")).toBeNull();
+    expect(screen.getByRole("tab", { name: "Spam" }).querySelector(".nexa-tabs__badge")).toBeNull();
   });
 });

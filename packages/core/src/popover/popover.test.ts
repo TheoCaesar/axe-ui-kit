@@ -10,9 +10,9 @@ const ids = getPopoverIds("p");
 
 describe("popover", () => {
   it("builds class names", () => {
-    expect(getPopoverClassName()).toBe("axe-popover axe-popover--md");
+    expect(getPopoverClassName()).toBe("nexa-popover nexa-popover--md");
     expect(getPopoverClassName({ size: "auto", matchTriggerWidth: true, showCloseButton: true })).toBe(
-      "axe-popover axe-popover--auto axe-popover--match-trigger axe-popover--closable",
+      "nexa-popover nexa-popover--auto nexa-popover--match-trigger nexa-popover--closable",
     );
   });
   it("is a non-modal dialog labelled by the parts that exist", () => {

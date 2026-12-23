@@ -18,18 +18,18 @@ import { Keys } from "../utils/keys";
  *
  * Anatomy. The field looks like an Input, so it uses the Input's classes:
  *
- *   div.axe-input.axe-date-picker
- *     label.axe-input__label
- *     div.axe-input__control                  the visible box
- *       input.axe-input__native               one, or two for a period
- *       span.axe-date-picker__separator       "–" between them
- *       button.axe-select__clear              when clearable and there is a value
- *       button.axe-date-picker__toggle        opens the calendar
- *     div.axe-input__footer                   helper or error text
- *   div.axe-popover
- *     div.axe-date-picker__panel
- *       div.axe-date-picker__presets          optional: "Last 7 days", …
- *       div.axe-calendar
+ *   div.nexa-input.nexa-date-picker
+ *     label.nexa-input__label
+ *     div.nexa-input__control                  the visible box
+ *       input.nexa-input__native               one, or two for a period
+ *       span.nexa-date-picker__separator       "–" between them
+ *       button.nexa-select__clear              when clearable and there is a value
+ *       button.nexa-date-picker__toggle        opens the calendar
+ *     div.nexa-input__footer                   helper or error text
+ *   div.nexa-popover
+ *     div.nexa-date-picker__panel
+ *       div.nexa-date-picker__presets          optional: "Last 7 days", …
+ *       div.nexa-calendar
  *
  * Typing works in the order of the language. The text becomes the value on
  * Enter or when leaving the field; what isn't an allowed date is put back.
@@ -74,7 +74,7 @@ export const DATE_PICKER_LABELS: DatePickerLabels = {
   more: getMoreText,
 };
 
-export const DATE_PICKER_CLASS = "axe-date-picker";
+export const DATE_PICKER_CLASS = "nexa-date-picker";
 
 export function getDatePickerClassName(
   options: DatePickerOptions & { mode?: CalendarMode; typeable?: boolean } = {},

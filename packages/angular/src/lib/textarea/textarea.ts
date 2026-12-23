@@ -25,33 +25,33 @@ import {
   type TextareaResize,
   type TextareaSize,
   type TextareaVariant,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 
 const optionalNumber = (v: unknown) => (v == null || v === "" ? undefined : numberAttribute(v));
 
 /**
  * Multi-line text field.
  *
- *   <axe-textarea label="Comment" [(value)]="comment" />
- *   <axe-textarea label="Comment" [formControl]="commentCtrl" autoResize [maxRows]="8" />
- *   <axe-textarea label="Bio" name="bio" [(ngModel)]="bio" [maxLength]="500" showCount />
+ *   <nexa-textarea label="Comment" [(value)]="comment" />
+ *   <nexa-textarea label="Comment" [formControl]="commentCtrl" autoResize [maxRows]="8" />
+ *   <nexa-textarea label="Bio" name="bio" [(ngModel)]="bio" [maxLength]="500" showCount />
  */
 @Component({
-  selector: "axe-textarea",
+  selector: "nexa-textarea",
   host: { "[class]": "className()" },
   template: `
     @if (label()) {
-      <label class="axe-textarea__label" [id]="ids.label" [for]="resolvedId()">
+      <label class="nexa-textarea__label" [id]="ids.label" [for]="resolvedId()">
         {{ label() }}
         @if (isRequired()) {
-          <span class="axe-textarea__required" aria-hidden="true">*</span>
+          <span class="nexa-textarea__required" aria-hidden="true">*</span>
         }
       </label>
     }
-    <div class="axe-textarea__control">
+    <div class="nexa-textarea__control">
       <textarea
         #native
-        class="axe-textarea__native"
+        class="nexa-textarea__native"
         [id]="resolvedId()"
         [value]="value()"
         [rows]="rows()"
@@ -69,20 +69,20 @@ const optionalNumber = (v: unknown) => (v == null || v === "" ? undefined : numb
       ></textarea>
     </div>
     @if (helperText() || showError() || countText() !== null) {
-      <div class="axe-textarea__footer">
+      <div class="nexa-textarea__footer">
         @if (showError()) {
-          <p class="axe-textarea__error" [id]="ids.error">{{ errorText() }}</p>
+          <p class="nexa-textarea__error" [id]="ids.error">{{ errorText() }}</p>
         } @else if (helperText()) {
-          <p class="axe-textarea__helper" [id]="ids.helper">{{ helperText() }}</p>
+          <p class="nexa-textarea__helper" [id]="ids.helper">{{ helperText() }}</p>
         }
         @if (countText() !== null) {
-          <span class="axe-textarea__count" [id]="ids.count">{{ countText() }}</span>
+          <span class="nexa-textarea__count" [id]="ids.count">{{ countText() }}</span>
         }
       </div>
     }
   `,
 })
-export class AxeTextarea implements ControlValueAccessor, DoCheck {
+export class NexaTextarea implements ControlValueAccessor, DoCheck {
   readonly variant = input<TextareaVariant>();
   readonly size = input<TextareaSize>();
   readonly resize = input<TextareaResize>();
@@ -115,7 +115,7 @@ export class AxeTextarea implements ControlValueAccessor, DoCheck {
   /** The text. Supports `[(value)]`. */
   readonly value = model("");
 
-  protected readonly ids = getTextareaIds(createId("axe-textarea"));
+  protected readonly ids = getTextareaIds(createId("nexa-textarea"));
   protected readonly resolvedId = computed(() => this.textareaId() ?? this.ids.textarea);
 
   private readonly formDisabled = signal(false);

@@ -1,10 +1,16 @@
-# @axe-ui/tokens
+# @nexa-ui/tokens
 
-Design tokens and shared component styles for axe-ui.
+Design tokens and shared component styles for nexa-ui.
 
 ```css
-@import "@axe-ui/tokens/axe-ui.css"; /* tokens + all components */
-@import "@axe-ui/tokens/tokens.css"; /* only the CSS variables */
+@import "@nexa-ui/tokens/nexa-ui.css"; /* tokens + all components */
+@import "@nexa-ui/tokens/tokens.css"; /* only the CSS variables */
 ```
 
-Dark theme: set `data-axe-theme="dark"` on a container. Tokens are also exported as typed JS: `import { tokens } from "@axe-ui/tokens"`.
+Dark theme: set `data-nexa-theme="dark"` on a container. Tokens are also exported as typed JS: `import { tokens } from "@nexa-ui/tokens"`.
+
+All components and options: [the repository](https://github.com/TheoCaesar/axe-ui-kit#components).
+
+## License
+
+MIT

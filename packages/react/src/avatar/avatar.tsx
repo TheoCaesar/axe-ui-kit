@@ -14,7 +14,7 @@ import {
   type AvatarOptions,
   type AvatarShape,
   type AvatarSize,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import {
   Children,
   createContext,
@@ -84,7 +84,7 @@ export function Avatar({
       {src && imageState !== "error" && (
         <img
           {...imageProps}
-          className="axe-avatar__image"
+          className="nexa-avatar__image"
           src={src}
           alt=""
           hidden={!view.showImage}
@@ -95,11 +95,11 @@ export function Avatar({
       {!view.showImage &&
         (children ??
           (view.initials ? (
-            <span className="axe-avatar__initials" aria-hidden="true">
+            <span className="nexa-avatar__initials" aria-hidden="true">
               {view.initials}
             </span>
           ) : (
-            <svg className="axe-avatar__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <svg className="nexa-avatar__icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d={AVATAR_ICON_PATH} />
             </svg>
           )))}
@@ -142,7 +142,7 @@ export function AvatarGroup({
           <span
             role="img"
             aria-label={surplusLabel(layout.surplus)}
-            className={cx(getAvatarClassName({ size, shape, color: "neutral" }), "axe-avatar--surplus")}
+            className={cx(getAvatarClassName({ size, shape, color: "neutral" }), "nexa-avatar--surplus")}
           >
             <span aria-hidden="true">+{layout.surplus}</span>
           </span>

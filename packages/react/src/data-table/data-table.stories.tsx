@@ -1,4 +1,4 @@
-import { DATA_TABLE_SIZES, DATA_TABLE_VARIANTS, type ButtonColor, type DataTableState } from "@axe-ui/core";
+import { DATA_TABLE_SIZES, DATA_TABLE_VARIANTS, type ButtonColor, type DataTableState } from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { action } from "storybook/actions";
 import { useEffect, useMemo, useState } from "react";

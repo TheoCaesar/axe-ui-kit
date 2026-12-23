@@ -1,4 +1,4 @@
-import { PAGINATION_SHAPES, PAGINATION_SIZES, PAGINATION_VARIANTS } from "@axe-ui/core";
+import { PAGINATION_SHAPES, PAGINATION_SIZES, PAGINATION_VARIANTS } from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Pagination, type PaginationProps } from "./pagination";
 

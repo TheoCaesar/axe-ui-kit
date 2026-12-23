@@ -69,33 +69,33 @@ import {
   type DataTableSize,
   type DataTableState,
   type DataTableVariant,
-} from "@axe-ui/core";
-import { AxeButton } from "../button/button";
-import { AxeCheckbox } from "../checkbox/checkbox";
-import { AxePagination } from "../pagination/pagination";
-import { AxeProgress } from "../progress/progress";
-import { AxeSkeleton } from "../skeleton/skeleton";
+} from "@nexa-ui/core";
+import { NexaButton } from "../button/button";
+import { NexaCheckbox } from "../checkbox/checkbox";
+import { NexaPagination } from "../pagination/pagination";
+import { NexaProgress } from "../progress/progress";
+import { NexaSkeleton } from "../skeleton/skeleton";
 import { downloadText } from "../utils/download";
 import { optionalNumber } from "../utils/floating";
 import {
-  AxeDataTableFilter,
-  AxeDataTableHead,
-  AxeDataTableIcon,
-  AxeDataTableToolbar,
-  AxeTableBulkActions,
-  AxeTableCell,
-  AxeTableDetail,
-  AxeTableEmpty,
-  AxeTableFooter,
-  AxeTableHeader,
-  AxeTableToolbar,
-  type AxeTableColumnTemplate,
+  NexaDataTableFilter,
+  NexaDataTableHead,
+  NexaDataTableIcon,
+  NexaDataTableToolbar,
+  NexaTableBulkActions,
+  NexaTableCell,
+  NexaTableDetail,
+  NexaTableEmpty,
+  NexaTableFooter,
+  NexaTableHeader,
+  NexaTableToolbar,
+  type NexaTableColumnTemplate,
   type DataTableChange,
 } from "./data-table-parts";
 
 /** The templates for columns, by column id. */
 function byColumn(
-  list: Signal<readonly AxeTableColumnTemplate[]>,
+  list: Signal<readonly NexaTableColumnTemplate[]>,
 ): Signal<Map<string, TemplateRef<unknown>>> {
   return computed(() => new Map(list().map((one) => [one.column(), one.template])));
 }
@@ -108,43 +108,43 @@ function byColumn(
  *     { id: "age", header: "Age", align: "end", filter: "number" },
  *   ];
  *
- *   <axe-data-table ariaLabel="People" [columns]="columns" [data]="people" showSearch>
- *     <ng-template axeTableCell="name" let-row><strong>{{ row.name }}</strong></ng-template>
- *   </axe-data-table>
+ *   <nexa-data-table ariaLabel="People" [columns]="columns" [data]="people" showSearch>
+ *     <ng-template nexaTableCell="name" let-row><strong>{{ row.name }}</strong></ng-template>
+ *   </nexa-data-table>
  *
  * Everything the user changes is in one object, `[(state)]`. Give it the parts
  * you want to start with; it holds all of them after the first change.
  */
 @Component({
-  selector: "axe-data-table",
-  exportAs: "axeDataTable",
+  selector: "nexa-data-table",
+  exportAs: "nexaDataTable",
   imports: [
     NgTemplateOutlet,
-    AxeButton,
-    AxeCheckbox,
-    AxePagination,
-    AxeProgress,
-    AxeSkeleton,
-    AxeDataTableFilter,
-    AxeDataTableHead,
-    AxeDataTableIcon,
-    AxeDataTableToolbar,
+    NexaButton,
+    NexaCheckbox,
+    NexaPagination,
+    NexaProgress,
+    NexaSkeleton,
+    NexaDataTableFilter,
+    NexaDataTableHead,
+    NexaDataTableIcon,
+    NexaDataTableToolbar,
   ],
   host: { "[class]": "className()", "[attr.aria-busy]": "loading() || null" },
   template: `
     <ng-template #toggleButton let-id let-open="open">
       <button
         type="button"
-        class="axe-data-table__icon-button axe-data-table__toggle"
+        class="nexa-data-table__icon-button nexa-data-table__toggle"
         [attr.aria-expanded]="open"
         [attr.aria-label]="open ? texts().collapseRow : texts().expandRow"
         (click)="toggle(id)"
       >
-        <svg axeDataTableIcon [d]="chevron" />
+        <svg nexaDataTableIcon [d]="chevron" />
       </button>
     </ng-template>
 
-    <axe-data-table-toolbar
+    <nexa-data-table-toolbar
       [columns]="columns()"
       [state]="current()"
       [options]="options()"
@@ -154,17 +154,17 @@ function byColumn(
       (exportCsv)="exportCsv()"
     />
     @if (selectable() && (!single() || bulkTemplate()) && current().selected.length > 0) {
-      <div class="axe-data-table__bulk">
-        <span class="axe-data-table__count">{{ texts().selected(current().selected.length) }}</span>
+      <div class="nexa-data-table__bulk">
+        <span class="nexa-data-table__count">{{ texts().selected(current().selected.length) }}</span>
         @if (canSelectAll()) {
-          <button axeButton size="sm" variant="ghost" (click)="select(matchingIds(), true)">
+          <button nexaButton size="sm" variant="ghost" (click)="select(matchingIds(), true)">
             {{ texts().selectAllMatching(matchingIds().length) }}
           </button>
         }
-        <button axeButton size="sm" variant="ghost" (click)="clearSelection()">
+        <button nexaButton size="sm" variant="ghost" (click)="clearSelection()">
           {{ texts().clearSelection }}
         </button>
-        <span class="axe-data-table__spacer"></span>
+        <span class="nexa-data-table__spacer"></span>
         @if (bulkTemplate(); as bulk) {
           <ng-container
             [ngTemplateOutlet]="bulk.template"
@@ -173,25 +173,25 @@ function byColumn(
         }
       </div>
     }
-    <div class="axe-data-table__frame">
+    <div class="nexa-data-table__frame">
       @if (loading() && rows().length > 0) {
-        <div class="axe-data-table__progress"><axe-progress size="sm" [ariaLabel]="texts().loading" /></div>
+        <div class="nexa-data-table__progress"><nexa-progress size="sm" [ariaLabel]="texts().loading" /></div>
       }
       <div
         #scroller
-        class="axe-data-table__scroller"
+        class="nexa-data-table__scroller"
         role="group"
         [attr.aria-label]="ariaLabel() ?? null"
         [style.max-height]="cssMaxHeight()"
       >
         <table
-          class="axe-data-table__table"
+          class="nexa-data-table__table"
           [attr.aria-label]="ariaLabel() ?? null"
           [attr.aria-rowcount]="options().virtual ? rows().length + 1 : null"
           [style.width]="tableWidth()"
         >
           @if (caption()) {
-            <caption class="axe-data-table__caption">
+            <caption class="nexa-data-table__caption">
               {{
                 caption()
               }}
@@ -202,16 +202,16 @@ function byColumn(
               <col [style.width.px]="view.width ?? null" />
             }
           </colgroup>
-          <thead class="axe-data-table__header">
+          <thead class="nexa-data-table__header">
             @if (headerGroups().length > 0) {
               <tr>
                 @for (group of headerGroups(); track group.key) {
                   @if (group.label === undefined) {
-                    <td class="axe-data-table__head" [attr.colspan]="group.span"></td>
+                    <td class="nexa-data-table__head" [attr.colspan]="group.span"></td>
                   } @else {
                     <th
                       scope="colgroup"
-                      class="axe-data-table__head axe-data-table__head-group"
+                      class="nexa-data-table__head nexa-data-table__head-group"
                       [attr.colspan]="group.span"
                     >
                       {{ group.label }}
@@ -233,7 +233,7 @@ function byColumn(
                   [attr.data-reorder]="canReorder(view) ? '' : null"
                 >
                   @if (view.column) {
-                    <axe-data-table-head
+                    <nexa-data-table-head
                       [view]="view"
                       [views]="views()"
                       [columns]="columns()"
@@ -247,7 +247,7 @@ function byColumn(
                       (changed)="change($event)"
                     />
                   } @else if (view.kind === "select" && !single()) {
-                    <axe-checkbox
+                    <nexa-checkbox
                       [size]="checkboxSize()"
                       [ariaLabel]="texts().selectPage"
                       [checked]="selectionOf(pageIds())"
@@ -255,7 +255,7 @@ function byColumn(
                       (checkedChange)="select(pageIds(), $event === true)"
                     />
                   } @else {
-                    <span class="axe-data-table__sr-only">{{
+                    <span class="nexa-data-table__sr-only">{{
                       view.kind === "select" ? texts().selectRow : texts().details
                     }}</span>
                   }
@@ -263,11 +263,11 @@ function byColumn(
               }
             </tr>
             @if (filterRow()) {
-              <tr class="axe-data-table__filter-row">
+              <tr class="nexa-data-table__filter-row">
                 @for (view of views(); track view.id) {
                   <td [class]="cellClass(view, 'head')" [style]="view.style">
                     @if (view.column?.filter) {
-                      <axe-data-table-filter
+                      <nexa-data-table-filter
                         compact
                         [column]="view.column!"
                         [value]="current().filters[view.id]"
@@ -282,41 +282,41 @@ function byColumn(
               </tr>
             }
           </thead>
-          <tbody class="axe-data-table__body">
+          <tbody class="nexa-data-table__body">
             @if (error()) {
               <tr>
                 <td [attr.colspan]="views().length">
-                  <div class="axe-data-table__message axe-data-table__message--error" role="alert">
+                  <div class="nexa-data-table__message nexa-data-table__message--error" role="alert">
                     {{ error() }}
                   </div>
                 </td>
               </tr>
             } @else if (rows().length > 0) {
               @if (window().start > 0) {
-                <tr class="axe-data-table__spacer-row" aria-hidden="true">
+                <tr class="nexa-data-table__spacer-row" aria-hidden="true">
                   <td [attr.colspan]="views().length" [style.height.px]="window().start * rowHeight()"></td>
                 </tr>
               }
               @for (row of shownRows(); track row.id) {
                 @if (row.group) {
                   <tr
-                    class="axe-data-table__row axe-data-table__row--group"
+                    class="nexa-data-table__row nexa-data-table__row--group"
                     [style.height.px]="options().virtual ? rowHeight() : null"
                     [attr.aria-rowindex]="options().virtual ? window().start + $index + 2 : null"
                   >
                     @for (cell of groupCells(row); track cell.view.id) {
                       <td [attr.colspan]="cell.span" [class]="cell.className" [style]="cell.view.style">
                         @if (cell.label) {
-                          <span class="axe-data-table__lead" [style.--_depth]="row.depth">
+                          <span class="nexa-data-table__lead" [style.--_depth]="row.depth">
                             <ng-container
                               [ngTemplateOutlet]="toggleButton"
                               [ngTemplateOutletContext]="{ $implicit: row.id, open: row.expanded }"
                             />
-                            <span class="axe-data-table__lead-text">{{ groupText(row) }}</span>
+                            <span class="nexa-data-table__lead-text">{{ groupText(row) }}</span>
                           </span>
                         } @else if (cell.view.kind === "select") {
                           @if (!single()) {
-                            <axe-checkbox
+                            <nexa-checkbox
                               [size]="checkboxSize()"
                               [ariaLabel]="texts().selectGroup + ': ' + groupText(row)"
                               [checked]="selectionOf(selectableIds(row))"
@@ -345,7 +345,7 @@ function byColumn(
                         @if (view.kind === "select") {
                           <!-- The click comes before the change, so Shift is known by then. -->
                           <span (click)="onCheckboxClick($event)">
-                            <axe-checkbox
+                            <nexa-checkbox
                               [size]="checkboxSize()"
                               [ariaLabel]="rowLabel(row)"
                               [checked]="selected().has(row.id)"
@@ -361,16 +361,16 @@ function byColumn(
                             />
                           }
                         } @else if (view.id === firstData() && (tree() || row.depth > 0)) {
-                          <span class="axe-data-table__lead" [style.--_depth]="row.depth">
+                          <span class="nexa-data-table__lead" [style.--_depth]="row.depth">
                             @if (row.hasChildren) {
                               <ng-container
                                 [ngTemplateOutlet]="toggleButton"
                                 [ngTemplateOutletContext]="{ $implicit: row.id, open: row.expanded }"
                               />
                             } @else if (tree()) {
-                              <span class="axe-data-table__lead-space"></span>
+                              <span class="nexa-data-table__lead-space"></span>
                             }
-                            <span class="axe-data-table__lead-text">
+                            <span class="nexa-data-table__lead-text">
                               <ng-container
                                 [ngTemplateOutlet]="cell"
                                 [ngTemplateOutletContext]="{ row: row.original, column: view.column }"
@@ -388,9 +388,9 @@ function byColumn(
                   </tr>
                   @if (detailTemplate(); as detail) {
                     @if (isOpen(row.id) && hasDetail()(row.original)) {
-                      <tr class="axe-data-table__detail">
-                        <td class="axe-data-table__cell" [attr.colspan]="views().length">
-                          <div class="axe-data-table__detail-content">
+                      <tr class="nexa-data-table__detail">
+                        <td class="nexa-data-table__cell" [attr.colspan]="views().length">
+                          <div class="nexa-data-table__detail-content">
                             <ng-container
                               [ngTemplateOutlet]="detail.template"
                               [ngTemplateOutletContext]="{ $implicit: row.original }"
@@ -403,7 +403,7 @@ function byColumn(
                 }
               }
               @if (window().end < rows().length) {
-                <tr class="axe-data-table__spacer-row" aria-hidden="true">
+                <tr class="nexa-data-table__spacer-row" aria-hidden="true">
                   <td
                     [attr.colspan]="views().length"
                     [style.height.px]="(rows().length - window().end) * rowHeight()"
@@ -414,14 +414,14 @@ function byColumn(
               @for (line of skeletonRows(); track line) {
                 <tr>
                   @for (view of views(); track view.id) {
-                    <td [class]="cellClass(view)" [style]="view.style"><axe-skeleton /></td>
+                    <td [class]="cellClass(view)" [style]="view.style"><nexa-skeleton /></td>
                   }
                 </tr>
               }
             } @else {
               <tr>
                 <td [attr.colspan]="views().length">
-                  <div class="axe-data-table__message">
+                  <div class="nexa-data-table__message">
                     @if (filtering()) {
                       {{ texts().noResults }}
                     } @else if (emptyTemplate(); as empty) {
@@ -435,7 +435,7 @@ function byColumn(
             }
           </tbody>
           @if (hasFooter()) {
-            <tfoot class="axe-data-table__totals">
+            <tfoot class="nexa-data-table__totals">
               <tr>
                 @for (view of views(); track view.id) {
                   <td [class]="cellClass(view)" [style]="view.style">
@@ -455,10 +455,10 @@ function byColumn(
         </table>
       </div>
     </div>
-    <span class="axe-data-table__sr-only" role="status">{{ statusText() }}</span>
+    <span class="nexa-data-table__sr-only" role="status">{{ statusText() }}</span>
     @if (options().pagination && !error()) {
-      <div class="axe-data-table__footer">
-        <axe-pagination
+      <div class="nexa-data-table__footer">
+        <nexa-pagination
           size="sm"
           showRange
           [total]="result().total"
@@ -475,7 +475,7 @@ function byColumn(
     <ng-template #cell let-row="row" let-column="column">
       @if (cellTemplates().get(column.id); as custom) {
         @if (column.actions) {
-          <div class="axe-data-table__actions">
+          <div class="nexa-data-table__actions">
             <ng-container [ngTemplateOutlet]="custom" [ngTemplateOutletContext]="{ $implicit: row }" />
           </div>
         } @else {
@@ -490,7 +490,7 @@ function byColumn(
     </ng-template>
   `,
 })
-export class AxeDataTable<T> {
+export class NexaDataTable<T> {
   readonly columns = input.required<ReadonlyArray<DataTableColumn<T>>>();
   readonly data = input.required<readonly T[]>();
   /** Unique id of a row. Default: its `id`, or else its place in the list. */
@@ -528,7 +528,7 @@ export class AxeDataTable<T> {
   readonly pageSizeOptions = input<readonly number[]>(DATA_TABLE_PAGE_SIZES);
   /** Filters behind a button in the header, or always visible below it. */
   readonly filterDisplay = input<"popover" | "row">();
-  /** Draw only the rows in view. Needs a `maxHeight`; doesn't work with `axeTableDetail`. */
+  /** Draw only the rows in view. Needs a `maxHeight`; doesn't work with `nexaTableDetail`. */
   readonly virtual = input(false, { transform: booleanAttribute });
   readonly showTotals = input(false, { transform: booleanAttribute });
   readonly showSearch = input(false, { transform: booleanAttribute });
@@ -540,7 +540,7 @@ export class AxeDataTable<T> {
 
   /** Children of a row, which makes the table a tree. */
   readonly getSubRows = input<(row: T) => readonly T[] | undefined>();
-  /** Which rows have something to show in `axeTableDetail`. */
+  /** Which rows have something to show in `nexaTableDetail`. */
   readonly hasDetail = input<(row: T) => boolean>(() => true);
   readonly isRowSelectable = input<(row: T) => boolean>(() => true);
   /** Accessible name of a row's checkbox. */
@@ -551,7 +551,7 @@ export class AxeDataTable<T> {
 
   /** What the server does: `true`, or some of "sort", "filter" and "page". */
   readonly manual = input<DataTableManual, DataTableManual | "">(false, {
-    // "" is what the bare attribute gives: <axe-data-table manual>.
+    // "" is what the bare attribute gives: <nexa-data-table manual>.
     transform: (value) => (value === "" ? true : value),
   });
   /** Number of rows on the server, when it does the paging. */
@@ -567,16 +567,16 @@ export class AxeDataTable<T> {
   /** A click on a row, not on a button or link in it. For the mouse only: also give the row a link or button. */
   readonly rowClick = output<{ row: T; event: MouseEvent }>();
 
-  private readonly cells = contentChildren(AxeTableCell);
+  private readonly cells = contentChildren(NexaTableCell);
   protected readonly cellTemplates = byColumn(this.cells);
-  private readonly headers = contentChildren(AxeTableHeader);
+  private readonly headers = contentChildren(NexaTableHeader);
   protected readonly headerTemplates = byColumn(this.headers);
-  private readonly footers = contentChildren(AxeTableFooter);
+  private readonly footers = contentChildren(NexaTableFooter);
   protected readonly footerTemplates = byColumn(this.footers);
-  protected readonly detailTemplate = contentChild(AxeTableDetail);
-  protected readonly toolbarTemplate = contentChild(AxeTableToolbar);
-  protected readonly bulkTemplate = contentChild(AxeTableBulkActions);
-  protected readonly emptyTemplate = contentChild(AxeTableEmpty);
+  protected readonly detailTemplate = contentChild(NexaTableDetail);
+  protected readonly toolbarTemplate = contentChild(NexaTableToolbar);
+  protected readonly bulkTemplate = contentChild(NexaTableBulkActions);
+  protected readonly emptyTemplate = contentChild(NexaTableEmpty);
 
   protected readonly chevron = DATA_TABLE_ICON_PATHS.chevron;
   protected readonly cellClass = getCellClassName;
@@ -850,7 +850,7 @@ export class AxeDataTable<T> {
     return getAriaSort(this.current(), id) ?? null;
   }
   protected rowClass(row: DataTableEngineRow<T>): string {
-    return `axe-data-table__row ${this.getRowClassName()?.(row.original) ?? ""}`.trim();
+    return `nexa-data-table__row ${this.getRowClassName()?.(row.original) ?? ""}`.trim();
   }
   protected rowLabel(row: DataTableEngineRow<T>): string {
     const name = this.getRowLabel()?.(row.original);
@@ -871,13 +871,13 @@ export class AxeDataTable<T> {
 }
 
 /** The table and all its templates, for one `imports` entry. */
-export const AXE_DATA_TABLE = [
-  AxeDataTable,
-  AxeTableCell,
-  AxeTableHeader,
-  AxeTableFooter,
-  AxeTableDetail,
-  AxeTableToolbar,
-  AxeTableBulkActions,
-  AxeTableEmpty,
+export const NEXA_DATA_TABLE = [
+  NexaDataTable,
+  NexaTableCell,
+  NexaTableHeader,
+  NexaTableFooter,
+  NexaTableDetail,
+  NexaTableToolbar,
+  NexaTableBulkActions,
+  NexaTableEmpty,
 ] as const;

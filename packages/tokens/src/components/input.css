@@ -1,5 +1,5 @@
 /*
- * Input styles. Class names come from @axe-ui/core (getInputClassName).
+ * Input styles. Class names come from @nexa-ui/core (getInputClassName).
  * Private custom properties (--_*) hold the per-variant/per-size values so the
  * rules below stay the same for every combination.
  */
@@ -9,75 +9,75 @@
  * sizes never overflow their container. Set here instead of relying on a
  * global CSS reset, because many apps (and Storybook) have none.
  */
-.axe-input,
-.axe-input *,
-.axe-input *::before,
-.axe-input *::after {
+.nexa-input,
+.nexa-input *,
+.nexa-input *::before,
+.nexa-input *::after {
   box-sizing: border-box;
 }
 
-.axe-input {
-  --_border: var(--axe-color-border);
-  --_border-hover: var(--axe-color-border-hover);
-  --_accent: var(--axe-color-primary);
-  --_bg: var(--axe-color-surface);
+.nexa-input {
+  --_border: var(--nexa-color-border);
+  --_border-hover: var(--nexa-color-border-hover);
+  --_accent: var(--nexa-color-primary);
+  --_bg: var(--nexa-color-surface);
   --_height: 2.5rem;
-  --_px: var(--axe-space-3);
-  --_font-size: var(--axe-font-size-md);
+  --_px: var(--nexa-space-3);
+  --_font-size: var(--nexa-font-size-md);
 
   display: inline-flex;
   flex-direction: column;
-  gap: var(--axe-space-1);
+  gap: var(--nexa-space-1);
   min-width: 12rem;
-  font-family: var(--axe-font-family);
-  color: var(--axe-color-text);
+  font-family: var(--nexa-font-family);
+  color: var(--nexa-color-text);
 }
 
-.axe-input--full-width {
+.nexa-input--full-width {
   display: flex;
   width: 100%;
 }
 
-.axe-input__label {
-  font-size: var(--axe-font-size-sm);
-  font-weight: var(--axe-font-weight-medium);
+.nexa-input__label {
+  font-size: var(--nexa-font-size-sm);
+  font-weight: var(--nexa-font-weight-medium);
 }
 
-.axe-input__required {
+.nexa-input__required {
   margin-inline-start: 0.125rem;
-  color: var(--axe-color-danger);
+  color: var(--nexa-color-danger);
 }
 
-.axe-input__control {
+.nexa-input__control {
   display: flex;
   align-items: center;
-  gap: var(--axe-space-2);
+  gap: var(--nexa-space-2);
   min-height: var(--_height);
   padding-inline: var(--_px);
   border: 1px solid var(--_border);
-  border-radius: var(--axe-radius-md);
+  border-radius: var(--nexa-radius-md);
   background: var(--_bg);
   font-size: var(--_font-size);
   transition:
-    border-color var(--axe-motion-duration-fast) var(--axe-motion-easing),
-    box-shadow var(--axe-motion-duration-fast) var(--axe-motion-easing);
+    border-color var(--nexa-motion-duration-fast) var(--nexa-motion-easing),
+    box-shadow var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
 }
 
-.axe-input__control:hover {
+.nexa-input__control:hover {
   border-color: var(--_border-hover);
 }
 
 /* The whole box shows focus, not just the bare <input>. */
-.axe-input__control:focus-within {
+.nexa-input__control:focus-within {
   border-color: var(--_accent);
   box-shadow: 0 0 0 1px var(--_accent);
 }
 
-.axe-input__native {
+.nexa-input__native {
   flex: 1;
   min-width: 0;
   height: 100%;
-  padding: var(--axe-space-2) 0;
+  padding: var(--nexa-space-2) 0;
   border: 0;
   background: transparent;
   color: inherit;
@@ -85,26 +85,26 @@
   outline: none;
 }
 
-.axe-input__native::placeholder {
-  color: var(--axe-color-text-muted);
+.nexa-input__native::placeholder {
+  color: var(--nexa-color-text-muted);
   opacity: 1;
 }
 
-.axe-input__prefix,
-.axe-input__suffix {
+.nexa-input__prefix,
+.nexa-input__suffix {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  color: var(--axe-color-text-muted);
+  color: var(--nexa-color-text-muted);
 }
 
 /* Angular always renders the slot wrappers; hide them when nothing was projected. */
-.axe-input__prefix:empty,
-.axe-input__suffix:empty {
+.nexa-input__prefix:empty,
+.nexa-input__suffix:empty {
   display: none;
 }
 
-.axe-input__clear {
+.nexa-input__clear {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -112,123 +112,123 @@
   height: 1.5em;
   padding: 0;
   border: 0;
-  border-radius: var(--axe-radius-full);
+  border-radius: var(--nexa-radius-full);
   background: transparent;
-  color: var(--axe-color-text-muted);
+  color: var(--nexa-color-text-muted);
   font: inherit;
   line-height: 1;
   cursor: pointer;
 }
 
-.axe-input__clear:hover {
-  background: var(--axe-color-secondary);
-  color: var(--axe-color-text);
+.nexa-input__clear:hover {
+  background: var(--nexa-color-secondary);
+  color: var(--nexa-color-text);
 }
 
-.axe-input__clear:focus-visible {
-  outline: 2px solid var(--axe-color-focus);
+.nexa-input__clear:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
   outline-offset: 1px;
 }
 
-.axe-input__spinner {
+.nexa-input__spinner {
   width: 1em;
   height: 1em;
   flex-shrink: 0;
-  border: 2px solid var(--axe-color-text-muted);
+  border: 2px solid var(--nexa-color-text-muted);
   border-right-color: transparent;
-  border-radius: var(--axe-radius-full);
-  animation: axe-spin 0.7s linear infinite;
+  border-radius: var(--nexa-radius-full);
+  animation: nexa-spin 0.7s linear infinite;
 }
 
-.axe-input__footer {
+.nexa-input__footer {
   display: flex;
   justify-content: space-between;
-  gap: var(--axe-space-2);
-  font-size: var(--axe-font-size-xs);
-  color: var(--axe-color-text-muted);
+  gap: var(--nexa-space-2);
+  font-size: var(--nexa-font-size-xs);
+  color: var(--nexa-color-text-muted);
 }
 
-.axe-input__footer:empty {
+.nexa-input__footer:empty {
   display: none;
 }
 
-.axe-input__helper,
-.axe-input__error {
+.nexa-input__helper,
+.nexa-input__error {
   margin: 0;
 }
 
-.axe-input__count {
+.nexa-input__count {
   margin-inline-start: auto;
   font-variant-numeric: tabular-nums;
 }
 
 /* Variants */
-.axe-input--filled {
-  --_bg: var(--axe-color-surface-muted);
+.nexa-input--filled {
+  --_bg: var(--nexa-color-surface-muted);
   --_border: transparent;
 }
 
-.axe-input--underline .axe-input__control {
+.nexa-input--underline .nexa-input__control {
   border-width: 0 0 1px;
   border-radius: 0;
   padding-inline: 0;
   background: transparent;
 }
-.axe-input--underline .axe-input__control:focus-within {
+.nexa-input--underline .nexa-input__control:focus-within {
   box-shadow: 0 1px 0 0 var(--_accent);
 }
 
 /* Sizes */
-.axe-input--sm {
+.nexa-input--sm {
   --_height: 2rem;
-  --_px: var(--axe-space-2);
-  --_font-size: var(--axe-font-size-sm);
+  --_px: var(--nexa-space-2);
+  --_font-size: var(--nexa-font-size-sm);
 }
-.axe-input--lg {
+.nexa-input--lg {
   --_height: 3rem;
-  --_px: var(--axe-space-4);
-  --_font-size: var(--axe-font-size-lg);
+  --_px: var(--nexa-space-4);
+  --_font-size: var(--nexa-font-size-lg);
 }
 
 /* States */
-.axe-input--invalid {
-  --_border: var(--axe-color-danger);
-  --_border-hover: var(--axe-color-danger);
-  --_accent: var(--axe-color-danger);
+.nexa-input--invalid {
+  --_border: var(--nexa-color-danger);
+  --_border-hover: var(--nexa-color-danger);
+  --_accent: var(--nexa-color-danger);
 }
-.axe-input__error {
-  color: var(--axe-color-danger);
+.nexa-input__error {
+  color: var(--nexa-color-danger);
 }
 
-.axe-input--readonly .axe-input__control {
-  background: var(--axe-color-surface-muted);
+.nexa-input--readonly .nexa-input__control {
+  background: var(--nexa-color-surface-muted);
 }
-.axe-input--readonly .axe-input__control:focus-within {
+.nexa-input--readonly .nexa-input__control:focus-within {
   box-shadow: none;
 }
 
-.axe-input--disabled {
+.nexa-input--disabled {
   opacity: 0.55;
 }
-.axe-input--disabled .axe-input__control,
-.axe-input--disabled .axe-input__native {
+.nexa-input--disabled .nexa-input__control,
+.nexa-input--disabled .nexa-input__native {
   cursor: not-allowed;
 }
-.axe-input--disabled .axe-input__control:hover {
+.nexa-input--disabled .nexa-input__control:hover {
   border-color: var(--_border);
 }
 
-@keyframes axe-spin {
+@keyframes nexa-spin {
   to {
     transform: rotate(360deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .axe-input__control {
+  .nexa-input__control {
     transition: none;
   }
-  .axe-input__spinner {
+  .nexa-input__spinner {
     animation-duration: 2s;
   }
 }

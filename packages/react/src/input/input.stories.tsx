@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { INPUT_SIZES, INPUT_VARIANTS } from "@axe-ui/core";
+import { INPUT_SIZES, INPUT_VARIANTS } from "@nexa-ui/core";
 import { useState } from "react";
 import { Input, type InputProps } from "./input";
 

@@ -11,7 +11,7 @@ import {
   PASSWORD_STRENGTH_LABELS,
   type PasswordRule,
   type PasswordStrengthLevel,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import { useId, useMemo, type ReactNode } from "react";
 import { useControllableState } from "../utils/use-controllable-state";
 import { Input, type InputProps } from "./input";
@@ -28,7 +28,7 @@ export interface PasswordInputProps extends Omit<InputProps, "type" | "suffix" |
   /**
    * Requirements checklist under the field. `true` uses the default rules
    * (8+ characters, lower and upper case, a number, a symbol); pass an array
-   * for your own (see `passwordRules` in @axe-ui/core).
+   * for your own (see `passwordRules` in @nexa-ui/core).
    */
   rules?: boolean | PasswordRule[];
   /** Heading read before the checklist. */
@@ -95,7 +95,7 @@ export function PasswordInput({
   const toggle = hideToggle ? undefined : (
     <button
       {...getPasswordToggleAttributes(visible, inputId, toggleLabel)}
-      className="axe-password__toggle"
+      className="nexa-password__toggle"
       disabled={disabled}
       // Keep focus (and the caret) in the input, as MUI does.
       onMouseDown={(event) => event.preventDefault()}
@@ -124,17 +124,17 @@ export function PasswordInput({
         aria-describedby={cx(hasRules && ids.rules, ariaDescribedBy) || undefined}
       />
       {showStrength && (
-        <div className="axe-password__strength" data-level={strength.level} id={ids.strength}>
-          <div className="axe-password__meter" {...getPasswordMeterAttributes(strength, strengthText)}>
+        <div className="nexa-password__strength" data-level={strength.level} id={ids.strength}>
+          <div className="nexa-password__meter" {...getPasswordMeterAttributes(strength, strengthText)}>
             {[1, 2, 3, 4].map((n) => (
               <span
                 key={n}
-                className="axe-password__segment"
+                className="nexa-password__segment"
                 data-filled={n <= strength.score ? "" : undefined}
               />
             ))}
           </div>
-          <span className="axe-password__strength-label" aria-hidden="true">
+          <span className="nexa-password__strength-label" aria-hidden="true">
             {strengthText}
           </span>
         </div>
@@ -142,18 +142,18 @@ export function PasswordInput({
       {hasRules && (
         <>
           <ul
-            className="axe-password__rules"
+            className="nexa-password__rules"
             id={ids.rules}
             aria-label={typeof rulesLabel === "string" ? rulesLabel : undefined}
           >
             {results.map((rule) => (
-              <li key={rule.id} className={cx("axe-password__rule", rule.met && "axe-password__rule--met")}>
-                <span className="axe-password__rule-icon" aria-hidden="true">
+              <li key={rule.id} className={cx("nexa-password__rule", rule.met && "nexa-password__rule--met")}>
+                <span className="nexa-password__rule-icon" aria-hidden="true">
                   {rule.met ? <CheckIcon /> : <DotIcon />}
                 </span>
                 <span>
                   {rule.label}
-                  <span className="axe-password__sr-only">
+                  <span className="nexa-password__sr-only">
                     : {rule.met ? ruleStateLabels.met : ruleStateLabels.unmet}
                   </span>
                 </span>
@@ -161,7 +161,7 @@ export function PasswordInput({
             ))}
           </ul>
           {/* Polite live region: it changes only when the met count changes. */}
-          <span className="axe-password__sr-only" aria-live="polite" aria-atomic="true">
+          <span className="nexa-password__sr-only" aria-live="polite" aria-atomic="true">
             {value ? getPasswordRulesSummary(results) : ""}
           </span>
         </>

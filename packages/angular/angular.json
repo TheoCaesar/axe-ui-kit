@@ -7,18 +7,22 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "axe-ui-angular": {
+    "nexa-ui-angular": {
       "projectType": "library",
       "root": "",
       "sourceRoot": "src",
-      "prefix": "axe",
+      "prefix": "nexa",
       "architect": {
         "build": {
           "builder": "@angular/build:library",
           "options": {
             "tsConfig": "tsconfig.lib.json",
             "outputPath": "dist",
-            "allowedNonPeerDependencies": ["^@axe-ui/"]
+            "allowedNonPeerDependencies": ["^@nexa-ui/"],
+            "assets": [
+              { "glob": "LICENSE", "input": ".", "output": "." },
+              { "glob": "CHANGELOG.md", "input": ".", "output": "." }
+            ]
           },
           "defaultConfiguration": "production",
           "configurations": {

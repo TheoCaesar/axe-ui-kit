@@ -25,21 +25,21 @@ import {
   type RadioOrientation,
   type RadioSize,
   type RadioVariant,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 
 /**
  * A set of options where exactly one can be chosen.
  *
- *   <axe-radio-group label="Shipping" [(value)]="shipping">
- *     <axe-radio value="standard">Standard</axe-radio>
- *     <axe-radio value="express" description="1–2 business days">Express</axe-radio>
- *   </axe-radio-group>
+ *   <nexa-radio-group label="Shipping" [(value)]="shipping">
+ *     <nexa-radio value="standard">Standard</nexa-radio>
+ *     <nexa-radio value="express" description="1–2 business days">Express</nexa-radio>
+ *   </nexa-radio-group>
  *
  * Works with `[formControl]`, `formControlName` and `[(ngModel)]` too. The
  * group turns red once the control is invalid and touched.
  */
 @Component({
-  selector: "axe-radio-group",
+  selector: "nexa-radio-group",
   host: {
     "[class]": "className()",
     "[attr.role]": "attrs().role",
@@ -55,22 +55,22 @@ import {
   },
   template: `
     @if (label()) {
-      <span class="axe-radio-group__label" [id]="ids.label">
+      <span class="nexa-radio-group__label" [id]="ids.label">
         {{ label() }}
         @if (isRequired()) {
-          <span class="axe-radio-group__required" aria-hidden="true">*</span>
+          <span class="nexa-radio-group__required" aria-hidden="true">*</span>
         }
       </span>
     }
-    <div class="axe-radio-group__items"><ng-content /></div>
+    <div class="nexa-radio-group__items"><ng-content /></div>
     @if (showError()) {
-      <p class="axe-radio-group__error" [id]="ids.error">{{ errorText() }}</p>
+      <p class="nexa-radio-group__error" [id]="ids.error">{{ errorText() }}</p>
     } @else if (helperText()) {
-      <p class="axe-radio-group__helper" [id]="ids.helper">{{ helperText() }}</p>
+      <p class="nexa-radio-group__helper" [id]="ids.helper">{{ helperText() }}</p>
     }
   `,
 })
-export class AxeRadioGroup implements ControlValueAccessor, DoCheck {
+export class NexaRadioGroup implements ControlValueAccessor, DoCheck {
   readonly variant = input<RadioVariant>();
   readonly size = input<RadioSize>();
   readonly orientation = input<RadioOrientation>();
@@ -91,7 +91,7 @@ export class AxeRadioGroup implements ControlValueAccessor, DoCheck {
   readonly value = model<string | null>(null);
 
   /** @internal */
-  readonly baseId = createId("axe-radio-group");
+  readonly baseId = createId("nexa-radio-group");
   protected readonly ids = getRadioGroupIds(this.baseId);
 
   private readonly formDisabled = signal(false);
@@ -166,15 +166,15 @@ export class AxeRadioGroup implements ControlValueAccessor, DoCheck {
   }
 }
 
-/** One option of an `<axe-radio-group>`. The label is the projected content. */
+/** One option of a `<nexa-radio-group>`. The label is the projected content. */
 @Component({
-  selector: "axe-radio",
+  selector: "nexa-radio",
   host: { "[class]": "className()" },
   template: `
-    <label class="axe-radio__main">
-      <span class="axe-radio__control">
+    <label class="nexa-radio__main">
+      <span class="nexa-radio__control">
         <input
-          class="axe-radio__input"
+          class="nexa-radio__input"
           type="radio"
           [id]="attrs().id"
           [attr.name]="attrs().name"
@@ -186,22 +186,22 @@ export class AxeRadioGroup implements ControlValueAccessor, DoCheck {
           (click)="onClick($event)"
           (change)="group.select(value())"
         />
-        <span class="axe-radio__circle" aria-hidden="true"></span>
+        <span class="nexa-radio__circle" aria-hidden="true"></span>
       </span>
-      <span class="axe-radio__label"><ng-content /></span>
+      <span class="nexa-radio__label"><ng-content /></span>
     </label>
     @if (description()) {
-      <p class="axe-radio__description" [id]="ids().description">{{ description() }}</p>
+      <p class="nexa-radio__description" [id]="ids().description">{{ description() }}</p>
     }
   `,
 })
-export class AxeRadio {
+export class NexaRadio {
   readonly value = input.required<string>();
   readonly disabled = input(false, { transform: booleanAttribute });
   /** Smaller text under the label, read as the radio's description. */
   readonly description = input<string>();
 
-  protected readonly group = inject(AxeRadioGroup);
+  protected readonly group = inject(NexaRadioGroup);
 
   private readonly item = computed(() => ({
     value: this.value(),
@@ -224,4 +224,4 @@ export class AxeRadio {
 }
 
 /** Everything needed for radio groups, for one `imports` entry. */
-export const AXE_RADIO = [AxeRadioGroup, AxeRadio] as const;
+export const NEXA_RADIO = [NexaRadioGroup, NexaRadio] as const;

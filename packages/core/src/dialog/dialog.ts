@@ -9,13 +9,13 @@ import { resolveOptions } from "../utils/resolve";
  *
  * Anatomy (rendered into document.body by the wrappers):
  *
- *   div.axe-dialog-overlay           fixed, full screen, dims the page; clicking it closes
- *     div.axe-dialog                 role="dialog", aria-modal, the panel
- *       button.axe-dialog__close     optional × in the corner
- *       h2.axe-dialog__title         → aria-labelledby
- *       p.axe-dialog__description    → aria-describedby
- *       div.axe-dialog__body         scrolls when scrollBehavior is "inside"
- *       div.axe-dialog__footer       actions
+ *   div.nexa-dialog-overlay           fixed, full screen, dims the page; clicking it closes
+ *     div.nexa-dialog                 role="dialog", aria-modal, the panel
+ *       button.nexa-dialog__close     optional × in the corner
+ *       h2.nexa-dialog__title         → aria-labelledby
+ *       p.nexa-dialog__description    → aria-describedby
+ *       div.nexa-dialog__body         scrolls when scrollBehavior is "inside"
+ *       div.nexa-dialog__footer       actions
  *
  * Behaviour the wrappers implement with the helpers below and in utils/:
  * focus moves in on open and back to the trigger on close, Tab is trapped
@@ -58,8 +58,8 @@ export const DIALOG_DEFAULTS: ResolvedDialogOptions = {
   closeOnBackdropClick: true,
 };
 
-export const DIALOG_CLASS = "axe-dialog";
-export const DIALOG_OVERLAY_CLASS = "axe-dialog-overlay";
+export const DIALOG_CLASS = "nexa-dialog";
+export const DIALOG_OVERLAY_CLASS = "nexa-dialog-overlay";
 
 export function resolveDialogOptions(options: DialogOptions = {}): ResolvedDialogOptions {
   return resolveOptions(DIALOG_DEFAULTS, options);

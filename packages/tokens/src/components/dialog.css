@@ -1,5 +1,5 @@
 /*
- * Dialog styles. Class names come from @axe-ui/core
+ * Dialog styles. Class names come from @nexa-ui/core
  * (getDialogOverlayClassName, getDialogClassName).
  */
 
@@ -8,122 +8,122 @@
  * sizes never overflow their container. Set here instead of relying on a
  * global CSS reset, because many apps (and Storybook) have none.
  */
-.axe-dialog-overlay,
-.axe-dialog-overlay *,
-.axe-dialog-overlay *::before,
-.axe-dialog-overlay *::after {
+.nexa-dialog-overlay,
+.nexa-dialog-overlay *,
+.nexa-dialog-overlay *::before,
+.nexa-dialog-overlay *::after {
   box-sizing: border-box;
 }
 
-.axe-dialog-overlay {
+.nexa-dialog-overlay {
   position: fixed;
   inset: 0;
-  z-index: var(--axe-z-overlay);
+  z-index: var(--nexa-z-overlay);
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: var(--axe-space-6) var(--axe-space-4);
-  background: var(--axe-color-overlay);
-  animation: axe-dialog-fade var(--axe-motion-duration-normal) var(--axe-motion-easing);
+  padding: var(--nexa-space-6) var(--nexa-space-4);
+  background: var(--nexa-color-overlay);
+  animation: nexa-dialog-fade var(--nexa-motion-duration-normal) var(--nexa-motion-easing);
 }
 
-.axe-dialog-overlay--top {
+.nexa-dialog-overlay--top {
   align-items: flex-start;
   padding-top: 10vh;
 }
 
 /* "outside": the overlay scrolls and the panel grows with its content. */
-.axe-dialog-overlay--scroll-outside {
+.nexa-dialog-overlay--scroll-outside {
   overflow-y: auto;
   align-items: flex-start;
 }
-.axe-dialog-overlay--scroll-outside.axe-dialog-overlay--center > .axe-dialog {
+.nexa-dialog-overlay--scroll-outside.nexa-dialog-overlay--center > .nexa-dialog {
   margin-block: auto;
 }
 
 /* Non-modal: no backdrop and the page stays clickable. */
-.axe-dialog-overlay--modeless {
+.nexa-dialog-overlay--modeless {
   background: transparent;
   pointer-events: none;
 }
-.axe-dialog-overlay--modeless > .axe-dialog {
+.nexa-dialog-overlay--modeless > .nexa-dialog {
   pointer-events: auto;
 }
 
-.axe-dialog {
+.nexa-dialog {
   --_width: 32rem;
 
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--axe-space-3);
+  gap: var(--nexa-space-3);
   width: 100%;
   max-width: var(--_width);
-  padding: var(--axe-space-6);
-  border-radius: var(--axe-radius-lg);
-  background: var(--axe-color-surface-raised);
-  color: var(--axe-color-text);
-  box-shadow: var(--axe-shadow-lg);
-  font-family: var(--axe-font-family);
-  font-size: var(--axe-font-size-md);
-  animation: axe-dialog-in var(--axe-motion-duration-normal) var(--axe-motion-easing);
+  padding: var(--nexa-space-6);
+  border-radius: var(--nexa-radius-lg);
+  background: var(--nexa-color-surface-raised);
+  color: var(--nexa-color-text);
+  box-shadow: var(--nexa-shadow-lg);
+  font-family: var(--nexa-font-family);
+  font-size: var(--nexa-font-size-md);
+  animation: nexa-dialog-in var(--nexa-motion-duration-normal) var(--nexa-motion-easing);
 }
 
-.axe-dialog:focus {
+.nexa-dialog:focus {
   outline: none;
 }
-.axe-dialog:focus-visible {
-  outline: 2px solid var(--axe-color-focus);
+.nexa-dialog:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
   outline-offset: 2px;
 }
 
 /* "inside": the panel never exceeds the viewport; the body scrolls. */
-.axe-dialog-overlay--scroll-inside > .axe-dialog {
+.nexa-dialog-overlay--scroll-inside > .nexa-dialog {
   max-height: 100%;
 }
-.axe-dialog-overlay--scroll-inside .axe-dialog__body {
+.nexa-dialog-overlay--scroll-inside .nexa-dialog__body {
   min-height: 0;
   overflow-y: auto;
 }
 
-.axe-dialog__title {
+.nexa-dialog__title {
   margin: 0;
   /* Room for the close button. */
-  padding-inline-end: var(--axe-space-6);
-  font-size: var(--axe-font-size-lg);
-  font-weight: var(--axe-font-weight-semibold);
+  padding-inline-end: var(--nexa-space-6);
+  font-size: var(--nexa-font-size-lg);
+  font-weight: var(--nexa-font-weight-semibold);
   line-height: 1.3;
 }
 
-.axe-dialog__description {
+.nexa-dialog__description {
   margin: 0;
-  color: var(--axe-color-text-muted);
-  font-size: var(--axe-font-size-sm);
+  color: var(--nexa-color-text-muted);
+  font-size: var(--nexa-font-size-sm);
 }
 
-.axe-dialog__body {
+.nexa-dialog__body {
   flex: 1;
   /*
    * A little inner room, cancelled by a negative margin so the layout does not
    * move. When the body scrolls (overflow: auto), focus rings of full-width
    * fields stay visible instead of being cut off at the edges.
    */
-  margin: calc(var(--axe-space-1) * -1);
-  padding: var(--axe-space-1);
+  margin: calc(var(--nexa-space-1) * -1);
+  padding: var(--nexa-space-1);
 }
 
-.axe-dialog__footer {
+.nexa-dialog__footer {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: var(--axe-space-2);
-  margin-top: var(--axe-space-2);
+  gap: var(--nexa-space-2);
+  margin-top: var(--nexa-space-2);
 }
 
-.axe-dialog__close {
+.nexa-dialog__close {
   position: absolute;
-  top: var(--axe-space-3);
-  right: var(--axe-space-3);
+  top: var(--nexa-space-3);
+  right: var(--nexa-space-3);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -131,48 +131,48 @@
   height: 2rem;
   padding: 0;
   border: 0;
-  border-radius: var(--axe-radius-full);
+  border-radius: var(--nexa-radius-full);
   background: transparent;
-  color: var(--axe-color-text-muted);
+  color: var(--nexa-color-text-muted);
   font-size: 1.25rem;
   line-height: 1;
   cursor: pointer;
 }
-.axe-dialog__close:hover {
-  background: var(--axe-color-secondary);
-  color: var(--axe-color-text);
+.nexa-dialog__close:hover {
+  background: var(--nexa-color-secondary);
+  color: var(--nexa-color-text);
 }
-.axe-dialog__close:focus-visible {
-  outline: 2px solid var(--axe-color-focus);
+.nexa-dialog__close:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
   outline-offset: 2px;
 }
 
 /* Sizes */
-.axe-dialog--sm {
+.nexa-dialog--sm {
   --_width: 24rem;
 }
-.axe-dialog--lg {
+.nexa-dialog--lg {
   --_width: 44rem;
 }
-.axe-dialog--xl {
+.nexa-dialog--xl {
   --_width: 60rem;
 }
-.axe-dialog--full {
+.nexa-dialog--full {
   --_width: none;
   min-height: 100%;
   border-radius: 0;
 }
-.axe-dialog-overlay:has(> .axe-dialog--full) {
+.nexa-dialog-overlay:has(> .nexa-dialog--full) {
   padding: 0;
 }
 
-@keyframes axe-dialog-fade {
+@keyframes nexa-dialog-fade {
   from {
     opacity: 0;
   }
 }
 
-@keyframes axe-dialog-in {
+@keyframes nexa-dialog-in {
   from {
     opacity: 0;
     transform: translateY(0.5rem) scale(0.98);
@@ -180,8 +180,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .axe-dialog-overlay,
-  .axe-dialog {
+  .nexa-dialog-overlay,
+  .nexa-dialog {
     animation: none;
   }
 }

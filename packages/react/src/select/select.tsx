@@ -19,7 +19,7 @@ import {
   type FloatingOptions,
   type ListboxOption,
   type SelectOptions,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import {
   useId,
   useMemo,
@@ -236,13 +236,13 @@ export function Select<T extends ListboxOption = ListboxOption>({
       name={name}
       values={values}
     >
-      <div className="axe-input__control" ref={controlRef}>
-        {prefix != null && <span className="axe-input__prefix">{prefix}</span>}
+      <div className="nexa-input__control" ref={controlRef}>
+        {prefix != null && <span className="nexa-input__prefix">{prefix}</span>}
         <div
           {...rest}
           {...getSelectTriggerAttributes(field, baseId, ids, { open, activeIndex }, parts)}
           ref={mergedRef}
-          className="axe-select__trigger"
+          className="nexa-select__trigger"
           onKeyDown={handleKeyDown}
           onClick={(event) => {
             onClick?.(event);
@@ -257,16 +257,16 @@ export function Select<T extends ListboxOption = ListboxOption>({
           }}
         >
           {selected.length > 0 ? (
-            <span className="axe-select__value">{renderValue ? renderValue(selected) : text}</span>
+            <span className="nexa-select__value">{renderValue ? renderValue(selected) : text}</span>
           ) : (
-            <span className="axe-select__placeholder">{placeholder}</span>
+            <span className="nexa-select__placeholder">{placeholder}</span>
           )}
         </div>
-        {loading && <span className="axe-input__spinner" aria-hidden="true" />}
+        {loading && <span className="nexa-input__spinner" aria-hidden="true" />}
         {isSelectClearVisible(field, values) && (
           <button
             type="button"
-            className="axe-select__clear"
+            className="nexa-select__clear"
             aria-label={clearLabel}
             onClick={() => {
               setValues([]);
@@ -276,7 +276,7 @@ export function Select<T extends ListboxOption = ListboxOption>({
             <PathIcon d={LISTBOX_CLEAR_ICON_PATH} />
           </button>
         )}
-        <span className="axe-select__chevron" data-state={open ? "open" : "closed"} aria-hidden="true">
+        <span className="nexa-select__chevron" data-state={open ? "open" : "closed"} aria-hidden="true">
           <PathIcon d={LISTBOX_CHEVRON_ICON_PATH} />
         </span>
       </div>

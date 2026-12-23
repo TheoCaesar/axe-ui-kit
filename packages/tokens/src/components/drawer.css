@@ -5,38 +5,38 @@
  * and the swipe.
  */
 
-.axe-drawer-overlay.axe-dialog-overlay {
+.nexa-drawer-overlay.nexa-dialog-overlay {
   padding: 0;
   overflow: hidden;
 }
-.axe-drawer-overlay--left {
+.nexa-drawer-overlay--left {
   align-items: stretch;
   /* A physical side on purpose: getDrawerSide has already applied the reading direction. */
   justify-content: left;
 }
-.axe-drawer-overlay--right {
+.nexa-drawer-overlay--right {
   align-items: stretch;
   justify-content: right;
 }
-.axe-drawer-overlay--top {
+.nexa-drawer-overlay--top {
   align-items: flex-start;
 }
-.axe-drawer-overlay--bottom {
+.nexa-drawer-overlay--bottom {
   align-items: flex-end;
 }
 
-.axe-drawer.axe-dialog {
+.nexa-drawer.nexa-dialog {
   --_size: 24rem;
   /* Where the panel is when it is off screen; the keyframes slide from and to it. */
   --_away: translateX(100%);
 
   border-radius: 0;
-  animation: axe-drawer-in var(--axe-motion-duration-normal) var(--axe-motion-easing);
-  transition: transform var(--axe-motion-duration-normal) var(--axe-motion-easing);
+  animation: nexa-drawer-in var(--nexa-motion-duration-normal) var(--nexa-motion-easing);
+  transition: transform var(--nexa-motion-duration-normal) var(--nexa-motion-easing);
 }
 
-.axe-drawer--left.axe-dialog,
-.axe-drawer--right.axe-dialog {
+.nexa-drawer--left.nexa-dialog,
+.nexa-drawer--right.nexa-dialog {
   width: min(var(--_size), 100vw);
   max-width: none;
   height: 100%;
@@ -44,90 +44,90 @@
   /* Vertical drags scroll, horizontal ones swipe the drawer. */
   touch-action: pan-y;
 }
-.axe-drawer--left.axe-dialog {
+.nexa-drawer--left.nexa-dialog {
   --_away: translateX(-100%);
 
-  transform: translateX(calc(var(--axe-swipe, 0px) * -1));
+  transform: translateX(calc(var(--nexa-swipe, 0px) * -1));
 }
-.axe-drawer--right.axe-dialog {
-  transform: translateX(var(--axe-swipe, 0px));
+.nexa-drawer--right.nexa-dialog {
+  transform: translateX(var(--nexa-swipe, 0px));
 }
 
-.axe-drawer--top.axe-dialog,
-.axe-drawer--bottom.axe-dialog {
+.nexa-drawer--top.nexa-dialog,
+.nexa-drawer--bottom.nexa-dialog {
   width: 100%;
   max-width: none;
   max-height: min(var(--_size), 100dvh);
 }
-.axe-drawer--top.axe-dialog {
+.nexa-drawer--top.nexa-dialog {
   --_away: translateY(-100%);
 
-  transform: translateY(calc(var(--axe-swipe, 0px) * -1));
+  transform: translateY(calc(var(--nexa-swipe, 0px) * -1));
 }
-.axe-drawer--bottom.axe-dialog {
+.nexa-drawer--bottom.nexa-dialog {
   --_away: translateY(100%);
 
-  border-radius: var(--axe-radius-lg) var(--axe-radius-lg) 0 0;
-  transform: translateY(var(--axe-swipe, 0px));
+  border-radius: var(--nexa-radius-lg) var(--nexa-radius-lg) 0 0;
+  transform: translateY(var(--nexa-swipe, 0px));
 }
 
 /* Follow the finger without lag. */
-.axe-drawer.axe-dialog[data-swiping] {
+.nexa-drawer.nexa-dialog[data-swiping] {
   transition: none;
   user-select: none;
 }
 
 /* Sizes: the width of side drawers… */
-.axe-drawer--xs.axe-dialog {
+.nexa-drawer--xs.nexa-dialog {
   --_size: 16rem;
 }
-.axe-drawer--sm.axe-dialog {
+.nexa-drawer--sm.nexa-dialog {
   --_size: 20rem;
 }
-.axe-drawer--lg.axe-dialog {
+.nexa-drawer--lg.nexa-dialog {
   --_size: 36rem;
 }
-.axe-drawer--xl.axe-dialog {
+.nexa-drawer--xl.nexa-dialog {
   --_size: 48rem;
 }
-.axe-drawer--full.axe-dialog {
+.nexa-drawer--full.nexa-dialog {
   --_size: 100vw;
 }
 /* …and the largest height of top and bottom ones. */
-.axe-drawer--top.axe-drawer--full.axe-dialog,
-.axe-drawer--bottom.axe-drawer--full.axe-dialog {
+.nexa-drawer--top.nexa-drawer--full.nexa-dialog,
+.nexa-drawer--bottom.nexa-drawer--full.nexa-dialog {
   --_size: 100dvh;
 
   height: 100dvh;
   border-radius: 0;
 }
 
-.axe-drawer .axe-dialog__body {
+.nexa-drawer .nexa-dialog__body {
   min-height: 0;
   overflow-y: auto;
 }
 
-.axe-drawer__handle {
+.nexa-drawer__handle {
   flex-shrink: 0;
   align-self: center;
   /* A big invisible area around a small bar, so it is easy to grab. */
   width: 6rem;
-  margin: calc(var(--axe-space-6) * -1) 0 calc(var(--axe-space-2) * -1);
-  padding: var(--axe-space-3) 1.75rem;
+  margin: calc(var(--nexa-space-6) * -1) 0 calc(var(--nexa-space-2) * -1);
+  padding: var(--nexa-space-3) 1.75rem;
   cursor: grab;
   touch-action: none;
 }
-.axe-drawer__handle::before {
+.nexa-drawer__handle::before {
   content: "";
   display: block;
   height: 0.25rem;
-  border-radius: var(--axe-radius-full);
-  background: var(--axe-color-border-hover);
+  border-radius: var(--nexa-radius-full);
+  background: var(--nexa-color-border-hover);
 }
 
 /* Side drawers: the bar stands upright on the inner edge. */
-.axe-drawer--left > .axe-drawer__handle,
-.axe-drawer--right > .axe-drawer__handle {
+.nexa-drawer--left > .nexa-drawer__handle,
+.nexa-drawer--right > .nexa-drawer__handle {
   position: absolute;
   top: 50%;
   width: auto;
@@ -135,52 +135,52 @@
   margin: -3rem 0 0;
   padding: 1.75rem 0.375rem;
 }
-.axe-drawer--left > .axe-drawer__handle {
+.nexa-drawer--left > .nexa-drawer__handle {
   right: 0;
 }
-.axe-drawer--right > .axe-drawer__handle {
+.nexa-drawer--right > .nexa-drawer__handle {
   left: 0;
 }
-.axe-drawer--left > .axe-drawer__handle::before,
-.axe-drawer--right > .axe-drawer__handle::before {
+.nexa-drawer--left > .nexa-drawer__handle::before,
+.nexa-drawer--right > .nexa-drawer__handle::before {
   width: 0.25rem;
   height: 100%;
 }
 /* Top drawers: the bar sits at the bottom edge. */
-.axe-drawer--top > .axe-drawer__handle {
+.nexa-drawer--top > .nexa-drawer__handle {
   order: 1;
-  margin: calc(var(--axe-space-2) * -1) 0 calc(var(--axe-space-6) * -1);
+  margin: calc(var(--nexa-space-2) * -1) 0 calc(var(--nexa-space-6) * -1);
 }
 
 /* Closing: the element stays until these animations end. */
-.axe-drawer-overlay--closing.axe-dialog-overlay {
+.nexa-drawer-overlay--closing.nexa-dialog-overlay {
   pointer-events: none;
-  animation: axe-drawer-fade-out var(--axe-motion-duration-normal) var(--axe-motion-easing) forwards;
+  animation: nexa-drawer-fade-out var(--nexa-motion-duration-normal) var(--nexa-motion-easing) forwards;
 }
-.axe-drawer-overlay--closing > .axe-drawer.axe-dialog {
-  animation: axe-drawer-out var(--axe-motion-duration-normal) var(--axe-motion-easing) forwards;
+.nexa-drawer-overlay--closing > .nexa-drawer.nexa-dialog {
+  animation: nexa-drawer-out var(--nexa-motion-duration-normal) var(--nexa-motion-easing) forwards;
 }
 
-@keyframes axe-drawer-in {
+@keyframes nexa-drawer-in {
   from {
     transform: var(--_away);
   }
 }
-@keyframes axe-drawer-out {
+@keyframes nexa-drawer-out {
   to {
     transform: var(--_away);
   }
 }
-@keyframes axe-drawer-fade-out {
+@keyframes nexa-drawer-fade-out {
   to {
     background: transparent;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .axe-drawer.axe-dialog,
-  .axe-drawer-overlay--closing.axe-dialog-overlay,
-  .axe-drawer-overlay--closing > .axe-drawer.axe-dialog {
+  .nexa-drawer.nexa-dialog,
+  .nexa-drawer-overlay--closing.nexa-dialog-overlay,
+  .nexa-drawer-overlay--closing > .nexa-drawer.nexa-dialog {
     animation: none;
     transition: none;
   }

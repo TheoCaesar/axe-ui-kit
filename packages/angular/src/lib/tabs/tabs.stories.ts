@@ -4,9 +4,9 @@ import {
   TABS_ORIENTATIONS,
   TABS_SIZES,
   TABS_VARIANTS,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@analogjs/storybook-angular";
-import { AXE_TABS } from "./tabs";
+import { NEXA_TABS } from "./tabs";
 
 type Args = {
   variant: (typeof TABS_VARIANTS)[number];
@@ -42,21 +42,21 @@ const meta: Meta<Args> = {
   },
   render: (args) => ({
     props: { ...args, value: undefined },
-    moduleMetadata: { imports: [AXE_TABS] },
+    moduleMetadata: { imports: [NEXA_TABS] },
     template: `
-      <axe-tabs [(value)]="value" [variant]="variant" [size]="size" [orientation]="orientation"
+      <nexa-tabs [(value)]="value" [variant]="variant" [size]="size" [orientation]="orientation"
         [activationMode]="activationMode" [fitted]="fitted" [loop]="loop" [dir]="dir">
-        <div axeTabList aria-label="Account settings">
-          <button axeTab value="profile">Profile</button>
-          <button axeTab value="password">Password</button>
-          <button axeTab value="billing" disabled>Billing</button>
-          <button axeTab value="team">Team</button>
+        <div nexaTabList aria-label="Account settings">
+          <button nexaTab value="profile">Profile</button>
+          <button nexaTab value="password">Password</button>
+          <button nexaTab value="billing" disabled>Billing</button>
+          <button nexaTab value="team">Team</button>
         </div>
-        <div axeTabPanel value="profile">Your name, photo and bio.</div>
-        <div axeTabPanel value="password">Change your password here.</div>
-        <div axeTabPanel value="billing">Billing is disabled on this plan.</div>
-        <div axeTabPanel value="team">Invite people to your team.</div>
-      </axe-tabs>
+        <div nexaTabPanel value="profile">Your name, photo and bio.</div>
+        <div nexaTabPanel value="password">Change your password here.</div>
+        <div nexaTabPanel value="billing">Billing is disabled on this plan.</div>
+        <div nexaTabPanel value="team">Invite people to your team.</div>
+      </nexa-tabs>
       <p>value: {{ value ?? "(first enabled tab)" }}</p>`,
   }),
 };
@@ -77,7 +77,7 @@ export const Large: Story = { args: { size: "lg" } };
 
 // Small inline icons so the stories need no icon library. Any SVG or icon component works.
 const icon = (d: string) =>
-  `<svg axeTabIcon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" /></svg>`;
+  `<svg nexaTabIcon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}" /></svg>`;
 const folders = [
   {
     value: "inbox",
@@ -99,26 +99,26 @@ const mailTabs =
   (iconOnly = false) =>
   (args: Args) => ({
     props: args,
-    moduleMetadata: { imports: [AXE_TABS] },
+    moduleMetadata: { imports: [NEXA_TABS] },
     template: `
-    <axe-tabs [variant]="variant" [size]="size" [orientation]="orientation" [fitted]="fitted" [iconPosition]="iconPosition">
-      <div axeTabList aria-label="Mail folders">
+    <nexa-tabs [variant]="variant" [size]="size" [orientation]="orientation" [fitted]="fitted" [iconPosition]="iconPosition">
+      <div nexaTabList aria-label="Mail folders">
         ${folders
           .map((f) => {
             const badge =
               f.badge === "text"
-                ? `<span axeTabBadge>New</span>`
+                ? `<span nexaTabBadge>New</span>`
                 : f.badge
-                  ? `<span axeTabBadge ${f.badge}></span>`
+                  ? `<span nexaTabBadge ${f.badge}></span>`
                   : "";
             return iconOnly
-              ? `<button axeTab value="${f.value}" iconOnly aria-label="${f.label}">${icon(f.d)}${badge}</button>`
-              : `<button axeTab value="${f.value}">${icon(f.d)}${f.label}${badge}</button>`;
+              ? `<button nexaTab value="${f.value}" iconOnly aria-label="${f.label}">${icon(f.d)}${badge}</button>`
+              : `<button nexaTab value="${f.value}">${icon(f.d)}${f.label}${badge}</button>`;
           })
           .join("")}
       </div>
-      ${folders.map((f) => `<div axeTabPanel value="${f.value}">${f.label} folder</div>`).join("")}
-    </axe-tabs>`,
+      ${folders.map((f) => `<div nexaTabPanel value="${f.value}">${f.label} folder</div>`).join("")}
+    </nexa-tabs>`,
   });
 
 /** Icons before the labels, with badges. 128 shows as "99+". */

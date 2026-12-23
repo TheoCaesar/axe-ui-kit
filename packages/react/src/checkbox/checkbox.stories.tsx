@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { CHECKBOX_SIZES, CHECKBOX_VARIANTS, getGroupCheckedState } from "@axe-ui/core";
+import { CHECKBOX_SIZES, CHECKBOX_VARIANTS, getGroupCheckedState } from "@nexa-ui/core";
 import { useState } from "react";
 import { Checkbox } from "./checkbox";
 

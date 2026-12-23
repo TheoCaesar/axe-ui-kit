@@ -15,7 +15,7 @@ import {
   type InputIds,
   type ListboxOption,
   type ListboxSize,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import { useCallback, useLayoutEffect, useMemo, useRef, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { PathIcon } from "../utils/icon";
@@ -269,7 +269,7 @@ export function FieldShell({
     <>
       {label}
       {required && (
-        <span className="axe-input__required" aria-hidden="true">
+        <span className="nexa-input__required" aria-hidden="true">
           *
         </span>
       )}
@@ -279,23 +279,23 @@ export function FieldShell({
     <div className={className}>
       {label != null &&
         (onLabelClick ? (
-          <span className="axe-input__label" id={ids.label} onClick={onLabelClick}>
+          <span className="nexa-input__label" id={ids.label} onClick={onLabelClick}>
             {labelContent}
           </span>
         ) : (
-          <label className="axe-input__label" id={ids.label} htmlFor={ids.input}>
+          <label className="nexa-input__label" id={ids.label} htmlFor={ids.input}>
             {labelContent}
           </label>
         ))}
       {children}
       {(showError || helperText != null) && (
-        <div className="axe-input__footer">
+        <div className="nexa-input__footer">
           {showError ? (
-            <p className="axe-input__error" id={ids.error}>
+            <p className="nexa-input__error" id={ids.error}>
               {errorText}
             </p>
           ) : (
-            <p className="axe-input__helper" id={ids.helper}>
+            <p className="nexa-input__helper" id={ids.helper}>
               {helperText}
             </p>
           )}

@@ -7,13 +7,13 @@ import {
   type DataTableColumn,
   type DataTableLabels,
   type DataTableState,
-} from "@axe-ui/core";
-import { AxeAvatar } from "../avatar/avatar";
-import { AxeBadge } from "../badge/badge";
-import { AxeButton } from "../button/button";
-import { AXE_MENU } from "../menu/menu";
-import { AxeTooltip } from "../tooltip/tooltip";
-import { AXE_DATA_TABLE, AxeDataTable } from "./data-table";
+} from "@nexa-ui/core";
+import { NexaAvatar } from "../avatar/avatar";
+import { NexaBadge } from "../badge/badge";
+import { NexaButton } from "../button/button";
+import { NEXA_MENU } from "../menu/menu";
+import { NexaTooltip } from "../tooltip/tooltip";
+import { NEXA_DATA_TABLE, NexaDataTable } from "./data-table";
 
 interface Person {
   id: string;
@@ -83,11 +83,11 @@ const columns: DataTableColumn<Person>[] = [
 /** Without filters, for the simple stories. */
 const plainColumns = columns.map((column) => ({ ...column, filter: undefined }));
 
-const imports = [AXE_DATA_TABLE, AxeAvatar, AxeBadge, AxeButton];
+const imports = [NEXA_DATA_TABLE, NexaAvatar, NexaBadge, NexaButton];
 const status = `
-  <ng-template axeTableCell="status" let-row>
+  <ng-template nexaTableCell="status" let-row>
     <span
-      axeBadge
+      nexaBadge
       variant="subtle"
       [color]="{ active: 'success', invited: 'info', blocked: 'danger' }[row.status]"
     >{{ row.status }}</span>
@@ -96,22 +96,22 @@ const status = `
 type Args = Record<string, unknown>;
 /** One button for the selected rows. What it would do is in the Actions panel. */
 const bulkButton = (text: string, name = text, look = "") => `
-  <ng-template axeTableBulkActions let-ids="ids">
-    <button axeButton size="sm" ${look} (click)="action('${name}')(ids)">${text}</button>
+  <ng-template nexaTableBulkActions let-ids="ids">
+    <button nexaButton size="sm" ${look} (click)="action('${name}')(ids)">${text}</button>
   </ng-template>`;
 /** A table with these inputs (all from `args`) and templates in it. */
 const table = (args: Args, templates = "", bulk = bulkButton("Send mail")) => ({
   props: { ...args, action },
   moduleMetadata: { imports },
   template: `
-    <axe-data-table ${Object.keys(args)
+    <nexa-data-table ${Object.keys(args)
       .map((name) => `[${name}]="${name}"`)
-      .join(" ")}>${status}${templates}${bulk}</axe-data-table>`,
+      .join(" ")}>${status}${templates}${bulk}</nexa-data-table>`,
 });
 
 const meta: Meta<Args> = {
   title: "Components/DataTable",
-  component: AxeDataTable,
+  component: NexaDataTable,
   parameters: { layout: "padded" },
   args: {
     ariaLabel: "People",
@@ -171,8 +171,8 @@ export const Everything: Story = {
     table(
       args,
       `
-      <ng-template axeTableToolbar>
-        <button axeButton size="sm" (click)="action('Invite')()">Invite</button>
+      <ng-template nexaTableToolbar>
+        <button nexaButton size="sm" (click)="action('Invite')()">Invite</button>
       </ng-template>`,
       bulkButton("Remove {{ ids.length }}", "Remove", 'variant="danger"'),
     ),
@@ -188,11 +188,11 @@ export const SelectRows: Story = {
     isRowSelectable: (row: Person) => row.status !== "blocked",
   },
 };
-/** Actions work for one row too. Leave out `axeTableBulkActions` when choosing a row is all there is to do, as in a form. */
+/** Actions work for one row too. Leave out `nexaTableBulkActions` when choosing a row is all there is to do, as in a form. */
 export const SelectOne: Story = { args: { selection: "single", getRowLabel } };
 
 const detail = `
-  <ng-template axeTableDetail let-row>
+  <ng-template nexaTableDetail let-row>
     <p style="margin: 0">
       {{ row.name }} works in {{ row.city }} and can be reached at
       <a [href]="'mailto:' + row.email">{{ row.email }}</a>.
@@ -306,9 +306,9 @@ abstract class People {
 
 @Component({
   selector: "story-people-with-actions",
-  imports: [AXE_DATA_TABLE, AXE_MENU, AxeBadge, AxeButton],
+  imports: [NEXA_DATA_TABLE, NEXA_MENU, NexaBadge, NexaButton],
   template: `
-    <axe-data-table
+    <nexa-data-table
       ariaLabel="People"
       selection="multiple"
       [columns]="allColumns()"
@@ -318,14 +318,14 @@ abstract class People {
       [columnMenu]="pinned()"
       [state]="pinned() ? { pinned: { start: ['name'], end: ['actions'] } } : {}"
     >
-      <ng-template axeTableCell="status" let-row>
-        <span axeBadge variant="subtle" [color]="$any(colors)[row.status]">{{ row.status }}</span>
+      <ng-template nexaTableCell="status" let-row>
+        <span nexaBadge variant="subtle" [color]="$any(colors)[row.status]">{{ row.status }}</span>
       </ng-template>
 
-      <ng-template axeTableCell="actions" let-row>
+      <ng-template nexaTableCell="actions" let-row>
         @if (row.status === "invited") {
           <button
-            axeButton
+            nexaButton
             size="sm"
             variant="secondary"
             (click)="last.set('Invited ' + row.name + ' again')"
@@ -334,7 +334,7 @@ abstract class People {
           </button>
         } @else {
           <button
-            axeButton
+            nexaButton
             size="sm"
             variant="secondary"
             [disabled]="row.status === 'blocked'"
@@ -344,43 +344,43 @@ abstract class People {
           </button>
         }
         <button
-          axeButton
+          nexaButton
           iconOnly
           size="sm"
           variant="ghost"
-          [axeMenuTrigger]="more"
+          [nexaMenuTrigger]="more"
           [attr.aria-label]="'More actions for ' + row.name"
         >
           ⋯
         </button>
-        <axe-menu #more size="sm" placement="bottom-end">
-          <button axeMenuItem (click)="last.set('Mail ' + row.name)">Send mail</button>
+        <nexa-menu #more size="sm" placement="bottom-end">
+          <button nexaMenuItem (click)="last.set('Mail ' + row.name)">Send mail</button>
           @if (row.status === "active") {
-            <button axeMenuItem (click)="setStatus([row.id], 'blocked')">Block</button>
+            <button nexaMenuItem (click)="setStatus([row.id], 'blocked')">Block</button>
           }
           @if (row.status === "blocked") {
-            <button axeMenuItem (click)="setStatus([row.id], 'active')">Unblock</button>
+            <button nexaMenuItem (click)="setStatus([row.id], 'active')">Unblock</button>
           }
-          <axe-menu-separator />
-          <button axeMenuItem color="danger" [disabled]="row.status === 'active'" (click)="remove([row.id])">
+          <nexa-menu-separator />
+          <button nexaMenuItem color="danger" [disabled]="row.status === 'active'" (click)="remove([row.id])">
             {{ row.status === "invited" ? "Cancel invitation" : "Delete" }}
           </button>
-        </axe-menu>
+        </nexa-menu>
       </ng-template>
 
-      <ng-template axeTableBulkActions let-rows>
+      <ng-template nexaTableBulkActions let-rows>
         @let active = idsOf(rows, "active");
         @let blocked = idsOf(rows, "blocked");
-        <button axeButton size="sm" variant="secondary" (click)="last.set('Mail ' + rows.length)">
+        <button nexaButton size="sm" variant="secondary" (click)="last.set('Mail ' + rows.length)">
           Send mail
         </button>
         @if (blocked.length > 0) {
-          <button axeButton size="sm" variant="secondary" (click)="setStatus(blocked, 'active')">
+          <button nexaButton size="sm" variant="secondary" (click)="setStatus(blocked, 'active')">
             Unblock {{ blocked.length }}
           </button>
         }
         <button
-          axeButton
+          nexaButton
           size="sm"
           variant="danger"
           [disabled]="active.length === 0"
@@ -389,7 +389,7 @@ abstract class People {
           Block {{ active.length }}
         </button>
       </ng-template>
-    </axe-data-table>
+    </nexa-data-table>
     <p role="status">Last action: {{ last() || "–" }}</p>
   `,
 })
@@ -437,90 +437,90 @@ class StoryIcon {
 
 @Component({
   selector: "story-people-with-icon-actions",
-  imports: [AXE_DATA_TABLE, AxeBadge, AxeButton, AxeTooltip, StoryIcon],
+  imports: [NEXA_DATA_TABLE, NexaBadge, NexaButton, NexaTooltip, StoryIcon],
   template: `
-    <axe-data-table
+    <nexa-data-table
       ariaLabel="People"
       selection="multiple"
       [columns]="allColumns()"
       [data]="rows()"
       [getRowLabel]="getRowLabel"
     >
-      <ng-template axeTableCell="status" let-row>
-        <span axeBadge variant="subtle" [color]="$any(colors)[row.status]">{{ row.status }}</span>
+      <ng-template nexaTableCell="status" let-row>
+        <span nexaBadge variant="subtle" [color]="$any(colors)[row.status]">{{ row.status }}</span>
       </ng-template>
 
-      <ng-template axeTableCell="actions" let-row>
+      <ng-template nexaTableCell="actions" let-row>
         @if (row.status === "invited") {
           <button
-            axeButton
+            nexaButton
             iconOnly
             size="sm"
             variant="ghost"
             color="success"
             tooltipRelationship="label"
-            [axeTooltip]="'Approve ' + row.name"
+            [nexaTooltip]="'Approve ' + row.name"
             (click)="setStatus([row.id], 'active')"
           >
             <svg storyIcon="check"></svg>
           </button>
           <button
-            axeButton
+            nexaButton
             iconOnly
             size="sm"
             variant="ghost"
             color="danger"
             tooltipRelationship="label"
-            [axeTooltip]="'Reject ' + row.name"
+            [nexaTooltip]="'Reject ' + row.name"
             (click)="remove([row.id])"
           >
             <svg storyIcon="cross"></svg>
           </button>
         } @else if (row.status === "active") {
           <button
-            axeButton
+            nexaButton
             iconOnly
             size="sm"
             variant="ghost"
             tooltipRelationship="label"
-            [axeTooltip]="'Edit ' + row.name"
+            [nexaTooltip]="'Edit ' + row.name"
             (click)="last.set('Edit ' + row.name)"
           >
             <svg storyIcon="edit"></svg>
           </button>
           <button
-            axeButton
+            nexaButton
             iconOnly
             size="sm"
             variant="ghost"
             color="warning"
             tooltipRelationship="label"
-            [axeTooltip]="'Block ' + row.name"
+            [nexaTooltip]="'Block ' + row.name"
             (click)="setStatus([row.id], 'blocked')"
           >
             <svg storyIcon="block"></svg>
           </button>
         } @else {
           <button
-            axeButton
+            nexaButton
             iconOnly
             size="sm"
             variant="ghost"
             color="success"
             tooltipRelationship="label"
-            [axeTooltip]="'Unblock ' + row.name"
+            [nexaTooltip]="'Unblock ' + row.name"
             (click)="setStatus([row.id], 'active')"
           >
             <svg storyIcon="unlock"></svg>
           </button>
           <button
-            axeButton
+            nexaButton
             iconOnly
             size="sm"
             variant="ghost"
             color="danger"
             tooltipRelationship="label"
-            [axeTooltip]="'Delete ' + row.name"
+            [nexaTooltip]="'Delete ' + row.name"
             (click)="remove([row.id])"
           >
             <svg storyIcon="bin"></svg>
@@ -528,11 +528,11 @@ class StoryIcon {
         }
       </ng-template>
 
-      <ng-template axeTableBulkActions let-rows let-ids="ids">
+      <ng-template nexaTableBulkActions let-rows let-ids="ids">
         @let invited = idsOf(rows, "invited");
         @let active = idsOf(rows, "active");
         <button
-          axeButton
+          nexaButton
           size="sm"
           color="success"
           [disabled]="invited.length === 0"
@@ -541,7 +541,7 @@ class StoryIcon {
           <svg storyIcon="check"></svg> Approve {{ invited.length }}
         </button>
         <button
-          axeButton
+          nexaButton
           size="sm"
           color="warning"
           [disabled]="active.length === 0"
@@ -549,11 +549,11 @@ class StoryIcon {
         >
           <svg storyIcon="block"></svg> Block {{ active.length }}
         </button>
-        <button axeButton size="sm" color="danger" (click)="remove(ids)">
+        <button nexaButton size="sm" color="danger" (click)="remove(ids)">
           <svg storyIcon="bin"></svg> Delete {{ ids.length }}
         </button>
       </ng-template>
-    </axe-data-table>
+    </nexa-data-table>
     <p role="status">Last action: {{ last() || "–" }}</p>
   `,
 })
@@ -613,13 +613,13 @@ export const CustomCells: Story = {
     table(
       args,
       `
-      <ng-template axeTableCell="name" let-row>
+      <ng-template nexaTableCell="name" let-row>
         <span style="display: flex; align-items: center; gap: 0.75rem">
-          <axe-avatar [name]="row.name" size="sm" />{{ row.name }}
+          <nexa-avatar [name]="row.name" size="sm" />{{ row.name }}
         </span>
       </ng-template>
-      <ng-template axeTableCell="actions">
-        <button axeButton size="sm" variant="ghost">Edit</button>
+      <ng-template nexaTableCell="actions">
+        <button nexaButton size="sm" variant="ghost">Edit</button>
       </ng-template>`,
     ),
 };
@@ -629,15 +629,15 @@ export const LoadingMore: Story = { args: { loading: true } };
 export const Empty: Story = {
   args: { data: [] },
   render: (args) =>
-    table(args, `<ng-template axeTableEmpty>Nobody here yet. Invite your first colleague.</ng-template>`),
+    table(args, `<ng-template nexaTableEmpty>Nobody here yet. Invite your first colleague.</ng-template>`),
 };
 export const Failed: Story = { args: { data: [], error: "Could not load the people." } };
 
 @Component({
   selector: "story-server-table",
-  imports: [AXE_DATA_TABLE],
+  imports: [NEXA_DATA_TABLE],
   template: `
-    <axe-data-table
+    <nexa-data-table
       ariaLabel="People"
       manual
       showSearch

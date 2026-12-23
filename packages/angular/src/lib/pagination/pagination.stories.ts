@@ -1,6 +1,6 @@
-import { PAGINATION_SHAPES, PAGINATION_SIZES, PAGINATION_VARIANTS } from "@axe-ui/core";
+import { PAGINATION_SHAPES, PAGINATION_SIZES, PAGINATION_VARIANTS } from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@analogjs/storybook-angular";
-import { AxePagination } from "./pagination";
+import { NexaPagination } from "./pagination";
 
 type Args = {
   count: number;
@@ -16,7 +16,7 @@ type Args = {
   disabled: boolean;
 };
 
-const imports = [AxePagination];
+const imports = [NexaPagination];
 
 const meta: Meta<Args> = {
   title: "Components/Pagination",
@@ -41,7 +41,7 @@ const meta: Meta<Args> = {
   render: (args) => ({
     props: args,
     moduleMetadata: { imports },
-    template: `<axe-pagination [count]="count" [(page)]="page" [variant]="variant" [size]="size" [shape]="shape"
+    template: `<nexa-pagination [count]="count" [(page)]="page" [variant]="variant" [size]="size" [shape]="shape"
       [siblings]="siblings" [boundaries]="boundaries" [showPrevNext]="showPrevNext" [showFirstLast]="showFirstLast"
       [compact]="compact" [disabled]="disabled" />`,
   }),
@@ -63,7 +63,7 @@ export const Links: Story = {
   render: () => ({
     props: { href: (page: number) => `?page=${page}` },
     moduleMetadata: { imports },
-    template: `<axe-pagination [count]="12" [getHref]="href" />`,
+    template: `<nexa-pagination [count]="12" [getHref]="href" />`,
   }),
 };
 
@@ -71,9 +71,9 @@ export const Sizes: Story = {
   render: () => ({
     moduleMetadata: { imports },
     template: `<div style="display: grid; gap: 1rem">
-      <axe-pagination size="sm" count="8" variant="outline" />
-      <axe-pagination size="md" count="8" variant="outline" />
-      <axe-pagination size="lg" count="8" variant="outline" />
+      <nexa-pagination size="sm" count="8" variant="outline" />
+      <nexa-pagination size="md" count="8" variant="outline" />
+      <nexa-pagination size="lg" count="8" variant="outline" />
     </div>`,
   }),
 };
@@ -82,7 +82,7 @@ export const Sizes: Story = {
 export const TableFooter: Story = {
   render: () => ({
     moduleMetadata: { imports },
-    template: `<axe-pagination total="243" variant="outline" size="sm" showRange showJump showFirstLast
+    template: `<nexa-pagination total="243" variant="outline" size="sm" showRange showJump showFirstLast
       [pageSizeOptions]="[10, 25, 50]" />`,
   }),
 };
@@ -99,6 +99,6 @@ export const Translated: Story = {
       },
     },
     moduleMetadata: { imports },
-    template: `<axe-pagination total="97" showRange [labels]="labels" />`,
+    template: `<nexa-pagination total="97" showRange [labels]="labels" />`,
   }),
 };

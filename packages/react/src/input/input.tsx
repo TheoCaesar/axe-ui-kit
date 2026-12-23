@@ -8,7 +8,7 @@ import {
   isInputClearVisible,
   showsInputError,
   type InputOptions,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import {
   useId,
   useRef,
@@ -140,51 +140,51 @@ export function Input({
   return (
     <div className={cx(getInputClassName(options), className)}>
       {label != null && (
-        <label className="axe-input__label" id={ids.label} htmlFor={ids.input}>
+        <label className="nexa-input__label" id={ids.label} htmlFor={ids.input}>
           {label}
           {required && (
-            <span className="axe-input__required" aria-hidden="true">
+            <span className="nexa-input__required" aria-hidden="true">
               *
             </span>
           )}
         </label>
       )}
-      <div className="axe-input__control">
-        {prefix != null && <span className="axe-input__prefix">{prefix}</span>}
+      <div className="nexa-input__control">
+        {prefix != null && <span className="nexa-input__prefix">{prefix}</span>}
         <input
           {...rest}
           {...native}
           aria-describedby={cx(native["aria-describedby"], ariaDescribedBy) || undefined}
           ref={mergeRefs(inputRef, ref)}
-          className={cx("axe-input__native", inputClassName)}
+          className={cx("nexa-input__native", inputClassName)}
           value={value}
           maxLength={maxLength}
           onChange={handleChange}
           onKeyDown={handleKeyDown}
         />
-        {loading && <span className="axe-input__spinner" aria-hidden="true" />}
+        {loading && <span className="nexa-input__spinner" aria-hidden="true" />}
         {isInputClearVisible(options, value) && (
-          <button type="button" className="axe-input__clear" aria-label={clearLabel} onClick={clear}>
+          <button type="button" className="nexa-input__clear" aria-label={clearLabel} onClick={clear}>
             <span aria-hidden="true">×</span>
           </button>
         )}
-        {suffix != null && <span className="axe-input__suffix">{suffix}</span>}
+        {suffix != null && <span className="nexa-input__suffix">{suffix}</span>}
       </div>
       {(helperText != null || showError || countText != null) && (
-        <div className="axe-input__footer">
+        <div className="nexa-input__footer">
           {showError ? (
-            <p className="axe-input__error" id={ids.error}>
+            <p className="nexa-input__error" id={ids.error}>
               {errorText}
             </p>
           ) : (
             helperText != null && (
-              <p className="axe-input__helper" id={ids.helper}>
+              <p className="nexa-input__helper" id={ids.helper}>
                 {helperText}
               </p>
             )
           )}
           {countText != null && (
-            <span className="axe-input__count" id={ids.count}>
+            <span className="nexa-input__count" id={ids.count}>
               {countText}
             </span>
           )}

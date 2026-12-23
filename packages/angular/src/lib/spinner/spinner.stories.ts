@@ -1,6 +1,6 @@
-import { SPINNER_COLORS, SPINNER_SIZES, SPINNER_SPEEDS, SPINNER_THICKNESSES } from "@axe-ui/core";
+import { SPINNER_COLORS, SPINNER_SIZES, SPINNER_SPEEDS, SPINNER_THICKNESSES } from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@analogjs/storybook-angular";
-import { AxeSpinner } from "./spinner";
+import { NexaSpinner } from "./spinner";
 
 type Args = {
   size: (typeof SPINNER_SIZES)[number];
@@ -21,8 +21,8 @@ const meta: Meta<Args> = {
   },
   render: (args) => ({
     props: args,
-    moduleMetadata: { imports: [AxeSpinner] },
-    template: `<axe-spinner [size]="size" [color]="color" [thickness]="thickness" [speed]="speed" [label]="label" />`,
+    moduleMetadata: { imports: [NexaSpinner] },
+    template: `<nexa-spinner [size]="size" [color]="color" [thickness]="thickness" [speed]="speed" [label]="label" />`,
   }),
 };
 
@@ -33,18 +33,18 @@ export const Default: Story = {};
 export const Sizes: Story = {
   render: () => ({
     props: { sizes: SPINNER_SIZES },
-    moduleMetadata: { imports: [AxeSpinner] },
+    moduleMetadata: { imports: [NexaSpinner] },
     template: `<div style="display: flex; gap: 16px; align-items: center">
-      @for (s of sizes; track s) { <axe-spinner [size]="s" /> }
+      @for (s of sizes; track s) { <nexa-spinner [size]="s" /> }
     </div>`,
   }),
 };
 export const Colors: Story = {
   render: () => ({
     props: { colors: SPINNER_COLORS },
-    moduleMetadata: { imports: [AxeSpinner] },
+    moduleMetadata: { imports: [NexaSpinner] },
     template: `<div style="display: flex; gap: 16px; align-items: center">
-      @for (c of colors; track c) { <axe-spinner [color]="c" /> }
+      @for (c of colors; track c) { <nexa-spinner [color]="c" /> }
     </div>`,
   }),
 };

@@ -1,9 +1,9 @@
 /**
  * The single source of truth for design values.
  *
- * Every token becomes a CSS custom property named `--axe-<group>-<name>`
+ * Every token becomes a CSS custom property named `--nexa-<group>-<name>`
  * (see scripts/build-css.ts), so components in any framework style
- * themselves with `var(--axe-color-primary)` and friends.
+ * themselves with `var(--nexa-color-primary)` and friends.
  */
 export const tokens = {
   color: {
@@ -74,7 +74,7 @@ export const tokens = {
   z: { overlay: "1000", toast: "1100", tooltip: "1200" },
 } as const;
 
-/** Overrides applied under `[data-axe-theme="dark"]`. */
+/** Overrides applied under `[data-nexa-theme="dark"]`. */
 export const darkTokens = {
   color: {
     primary: "#818cf8",

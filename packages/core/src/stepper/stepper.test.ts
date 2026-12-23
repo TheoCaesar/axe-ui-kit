@@ -44,11 +44,11 @@ describe("isStepClickable", () => {
 describe("class names", () => {
   it("reflect options and state", () => {
     expect(getStepperClassName({ labelPosition: "bottom" })).toBe(
-      "axe-stepper axe-stepper--horizontal axe-stepper--solid axe-stepper--md axe-stepper--label-bottom",
+      "nexa-stepper nexa-stepper--horizontal nexa-stepper--solid nexa-stepper--md nexa-stepper--label-bottom",
     );
     expect(getStepperClassName({ orientation: "vertical", labelPosition: "bottom" })).not.toContain("bottom");
     expect(getStepClassName("current", { error: true })).toBe(
-      "axe-stepper__step axe-stepper__step--current axe-stepper__step--error",
+      "nexa-stepper__step nexa-stepper__step--current nexa-stepper__step--error",
     );
   });
 });

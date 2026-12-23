@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { PROGRESS_COLORS, PROGRESS_SIZES } from "@axe-ui/core";
+import { PROGRESS_COLORS, PROGRESS_SIZES } from "@nexa-ui/core";
 import { useEffect, useState } from "react";
 import { CircularProgress, Progress } from "./progress";
 

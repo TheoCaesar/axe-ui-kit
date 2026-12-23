@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { SKELETON_ANIMATIONS, SKELETON_VARIANTS } from "@axe-ui/core";
+import { SKELETON_ANIMATIONS, SKELETON_VARIANTS } from "@nexa-ui/core";
 import { useEffect, useState } from "react";
 import { Avatar } from "../avatar/avatar";
 import { Skeleton } from "./skeleton";

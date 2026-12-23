@@ -24,18 +24,18 @@ import {
  *
  * Anatomy:
  *
- *   div.axe-calendar                       role="group"
- *     div.axe-calendar__header
- *       button.axe-calendar__nav           previous
- *       button.axe-calendar__title         "December 2026"; opens the months, then the years
- *       button.axe-calendar__nav           next
- *     div.axe-calendar__months
- *       table.axe-calendar__grid           role="grid", one per month
- *         td.axe-calendar__cell            role="gridcell", aria-selected; paints the period
- *           button.axe-calendar__day
- *     div.axe-calendar__periods            or: role="grid" with 12 months or 12 years
- *       button.axe-calendar__period
- *     div.axe-calendar__footer             "Today"
+ *   div.nexa-calendar                       role="group"
+ *     div.nexa-calendar__header
+ *       button.nexa-calendar__nav           previous
+ *       button.nexa-calendar__title         "December 2026"; opens the months, then the years
+ *       button.nexa-calendar__nav           next
+ *     div.nexa-calendar__months
+ *       table.nexa-calendar__grid           role="grid", one per month
+ *         td.nexa-calendar__cell            role="gridcell", aria-selected; paints the period
+ *           button.nexa-calendar__day
+ *     div.nexa-calendar__periods            or: role="grid" with 12 months or 12 years
+ *       button.nexa-calendar__period
+ *     div.nexa-calendar__footer             "Today"
  *
  * Exactly one day is in the Tab order: the "focused" one. Arrow keys move it.
  *
@@ -129,7 +129,7 @@ type OptionalKeys = "min" | "max" | "isDateDisabled" | "minDays" | "maxDays" | "
 export type ResolvedCalendarOptions = Required<Omit<CalendarOptions, OptionalKeys>> &
   Pick<CalendarOptions, OptionalKeys>;
 
-export const CALENDAR_CLASS = "axe-calendar";
+export const CALENDAR_CLASS = "nexa-calendar";
 export const CALENDAR_LOCALE = "en-US";
 /** SVG path data (24×24, 2px stroke). */
 export const CALENDAR_PREVIOUS_ICON_PATH = "m15 18-6-6 6-6";

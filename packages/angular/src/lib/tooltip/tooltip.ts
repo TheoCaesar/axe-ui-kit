@@ -28,23 +28,23 @@ import {
   type TooltipRelationship,
   type TooltipSize,
   type TooltipVariant,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import { isFocusVisible } from "../utils/dom";
 import { optionalNumber } from "../utils/floating";
 
 /**
  * A short hint next to an element, on hover, keyboard focus or long press.
  *
- *   <button axeButton axeTooltip="Ctrl+S">Save</button>
- *   <button axeTooltip="Delete" tooltipRelationship="label">×</button>   the tooltip is the button's name
- *   <button [axeTooltip]="rich">…</button> <ng-template #rich>Some <b>bold</b> text</ng-template>
+ *   <button nexaButton nexaTooltip="Ctrl+S">Save</button>
+ *   <button nexaTooltip="Delete" tooltipRelationship="label">×</button>   the tooltip is the button's name
+ *   <button [nexaTooltip]="rich">…</button> <ng-template #rich>Some <b>bold</b> text</ng-template>
  *
  * A disabled <button> sends no mouse events: put the tooltip on a
  * <span tabindex="0"> around it to explain why it is disabled.
  */
 @Directive({
-  selector: "[axeTooltip]",
-  exportAs: "axeTooltip",
+  selector: "[nexaTooltip]",
+  exportAs: "nexaTooltip",
   host: {
     "(pointerenter)": "intent.pointerEnter($event.pointerType)",
     "(pointerleave)": "intent.pointerLeave($event.pointerType)",
@@ -55,10 +55,10 @@ import { optionalNumber } from "../utils/floating";
     "(blur)": "intent.blur()",
   },
 })
-export class AxeTooltip {
+export class NexaTooltip {
   /** The text, or a template for rich content. Nothing is shown when it is empty. */
   readonly content = input<string | TemplateRef<unknown> | null | undefined>(undefined, {
-    alias: "axeTooltip",
+    alias: "nexaTooltip",
   });
   readonly placement = input<FloatingPlacement>("top", { alias: "tooltipPlacement" });
   readonly offset = input(undefined, { alias: "tooltipOffset", transform: optionalNumber });
@@ -82,7 +82,7 @@ export class AxeTooltip {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly document = inject(DOCUMENT);
   private readonly views = inject(ViewContainerRef);
-  private readonly id = createId("axe-tooltip");
+  private readonly id = createId("nexa-tooltip");
 
   private readonly options = computed<TooltipOptions>(() => ({
     variant: this.variant(),

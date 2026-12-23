@@ -1,7 +1,7 @@
-import { RADIO_ORIENTATIONS, RADIO_SIZES, RADIO_VARIANTS } from "@axe-ui/core";
+import { RADIO_ORIENTATIONS, RADIO_SIZES, RADIO_VARIANTS } from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@analogjs/storybook-angular";
 import { FormControl, ReactiveFormsModule, Validators } from "@angular/forms";
-import { AXE_RADIO } from "./radio";
+import { NEXA_RADIO } from "./radio";
 
 type Args = {
   label: string;
@@ -40,14 +40,14 @@ const meta: Meta<Args> = {
   },
   render: (args) => ({
     props: args,
-    moduleMetadata: { imports: [AXE_RADIO] },
-    template: `<axe-radio-group [label]="label" [(value)]="value" [variant]="variant" [size]="size"
+    moduleMetadata: { imports: [NEXA_RADIO] },
+    template: `<nexa-radio-group [label]="label" [(value)]="value" [variant]="variant" [size]="size"
       [orientation]="orientation" [labelPosition]="labelPosition" [disabled]="disabled" [readOnly]="readOnly"
       [invalid]="invalid" [helperText]="helperText" [errorText]="errorText">
-      <axe-radio value="standard">Standard</axe-radio>
-      <axe-radio value="express">Express</axe-radio>
-      <axe-radio value="pickup">Pick up in store</axe-radio>
-    </axe-radio-group>`,
+      <nexa-radio value="standard">Standard</nexa-radio>
+      <nexa-radio value="express">Express</nexa-radio>
+      <nexa-radio value="pickup">Pick up in store</nexa-radio>
+    </nexa-radio-group>`,
   }),
 };
 
@@ -68,24 +68,24 @@ export const ReadOnly: Story = { args: { readOnly: true } };
 
 export const WithDescriptions: Story = {
   render: () => ({
-    moduleMetadata: { imports: [AXE_RADIO] },
-    template: `<axe-radio-group label="Shipping" value="standard">
-      <axe-radio value="standard" description="3–5 business days, free">Standard</axe-radio>
-      <axe-radio value="express" description="1–2 business days, $9">Express</axe-radio>
-      <axe-radio value="overnight" description="Not available for this address" disabled>Overnight</axe-radio>
-    </axe-radio-group>`,
+    moduleMetadata: { imports: [NEXA_RADIO] },
+    template: `<nexa-radio-group label="Shipping" value="standard">
+      <nexa-radio value="standard" description="3–5 business days, free">Standard</nexa-radio>
+      <nexa-radio value="express" description="1–2 business days, $9">Express</nexa-radio>
+      <nexa-radio value="overnight" description="Not available for this address" disabled>Overnight</nexa-radio>
+    </nexa-radio-group>`,
   }),
 };
 
 export const ReactiveForm: Story = {
   render: () => ({
     props: { control: new FormControl<string | null>(null, { validators: [Validators.required] }) },
-    moduleMetadata: { imports: [AXE_RADIO, ReactiveFormsModule] },
-    template: `<axe-radio-group label="Theme" [formControl]="control" errorText="Pick a theme." orientation="horizontal">
-      <axe-radio value="light">Light</axe-radio>
-      <axe-radio value="dark">Dark</axe-radio>
-      <axe-radio value="system">System</axe-radio>
-    </axe-radio-group>
+    moduleMetadata: { imports: [NEXA_RADIO, ReactiveFormsModule] },
+    template: `<nexa-radio-group label="Theme" [formControl]="control" errorText="Pick a theme." orientation="horizontal">
+      <nexa-radio value="light">Light</nexa-radio>
+      <nexa-radio value="dark">Dark</nexa-radio>
+      <nexa-radio value="system">System</nexa-radio>
+    </nexa-radio-group>
     <p>value: {{ control.value }}, status: {{ control.status }}</p>`,
   }),
 };

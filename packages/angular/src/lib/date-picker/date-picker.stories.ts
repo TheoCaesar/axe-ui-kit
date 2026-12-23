@@ -6,12 +6,12 @@ import {
   getWeekday,
   startOfMonth,
   type DatePreset,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@analogjs/storybook-angular";
 import { FormControl, ReactiveFormsModule, Validators } from "@angular/forms";
-import { AxeButton } from "../button/button";
-import { AXE_DIALOG } from "../dialog/dialog";
-import { AxeDatePicker } from "./date-picker";
+import { NexaButton } from "../button/button";
+import { NEXA_DIALOG } from "../dialog/dialog";
+import { NexaDatePicker } from "./date-picker";
 
 type Args = {
   label: string;
@@ -66,8 +66,8 @@ const meta: Meta<Args> = {
   },
   render: (args) => ({
     props: args,
-    moduleMetadata: { imports: [AxeDatePicker] },
-    template: `<axe-date-picker [label]="label" [helperText]="helperText" [errorText]="errorText"
+    moduleMetadata: { imports: [NexaDatePicker] },
+    template: `<nexa-date-picker [label]="label" [helperText]="helperText" [errorText]="errorText"
       [placeholder]="placeholder" [(value)]="value" [variant]="variant" [size]="size" [locale]="locale"
       [clearable]="clearable" [openOnClick]="openOnClick" [typeable]="typeable" [showToday]="showToday"
       [showWeekNumbers]="showWeekNumbers" [disabled]="disabled" [readOnly]="readOnly" [required]="required"
@@ -96,10 +96,10 @@ export const OpenOnClick: Story = { args: { openOnClick: true } };
 export const Sizes: Story = {
   render: () => ({
     props: { sizes: INPUT_SIZES },
-    moduleMetadata: { imports: [AxeDatePicker] },
+    moduleMetadata: { imports: [NexaDatePicker] },
     template: `<div style="display: grid; gap: 1rem">
       @for (size of sizes; track size) {
-        <axe-date-picker [label]="size" [size]="size" [calendarSize]="size" />
+        <nexa-date-picker [label]="size" [size]="size" [calendarSize]="size" />
       }
     </div>`,
   }),
@@ -109,12 +109,12 @@ export const Sizes: Story = {
 export const Formats: Story = {
   render: () => ({
     props: { today },
-    moduleMetadata: { imports: [AxeDatePicker] },
+    moduleMetadata: { imports: [NexaDatePicker] },
     template: `<div style="display: grid; gap: 1rem">
-      <axe-date-picker label="American (default)" [value]="today" />
-      <axe-date-picker label="British" locale="en-GB" [value]="today" />
-      <axe-date-picker label="With the month's name" [format]="{ dateStyle: 'medium' }" [value]="today" />
-      <axe-date-picker label="In full" [format]="{ dateStyle: 'full' }" [value]="today" fullWidth />
+      <nexa-date-picker label="American (default)" [value]="today" />
+      <nexa-date-picker label="British" locale="en-GB" [value]="today" />
+      <nexa-date-picker label="With the month's name" [format]="{ dateStyle: 'medium' }" [value]="today" />
+      <nexa-date-picker label="In full" [format]="{ dateStyle: 'full' }" [value]="today" fullWidth />
     </div>`,
   }),
 };
@@ -127,8 +127,8 @@ export const DisabledDays: Story = {
       max: addDays(today, 60),
       isWeekend: (date: string) => [0, 6].includes(getWeekday(date)),
     },
-    moduleMetadata: { imports: [AxeDatePicker] },
-    template: `<axe-date-picker label="Delivery" helperText="On working days, within 60 days."
+    moduleMetadata: { imports: [NexaDatePicker] },
+    template: `<nexa-date-picker label="Delivery" helperText="On working days, within 60 days."
       [min]="today" [max]="max" [isDateDisabled]="isWeekend" />`,
   }),
 };
@@ -136,8 +136,8 @@ export const DisabledDays: Story = {
 export const Range: Story = {
   render: () => ({
     props: { stay: null },
-    moduleMetadata: { imports: [AxeDatePicker] },
-    template: `<axe-date-picker label="Stay" mode="range" numberOfMonths="2" clearable [(value)]="stay" />
+    moduleMetadata: { imports: [NexaDatePicker] },
+    template: `<nexa-date-picker label="Stay" mode="range" numberOfMonths="2" clearable [(value)]="stay" />
       <p>Value: {{ stay ? $any(stay).start + " to " + $any(stay).end : "none" }}</p>`,
   }),
 };
@@ -151,8 +151,8 @@ const presets: DatePreset[] = [
 export const RangeWithPresets: Story = {
   render: () => ({
     props: { today, presets, value: { start: addDays(today, -6), end: today } },
-    moduleMetadata: { imports: [AxeDatePicker] },
-    template: `<axe-date-picker label="Report" mode="range" [max]="today" [presets]="presets"
+    moduleMetadata: { imports: [NexaDatePicker] },
+    template: `<nexa-date-picker label="Report" mode="range" [max]="today" [presets]="presets"
       [(value)]="value" />`,
   }),
 };
@@ -160,8 +160,8 @@ export const RangeWithPresets: Story = {
 export const Multiple: Story = {
   render: () => ({
     props: { value: [today, addDays(today, 1), addDays(today, 6)] },
-    moduleMetadata: { imports: [AxeDatePicker] },
-    template: `<axe-date-picker label="Days off" placeholder="Pick your days" mode="multiple" maxSelected="5"
+    moduleMetadata: { imports: [NexaDatePicker] },
+    template: `<nexa-date-picker label="Days off" placeholder="Pick your days" mode="multiple" maxSelected="5"
       clearable [format]="{ month: 'short', day: 'numeric' }" [(value)]="value" />`,
   }),
 };
@@ -179,29 +179,29 @@ export const DutchTranslation: Story = {
         chooseYear: "kies een ander jaar",
       },
     },
-    moduleMetadata: { imports: [AxeDatePicker] },
+    moduleMetadata: { imports: [NexaDatePicker] },
     template: `<p>This example is in Dutch (nl-NL).</p>
-      <axe-date-picker label="Geboortedatum" locale="nl-NL" placeholder="DD-MM-JJJJ" [labels]="labels"
+      <nexa-date-picker label="Geboortedatum" locale="nl-NL" placeholder="DD-MM-JJJJ" [labels]="labels"
         [calendarLabels]="calendarLabels" />`,
   }),
 };
 
 export const InDialog: Story = {
   render: () => ({
-    moduleMetadata: { imports: [AxeDatePicker, AXE_DIALOG, AxeButton] },
-    template: `<button axeButton [axeDialogTrigger]="dlg">Open dialog</button>
-      <axe-dialog #dlg>
-        <h2 axeDialogTitle>New task</h2>
-        <div axeDialogBody><axe-date-picker label="Due" fullWidth /></div>
-      </axe-dialog>`,
+    moduleMetadata: { imports: [NexaDatePicker, NEXA_DIALOG, NexaButton] },
+    template: `<button nexaButton [nexaDialogTrigger]="dlg">Open dialog</button>
+      <nexa-dialog #dlg>
+        <h2 nexaDialogTitle>New task</h2>
+        <div nexaDialogBody><nexa-date-picker label="Due" fullWidth /></div>
+      </nexa-dialog>`,
   }),
 };
 
 export const ReactiveForm: Story = {
   render: () => ({
     props: { control: new FormControl<string | null>(null, Validators.required) },
-    moduleMetadata: { imports: [AxeDatePicker, ReactiveFormsModule] },
-    template: `<axe-date-picker label="Birthday" helperText="Leave it empty to see the error."
+    moduleMetadata: { imports: [NexaDatePicker, ReactiveFormsModule] },
+    template: `<nexa-date-picker label="Birthday" helperText="Leave it empty to see the error."
         errorText="We need your birthday." [formControl]="control" />
       <p>Value: {{ control.value ?? "none" }}</p>`,
   }),

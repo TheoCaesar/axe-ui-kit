@@ -1,7 +1,7 @@
-import { CALENDAR_SIZES, addDays, getToday, getWeekday, type CalendarMode } from "@axe-ui/core";
+import { CALENDAR_SIZES, addDays, getToday, getWeekday, type CalendarMode } from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@analogjs/storybook-angular";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
-import { AxeCalendar, AxeCalendarDay } from "./calendar";
+import { NexaCalendar, NexaCalendarDay } from "./calendar";
 
 type Args = {
   mode: CalendarMode;
@@ -56,8 +56,8 @@ const meta: Meta<Args> = {
   },
   render: (args) => ({
     props: args,
-    moduleMetadata: { imports: [AxeCalendar] },
-    template: `<axe-calendar [mode]="mode" [(value)]="value" [size]="size" [locale]="locale"
+    moduleMetadata: { imports: [NexaCalendar] },
+    template: `<nexa-calendar [mode]="mode" [(value)]="value" [size]="size" [locale]="locale"
       [numberOfMonths]="numberOfMonths" [showOutsideDays]="showOutsideDays" [fixedWeeks]="fixedWeeks"
       [showWeekNumbers]="showWeekNumbers" [showToday]="showToday" [disabled]="disabled" [readOnly]="readOnly"
       [min]="min" [max]="max" [minDays]="minDays" [maxDays]="maxDays" [defaultMonth]="defaultMonth"
@@ -95,9 +95,9 @@ export const ReadOnly: Story = { args: { readOnly: true } };
 export const Sizes: Story = {
   render: () => ({
     props: { sizes: CALENDAR_SIZES, today },
-    moduleMetadata: { imports: [AxeCalendar] },
+    moduleMetadata: { imports: [NexaCalendar] },
     template: `<div style="display: flex; gap: 2rem; align-items: start">
-      @for (size of sizes; track size) { <axe-calendar [size]="size" [value]="today" /> }
+      @for (size of sizes; track size) { <nexa-calendar [size]="size" [value]="today" /> }
     </div>`,
   }),
 };
@@ -106,13 +106,13 @@ export const Sizes: Story = {
 export const CustomDays: Story = {
   render: () => ({
     props: { price: (text: string) => 40 + ((Number(text) * 7) % 50) },
-    moduleMetadata: { imports: [AxeCalendar, AxeCalendarDay] },
-    template: `<axe-calendar size="lg" [showOutsideDays]="false">
-      <ng-template axeCalendarDay let-day>
+    moduleMetadata: { imports: [NexaCalendar, NexaCalendarDay] },
+    template: `<nexa-calendar size="lg" [showOutsideDays]="false">
+      <ng-template nexaCalendarDay let-day>
         {{ day.text }}
         <small style="font-size: 0.625rem; opacity: 0.8">€{{ price(day.text) }}</small>
       </ng-template>
-    </axe-calendar>`,
+    </nexa-calendar>`,
   }),
 };
 
@@ -132,26 +132,26 @@ export const DutchTranslation: Story = {
         today: "Vandaag",
       },
     },
-    moduleMetadata: { imports: [AxeCalendar] },
+    moduleMetadata: { imports: [NexaCalendar] },
     template: `<p>This example is in Dutch (nl-NL).</p>
-      <axe-calendar locale="nl-NL" showToday [(value)]="value" [labels]="labels" />`,
+      <nexa-calendar locale="nl-NL" showToday [(value)]="value" [labels]="labels" />`,
   }),
 };
 
 export const ArabicRightToLeft: Story = {
   render: () => ({
     props: { value: { start: today, end: addDays(today, 3) } },
-    moduleMetadata: { imports: [AxeCalendar] },
+    moduleMetadata: { imports: [NexaCalendar] },
     template: `<p>This example is in Arabic (ar-EG), which is read from right to left.</p>
-      <div dir="rtl"><axe-calendar locale="ar-EG" mode="range" [(value)]="value" /></div>`,
+      <div dir="rtl"><nexa-calendar locale="ar-EG" mode="range" [(value)]="value" /></div>`,
   }),
 };
 
 export const ReactiveForm: Story = {
   render: () => ({
     props: { control: new FormControl(today) },
-    moduleMetadata: { imports: [AxeCalendar, ReactiveFormsModule] },
-    template: `<axe-calendar [formControl]="control" />
+    moduleMetadata: { imports: [NexaCalendar, ReactiveFormsModule] },
+    template: `<nexa-calendar [formControl]="control" />
       <p>Value: {{ control.value }}</p>`,
   }),
 };

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { ALERT_ROLES, ALERT_STATUSES, ALERT_VARIANTS } from "@axe-ui/core";
+import { ALERT_ROLES, ALERT_STATUSES, ALERT_VARIANTS } from "@nexa-ui/core";
 import { useState } from "react";
 import { Button } from "../button/button";
 import { Alert } from "./alert";

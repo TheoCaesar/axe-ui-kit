@@ -18,11 +18,11 @@ describe("drawer", () => {
   });
   it("adds its classes to the dialog's", () => {
     expect(getDrawerClassName({ placement: "bottom", size: "lg" })).toBe(
-      "axe-dialog axe-dialog--md axe-drawer axe-drawer--bottom axe-drawer--lg",
+      "nexa-dialog nexa-dialog--md nexa-drawer nexa-drawer--bottom nexa-drawer--lg",
     );
     const overlay = getDrawerOverlayClassName({ modal: false }).split(" ");
-    expect(overlay).toContain("axe-drawer-overlay--right");
-    expect(overlay).toContain("axe-dialog-overlay--modeless");
+    expect(overlay).toContain("nexa-drawer-overlay--right");
+    expect(overlay).toContain("nexa-dialog-overlay--modeless");
   });
   it("shows the handle on swipeable bottom drawers unless told otherwise", () => {
     expect(resolveDrawerOptions({ placement: "bottom" }).showHandle).toBe(true);

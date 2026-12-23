@@ -2,7 +2,7 @@ import type { EventSource } from "./events";
 
 /**
  * Swipe to dismiss, for drawers and toasts. The element follows the finger
- * through the CSS variable --axe-swipe (px); letting go either dismisses it
+ * through the CSS variable --nexa-swipe (px); letting go either dismisses it
  * or lets it glide back.
  */
 export type SwipeDirection = "left" | "right" | "up" | "down";
@@ -58,7 +58,7 @@ export function attachSwipe(element: SwipeElement, options: SwipeOptions): () =>
     start = null;
     distance = 0;
     element.toggleAttribute("data-swiping", false);
-    element.style.removeProperty("--axe-swipe");
+    element.style.removeProperty("--nexa-swipe");
   };
   const onDown = (event: SwipePointerEvent) => {
     if (!event.isPrimary || !options.canStart(event)) return;
@@ -74,7 +74,7 @@ export function attachSwipe(element: SwipeElement, options: SwipeOptions): () =>
       element.setPointerCapture?.(event.pointerId);
       element.toggleAttribute("data-swiping", true);
     }
-    if (start.captured) element.style.setProperty("--axe-swipe", `${distance}px`);
+    if (start.captured) element.style.setProperty("--nexa-swipe", `${distance}px`);
   };
   const onUp = (event: SwipePointerEvent) => {
     if (!start || event.pointerId !== start.id) return;
@@ -82,7 +82,7 @@ export function attachSwipe(element: SwipeElement, options: SwipeOptions): () =>
     const size = horizontal ? element.offsetWidth : element.offsetHeight;
     const dismiss = start.captured && shouldDismissSwipe(distance, size, Date.now() - start.time);
     if (dismiss) {
-      // Keep --axe-swipe, so the exit animation continues from the finger's position.
+      // Keep --nexa-swipe, so the exit animation continues from the finger's position.
       start = null;
       element.toggleAttribute("data-swiping", false);
       options.onDismiss();

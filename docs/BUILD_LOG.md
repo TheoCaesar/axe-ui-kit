@@ -1,6 +1,6 @@
 # Build log: how this repo was made
 
-A step-by-step record of how the axe-ui monorepo was set up, so you can rebuild it from scratch. Each step says
+A step-by-step record of how the nexa-ui monorepo was set up, so you can rebuild it from scratch. Each step says
 **what** was done, **why**, and **how** (exact commands and the important settings). The complete file contents
 are in the repo itself; this log points you to them and explains the choices.
 
@@ -14,12 +14,12 @@ Built on 16 December 2026 on Windows 11 with pnpm 11.25.0. Versions below were t
 
 **Why this shape ("Option A"):** writing every component twice means fixing every bug twice. Instead:
 
-- `@axe-ui/core` holds what is the same in every framework: options, defaults, CSS class names, ARIA attributes,
+- `@nexa-ui/core` holds what is the same in every framework: options, defaults, CSS class names, ARIA attributes,
   behaviour. It is plain TypeScript with no DOM and no framework, so it can't accidentally depend on React or
   Angular.
-- `@axe-ui/tokens` holds the look: design tokens as CSS custom properties, plus each component's CSS. Both
+- `@nexa-ui/tokens` holds the look: design tokens as CSS custom properties, plus each component's CSS. Both
   frameworks load the same stylesheet.
-- `@axe-ui/react` and `@axe-ui/angular` are thin wrappers that map the core onto each framework.
+- `@nexa-ui/react` and `@nexa-ui/angular` are thin wrappers that map the core onto each framework.
 
 If one component later needs to be fully native in one framework, that wrapper can stop using the core for it.
 Each package gets its own version number, so that is possible without forcing releases of the others.
@@ -92,7 +92,7 @@ npm view typescript-eslint peerDependencies
 
 ## Step 4. Shared TypeScript config (`packages/typescript-config`)
 
-**What:** renamed to `@axe-ui/typescript-config` and created four presets:
+**What:** renamed to `@nexa-ui/typescript-config` and created four presets:
 
 | File                   | Used by      | Key settings                                                                                  |
 | ---------------------- | ------------ | --------------------------------------------------------------------------------------------- |
@@ -112,7 +112,7 @@ so source files can import without `.js` extensions.
 
 ## Step 5. Shared ESLint config (`packages/eslint-config`)
 
-**What:** renamed to `@axe-ui/eslint-config`, replaced the Babel parser with
+**What:** renamed to `@nexa-ui/eslint-config`, replaced the Babel parser with
 [typescript-eslint](https://typescript-eslint.io), and exposed two configs:
 
 - `base.js`: `@eslint/js` recommended + `typescript-eslint` recommended + `eslint-config-prettier` +
@@ -128,13 +128,13 @@ ESLint and Prettier never fight. `only-warn` shows problems as warnings in the e
 
 ---
 
-## Step 6. `@axe-ui/core` (packages/core)
+## Step 6. `@nexa-ui/core` (packages/core)
 
 **What:** the headless Button: `src/button/button.ts`.
 
 - `ButtonOptions` (`variant`, `size`, `type`, `disabled`, `loading`, `fullWidth`) and `BUTTON_DEFAULTS`.
 - `resolveButtonOptions()` fills in defaults.
-- `getButtonClassName()` → `"axe-button axe-button--primary axe-button--md"` (BEM class names).
+- `getButtonClassName()` → `"nexa-button nexa-button--primary nexa-button--md"` (BEM class names).
 - `getButtonAttributes()` → `type`, `disabled`, `aria-busy`, `aria-disabled`, `data-variant`, `data-size`.
 - `isButtonInert()` and `createButtonClickHandler()`: a loading or disabled button ignores clicks.
 - `src/utils/cx.ts`: tiny class-name joiner.
@@ -164,22 +164,22 @@ the output for no gain. `sideEffects: false` lets apps tree-shake unused compone
 
 ---
 
-## Step 7. `@axe-ui/tokens` (packages/tokens)
+## Step 7. `@nexa-ui/tokens` (packages/tokens)
 
 **What:**
 
 - `src/tokens.ts`: all design values (colours, spacing, radius, font, motion) as one typed object, plus
   `darkTokens` overrides.
-- `src/css-vars.ts`: `toCssVariables()` turns them into `--axe-color-primary: #4f46e5;` lines, `cssVar()` gives
-  `var(--axe-color-primary)`.
+- `src/css-vars.ts`: `toCssVariables()` turns them into `--nexa-color-primary: #4f46e5;` lines, `cssVar()` gives
+  `var(--nexa-color-primary)`.
 - `src/components/button.css`: Button styles, using only token variables.
-- `scripts/build-css.ts`: writes `dist/tokens.css` (`:root` + `[data-axe-theme="dark"]`), copies each component
-  CSS to `dist/components/`, and concatenates everything into `dist/axe-ui.css`.
+- `scripts/build-css.ts`: writes `dist/tokens.css` (`:root` + `[data-nexa-theme="dark"]`), copies each component
+  CSS to `dist/components/`, and concatenates everything into `dist/nexa-ui.css`.
 
 **Build:** `tsdown && node scripts/build-css.ts`. Node 24 runs `.ts` files directly (type stripping), so no extra
 tool is needed. The tsconfig has `allowImportingTsExtensions` because the script imports `../src/tokens.ts`.
 
-**Exports:** `.` (JS tokens), `./tokens.css`, `./axe-ui.css`, `./components/*.css`. `sideEffects: ["**/*.css"]`
+**Exports:** `.` (JS tokens), `./tokens.css`, `./nexa-ui.css`, `./components/*.css`. `sideEffects: ["**/*.css"]`
 tells bundlers not to drop CSS imports.
 
 **Why CSS variables:** they work in every framework with no build step on the app side, and theming is just
@@ -187,15 +187,15 @@ overriding variables (that is how the dark theme works).
 
 ---
 
-## Step 8. `@axe-ui/react` (packages/react)
+## Step 8. `@nexa-ui/react` (packages/react)
 
 **What:** `src/button/button.tsx`, a `Button` component that calls the core and spreads its class names and
 attributes onto a `<button>`. React 19 style: `ref` is a normal prop (no `forwardRef`).
 
-- Build: tsdown, with `deps: { neverBundle: [/^react/, /^@axe-ui\//] }` so React and our own packages are never
+- Build: tsdown, with `deps: { neverBundle: [/^react/, /^@nexa-ui\//] }` so React and our own packages are never
   copied into the bundle (the app installs them once).
 - `react` and `react-dom` are **peerDependencies** (the app provides them) and also devDependencies (for tests
-  and Storybook). `@axe-ui/core` and `@axe-ui/tokens` are dependencies with `workspace:^`.
+  and Storybook). `@nexa-ui/core` and `@nexa-ui/tokens` are dependencies with `workspace:^`.
 - Tests: Vitest + jsdom (a fake browser DOM) + Testing Library, in `src/button/button.test.tsx`.
   `vitest.config.ts` adds `@vitejs/plugin-react`.
 
@@ -204,9 +204,9 @@ real version range (e.g. `^0.1.0`).
 
 ---
 
-## Step 9. `@axe-ui/angular` (packages/angular)
+## Step 9. `@nexa-ui/angular` (packages/angular)
 
-**What:** `src/lib/button/button.ts`, an `AxeButton` component with selector `button[axeButton]` (used as an
+**What:** `src/lib/button/button.ts`, a `NexaButton` component with selector `button[nexaButton]` (used as an
 attribute on a native button, like Angular Material). Signal `input()`s feed a `computed()` that calls the core;
 host bindings set `class`, `type`, `disabled` and ARIA attributes. A capture-phase click listener stops the
 user's `(click)` handlers while the button is loading.
@@ -219,7 +219,7 @@ its own small `angular.json` (mirroring what `ng generate library` creates):
 "build": {
   "builder": "@angular/build:library",
   "defaultConfiguration": "production",
-  "options": { "tsConfig": "tsconfig.lib.json", "outputPath": "dist", "allowedNonPeerDependencies": ["^@axe-ui/"] },
+  "options": { "tsConfig": "tsconfig.lib.json", "outputPath": "dist", "allowedNonPeerDependencies": ["^@nexa-ui/"] },
   "configurations": { "production": {}, "development": { "compilationMode": "full", "declarationMap": true } }
 },
 "test": { "builder": "@angular/build:unit-test", "options": { "tsConfig": "tsconfig.spec.json" } }
@@ -228,7 +228,7 @@ its own small `angular.json` (mirroring what `ng generate library` creates):
 - The builder reads the entry point from `package.json` → `"exports": { ".": "./src/public-api.ts" }` and writes a
   ready-to-publish package (Angular Package Format) to `dist/`, including a rewritten `package.json`.
 - `tsconfig.lib.json` sets `compilationMode: "partial"`, which is required for libraries published to npm.
-- `allowedNonPeerDependencies` permits `@axe-ui/core` and `@axe-ui/tokens` as normal dependencies.
+- `allowedNonPeerDependencies` permits `@nexa-ui/core` and `@nexa-ui/tokens` as normal dependencies.
 - `publishConfig.directory: "dist"` makes pnpm (and so Changesets) publish the built folder.
 - Tests: `ng test` runs the official `@angular/build:unit-test` builder, which uses **Vitest** + jsdom.
 
@@ -237,7 +237,7 @@ its own small `angular.json` (mirroring what `ng generate library` creates):
 **Install:**
 
 ```powershell
-pnpm --filter @axe-ui/angular add -D @angular/cli @angular/build @angular/core @angular/common @angular/compiler @angular/compiler-cli @angular/platform-browser @angular/animations rxjs vitest jsdom typescript@6.0.3
+pnpm --filter @nexa-ui/angular add -D @angular/cli @angular/build @angular/core @angular/common @angular/compiler @angular/compiler-cli @angular/platform-browser @angular/animations rxjs vitest jsdom typescript@6.0.3
 ```
 
 `@angular/animations` is only needed by Storybook's Angular renderer.
@@ -251,7 +251,7 @@ pnpm --filter @axe-ui/angular add -D @angular/cli @angular/build @angular/core @
 - React: framework `@storybook/react-vite`. Stories in `src/**/*.stories.tsx`. Port 6006.
 - Angular: framework `@analogjs/storybook-angular` (Vite-based, by the Analog team) with
   `experimentalZoneless: true`. Stories in `src/**/*.stories.ts`. Port 6007.
-- Both `preview.ts` files import `@axe-ui/tokens/axe-ui.css`, exactly like a real app would.
+- Both `preview.ts` files import `@nexa-ui/tokens/nexa-ui.css`, exactly like a real app would.
 
 **Why two Storybooks:** each framework needs its own renderer. The official `@storybook/angular` framework still
 runs on webpack; Analog's runs on Vite like the React one, so both start fast. Angular 22 is zoneless by default,
@@ -273,7 +273,7 @@ so zone.js isn't installed.
 "build-storybook": { "dependsOn": ["^build"], "outputs": ["storybook-static/**"] }
 ```
 
-**Why:** `^build` means "build my dependencies first". The wrappers import `@axe-ui/core` from its `dist/`, so
+**Why:** `^build` means "build my dependencies first". The wrappers import `@nexa-ui/core` from its `dist/`, so
 core must be built before react or angular can be tested or type-checked. Turbo caches each task's output, so
 re-running with no changes is instant. Changing a story or a test doesn't invalidate the library build.
 
@@ -295,7 +295,7 @@ Root scripts:
 
 **Why:** Changesets lets each change record which packages it affects and how (patch/minor/major). At release time
 it bumps versions, writes changelogs, and publishes only what changed, which is what "version packages
-independently" needs. `access: public` is required for scoped packages (`@axe-ui/...`) to be public on npm.
+independently" needs. `access: public` is required for scoped packages (`@nexa-ui/...`) to be public on npm.
 
 Check what would be published: `pnpm exec changeset publish-plan`.
 
@@ -367,7 +367,7 @@ pnpm turbo run build test lint check-types build-storybook
 **What:**
 
 - `packages/core/src/utils/`: `resolve.ts` (`resolveOptions(defaults, options)`, the defaults-filling that Button
-  did by hand, now reusable), `id.ts` (`createId("axe-input")` → `"axe-input-1"`, unique ids for linking labels
+  did by hand, now reusable), `id.ts` (`createId("nexa-input")` → `"nexa-input-1"`, unique ids for linking labels
   and descriptions), `keys.ts` (named `KeyboardEvent.key` values).
 - `packages/react/src/utils/`: `useControllableState` (one hook that makes every component work both controlled
   and uncontrolled) and `mergeRefs` (keep an internal ref and still forward the user's `ref`).
@@ -394,7 +394,7 @@ calls the function given to `registerOnChange()` when the user changes it.
 
 ## Step 17. Input
 
-**What:** `@axe-ui/core` `src/input/input.ts`, `@axe-ui/tokens` `src/components/input.css`, React
+**What:** `@nexa-ui/core` `src/input/input.ts`, `@nexa-ui/tokens` `src/components/input.css`, React
 `src/input/input.tsx`, Angular `src/lib/input/input.ts`, each with tests and stories.
 
 Features: variants `outline | filled | underline`, sizes `sm | md | lg`, label, helper text, error text (replaces
@@ -410,11 +410,11 @@ full width.
 - React: `<Input label="Email" value={v} onValueChange={setV} />` or `defaultValue="…"`. The internal `<input>` is
   always rendered with a value from `useControllableState`, which is what lets the clear button work in both modes.
   `ref` and unknown props (`type`, `name`, `autoComplete`, …) go to the native `<input>`.
-- Angular: `<axe-input label="Email" [formControl]="ctrl" />`, `[(ngModel)]` or `[(value)]`. Instead of providing
+- Angular: `<nexa-input label="Email" [formControl]="ctrl" />`, `[(ngModel)]` or `[(value)]`. Instead of providing
   `NG_VALUE_ACCESSOR`, the component injects `NgControl` and sets `ngControl.valueAccessor = this` (the Angular
   Material technique). That gives it the control, so in `ngDoCheck` it turns itself invalid once the control is
   invalid and touched, and shows the required marker when the control has `Validators.required`.
-  Slots are any element with an `axePrefix` / `axeSuffix` attribute (`<ng-content select="[axePrefix]">`).
+  Slots are any element with a `nexaPrefix` / `nexaSuffix` attribute (`<ng-content select="[nexaPrefix]">`).
 
 **Check:**
 
@@ -439,7 +439,7 @@ interactively. It is the same file the prompt would produce.
 
 ## Step 18. Checkbox
 
-**What:** `@axe-ui/core` `src/checkbox/checkbox.ts`, `@axe-ui/tokens` `src/components/checkbox.css`, React
+**What:** `@nexa-ui/core` `src/checkbox/checkbox.ts`, `@nexa-ui/tokens` `src/components/checkbox.css`, React
 `src/checkbox/checkbox.tsx`, Angular `src/lib/checkbox/checkbox.ts`, each with tests and stories.
 
 Features: checked, unchecked and **indeterminate** (`CheckedState = boolean | "indeterminate"`, the Radix
@@ -477,8 +477,8 @@ git commit -m "Add Checkbox component (core, tokens, React, Angular)"
 
 ## Step 19. Dialog
 
-**What:** `@axe-ui/core` `src/dialog/dialog.ts` plus two shared helpers, `src/utils/focus.ts` and
-`src/utils/scroll-lock.ts`; `@axe-ui/tokens` `src/components/dialog.css`; React `src/dialog/dialog.tsx`; Angular
+**What:** `@nexa-ui/core` `src/dialog/dialog.ts` plus two shared helpers, `src/utils/focus.ts` and
+`src/utils/scroll-lock.ts`; `@nexa-ui/tokens` `src/components/dialog.css`; React `src/dialog/dialog.tsx`; Angular
 `src/lib/dialog/dialog.ts`; tests and stories for each.
 
 Features: modal and non-modal (`modal={false}`: no backdrop, no trap, page stays usable), `role` `dialog` or
@@ -518,10 +518,10 @@ makes them testable with plain objects.
   `<DialogContent size placement scrollBehavior role modal closeOnEscape closeOnBackdropClick showCloseButton
 initialFocus finalFocus onEscapeKeyDown container>`, `<DialogTitle>`, `<DialogDescription>`, `<DialogBody>`,
   `<DialogFooter>`, `<DialogClose>`.
-- Angular: `<axe-dialog #dlg [(open)] (closed)>` with directives `[axeDialogTrigger]="dlg"`, `axeDialogTitle`,
-  `axeDialogDescription`, `axeDialogBody`, `axeDialogFooter`, `axeDialogClose="result"`. `(closed)` emits the
-  close button's value, like Angular Material's `afterClosed()`. Import them all at once with `AXE_DIALOG`.
-  The role input is called `dialogRole`: an input called `role` would also put `role="…"` on the `<axe-dialog>`
+- Angular: `<nexa-dialog #dlg [(open)] (closed)>` with directives `[nexaDialogTrigger]="dlg"`, `nexaDialogTitle`,
+  `nexaDialogDescription`, `nexaDialogBody`, `nexaDialogFooter`, `nexaDialogClose="result"`. `(closed)` emits the
+  close button's value, like Angular Material's `afterClosed()`. Import them all at once with `NEXA_DIALOG`.
+  The role input is called `dialogRole`: an input called `role` would also put `role="…"` on the `<nexa-dialog>`
   host element, because Angular sets static attributes on the host too.
 
 Angular detail: the open/close work runs in `afterRenderEffect`, which runs after Angular has updated the DOM, so
@@ -540,7 +540,7 @@ git commit -m "Add Dialog component (core, tokens, React, Angular)"
 
 ## Step 20. Tabs
 
-**What:** `@axe-ui/core` `src/tabs/tabs.ts`, `@axe-ui/tokens` `src/components/tabs.css`, React `src/tabs/tabs.tsx`,
+**What:** `@nexa-ui/core` `src/tabs/tabs.ts`, `@nexa-ui/tokens` `src/components/tabs.css`, React `src/tabs/tabs.tsx`,
 Angular `src/lib/tabs/tabs.ts`, with tests and stories.
 
 Features: variants `line | enclosed | pills`, sizes `sm | md | lg`, `orientation` `horizontal | vertical`,
@@ -565,9 +565,9 @@ The wrappers find the current tab, focus the next one and, in automatic mode, se
 - React: `<Tabs value defaultValue onValueChange …options>`, `<TabsList aria-label>`, `<TabsTrigger value
 disabled>`, `<TabsPanel value>`. Which tabs exist is read from the DOM after render (`useLayoutEffect`), which is
   how Tabs knows the first enabled tab without making you pass a list.
-- Angular: `<axe-tabs [(value)] …options>`, `axeTabList`, `button[axeTab] value`, `axeTabPanel value`
-  (`AXE_TABS` imports all four). The root finds its tabs with `contentChildren(AxeTab, { descendants: true })`
-  and ignores tabs that belong to a nested `<axe-tabs>`.
+- Angular: `<nexa-tabs [(value)] …options>`, `nexaTabList`, `button[nexaTab] value`, `nexaTabPanel value`
+  (`NEXA_TABS` imports all four). The root finds its tabs with `contentChildren(NexaTab, { descendants: true })`
+  and ignores tabs that belong to a nested `<nexa-tabs>`.
 
 **Check:** `pnpm turbo run build test lint check-types build-storybook` → 18 of 18 tasks successful.
 
@@ -607,10 +607,10 @@ checkbox groups with a shared `name` (Checkbox), exit animations and a service A
 `scrollHeight` with its `clientHeight` (175 vs 174) and look for the child that sticks out:
 
 ```js
-const body = document.querySelector(".axe-dialog__body");
+const body = document.querySelector(".nexa-dialog__body");
 const bottom = body.getBoundingClientRect().bottom;
 [...body.querySelectorAll("*")].filter((el) => el.getBoundingClientRect().bottom > bottom);
-// → span.axe-checkbox__box
+// → span.nexa-checkbox__box
 ```
 
 **Cause:** CSS's default `box-sizing: content-box` adds padding and border _on top of_ `width`/`height`. The
@@ -622,7 +622,7 @@ plus padding) wider than their container on small screens.
 
 **Fix:** every component stylesheet in `packages/tokens/src/components/` now sets `box-sizing: border-box` on its
 own root and everything inside it, so the components don't depend on the app having a reset. The dialog body also
-got `padding: var(--axe-space-1)` with an equal negative margin: the layout doesn't move, but focus rings of
+got `padding: var(--nexa-space-1)` with an equal negative margin: the layout doesn't move, but focus rings of
 full-width fields are no longer cut off at the edges of a scrolling body.
 
 **Check:** `pnpm turbo run build test lint check-types build-storybook` → 18 of 18 tasks successful. In both
@@ -665,12 +665,14 @@ and Angular tabs, their tests and stories (new stories: WithIconsAndBadges, Icon
 
 ```html
 <!-- Angular -->
-<axe-tabs iconPosition="top">
-  <div axeTabList aria-label="Mail">
-    <button axeTab value="inbox"><svg axeTabIcon>…</svg>Inbox<span axeTabBadge [count]="12"></span></button>
-    <button axeTab value="home" iconOnly aria-label="Home"><svg axeTabIcon>…</svg></button>
+<nexa-tabs iconPosition="top">
+  <div nexaTabList aria-label="Mail">
+    <button nexaTab value="inbox">
+      <svg nexaTabIcon>…</svg>Inbox<span nexaTabBadge [count]="12"></span>
+    </button>
+    <button nexaTab value="home" iconOnly aria-label="Home"><svg nexaTabIcon>…</svg></button>
   </div>
-</axe-tabs>
+</nexa-tabs>
 ```
 
 Angular can't detect "no label" in a directive on a `<button>` the way React can check `children`, so icon-only
@@ -691,7 +693,7 @@ git commit -m "Tabs: add icons and badges"
 
 ## Step 24. Switch
 
-**What:** `@axe-ui/core` `src/switch/switch.ts`, `@axe-ui/tokens` `src/components/switch.css`, React
+**What:** `@nexa-ui/core` `src/switch/switch.ts`, `@nexa-ui/tokens` `src/components/switch.css`, React
 `src/switch/switch.tsx`, Angular `src/lib/switch/switch.ts`, each with tests and stories. New status colour
 tokens in `packages/tokens/src/tokens.ts` (used by this and the next components).
 
@@ -737,9 +739,9 @@ git commit -m "Add Switch component (core, tokens, React, Angular)"
 
 ## Step 25. Radio and RadioGroup
 
-**What:** `@axe-ui/core` `src/radio/radio.ts`, `@axe-ui/tokens` `src/components/radio.css`, React
-`src/radio/radio.tsx` (`RadioGroup`, `Radio`), Angular `src/lib/radio/radio.ts` (`axe-radio-group`, `axe-radio`,
-`AXE_RADIO` imports both), each with tests and stories.
+**What:** `@nexa-ui/core` `src/radio/radio.ts`, `@nexa-ui/tokens` `src/components/radio.css`, React
+`src/radio/radio.tsx` (`RadioGroup`, `Radio`), Angular `src/lib/radio/radio.ts` (`nexa-radio-group`, `nexa-radio`,
+`NEXA_RADIO` imports both), each with tests and stories.
 
 Features: variants `solid | outline`, sizes `sm | md | lg`, `orientation` vertical or horizontal, label after or
 before, a group label, a `description` per option (Chakra/Mantine style), helper and error text, required marker,
@@ -759,7 +761,7 @@ this with buttons and roving tabindex; we get it for free and keep real form sub
 - Read-only: native radios have no `readonly`, so the click is cancelled, and `shouldBlockRadioKey()` cancels
   arrow keys and Space on the group (the browser would otherwise move the selection).
 - React: the group passes `options`, `name`, `value` and `select` to its radios through a context.
-  Angular: `axe-radio` injects the parent `AxeRadioGroup` (Angular's dependency injection walks up the element
+  Angular: `nexa-radio` injects the parent `NexaRadioGroup` (Angular's dependency injection walks up the element
   tree), and only the group implements ControlValueAccessor. `(focusout)` on the group marks the control touched.
 
 **Check:**
@@ -782,7 +784,7 @@ git commit -m "Add Radio and RadioGroup components (core, tokens, React, Angular
 
 ## Step 26. Textarea
 
-**What:** `@axe-ui/core` `src/textarea/textarea.ts`, `@axe-ui/tokens` `src/components/textarea.css`, React
+**What:** `@nexa-ui/core` `src/textarea/textarea.ts`, `@nexa-ui/tokens` `src/components/textarea.css`, React
 `src/textarea/textarea.tsx`, Angular `src/lib/textarea/textarea.ts`, each with tests and stories.
 
 Features: variants `outline | filled | underline` and sizes `sm | md | lg` (the same as Input, so forms look
@@ -828,9 +830,9 @@ git commit -m "Add Textarea component (core, tokens, React, Angular)"
 
 ## Step 27. Badge
 
-**What:** `@axe-ui/core` `src/badge/badge.ts`, `@axe-ui/tokens` `src/components/badge.css`, React
-`src/badge/badge.tsx` (`Badge`, `BadgeAnchor`), Angular `src/lib/badge/badge.ts` (`span[axeBadge]`,
-`axe-badge-anchor`), each with tests and stories.
+**What:** `@nexa-ui/core` `src/badge/badge.ts`, `@nexa-ui/tokens` `src/components/badge.css`, React
+`src/badge/badge.tsx` (`Badge`, `BadgeAnchor`), Angular `src/lib/badge/badge.ts` (`span[nexaBadge]`,
+`nexa-badge-anchor`), each with tests and stories.
 
 The big kits mean two different things by "badge", so there are two pieces:
 
@@ -869,9 +871,9 @@ git commit -m "Add Badge and BadgeAnchor components (core, tokens, React, Angula
 
 ## Step 28. Alert
 
-**What:** `@axe-ui/core` `src/alert/alert.ts`, `@axe-ui/tokens` `src/components/alert.css`, React
-`src/alert/alert.tsx` (`Alert`, `AlertIcon`), Angular `src/lib/alert/alert.ts` (`axe-alert` with the
-`axeAlertIcon` and `axeAlertAction` slots; `AXE_ALERT` imports all three), each with tests and stories.
+**What:** `@nexa-ui/core` `src/alert/alert.ts`, `@nexa-ui/tokens` `src/components/alert.css`, React
+`src/alert/alert.tsx` (`Alert`, `AlertIcon`), Angular `src/lib/alert/alert.ts` (`nexa-alert` with the
+`nexaAlertIcon` and `nexaAlertAction` slots; `NEXA_ALERT` imports all three), each with tests and stories.
 
 Features: statuses `info | success | warning | danger | neutral`, variants `subtle | solid | outline | accent`
 (accent is Chakra's "left-accent": a thick coloured bar at the start), title, status icon (replace it, or turn it
@@ -890,11 +892,11 @@ the page. Live regions announce changes, not what was there on page load, so sho
 - The icons are SVG path strings in the core (`ALERT_ICON_PATHS`, `ALERT_CLOSE_ICON_PATH`). Strings are not DOM,
   so they are allowed there, and both frameworks draw identical icons without an icon library.
 - CSS: each status sets `--_accent`, `--_solid-fg`, `--_subtle-bg`, `--_subtle-fg` from the status tokens; each
-  variant chooses background, text, border and icon colour from them. `.axe-alert[hidden] { display: none }` is
+  variant chooses background, text, border and icon colour from them. `.nexa-alert[hidden] { display: none }` is
   needed because the component's own `display: flex` would otherwise beat the browser's `[hidden]` rule.
 - Angular: the title input is `alertTitle`, not `title`. A static `title="…"` would also be copied onto the
-  `<axe-alert>` element and show a browser tooltip, the same reason Dialog uses `dialogRole`. A custom icon is
-  detected with `contentChild(AxeAlertIcon)`, and then the default icon is not drawn.
+  `<nexa-alert>` element and show a browser tooltip, the same reason Dialog uses `dialogRole`. A custom icon is
+  detected with `contentChild(NexaAlertIcon)`, and then the default icon is not drawn.
 
 **Check:** `pnpm turbo run build test lint check-types` → 16 of 16 tasks successful.
 
@@ -907,9 +909,9 @@ git commit -m "Add Alert component (core, tokens, React, Angular)"
 
 ## Step 29. Avatar and AvatarGroup
 
-**What:** `@axe-ui/core` `src/avatar/avatar.ts`, `@axe-ui/tokens` `src/components/avatar.css`, React
-`src/avatar/avatar.tsx` (`Avatar`, `AvatarGroup`), Angular `src/lib/avatar/avatar.ts` (`axe-avatar`,
-`axe-avatar-group`, `[axeAvatarFallback]`; `AXE_AVATAR` imports all three), each with tests and stories.
+**What:** `@nexa-ui/core` `src/avatar/avatar.ts`, `@nexa-ui/tokens` `src/components/avatar.css`, React
+`src/avatar/avatar.tsx` (`Avatar`, `AvatarGroup`), Angular `src/lib/avatar/avatar.ts` (`nexa-avatar`,
+`nexa-avatar-group`, `[nexaAvatarFallback]`; `NEXA_AVATAR` imports all three), each with tests and stories.
 
 Features: an image (`src`) with fallbacks (initials from the `name`, then a person icon, or your own content),
 sizes `xs | sm | md | lg | xl`, `circle | square`, colour `auto` (each name always gets the same colour) or a fixed
@@ -946,10 +948,10 @@ git commit -m "Add Avatar and AvatarGroup components (core, tokens, React, Angul
 
 ## Step 30. Spinner and Progress (linear and circular)
 
-**What:** `@axe-ui/core` `src/spinner/spinner.ts` and `src/progress/progress.ts`, `@axe-ui/tokens`
+**What:** `@nexa-ui/core` `src/spinner/spinner.ts` and `src/progress/progress.ts`, `@nexa-ui/tokens`
 `src/components/spinner.css` and `src/components/progress.css`, React `src/spinner/spinner.tsx` (`Spinner`) and
 `src/progress/progress.tsx` (`Progress`, `CircularProgress`), Angular `src/lib/spinner/spinner.ts`
-(`axe-spinner`) and `src/lib/progress/progress.ts` (`axe-progress`, `axe-circular-progress`), each with tests and
+(`nexa-spinner`) and `src/lib/progress/progress.ts` (`nexa-progress`, `nexa-circular-progress`), each with tests and
 stories.
 
 **Which one to use:** a Spinner says "busy, no idea for how long". A Progress says "this far along" (determinate)
@@ -997,7 +999,7 @@ git commit -m "Add Spinner and Progress components (core, tokens, React, Angular
 
 **What:** a grey placeholder in the shape of content that is still loading, so the page doesn't jump when the data
 arrives. Core in `packages/core/src/skeleton/`, styles in `packages/tokens/src/components/skeleton.css`, React
-`Skeleton` and Angular `axe-skeleton`.
+`Skeleton` and Angular `nexa-skeleton`.
 
 Features (MUI, Chakra and PrimeNG together):
 
@@ -1016,9 +1018,9 @@ Features (MUI, Chakra and PrimeNG together):
 - Text lines are as tall as a line of the surrounding font, squeezed to 60% with `transform: scale(1, 0.6)`,
   which leaves gaps between lines like real text (MUI's trick). An empty line gets a no-break space so it has height.
 - Wrapped content gets `visibility: hidden`, which keeps its size but doesn't paint it. React knows it has children
-  and adds `axe-skeleton--has-children`. Angular can't see projected content without extra work, so the CSS also
-  matches `.axe-skeleton:has(> *)` (wrap plain text in an element).
-- Angular, once loaded: the `<axe-skeleton>` element gets `display: contents`, so it disappears from the layout and
+  and adds `nexa-skeleton--has-children`. Angular can't see projected content without extra work, so the CSS also
+  matches `.nexa-skeleton:has(> *)` (wrap plain text in an element).
+- Angular, once loaded: the `<nexa-skeleton>` element gets `display: contents`, so it disappears from the layout and
   the content sits as if it were never wrapped. React simply renders the children.
 - Template attributes are strings in Angular, so `width="40"` is read as 40px to match React's `width={40}`.
 - `prefers-reduced-motion` turns the animations off (a still grey block is fine here, unlike a spinner).
@@ -1070,8 +1072,8 @@ do, as in every major kit); closing the stack is opt-in.
   (`useDialog()` also gives `open` and `close()`). Each `<Dialog>` reads the context of the dialog it is
   nested in (React context passes through portals) and its `closeAll` closes itself, then calls the parent's.
   Every level's `onOpenChange(false)` fires, so controlled dialogs stay in sync.
-- Angular: `<button axeButton axeDialogClose="discard" closeAll>`, or `dialog.closeAll(result)`. Each
-  `<axe-dialog>` finds the one it is declared in with `inject(AxeDialog, { skipSelf: true, optional: true })`;
+- Angular: `<button nexaButton nexaDialogClose="discard" closeAll>`, or `dialog.closeAll(result)`. Each
+  `<nexa-dialog>` finds the one it is declared in with `inject(NexaDialog, { skipSelf: true, optional: true })`;
   every level emits `(closed)` with the result.
 
 **A bug this uncovered, and the fix:** each dialog gives focus back to whatever opened it when it closes. When
@@ -1099,11 +1101,11 @@ holding a half-written or old copy.
 
 **Fix:** Storybook no longer reads core's build at all.
 
-- `.storybook/main.ts` (React and Angular) adds a Vite alias in `viteFinal`: the import `@axe-ui/core` points at
+- `.storybook/main.ts` (React and Angular) adds a Vite alias in `viteFinal`: the import `@nexa-ui/core` points at
   `packages/core/src/index.ts`. Storybook now always shows the core code on disk, and edits to core reload live.
   Apps that install the package still get `dist/`, so this only changes Storybook.
 - `.storybook/preview.ts` loads each component stylesheet from `packages/tokens/src/components/*.css` with
-  `import.meta.glob(…, { eager: true })` (same files, same alphabetical order as the bundled `axe-ui.css`), so CSS
+  `import.meta.glob(…, { eager: true })` (same files, same alphabetical order as the bundled `nexa-ui.css`), so CSS
   edits and new component stylesheets show up live too. Only `tokens.css` still comes from `dist/`, because it is
   generated from `tokens.ts`; after changing a token value, restart Storybook.
 - `/// <reference types="vite/client" />` at the top of `preview.ts` tells TypeScript about `import.meta.glob`.
@@ -1114,10 +1116,10 @@ browser untranspiled. Analog's Angular Vite plugin compiles only the files in it
 source wasn't in it. Fix: `packages/angular/.storybook/tsconfig.json` now includes `../../core/src/**/*.ts`
 (tests excluded). Changing a tsconfig needs a Storybook restart.
 
-**Third error, Angular Tabs stories:** "Cannot access 'AxeTab' before initialization". `AxeTabs` queries its tabs
-with `contentChildren(AxeTab)`, but `AxeTab` is declared further down the same file. Storybook's dev compile reads
+**Third error, Angular Tabs stories:** "Cannot access 'NexaTab' before initialization". `NexaTabs` queries its tabs
+with `contentChildren(NexaTab)`, but `NexaTab` is declared further down the same file. Storybook's dev compile reads
 that reference while the file is still loading, before the class exists. Fix: `contentChildren(forwardRef(() =>
-AxeTab), …)` in `packages/angular/src/lib/tabs/tabs.ts`, the same pattern `AxeAvatarGroup` already uses.
+NexaTab), …)` in `packages/angular/src/lib/tabs/tabs.ts`, the same pattern `NexaAvatarGroup` already uses.
 `forwardRef` wraps the reference in a function, so it is only read when it is needed.
 
 **Check:** opened one story from every stories file in both Storybooks (and every Tabs story) in a browser and
@@ -1159,12 +1161,12 @@ symbol() / custom(id, label, test)`, `getDefaultPasswordRules`, `evaluatePasswor
   `getPasswordRulesSummary`, `getPasswordStrength`, plus attribute helpers for the toggle and the meter. Letters use
   Unicode classes (`\p{Lu}`, `\p{Ll}`), so "É" counts as an uppercase letter.
 - CSS `packages/tokens/src/components/password.css` (toggle, meter segments by `data-level`, checklist,
-  `.axe-password__sr-only`).
+  `.nexa-password__sr-only`).
 - React `PasswordInput` (`packages/react/src/input/password-input.tsx`) wraps `<Input>`; value and visibility are both
   controlled or uncontrolled (`visible` / `defaultVisible` / `onVisibleChange`).
-- Angular `<axe-password-input>` (`packages/angular/src/lib/input/password-input.ts`) wraps `<axe-input>`, is a
+- Angular `<nexa-password-input>` (`packages/angular/src/lib/input/password-input.ts`) wraps `<nexa-input>`, is a
   ControlValueAccessor like it, and supports `[(value)]` and `[(visible)]`. `passwordRulesValidator(rules)` gives
-  reactive forms an error `{ passwordRules: { unmet: [...] } }` built from the same rules. `<axe-input>` gained
+  reactive forms an error `{ passwordRules: { unmet: [...] } }` built from the same rules. `<nexa-input>` gained
   `ariaDescribedBy`, `spellcheck` and `autocapitalize` inputs for this.
 - Stories: Basic, WithRequirements, WithStrengthMeter, RequirementsAndStrength, CustomRules, Disabled, and a form
   (React: controlled with `arePasswordRulesMet`; Angular: reactive form with the validator).
@@ -1203,10 +1205,10 @@ It has no styles and no components; Radix, Mantine and many others use it too.
 **Install it**, in core only:
 
 ```powershell
-pnpm --filter @axe-ui/core add "@floating-ui/dom@^1.8.1"
+pnpm --filter @nexa-ui/core add "@floating-ui/dom@^1.8.1"
 ```
 
-`--filter @axe-ui/core` means "run this in that package". `add` writes the dependency into
+`--filter @nexa-ui/core` means "run this in that package". `add` writes the dependency into
 `packages/core/package.json` and pins the exact version in `pnpm-lock.yaml`. `@floating-ui/dom` is the version for
 plain browser code, so React and Angular can share it (there are framework versions, but then the logic would be
 written twice).
@@ -1216,7 +1218,7 @@ written twice).
 - `floating.ts`: `positionFloating({ reference, floating, arrow, options })` starts positioning and returns a function
   that stops it. It is the only file that imports Floating UI, so it can be replaced in one place. It writes `left` and
   `top` straight to the element, so moving a popup never re-renders a component. It also sets `data-placement` (the
-  side really used, for the arrow and animation in CSS) and `--axe-available-height`, `--axe-anchor-width`.
+  side really used, for the arrow and animation in CSS) and `--nexa-available-height`, `--nexa-anchor-width`.
 - `layer.ts`: one list of everything that is open, in opening order. Escape closes only the top one. A press outside
   closes a layer, unless it lands in a layer above it. That is why a menu inside a popover inside a dialog works.
 - `hover-intent.ts`: the timers for opening and closing on hover, long press on touch, and "the next tooltip opens at
@@ -1235,14 +1237,14 @@ shapes, not names: "structural typing"), and a plain object fits in a test. Core
 - React (`packages/react/src/utils/`): `Slot` gives its props, handlers and ref to its only child (this is what makes
   `asChild` work), `useFloating` calls `positionFloating` while something is open, `useLatest` lets an event listener
   that is added once read the newest props.
-- Angular (`packages/angular/src/lib/utils/`): `AxeFloatingInputs` is a base class with the `placement`, `offset`,
+- Angular (`packages/angular/src/lib/utils/`): `NexaFloatingInputs` is a base class with the `placement`, `offset`,
   `flip`… inputs, so Popover and Menu don't repeat them.
 
 **Dialog changes that came with this:**
 
 - It uses the shared layer list, so Escape in a popover inside a dialog closes only the popover, and the focus trap
   waits while something is open above the dialog.
-- Its panel (React `DialogPanel`) and its behaviour (Angular `AxeDialogBase`) are now separate pieces, which Drawer
+- Its panel (React `DialogPanel`) and its behaviour (Angular `NexaDialogBase`) are now separate pieces, which Drawer
   reuses. Dialog's own API did not change.
 
 **Tokens:** `shadow.md` for floating panels, and `z.toast` (1100) and `z.tooltip` (1200). Dialogs, drawers, popovers and
@@ -1262,7 +1264,7 @@ of that step exist yet, so `git add packages/core` is enough.)
 **What:** a short hint on hover, keyboard focus or long press.
 
 - React: `<Tooltip content="Saves your work"><Button>Save</Button></Tooltip>`
-- Angular: `<button axeButton axeTooltip="Saves your work">Save</button>`
+- Angular: `<button nexaButton nexaTooltip="Saves your work">Save</button>`
 
 **Features:** 12 placements with flip and shift, inverse/surface look, 2 sizes, arrow, open and close delays, rich
 content (React nodes, or an Angular `<ng-template>`), controlled open state, disabled.
@@ -1292,8 +1294,8 @@ git commit -m "Add Tooltip component (core, tokens, React, Angular)"
 
 - React: `Popover`, `PopoverTrigger`, `PopoverAnchor`, `PopoverContent`, `PopoverTitle`, `PopoverDescription`,
   `PopoverBody`, `PopoverClose`, `usePopover`.
-- Angular: `<button [axePopoverTrigger]="pop">` and `<axe-popover #pop>` with `axePopoverTitle`,
-  `axePopoverDescription`, `axePopoverBody`, `axePopoverClose`; `[(open)]` for two-way binding.
+- Angular: `<button [nexaPopoverTrigger]="pop">` and `<nexa-popover #pop>` with `nexaPopoverTitle`,
+  `nexaPopoverDescription`, `nexaPopoverBody`, `nexaPopoverClose`; `[(open)]` for two-way binding.
 
 **Features:** 12 placements, 4 sizes, arrow, × button, as wide as the trigger, another element as the anchor, modal
 (Tab stays inside), `triggerMode="hover"` for preview cards, controlled open state.
@@ -1325,9 +1327,9 @@ git commit -m "Add Popover component (core, tokens, React, Angular)"
 
 - React: `Menu`, `MenuTrigger`, `MenuContent`, `MenuItem`, `MenuCheckboxItem`, `MenuRadioGroup`, `MenuRadioItem`,
   `MenuGroup`, `MenuSeparator`, `MenuSub`, `MenuSubTrigger`, `MenuSubContent`, `ContextMenuTrigger`.
-- Angular: `<button [axeMenuTrigger]="menu">` and `<axe-menu #menu>` with `button[axeMenuItem]`,
-  `button[axeMenuCheckboxItem]`, `[axeMenuRadioGroup]` + `button[axeMenuRadioItem]`, `axe-menu-group`,
-  `axe-menu-separator`, `axeMenuIcon`, `[axeContextMenuTrigger]`. A trigger inside a menu makes a submenu.
+- Angular: `<button [nexaMenuTrigger]="menu">` and `<nexa-menu #menu>` with `button[nexaMenuItem]`,
+  `button[nexaMenuCheckboxItem]`, `[nexaMenuRadioGroup]` + `button[nexaMenuRadioItem]`, `nexa-menu-group`,
+  `nexa-menu-separator`, `nexaMenuIcon`, `[nexaContextMenuTrigger]`. A trigger inside a menu makes a submenu.
 
 **Features:** icons, shortcut hints, danger and disabled items, links, groups with labels, checkbox and radio items,
 submenus to any depth, context menu, 2 sizes, long lists scroll.
@@ -1358,8 +1360,8 @@ git commit -m "Add Menu component (core, tokens, React, Angular)"
 
 - React: `Drawer`, `DrawerTrigger`, `DrawerContent`, `DrawerTitle`, `DrawerDescription`, `DrawerBody`, `DrawerFooter`,
   `DrawerClose`, `useDrawer`.
-- Angular: `<button [axeDrawerTrigger]="drawer">` and `<axe-drawer #drawer>` with `axeDrawerTitle`, `axeDrawerBody`,
-  `axeDrawerFooter`, `axeDrawerClose`.
+- Angular: `<button [nexaDrawerTrigger]="drawer">` and `<nexa-drawer #drawer>` with `nexaDrawerTitle`, `nexaDrawerBody`,
+  `nexaDrawerFooter`, `nexaDrawerClose`.
 
 **Features:** start/end/left/right/top/bottom, 6 sizes including full screen, modal or not, slides in and out, swipe to
 close, drag handle for bottom sheets.
@@ -1388,7 +1390,7 @@ git commit -m "Add Drawer component (core, tokens, React, Angular)"
 **What:** short messages in a corner that leave by themselves. You show them from code:
 
 - React: put `<Toaster />` once in the app, then `toast.success("Saved")` from anywhere.
-- Angular: put `<axe-toaster />` once in the app, then `inject(AxeToast).success("Saved")`.
+- Angular: put `<nexa-toaster />` once in the app, then `inject(NexaToast).success("Saved")`.
 
 **Features:** info/success/warning/error/loading, surface/subtle/solid, 6 placements, title and description, action
 button, time-left bar, `promise()` (loading, then success or error), update and dismiss by id, persistent toasts, at
@@ -1402,7 +1404,7 @@ most 4 at a time by default (the rest wait), swipe to dismiss.
 - The timer stops while the mouse or focus is on the toasts and while the browser tab is hidden, so nobody misses one.
 - The region is `aria-live="polite"`: a screen reader reads new toasts when it is done speaking. Errors use
   `role="alert"`, which interrupts. F8 moves focus to the toasts for keyboard users.
-- Toasts belong to no layer (`data-axe-layer-exempt`): clicking one doesn't close an open dialog or menu.
+- Toasts belong to no layer (`data-nexa-layer-exempt`): clicking one doesn't close an open dialog or menu.
 
 **Files:** `packages/core/src/toast/`, `packages/tokens/src/components/toast.css`, `packages/react/src/toast/`,
 `packages/angular/src/lib/toast/`.
@@ -1461,8 +1463,8 @@ git commit -m "Document batch B components in the README"
 **What:** headings that show and hide the text below them: FAQs, settings, filters.
 
 - React: `Accordion`, `AccordionItem`, `AccordionTrigger`, `AccordionContent`.
-- Angular: `<axe-accordion [(value)]="open">` with `<axe-accordion-item value="a" heading="…">`, and
-  `axeAccordionIcon`, `axeAccordionHeading`, `axeAccordionChevron` to replace parts.
+- Angular: `<nexa-accordion [(value)]="open">` with `<nexa-accordion-item value="a" heading="…">`, and
+  `nexaAccordionIcon`, `nexaAccordionHeading`, `nexaAccordionChevron` to replace parts.
 
 **Features:** one or several open at a time, always one open (`collapsible` off), 4 variants (line, contained,
 separated, plain), 3 sizes, descriptions, icons, chevron on either side, disabled items, controlled or not.
@@ -1489,7 +1491,7 @@ git commit -m "Add Accordion component (core, tokens, React, Angular)"
 
 **What:** buttons to the pages of a long list, plus everything a table footer needs.
 
-- React: `<Pagination count={12} />` or `<Pagination total={243} pageSize={10} />`. Angular: `<axe-pagination>` with
+- React: `<Pagination count={12} />` or `<Pagination total={243} pageSize={10} />`. Angular: `<nexa-pagination>` with
   `[(page)]` and `[(pageSize)]`.
 
 **Features:** 3 variants, 3 sizes, round or square, how many pages to show around the current one and at the ends,
@@ -1519,8 +1521,8 @@ git commit -m "Add Pagination component (core, tokens, React, Angular)"
 **What:** shows where you are in a process with several steps, such as a checkout.
 
 - React: `Stepper`, `StepperList`, `Step`, `StepperPanel`, `StepperNext`, `StepperPrevious`, `useStepper`.
-- Angular: `<axe-stepper [(value)]="step">` with `<ol axeStepperList>`, `<li axeStep label="…">`,
-  `<div [axeStepperPanel]="0">`, `<button axeStepperNext>` and `<button axeStepperPrevious>`.
+- Angular: `<nexa-stepper [(value)]="step">` with `<ol nexaStepperList>`, `<li nexaStep label="…">`,
+  `<div [nexaStepperPanel]="0">`, `<button nexaStepperNext>` and `<button nexaStepperPrevious>`.
 
 **Features:** horizontal or vertical, solid/outline/dot, 3 sizes, labels beside or below, descriptions, optional, error,
 loading and disabled steps, own icons, clickable steps (all of them, or only up to where you are), content under a
@@ -1533,7 +1535,7 @@ vertical step, a "complete" panel for after the last step.
   there as hidden text, because a colour or a check mark says nothing to a screen reader.
 - Panels of other steps are hidden, not removed, so going back shows what was typed.
 - **To check a form before moving on,** use your own button instead of the ready-made one: check first, then call
-  `next()` from `useStepper()` (React) or from `<axe-stepper #s="axeStepper">` (Angular).
+  `next()` from `useStepper()` (React) or from `<nexa-stepper #s="nexaStepper">` (Angular).
 
 **Files:** `packages/core/src/stepper/`, `packages/tokens/src/components/stepper.css`, `packages/react/src/stepper/`,
 `packages/angular/src/lib/stepper/`.
@@ -1547,7 +1549,7 @@ git commit -m "Add Stepper component (core, tokens, React, Angular)"
 
 **What:** pick one or more options from a list.
 
-- React: `<Select label="Fruit" options={options} />`. Angular: `<axe-select label="Fruit" [options]="options">`, which
+- React: `<Select label="Fruit" options={options} />`. Angular: `<nexa-select label="Fruit" [options]="options">`, which
   works with `[(value)]`, `ngModel` and reactive forms.
 - An option is `{ value, label, description?, disabled?, group? }`.
 
@@ -1583,8 +1585,8 @@ use each other's code.
 
 **What:** a text field that searches its options. Also called autocomplete.
 
-- React: `<Combobox label="Country" options={countries} />`. Angular: `<axe-combobox>`, with the same options and form
-  support as `axe-select`.
+- React: `<Combobox label="Country" options={countries} />`. Angular: `<nexa-combobox>`, with the same options and form
+  support as `nexa-select`.
 
 **Features:** everything Select has, plus: search anywhere in the text or only at the start, or your own function; extra
 `keywords` ("Holland" finds Netherlands); the matching letters highlighted; several values as chips with a ×; a maximum;
@@ -1644,7 +1646,7 @@ git commit -m "Document batch C components in the README"
 
 **What:** choose a number, or a range, by dragging.
 
-- React: `<Slider label="Volume" defaultValue={40} />`. Angular: `<axe-slider label="Volume" [(value)]="volume" />`, which
+- React: `<Slider label="Volume" defaultValue={40} />`. Angular: `<nexa-slider label="Volume" [(value)]="volume" />`, which
   also works with `ngModel` and reactive forms.
 - A number gives one thumb. A list, such as `[20, 60]`, gives a thumb for each number.
 
@@ -1664,7 +1666,7 @@ bubble with the value, your own number format, 3 sizes, colours, label, helper a
 - When two thumbs are on the same spot, the direction you drag in decides which one moves. Otherwise they could get stuck
   at the end of the rail.
 - `0.1 + 0.2` is `0.30000000000000004` in JavaScript, so values are rounded to the number of decimals in `step`.
-- Angular: what every form field repeats (disabled, invalid, touched) is now in one base class, `AxeFormControl`. The
+- Angular: what every form field repeats (disabled, invalid, touched) is now in one base class, `NexaFormControl`. The
   older components can move to it later.
 
 **Files:** `packages/core/src/slider/`, `packages/tokens/src/components/slider.css`, `packages/react/src/slider/`,
@@ -1680,7 +1682,7 @@ git commit -m "Add Slider component (core, tokens, React, Angular)"
 
 **What:** a text field for a date with a calendar to pick it from, and the calendar by itself.
 
-- React: `<DatePicker label="Birthday" />` and `<Calendar />`. Angular: `<axe-date-picker>` and `<axe-calendar>`, with
+- React: `<DatePicker label="Birthday" />` and `<Calendar />`. Angular: `<nexa-date-picker>` and `<nexa-calendar>`, with
   `[(value)]`, `ngModel` and reactive forms.
 - `mode` decides the shape of the value: `"2026-12-22"` (single), a list of dates (multiple), or `{ start, end }` (range).
 
@@ -1777,7 +1779,7 @@ the rows in view, and exports CSV.
 the rows to show come out. Its core package works without a framework, so React and Angular share it.
 
 ```powershell
-pnpm --filter @axe-ui/core add @tanstack/table-core@^9.3.1
+pnpm --filter @nexa-ui/core add @tanstack/table-core@^9.3.1
 ```
 
 Not the newest version, on purpose. 9.3.6 came out the same day, and pnpm's `minimumReleaseAge` guard holds back brand-new
@@ -1797,7 +1799,7 @@ packages, because a hacked release is usually found within days. pnpm offered to
 - **The mouse part is shared.** `attachDataTable` in core does resizing, dragging, the places of pinned columns and
   scrolling, for both frameworks. All of it also works by keyboard or from the menu of a column.
 - **Your own content:** in React a function per column (`cell: (row) => …`), in Angular a template
-  (`<ng-template axeTableCell="name" let-row>`).
+  (`<ng-template nexaTableCell="name" let-row>`).
 - **CSV export** puts a `'` before text that starts with `=`, `+`, `-` or `@`. Otherwise Excel would run it as a formula.
 - `virtual` needs rows of one height, so it doesn't go together with details below a row.
 
@@ -1808,7 +1810,7 @@ packages, because a hacked release is usually found within days. pnpm offered to
 - Changing the page size sends two changes in a row, and the second undid the first. Both now start from the newest state.
 - In Angular, `(click)="shift = $event.shiftKey"` made checkboxes stop working: when a listener gives `false`, Angular
   cancels the click. It is a method now, which gives nothing.
-- `<axe-data-table manual>` did nothing, because a bare attribute is `""`, and that counts as false. The input now turns
+- `<nexa-data-table manual>` did nothing, because a bare attribute is `""`, and that counts as false. The input now turns
   `""` into `true`.
 - Icons were invisible and titles of right-aligned columns stood left in Angular only. Its components add an element of
   their own, so CSS with `>` (direct child) didn't match. The icon is now the `<svg>` itself.
@@ -1845,7 +1847,7 @@ releases. TanStack was chosen for version 1 to save time. Apps should not notice
    `compute({ data, columns, state, … })` returns `{ rows, matching, total, page, pageCount }`, and `isManual`.
 2. `engine.test.ts` describes what it must do. It never mentions TanStack, so it has to pass unchanged. So do the tests
    and stories of React and Angular.
-3. Remove the package: `pnpm --filter @axe-ui/core remove @tanstack/table-core`.
+3. Remove the package: `pnpm --filter @nexa-ui/core remove @tanstack/table-core`.
 4. Compare the speed in the story "Ten Thousand Rows", and add a changeset.
 
 **What the engine has to do itself:**
@@ -1877,7 +1879,7 @@ rows as cards on phones, opening a tree by itself to show what a search found, a
   in it. That also puts them next to each other, at the end.
 
   ```tsx
-  // React: a column. Angular: <ng-template axeTableCell="actions" let-row> … </ng-template>
+  // React: a column. Angular: <ng-template nexaTableCell="actions" let-row> … </ng-template>
   { id: "actions", header: "Actions", actions: true, cell: (row) => (
     <>
       <Button size="sm" disabled={row.status === "blocked"}>Edit</Button>
@@ -1888,7 +1890,7 @@ rows as cards on phones, opening a tree by itself to show what a search found, a
 
 - **Depending on the status** needs no option of its own. You get the row, so a plain `if` decides what is shown or
   disabled. Our own list of rules would be harder to read and could do less.
-- **For the selected rows** there is `bulkActions` (React) or `axeTableBulkActions` (Angular). It gets the rows too, so
+- **For the selected rows** there is `bulkActions` (React) or `nexaTableBulkActions` (Angular). It gets the rows too, so
   "Block 3" can count only the ones that can be blocked. "Pinned Columns" had checkboxes but forgot to show this.
 - **More than two or three buttons?** Keep the main one visible and put the rest in a Menu, as in the story. Give the
   "⋯" button a name with the row in it, for screen readers.
@@ -1910,12 +1912,12 @@ that showed two flaws, which are fixed.
 **How and why:**
 
 - **Modes are separate props**, so you turn on what you need: `striped groupable pinnable` plus `renderDetail` (React) or
-  `<ng-template axeTableDetail>` (Angular). What is grouped, pinned and open is in the state.
+  `<ng-template nexaTableDetail>` (Angular). What is grouped, pinned and open is in the state.
 - **The name of a group wrapped** when the first column was pinned: its cell was only as wide as the column with the
   arrows. Now it spreads over all columns pinned at the start, and it stays on one line.
 - **Details scrolled away sideways** with the table. They now stay in view with `position: sticky`. That needs a width, and
   CSS can't ask for the width of what is visible, so `attachDataTable` measures it and passes it on as the CSS variable
-  `--axe-view-width`. A container query could do it too, but then the table would no longer size itself to its content.
+  `--nexa-view-width`. A container query could do it too, but then the table would no longer size itself to its content.
 
 **What doesn't go together:**
 
@@ -1943,7 +1945,7 @@ git commit -m "Let DataTable modes work together better" -- packages docs/BUILD_
 buttons now also works with `selection="single"`.
 
 **The advice for apps:** when people can select rows, show what they can do with them. A checkbox that leads nowhere is
-confusing. Give `bulkActions` (React) or `<ng-template axeTableBulkActions>` (Angular), and the bar appears as soon as a
+confusing. Give `bulkActions` (React) or `<ng-template nexaTableBulkActions>` (Angular), and the bar appears as soon as a
 row is selected.
 
 **How and why:**
@@ -1978,7 +1980,7 @@ in it had no size of its own.
 </Tooltip>
 
 // Angular
-<button axeButton iconOnly size="sm" variant="ghost" color="danger" axeTooltip="Delete Zoë" tooltipRelationship="label">
+<button nexaButton iconOnly size="sm" variant="ghost" color="danger" nexaTooltip="Delete Zoë" tooltipRelationship="label">
   <svg>…</svg>
 </button>
 ```
@@ -2007,4 +2009,74 @@ every action. If test workers "fail to start", the computer is too busy: use `--
 pnpm turbo run build test lint check-types build-storybook --concurrency=2
 git add packages docs/BUILD_LOG.md README.md .changeset
 git commit -m "Add colours and icon-only to Button, with icon actions in DataTable" -- packages docs/BUILD_LOG.md README.md .changeset
+```
+
+## Step 58. The new name, and everything ready for npm
+
+**What:** the kit is now called **nexa-ui**, after the npm organization `nexa-ui`. The packages have version 0.1.0, a licence,
+and checks that run on GitHub for every push. Nothing is published yet: [PUBLISHING.md](PUBLISHING.md) explains how to do
+that, for a beginner.
+
+**The names.** One prefix, `nexa`, took the place of `axe` everywhere:
+
+| Where                 | Before                      | Now                           |
+| --------------------- | --------------------------- | ----------------------------- |
+| Packages              | `@axe-ui/react`             | `@nexa-ui/react`              |
+| The stylesheet        | `@axe-ui/tokens/axe-ui.css` | `@nexa-ui/tokens/nexa-ui.css` |
+| CSS classes           | `.axe-button`               | `.nexa-button`                |
+| CSS variables         | `--axe-color-primary`       | `--nexa-color-primary`        |
+| Dark theme            | `data-axe-theme="dark"`     | `data-nexa-theme="dark"`      |
+| Angular selectors     | `axe-input`, `axeButton`    | `nexa-input`, `nexaButton`    |
+| Angular classes       | `AxeButton`                 | `NexaButton`                  |
+| Angular import groups | `AXE_DATA_TABLE`            | `NEXA_DATA_TABLE`             |
+
+React components never had a prefix, so `Button` stays `Button`. The earlier steps in this log use the new names too, so you
+can follow them. The folder and the GitHub repo are still called `axe-ui-kit`.
+
+**Why one prefix:** if a class was `axe-` and a package `nexa-`, people would have to remember which is which. And renaming is
+only free before the first release. After it, every app that uses the kit would break.
+
+**How:** a find and replace over every file Git knows, except the lockfile, in Git Bash. The rules look at the letters around
+`axe`, so words such as "relaxed" stay as they are:
+
+```bash
+git ls-files -z -- . ':!pnpm-lock.yaml' ':!AGENTS.md' | xargs -0 perl -i -pe '
+  s/(?<![A-Za-z])axe(?![a-z])(?!-ui-kit)/nexa/g; s/Axe(?=[A-Z])/Nexa/g; s/\bAXE_/NEXA_/g;'
+```
+
+Then `pnpm install`, which links the packages under their new names, and Prettier on the changed files, as the new names are
+one letter longer.
+
+**Ready for npm:**
+
+- **Licence:** MIT, in `LICENSE` and in every package. `package.json` said MIT already, but the text was missing.
+- **Links and keywords** in each `package.json`, and a README per package, as that is what the npm page shows.
+- **Versions:** `pnpm version-packages` turned all the notes in `.changeset/` into 0.1.0 and four changelogs.
+- **React in Next.js:** the built file starts with `"use client"`. Without it, Next.js apps have to wrap every component. Vite
+  prints a harmless warning about that line (`MODULE_LEVEL_DIRECTIVE`).
+- **No source maps for the types:** they pointed at `src/`, which isn't in the packages.
+- **`pnpm check-pack`:** a rehearsal of publishing that uploads nothing.
+- **GitHub Actions** (`.github/workflows/ci.yml`): GitHub runs the build, tests, lint, types, both Storybooks and
+  `check-pack` on a clean Linux computer. It has read-only rights, so it can't publish.
+
+**Check:** the pipeline (18 of 18 tasks), and the packed files in two new apps outside this repo:
+
+```powershell
+pnpm --filter "./packages/*" -r pack --pack-destination C:\temp\nexa-packs
+# then in a new Vite (React) or Angular app:
+npm install C:\temp\nexa-packs\nexa-ui-core-0.1.0.tgz C:\temp\nexa-packs\nexa-ui-tokens-0.1.0.tgz C:\temp\nexa-packs\nexa-ui-react-0.1.0.tgz
+```
+
+Both apps built, and in a real browser a button, a text field, a select, a dialog and sorting a table all worked.
+A new Angular app warns when its first download is over 500 kB. With the DataTable you pass that. It is only a warning, and you
+can raise it in `angular.json` under `budgets`, or load that page lazily.
+
+```powershell
+pnpm turbo run build test lint check-types build-storybook --concurrency=3
+pnpm check-pack
+```
+
+```powershell
+git add .changeset .github docs packages CONTRIBUTING.md LICENSE README.md package.json pnpm-lock.yaml
+git commit -m "Rename to nexa-ui and prepare version 0.1.0"
 ```

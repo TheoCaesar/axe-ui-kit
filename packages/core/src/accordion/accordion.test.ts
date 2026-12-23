@@ -41,7 +41,7 @@ describe("accordion attributes", () => {
   });
   it("builds the class list", () => {
     expect(getAccordionClassName({ variant: "separated", chevronPosition: "start" })).toBe(
-      "axe-accordion axe-accordion--separated axe-accordion--md axe-accordion--chevron-start",
+      "nexa-accordion nexa-accordion--separated nexa-accordion--md nexa-accordion--chevron-start",
     );
   });
 });

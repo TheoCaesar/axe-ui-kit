@@ -21,7 +21,7 @@ import {
   type PaginationShape,
   type PaginationSize,
   type PaginationVariant,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import { optionalNumber } from "../utils/floating";
 
 /** One page number or arrow button, ready to draw. */
@@ -38,11 +38,11 @@ interface ItemView {
 /**
  * Page numbers for a long list.
  *
- *   <axe-pagination [total]="97" [(page)]="page" />
- *   <axe-pagination [count]="10" [(page)]="page" />
+ *   <nexa-pagination [total]="97" [(page)]="page" />
+ *   <nexa-pagination [count]="10" [(page)]="page" />
  */
 @Component({
-  selector: "axe-pagination",
+  selector: "nexa-pagination",
   imports: [NgTemplateOutlet],
   host: {
     role: "navigation",
@@ -99,9 +99,9 @@ interface ItemView {
     </ng-template>
 
     @if (rangeText() !== null) {
-      <span class="axe-pagination__range">{{ rangeText() }}</span>
+      <span class="nexa-pagination__range">{{ rangeText() }}</span>
     }
-    <ul class="axe-pagination__list">
+    <ul class="nexa-pagination__list">
       @for (control of before(); track $index) {
         <li>
           <ng-container
@@ -111,7 +111,7 @@ interface ItemView {
         </li>
       }
       @if (compact()) {
-        <li class="axe-pagination__status" aria-live="polite">
+        <li class="nexa-pagination__status" aria-live="polite">
           {{ texts().pageOf(current(), pageCount()) }}
         </li>
       } @else {
@@ -123,7 +123,7 @@ interface ItemView {
                 [ngTemplateOutletContext]="{ $implicit: page.item }"
               />
             } @else {
-              <span class="axe-pagination__ellipsis" aria-hidden="true">…</span>
+              <span class="nexa-pagination__ellipsis" aria-hidden="true">…</span>
             }
           </li>
         }
@@ -138,9 +138,9 @@ interface ItemView {
       }
     </ul>
     @if (pageSizeOptions(); as sizes) {
-      <label class="axe-pagination__size">
+      <label class="nexa-pagination__size">
         {{ texts().pageSize }}
-        <select class="axe-pagination__select" [disabled]="disabled()" (change)="onPageSize($event)">
+        <select class="nexa-pagination__select" [disabled]="disabled()" (change)="onPageSize($event)">
           @for (size of sizes; track size) {
             <option [value]="size" [selected]="size === pageSize()">{{ size }}</option>
           }
@@ -148,11 +148,11 @@ interface ItemView {
       </label>
     }
     @if (showJump()) {
-      <label class="axe-pagination__jump">
+      <label class="nexa-pagination__jump">
         {{ texts().jump }}
         <input
           #typed
-          class="axe-pagination__input"
+          class="nexa-pagination__input"
           inputmode="numeric"
           [disabled]="disabled()"
           (keydown.enter)="$event.preventDefault(); goToTyped(typed)"
@@ -162,7 +162,7 @@ interface ItemView {
     }
   `,
 })
-export class AxePagination {
+export class NexaPagination {
   /** Number of pages. Not needed when `total` is given. */
   readonly count = input(undefined, { transform: optionalNumber });
   /** Number of rows in the whole list; the number of pages follows from it. */

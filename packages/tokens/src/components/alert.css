@@ -1,21 +1,21 @@
 /*
- * Alert styles. Class names come from @axe-ui/core (getAlertClassName).
+ * Alert styles. Class names come from @nexa-ui/core (getAlertClassName).
  * Like the badge, each status sets private colour variables and each
  * variant picks the ones it needs.
  */
 
-.axe-alert,
-.axe-alert *,
-.axe-alert *::before,
-.axe-alert *::after {
+.nexa-alert,
+.nexa-alert *,
+.nexa-alert *::before,
+.nexa-alert *::after {
   box-sizing: border-box;
 }
 
-.axe-alert {
-  --_accent: var(--axe-color-info);
-  --_solid-fg: var(--axe-color-info-contrast);
-  --_subtle-bg: var(--axe-color-info-subtle);
-  --_subtle-fg: var(--axe-color-info-text);
+.nexa-alert {
+  --_accent: var(--nexa-color-info);
+  --_solid-fg: var(--nexa-color-info-contrast);
+  --_subtle-bg: var(--nexa-color-info-subtle);
+  --_subtle-fg: var(--nexa-color-info-text);
   --_bg: var(--_subtle-bg);
   --_fg: var(--_subtle-fg);
   --_icon: var(--_accent);
@@ -23,18 +23,18 @@
 
   display: flex;
   align-items: flex-start;
-  gap: var(--axe-space-3);
-  padding: var(--axe-space-3) var(--axe-space-4);
+  gap: var(--nexa-space-3);
+  padding: var(--nexa-space-3) var(--nexa-space-4);
   border: 1px solid var(--_border);
-  border-radius: var(--axe-radius-md);
+  border-radius: var(--nexa-radius-md);
   background: var(--_bg);
   color: var(--_fg);
-  font-family: var(--axe-font-family);
-  font-size: var(--axe-font-size-sm);
+  font-family: var(--nexa-font-family);
+  font-size: var(--nexa-font-size-sm);
   line-height: 1.5;
 }
 
-.axe-alert__icon {
+.nexa-alert__icon {
   display: inline-flex;
   flex-shrink: 0;
   width: 1.25rem;
@@ -43,40 +43,40 @@
   margin-block-start: 0.0625rem;
   color: var(--_icon);
 }
-.axe-alert__icon > svg {
+.nexa-alert__icon > svg {
   width: 100%;
   height: 100%;
 }
 
-.axe-alert__content {
+.nexa-alert__content {
   flex: 1;
   min-width: 0;
 }
 
-.axe-alert__title {
+.nexa-alert__title {
   margin: 0;
-  font-weight: var(--axe-font-weight-semibold);
+  font-weight: var(--nexa-font-weight-semibold);
 }
 
-.axe-alert__description {
+.nexa-alert__description {
   margin: 0;
 }
-.axe-alert__description:empty {
+.nexa-alert__description:empty {
   display: none;
 }
 
-.axe-alert__actions {
+.nexa-alert__actions {
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  gap: var(--axe-space-2);
+  gap: var(--nexa-space-2);
   align-self: center;
 }
-.axe-alert__actions:empty {
+.nexa-alert__actions:empty {
   display: none;
 }
 
-.axe-alert__close {
+.nexa-alert__close {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
@@ -87,70 +87,70 @@
   margin-inline: 0 -0.5rem;
   padding: 0;
   border: 0;
-  border-radius: var(--axe-radius-sm);
+  border-radius: var(--nexa-radius-sm);
   background: transparent;
   color: inherit;
   cursor: pointer;
   opacity: 0.75;
 }
-.axe-alert__close > svg {
+.nexa-alert__close > svg {
   width: 1rem;
   height: 1rem;
 }
-.axe-alert__close:hover {
+.nexa-alert__close:hover {
   opacity: 1;
   background: color-mix(in srgb, currentColor 12%, transparent);
 }
-.axe-alert__close:focus-visible {
-  outline: 2px solid var(--axe-color-focus);
+.nexa-alert__close:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
   outline-offset: 1px;
   opacity: 1;
 }
 
 /* Statuses */
-.axe-alert--success {
-  --_accent: var(--axe-color-success);
-  --_solid-fg: var(--axe-color-success-contrast);
-  --_subtle-bg: var(--axe-color-success-subtle);
-  --_subtle-fg: var(--axe-color-success-text);
+.nexa-alert--success {
+  --_accent: var(--nexa-color-success);
+  --_solid-fg: var(--nexa-color-success-contrast);
+  --_subtle-bg: var(--nexa-color-success-subtle);
+  --_subtle-fg: var(--nexa-color-success-text);
 }
-.axe-alert--warning {
-  --_accent: var(--axe-color-warning);
-  --_solid-fg: var(--axe-color-warning-contrast);
-  --_subtle-bg: var(--axe-color-warning-subtle);
-  --_subtle-fg: var(--axe-color-warning-text);
+.nexa-alert--warning {
+  --_accent: var(--nexa-color-warning);
+  --_solid-fg: var(--nexa-color-warning-contrast);
+  --_subtle-bg: var(--nexa-color-warning-subtle);
+  --_subtle-fg: var(--nexa-color-warning-text);
 }
-.axe-alert--danger {
-  --_accent: var(--axe-color-danger);
-  --_solid-fg: var(--axe-color-danger-contrast);
-  --_subtle-bg: var(--axe-color-danger-subtle);
-  --_subtle-fg: var(--axe-color-danger-text);
+.nexa-alert--danger {
+  --_accent: var(--nexa-color-danger);
+  --_solid-fg: var(--nexa-color-danger-contrast);
+  --_subtle-bg: var(--nexa-color-danger-subtle);
+  --_subtle-fg: var(--nexa-color-danger-text);
 }
-.axe-alert--neutral {
-  --_accent: var(--axe-color-text-muted);
-  --_solid-fg: var(--axe-color-surface);
-  --_subtle-bg: var(--axe-color-surface-muted);
-  --_subtle-fg: var(--axe-color-text);
+.nexa-alert--neutral {
+  --_accent: var(--nexa-color-text-muted);
+  --_solid-fg: var(--nexa-color-surface);
+  --_subtle-bg: var(--nexa-color-surface-muted);
+  --_subtle-fg: var(--nexa-color-text);
 }
 
 /* Variants */
-.axe-alert--solid {
+.nexa-alert--solid {
   --_bg: var(--_accent);
   --_fg: var(--_solid-fg);
   --_icon: currentColor;
 }
-.axe-alert--outline {
+.nexa-alert--outline {
   --_bg: transparent;
   --_border: var(--_accent);
-  --_fg: var(--axe-color-text);
+  --_fg: var(--nexa-color-text);
 }
-.axe-alert--accent {
+.nexa-alert--accent {
   border-width: 0;
   border-inline-start: 4px solid var(--_accent);
   border-radius: 0;
 }
 
 /* `display: flex` above would beat the browser's own [hidden] rule. */
-.axe-alert[hidden] {
+.nexa-alert[hidden] {
   display: none;
 }

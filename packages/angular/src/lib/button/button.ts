@@ -8,20 +8,20 @@ import {
   type ButtonSize,
   type ButtonType,
   type ButtonVariant,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 
 /**
- * Angular wrapper around the headless button in @axe-ui/core.
+ * Angular wrapper around the headless button in @nexa-ui/core.
  *
  * Used as an attribute on a native <button>, like Angular Material:
- *   <button axeButton variant="secondary" (click)="save()">Save</button>
+ *   <button nexaButton variant="secondary" (click)="save()">Save</button>
  * Keeping the real <button> element means keyboard, focus and form behaviour
  * come from the browser for free.
  *
- * Add "@axe-ui/tokens/axe-ui.css" to your app's global styles for the look.
+ * Add "@nexa-ui/tokens/nexa-ui.css" to your app's global styles for the look.
  */
 @Component({
-  selector: "button[axeButton]",
+  selector: "button[nexaButton]",
   template: "<ng-content />",
   host: {
     "[class]": "className()",
@@ -33,11 +33,11 @@ import {
     "[attr.data-size]": "attrs()['data-size']",
   },
 })
-export class AxeButton {
+export class NexaButton {
   readonly variant = input<ButtonVariant>();
   /** Fills a primary button, tints a secondary one, colours the text of a ghost. Say it in words or an icon too. */
   readonly color = input<ButtonColor>();
-  /** Square, for one icon. Give it a name: `aria-label`, or `axeTooltip` with `tooltipRelationship="label"`. */
+  /** Square, for one icon. Give it a name: `aria-label`, or `nexaTooltip` with `tooltipRelationship="label"`. */
   readonly iconOnly = input(false, { transform: booleanAttribute });
   readonly size = input<ButtonSize>();
   readonly type = input<ButtonType>();

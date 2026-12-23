@@ -30,32 +30,32 @@ import {
   type StepperOrientation,
   type StepperSize,
   type StepperVariant,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import { NgTemplateOutlet } from "@angular/common";
 
 /**
- *   <axe-stepper [(value)]="step">
- *     <ol axeStepperList aria-label="Checkout">
- *       <li axeStep label="Address"></li>
- *       <li axeStep label="Payment" description="Card or invoice"></li>
+ *   <nexa-stepper [(value)]="step">
+ *     <ol nexaStepperList aria-label="Checkout">
+ *       <li nexaStep label="Address"></li>
+ *       <li nexaStep label="Payment" description="Card or invoice"></li>
  *     </ol>
- *     <div [axeStepperPanel]="0">…</div>
- *     <div [axeStepperPanel]="1">…</div>
- *     <div axeStepperPanel="complete">All done!</div>
- *     <button axeButton axeStepperPrevious variant="secondary">Back</button>
- *     <button axeButton axeStepperNext>Next</button>
- *   </axe-stepper>
+ *     <div [nexaStepperPanel]="0">…</div>
+ *     <div [nexaStepperPanel]="1">…</div>
+ *     <div nexaStepperPanel="complete">All done!</div>
+ *     <button nexaButton nexaStepperPrevious variant="secondary">Back</button>
+ *     <button nexaButton nexaStepperNext>Next</button>
+ *   </nexa-stepper>
  *
  * To check a step before going on, use your own button and call `next()`:
- * `<axe-stepper #s="axeStepper">` and `(click)="form.valid && s.next()"`.
+ * `<nexa-stepper #s="nexaStepper">` and `(click)="form.valid && s.next()"`.
  */
 @Component({
-  selector: "axe-stepper",
-  exportAs: "axeStepper",
+  selector: "nexa-stepper",
+  exportAs: "nexaStepper",
   template: "<ng-content />",
   host: { "[class]": "className()", style: "display: block" },
 })
-export class AxeStepper {
+export class NexaStepper {
   readonly orientation = input<StepperOrientation>();
   readonly variant = input<StepperVariant>();
   readonly size = input<StepperSize>();
@@ -72,10 +72,10 @@ export class AxeStepper {
   readonly value = model(0);
 
   /** @internal */
-  readonly baseId = createId("axe-stepper");
-  // forwardRef: AxeStep is declared further down this file, see AxeTabs.
+  readonly baseId = createId("nexa-stepper");
+  // forwardRef: NexaStep is declared further down this file, see NexaTabs.
   private readonly allSteps = contentChildren(
-    forwardRef(() => AxeStep),
+    forwardRef(() => NexaStep),
     { descendants: true },
   );
   /** @internal This stepper's steps, in order (a nested stepper has its own). */
@@ -111,27 +111,27 @@ export class AxeStepper {
 }
 
 /** The steps, in order. Give it an `aria-label`. */
-@Directive({ selector: "ol[axeStepperList]", host: { class: "axe-stepper__list" } })
-export class AxeStepperList {}
+@Directive({ selector: "ol[nexaStepperList]", host: { class: "nexa-stepper__list" } })
+export class NexaStepperList {}
 
-/** Shown in the circle instead of the number: `<svg axeStepIcon …>`. */
-@Directive({ selector: "[axeStepIcon]" })
-export class AxeStepIcon {}
+/** Shown in the circle instead of the number: `<svg nexaStepIcon …>`. */
+@Directive({ selector: "[nexaStepIcon]" })
+export class NexaStepIcon {}
 
 /** One step. Content inside it shows while it is the current one (for vertical steppers). */
 @Component({
-  selector: "li[axeStep]",
+  selector: "li[nexaStep]",
   imports: [NgTemplateOutlet],
   host: { "[class]": "className()" },
   template: `
     <ng-template #header>
-      <span class="axe-stepper__indicator" aria-hidden="true">
+      <span class="nexa-stepper__indicator" aria-hidden="true">
         @switch (indicator()) {
           @case ("loading") {
-            <span class="axe-stepper__spinner"></span>
+            <span class="nexa-stepper__spinner"></span>
           }
           @case ("number") {
-            <ng-content select="[axeStepIcon]">{{ index() + 1 }}</ng-content>
+            <ng-content select="[nexaStepIcon]">{{ index() + 1 }}</ng-content>
           }
           @default {
             <svg
@@ -147,16 +147,16 @@ export class AxeStepIcon {}
           }
         }
       </span>
-      <span class="axe-stepper__text">
-        <span class="axe-stepper__label" [id]="labelId()">{{ label() }}</span>
+      <span class="nexa-stepper__text">
+        <span class="nexa-stepper__label" [id]="labelId()">{{ label() }}</span>
         @if (description()) {
-          <span class="axe-stepper__description">{{ description() }}</span>
+          <span class="nexa-stepper__description">{{ description() }}</span>
         }
         @if (optional()) {
-          <span class="axe-stepper__optional">{{ root.texts().optional }}</span>
+          <span class="nexa-stepper__optional">{{ root.texts().optional }}</span>
         }
         @if (statusText()) {
-          <span class="axe-stepper__status">{{ statusText() }}</span>
+          <span class="nexa-stepper__status">{{ statusText() }}</span>
         }
       </span>
     </ng-template>
@@ -164,22 +164,22 @@ export class AxeStepIcon {}
     @if (canClick()) {
       <button
         type="button"
-        class="axe-stepper__header"
+        class="nexa-stepper__header"
         [attr.aria-current]="ariaCurrent()"
         (click)="root.setStep(index())"
       >
         <ng-container [ngTemplateOutlet]="header" />
       </button>
     } @else {
-      <div class="axe-stepper__header" [attr.aria-current]="ariaCurrent()">
+      <div class="nexa-stepper__header" [attr.aria-current]="ariaCurrent()">
         <ng-container [ngTemplateOutlet]="header" />
       </div>
     }
-    <span class="axe-stepper__separator" aria-hidden="true"></span>
-    <div class="axe-stepper__inline" [hidden]="status() !== 'current'"><ng-content /></div>
+    <span class="nexa-stepper__separator" aria-hidden="true"></span>
+    <div class="nexa-stepper__inline" [hidden]="status() !== 'current'"><ng-content /></div>
   `,
 })
-export class AxeStep {
+export class NexaStep {
   readonly label = input.required<string>();
   readonly description = input<string>();
   /** Shows "Optional" under the label. */
@@ -193,7 +193,7 @@ export class AxeStep {
   readonly disabled = input(false, { transform: booleanAttribute });
 
   /** @internal */
-  readonly root = inject(AxeStepper);
+  readonly root = inject(NexaStepper);
   protected readonly checkPath = STEPPER_CHECK_ICON_PATH;
   protected readonly errorPath = STEPPER_ERROR_ICON_PATH;
 
@@ -219,22 +219,22 @@ export class AxeStep {
 
 /** The content of one step, or of "complete". Stays in the page while hidden, so forms keep their values. */
 @Directive({
-  selector: "[axeStepperPanel]",
+  selector: "[nexaStepperPanel]",
   host: {
-    class: "axe-stepper__panel",
+    class: "nexa-stepper__panel",
     role: "group",
     "[id]": "ids()?.panel ?? ''",
     "[attr.aria-labelledby]": "ids()?.label ?? null",
     "[hidden]": "!visible()",
   },
 })
-export class AxeStepperPanel {
+export class NexaStepperPanel {
   /** Which step this belongs to, from 0; "complete" shows after the last step. */
   readonly step = input.required<number | "complete", unknown>({
-    alias: "axeStepperPanel",
+    alias: "nexaStepperPanel",
     transform: (v: unknown) => (v === "complete" ? v : numberAttribute(v)),
   });
-  private readonly root = inject(AxeStepper);
+  private readonly root = inject(NexaStepper);
   protected readonly ids = computed(() => {
     const step = this.step();
     return step === "complete" ? null : getStepIds(this.root.baseId, step);
@@ -251,36 +251,36 @@ export class AxeStepperPanel {
 
 /** Goes to the next step; after the last one, to "complete". */
 @Directive({
-  selector: "button[axeStepperNext]",
+  selector: "button[nexaStepperNext]",
   host: {
     type: "button",
     "[attr.aria-disabled]": "root.isComplete() ? 'true' : null",
     "(click)": "root.next()",
   },
 })
-export class AxeStepperNext {
-  protected readonly root = inject(AxeStepper);
+export class NexaStepperNext {
+  protected readonly root = inject(NexaStepper);
 }
 
 @Directive({
-  selector: "button[axeStepperPrevious]",
+  selector: "button[nexaStepperPrevious]",
   host: {
     type: "button",
     "[attr.aria-disabled]": "root.isFirst() ? 'true' : null",
     "(click)": "root.previous()",
   },
 })
-export class AxeStepperPrevious {
-  protected readonly root = inject(AxeStepper);
+export class NexaStepperPrevious {
+  protected readonly root = inject(NexaStepper);
 }
 
 /** Everything needed for a stepper, for one `imports` entry. */
-export const AXE_STEPPER = [
-  AxeStepper,
-  AxeStepperList,
-  AxeStep,
-  AxeStepIcon,
-  AxeStepperPanel,
-  AxeStepperNext,
-  AxeStepperPrevious,
+export const NEXA_STEPPER = [
+  NexaStepper,
+  NexaStepperList,
+  NexaStep,
+  NexaStepIcon,
+  NexaStepperPanel,
+  NexaStepperNext,
+  NexaStepperPrevious,
 ] as const;

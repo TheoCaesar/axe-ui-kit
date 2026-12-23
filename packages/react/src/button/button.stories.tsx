@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { BUTTON_COLORS, BUTTON_SIZES, BUTTON_VARIANTS } from "@axe-ui/core";
+import { BUTTON_COLORS, BUTTON_SIZES, BUTTON_VARIANTS } from "@nexa-ui/core";
 import { Tooltip } from "../tooltip/tooltip";
 import { PathIcon } from "../utils/icon";
 import { Button } from "./button";

@@ -24,29 +24,29 @@ import {
   type SwitchLabelPosition,
   type SwitchOptions,
   type SwitchSize,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 
 /**
  * On/off switch for settings that apply immediately. The label is the projected content.
  *
- *   <axe-switch [(checked)]="wifi">Wi-Fi</axe-switch>
- *   <axe-switch [formControl]="wifiCtrl">Wi-Fi</axe-switch>
+ *   <nexa-switch [(checked)]="wifi">Wi-Fi</nexa-switch>
+ *   <nexa-switch [formControl]="wifiCtrl">Wi-Fi</nexa-switch>
  *
  * With forms the value is `true`/`false`; the switch turns red once the
  * control is invalid and touched (e.g. Validators.requiredTrue).
  */
 @Component({
-  selector: "axe-switch",
+  selector: "nexa-switch",
   host: {
     "[class]": "className()",
     "[attr.data-state]": "dataState()",
   },
   template: `
-    <label class="axe-switch__main">
-      <span class="axe-switch__control">
+    <label class="nexa-switch__main">
+      <span class="nexa-switch__control">
         <input
           #native
-          class="axe-switch__input"
+          class="nexa-switch__input"
           type="checkbox"
           role="switch"
           [id]="attrs().id"
@@ -66,9 +66,9 @@ import {
           (keydown)="onKeyDown($event)"
           (blur)="onTouched()"
         />
-        <span class="axe-switch__track" aria-hidden="true">
-          <span class="axe-switch__thumb">
-            <svg class="axe-switch__icon axe-switch__icon--on" viewBox="0 0 16 16">
+        <span class="nexa-switch__track" aria-hidden="true">
+          <span class="nexa-switch__thumb">
+            <svg class="nexa-switch__icon nexa-switch__icon--on" viewBox="0 0 16 16">
               <path
                 d="M3.5 8.5l3 3 6-7"
                 fill="none"
@@ -78,7 +78,7 @@ import {
                 stroke-linejoin="round"
               />
             </svg>
-            <svg class="axe-switch__icon axe-switch__icon--off" viewBox="0 0 16 16">
+            <svg class="nexa-switch__icon nexa-switch__icon--off" viewBox="0 0 16 16">
               <path
                 d="M4.5 4.5l7 7m0-7l-7 7"
                 fill="none"
@@ -87,25 +87,25 @@ import {
                 stroke-linecap="round"
               />
             </svg>
-            <span class="axe-switch__spinner"></span>
+            <span class="nexa-switch__spinner"></span>
           </span>
         </span>
       </span>
-      <span class="axe-switch__label"
+      <span class="nexa-switch__label"
         ><ng-content />
         @if (isRequired()) {
-          <span class="axe-switch__required" aria-hidden="true">*</span>
+          <span class="nexa-switch__required" aria-hidden="true">*</span>
         }
       </span>
     </label>
     @if (showError()) {
-      <p class="axe-switch__error" [id]="ids.error">{{ errorText() }}</p>
+      <p class="nexa-switch__error" [id]="ids.error">{{ errorText() }}</p>
     } @else if (helperText()) {
-      <p class="axe-switch__helper" [id]="ids.helper">{{ helperText() }}</p>
+      <p class="nexa-switch__helper" [id]="ids.helper">{{ helperText() }}</p>
     }
   `,
 })
-export class AxeSwitch implements ControlValueAccessor, DoCheck {
+export class NexaSwitch implements ControlValueAccessor, DoCheck {
   readonly size = input<SwitchSize>();
   readonly color = input<SwitchColor>();
   readonly labelPosition = input<SwitchLabelPosition>();
@@ -132,7 +132,7 @@ export class AxeSwitch implements ControlValueAccessor, DoCheck {
   /** On or off. Supports `[(checked)]`. */
   readonly checked = model(false);
 
-  protected readonly ids = getSwitchIds(createId("axe-switch"));
+  protected readonly ids = getSwitchIds(createId("nexa-switch"));
 
   private readonly formDisabled = signal(false);
   private readonly controlInvalid = signal(false);

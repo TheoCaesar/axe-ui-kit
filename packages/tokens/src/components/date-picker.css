@@ -4,31 +4,31 @@
  */
 
 /* Room for "MM/DD/YYYY – MM/DD/YYYY". Two classes, to win from input.css. */
-.axe-date-picker.axe-date-picker--range {
+.nexa-date-picker.nexa-date-picker--range {
   min-width: min(20rem, 100%);
 }
-.axe-date-picker .axe-input__native {
+.nexa-date-picker .nexa-input__native {
   text-overflow: ellipsis;
 }
-.axe-date-picker--range .axe-input__native {
+.nexa-date-picker--range .nexa-input__native {
   width: 6.5rem;
 }
 /* Room for "MM/DD/YYYY, MM/DD/YYYY & 2 more". */
-.axe-date-picker.axe-date-picker--multiple {
+.nexa-date-picker.nexa-date-picker--multiple {
   min-width: min(22rem, 100%);
 }
-.axe-date-picker--multiple .axe-input__native {
+.nexa-date-picker--multiple .nexa-input__native {
   width: 16rem;
 }
-.axe-date-picker--pick-only .axe-input__native {
+.nexa-date-picker--pick-only .nexa-input__native {
   cursor: pointer;
 }
-.axe-date-picker__separator {
-  color: var(--axe-color-text-muted);
+.nexa-date-picker__separator {
+  color: var(--nexa-color-text-muted);
 }
 
-.axe-date-picker__clear,
-.axe-date-picker__toggle {
+.nexa-date-picker__clear,
+.nexa-date-picker__toggle {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
@@ -37,58 +37,58 @@
   height: 1.75em;
   padding: 0;
   border: 0;
-  border-radius: var(--axe-radius-sm);
+  border-radius: var(--nexa-radius-sm);
   background: transparent;
-  color: var(--axe-color-text-muted);
+  color: var(--nexa-color-text-muted);
   font: inherit;
   cursor: pointer;
 }
-.axe-date-picker__toggle {
+.nexa-date-picker__toggle {
   margin-inline-end: -0.25em;
 }
-.axe-date-picker__clear > svg {
+.nexa-date-picker__clear > svg {
   width: 1em;
   height: 1em;
 }
-.axe-date-picker__toggle > svg {
+.nexa-date-picker__toggle > svg {
   width: 1.125em;
   height: 1.125em;
 }
-.axe-date-picker__clear:hover,
-.axe-date-picker__toggle:hover:not(:disabled) {
-  background: var(--axe-color-secondary);
-  color: var(--axe-color-text);
+.nexa-date-picker__clear:hover,
+.nexa-date-picker__toggle:hover:not(:disabled) {
+  background: var(--nexa-color-secondary);
+  color: var(--nexa-color-text);
 }
-.axe-date-picker__clear:focus-visible,
-.axe-date-picker__toggle:focus-visible {
-  outline: 2px solid var(--axe-color-focus);
+.nexa-date-picker__clear:focus-visible,
+.nexa-date-picker__toggle:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
   outline-offset: 1px;
 }
-.axe-date-picker__toggle:disabled {
+.nexa-date-picker__toggle:disabled {
   cursor: not-allowed;
 }
 
 /* Scrolls when the screen is too small. */
-.axe-date-picker__popover {
-  max-height: var(--axe-available-height, 100vh);
+.nexa-date-picker__popover {
+  max-height: var(--nexa-available-height, 100vh);
   overflow: auto;
   overscroll-behavior: contain;
 }
-.axe-date-picker__panel {
+.nexa-date-picker__panel {
   display: flex;
-  gap: var(--axe-space-4);
+  gap: var(--nexa-space-4);
 }
-.axe-date-picker__presets {
+.nexa-date-picker__presets {
   display: flex;
   flex-direction: column;
-  gap: var(--axe-space-1);
-  padding-inline-end: var(--axe-space-4);
-  border-inline-end: 1px solid var(--axe-color-border);
+  gap: var(--nexa-space-1);
+  padding-inline-end: var(--nexa-space-4);
+  border-inline-end: 1px solid var(--nexa-color-border);
 }
-.axe-date-picker__preset {
-  padding: var(--axe-space-2) var(--axe-space-3);
+.nexa-date-picker__preset {
+  padding: var(--nexa-space-2) var(--nexa-space-3);
   border: 0;
-  border-radius: var(--axe-radius-sm);
+  border-radius: var(--nexa-radius-sm);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -96,36 +96,36 @@
   white-space: nowrap;
   cursor: pointer;
 }
-.axe-date-picker__preset:hover:not(:disabled) {
-  background: color-mix(in srgb, var(--axe-color-text) 8%, transparent);
+.nexa-date-picker__preset:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--nexa-color-text) 8%, transparent);
 }
-.axe-date-picker__preset[aria-pressed="true"] {
-  background: var(--axe-color-primary-subtle);
-  color: var(--axe-color-primary-text);
-  font-weight: var(--axe-font-weight-medium);
+.nexa-date-picker__preset[aria-pressed="true"] {
+  background: var(--nexa-color-primary-subtle);
+  color: var(--nexa-color-primary-text);
+  font-weight: var(--nexa-font-weight-medium);
 }
-.axe-date-picker__preset:focus-visible {
-  outline: 2px solid var(--axe-color-focus);
+.nexa-date-picker__preset:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
   outline-offset: 1px;
 }
-.axe-date-picker__preset:disabled {
+.nexa-date-picker__preset:disabled {
   opacity: 0.45;
   cursor: not-allowed;
 }
 
 /* Phones: the ready-made choices go above the calendar. */
 @media (max-width: 40rem) {
-  .axe-date-picker__panel {
+  .nexa-date-picker__panel {
     flex-direction: column;
   }
-  .axe-date-picker__presets {
+  .nexa-date-picker__presets {
     flex-flow: row wrap;
     max-width: 16rem;
-    padding: 0 0 var(--axe-space-3);
+    padding: 0 0 var(--nexa-space-3);
     border-inline-end: 0;
-    border-bottom: 1px solid var(--axe-color-border);
+    border-bottom: 1px solid var(--nexa-color-border);
   }
-  .axe-date-picker__popover .axe-calendar__months {
+  .nexa-date-picker__popover .nexa-calendar__months {
     flex-direction: column;
   }
 }

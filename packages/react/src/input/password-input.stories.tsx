@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { arePasswordRulesMet, getDefaultPasswordRules, passwordRules } from "@axe-ui/core";
+import { arePasswordRulesMet, getDefaultPasswordRules, passwordRules } from "@nexa-ui/core";
 import { useState } from "react";
 import { PasswordInput } from "./password-input";
 

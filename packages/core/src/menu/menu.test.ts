@@ -17,7 +17,7 @@ describe("menu items", () => {
     expect(getMenuItemAttributes({ type: "radio", checked: true })["aria-checked"]).toBe("true");
     expect(getMenuItemAttributes({ disabled: true })["aria-disabled"]).toBe("true");
     expect(getMenuItemClassName({ color: "danger", inset: true })).toBe(
-      "axe-menu__item axe-menu__item--danger axe-menu__item--inset",
+      "nexa-menu__item nexa-menu__item--danger nexa-menu__item--inset",
     );
   });
 });

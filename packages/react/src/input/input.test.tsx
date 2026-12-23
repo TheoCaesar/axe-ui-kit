@@ -11,7 +11,7 @@ describe("<Input>", () => {
     const input = screen.getByLabelText("Email");
     const helper = screen.getByText("We never share it");
     expect(input.getAttribute("aria-describedby")).toBe(helper.id);
-    expect(input.closest(".axe-input")?.className).toBe("axe-input axe-input--outline axe-input--md");
+    expect(input.closest(".nexa-input")?.className).toBe("nexa-input nexa-input--outline nexa-input--md");
   });
 
   it("shows the error text instead of the helper when invalid", () => {

@@ -96,9 +96,9 @@ describe("attachDataTable", () => {
   it("measures pinned columns and marks what is out of view", () => {
     const { scroller, heads, options } = setup();
     expect([...scroller.style.values]).toEqual([
-      ["--axe-view-width", "300px"],
-      ["--axe-pin-0", "0px"],
-      ["--axe-pin-1", "100px"],
+      ["--nexa-view-width", "300px"],
+      ["--nexa-pin-0", "0px"],
+      ["--nexa-pin-1", "100px"],
     ]);
     expect(heads[0]!.children[0]!.getAttribute("aria-valuenow")).toBe("100");
     expect(scroller.attributes.has("data-scrolled-start")).toBe(false);

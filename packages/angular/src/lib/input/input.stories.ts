@@ -1,8 +1,8 @@
-import { INPUT_SIZES, INPUT_VARIANTS } from "@axe-ui/core";
+import { INPUT_SIZES, INPUT_VARIANTS } from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@analogjs/storybook-angular";
 import { JsonPipe } from "@angular/common";
 import { FormControl, ReactiveFormsModule, Validators } from "@angular/forms";
-import { AxeInput } from "./input";
+import { NexaInput } from "./input";
 
 type Args = {
   label: string;
@@ -43,8 +43,8 @@ const meta: Meta<Args> = {
   },
   render: (args) => ({
     props: args,
-    moduleMetadata: { imports: [AxeInput] },
-    template: `<axe-input [label]="label" [placeholder]="placeholder" [helperText]="helperText" [errorText]="errorText"
+    moduleMetadata: { imports: [NexaInput] },
+    template: `<nexa-input [label]="label" [placeholder]="placeholder" [helperText]="helperText" [errorText]="errorText"
       [variant]="variant" [size]="size" [disabled]="disabled" [readOnly]="readOnly" [required]="required"
       [invalid]="invalid" [loading]="loading" [clearable]="clearable" [(value)]="value" />`,
   }),
@@ -67,18 +67,18 @@ export const Clearable: Story = { args: { clearable: true, label: "Search", valu
 
 export const PrefixAndSuffix: Story = {
   render: () => ({
-    moduleMetadata: { imports: [AxeInput] },
-    template: `<axe-input label="Website" placeholder="my-site">
-      <span axePrefix>https://</span>
-      <span axeSuffix>.com</span>
-    </axe-input>`,
+    moduleMetadata: { imports: [NexaInput] },
+    template: `<nexa-input label="Website" placeholder="my-site">
+      <span nexaPrefix>https://</span>
+      <span nexaSuffix>.com</span>
+    </nexa-input>`,
   }),
 };
 
 export const CharacterCount: Story = {
   render: () => ({
-    moduleMetadata: { imports: [AxeInput] },
-    template: `<axe-input label="Bio" [maxLength]="80" showCount helperText="Short is sweet." />`,
+    moduleMetadata: { imports: [NexaInput] },
+    template: `<nexa-input label="Bio" [maxLength]="80" showCount helperText="Short is sweet." />`,
   }),
 };
 
@@ -90,9 +90,9 @@ export const ReactiveForm: Story = {
         validators: [Validators.required, Validators.email],
       }),
     },
-    moduleMetadata: { imports: [AxeInput, ReactiveFormsModule, JsonPipe] },
+    moduleMetadata: { imports: [NexaInput, ReactiveFormsModule, JsonPipe] },
     template: `
-      <axe-input label="Email" [formControl]="control" clearable
+      <nexa-input label="Email" [formControl]="control" clearable
         helperText="Touch and leave the field empty to see validation."
         [errorText]="control.hasError('required') ? 'Email is required.' : 'That is not an email address.'" />
       <pre>value: {{ control.value | json }}  status: {{ control.status }}</pre>`,

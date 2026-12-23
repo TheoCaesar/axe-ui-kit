@@ -33,7 +33,7 @@ import {
   type CalendarValue,
   type DateRange,
   type ISODate,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import {
   useId,
   useLayoutEffect,
@@ -217,7 +217,7 @@ export function Calendar({
   const nav = (direction: -1 | 1) => (
     <button
       type="button"
-      className="axe-calendar__nav"
+      className="nexa-calendar__nav"
       aria-label={direction === -1 ? navLabels.previous : navLabels.next}
       // Not `disabled`: that would drop the keyboard focus at the last month.
       aria-disabled={canNavigateCalendar(state, direction, options) ? undefined : true}
@@ -232,7 +232,7 @@ export function Calendar({
   const renderMonth = ({ month, weeks }: CalendarMonth, index: number) => (
     <table
       key={month}
-      className="axe-calendar__grid"
+      className="nexa-calendar__grid"
       role="grid"
       aria-labelledby={titleId(index)}
       aria-multiselectable={mode === "multiple" || mode === "range" ? true : undefined}
@@ -241,12 +241,12 @@ export function Calendar({
       <thead>
         <tr>
           {showWeekNumbers && (
-            <th scope="col" className="axe-calendar__weekday">
+            <th scope="col" className="nexa-calendar__weekday">
               {texts.week}
             </th>
           )}
           {getCalendarWeekdays(options).map((day) => (
-            <th key={day.long} scope="col" className="axe-calendar__weekday" aria-label={day.long}>
+            <th key={day.long} scope="col" className="nexa-calendar__weekday" aria-label={day.long}>
               {day.short}
             </th>
           ))}
@@ -256,15 +256,15 @@ export function Calendar({
         {weeks.map((week) => (
           <tr key={week.days[0]!.date}>
             {showWeekNumbers && (
-              <th scope="row" className="axe-calendar__week-number" aria-label={week.label}>
+              <th scope="row" className="nexa-calendar__week-number" aria-label={week.label}>
                 {week.number}
               </th>
             )}
             {week.days.map((day) => (
-              <td key={day.date} className="axe-calendar__cell" {...getCalendarCellAttributes(day)}>
+              <td key={day.date} className="nexa-calendar__cell" {...getCalendarCellAttributes(day)}>
                 {!day.hidden && (
                   <button
-                    className="axe-calendar__day"
+                    className="nexa-calendar__day"
                     {...getCalendarButtonAttributes(day)}
                     data-autofocus={autoFocus && day.focused ? "" : undefined}
                     onClick={() => apply(chooseCalendarDate(state, dates, day.date, options), true)}
@@ -291,19 +291,19 @@ export function Calendar({
       ref={mergedRef}
       className={cx(getCalendarClassName(options), className)}
     >
-      <div className="axe-calendar__header">
+      <div className="nexa-calendar__header">
         {nav(-1)}
-        <div className="axe-calendar__titles" aria-live="polite">
+        <div className="nexa-calendar__titles" aria-live="polite">
           {titles.map((title, index) =>
             title.action === null ? (
-              <span key={index} className="axe-calendar__title" id={titleId(index)}>
+              <span key={index} className="nexa-calendar__title" id={titleId(index)}>
                 {title.text}
               </span>
             ) : (
               <button
                 key={index}
                 type="button"
-                className="axe-calendar__title"
+                className="nexa-calendar__title"
                 id={titleId(index)}
                 aria-label={`${title.text}, ${title.action}`}
                 disabled={disabled}
@@ -318,7 +318,7 @@ export function Calendar({
       </div>
       {state.view === "days" ? (
         <div
-          className="axe-calendar__months"
+          className="nexa-calendar__months"
           onKeyDown={handleKeyDown}
           onPointerLeave={() => state.hovered !== null && setState({ ...state, hovered: null })}
         >
@@ -326,22 +326,22 @@ export function Calendar({
         </div>
       ) : (
         <div
-          className="axe-calendar__periods"
+          className="nexa-calendar__periods"
           role="grid"
           aria-labelledby={titleId(0)}
           onKeyDown={handleKeyDown}
         >
           {getCalendarPeriods(state, dates, options).map((row) => (
-            <div key={row[0]!.date} className="axe-calendar__period-row" role="row">
+            <div key={row[0]!.date} className="nexa-calendar__period-row" role="row">
               {row.map((period) => (
                 <div
                   key={period.date}
-                  className="axe-calendar__period-cell"
+                  className="nexa-calendar__period-cell"
                   role="gridcell"
                   aria-selected={period.selected}
                 >
                   <button
-                    className="axe-calendar__period"
+                    className="nexa-calendar__period"
                     {...getCalendarButtonAttributes(period)}
                     onClick={() => update(chooseCalendarPeriod(state, period.date, options), true)}
                   >
@@ -354,10 +354,10 @@ export function Calendar({
         </div>
       )}
       {showToday && (
-        <div className="axe-calendar__footer">
+        <div className="nexa-calendar__footer">
           <button
             type="button"
-            className="axe-calendar__today"
+            className="nexa-calendar__today"
             disabled={disabled}
             onClick={() => apply(goToToday(state, dates, options), false)}
           >

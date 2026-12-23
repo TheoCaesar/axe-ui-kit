@@ -15,12 +15,12 @@ const ids = getDialogIds("d");
 describe("class names", () => {
   it("builds overlay and panel classes", () => {
     expect(getDialogOverlayClassName()).toBe(
-      "axe-dialog-overlay axe-dialog-overlay--center axe-dialog-overlay--scroll-inside",
+      "nexa-dialog-overlay nexa-dialog-overlay--center nexa-dialog-overlay--scroll-inside",
     );
     expect(getDialogOverlayClassName({ placement: "top", scrollBehavior: "outside", modal: false })).toBe(
-      "axe-dialog-overlay axe-dialog-overlay--top axe-dialog-overlay--scroll-outside axe-dialog-overlay--modeless",
+      "nexa-dialog-overlay nexa-dialog-overlay--top nexa-dialog-overlay--scroll-outside nexa-dialog-overlay--modeless",
     );
-    expect(getDialogClassName({ size: "xl" })).toBe("axe-dialog axe-dialog--xl");
+    expect(getDialogClassName({ size: "xl" })).toBe("nexa-dialog nexa-dialog--xl");
   });
 });
 

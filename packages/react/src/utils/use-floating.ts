@@ -1,4 +1,4 @@
-import { positionFloating, type FloatingOptions, type FloatingReference } from "@axe-ui/core";
+import { positionFloating, type FloatingOptions, type FloatingReference } from "@nexa-ui/core";
 import { useLayoutEffect, type RefObject } from "react";
 
 export interface UseFloatingConfig extends FloatingOptions {

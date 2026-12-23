@@ -6,13 +6,13 @@ import { resolveOptions } from "../utils/resolve";
  *
  * Anatomy (the same parts as Input, minus prefix/suffix):
  *
- *   div.axe-textarea                   root, carries the modifier classes
- *     label.axe-textarea__label        optional, linked with for/id
- *     div.axe-textarea__control        the visible box with the border
- *       textarea.axe-textarea__native  the real <textarea>
- *     div.axe-textarea__footer
- *       p.axe-textarea__helper | p.axe-textarea__error
- *       span.axe-textarea__count       when showCount and maxLength are set
+ *   div.nexa-textarea                   root, carries the modifier classes
+ *     label.nexa-textarea__label        optional, linked with for/id
+ *     div.nexa-textarea__control        the visible box with the border
+ *       textarea.nexa-textarea__native  the real <textarea>
+ *     div.nexa-textarea__footer
+ *       p.nexa-textarea__helper | p.nexa-textarea__error
+ *       span.nexa-textarea__count       when showCount and maxLength are set
  *
  * Auto-resize: the wrapper measures the textarea (scrollHeight, line height,
  * padding, border) and asks `getTextareaAutoHeight()` how tall it should be.
@@ -59,7 +59,7 @@ export const TEXTAREA_DEFAULTS: ResolvedTextareaOptions = {
   fullWidth: false,
 };
 
-export const TEXTAREA_CLASS = "axe-textarea";
+export const TEXTAREA_CLASS = "nexa-textarea";
 
 export function resolveTextareaOptions(options: TextareaOptions = {}): ResolvedTextareaOptions {
   return resolveOptions(TEXTAREA_DEFAULTS, options);

@@ -1,9 +1,10 @@
 {
-  "name": "@axe-ui/typescript-config",
+  "name": "@nexa-ui/typescript-config",
   "version": "0.0.0",
   "private": true,
   "license": "MIT",
   "files": [
-    "*.json"
+    "*.json",
+    "CHANGELOG.md"
   ]
 }

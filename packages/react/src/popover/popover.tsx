@@ -20,7 +20,7 @@ import {
   type PopoverIds,
   type PopoverOptions,
   type PopoverTriggerMode,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import {
   createContext,
   useCallback,
@@ -401,7 +401,7 @@ function PopoverPanel({
         <button
           ref={closeRef}
           type="button"
-          className="axe-popover__close"
+          className="nexa-popover__close"
           aria-label={closeLabel}
           onClick={() => ctx.setOpen(false)}
         >
@@ -418,19 +418,19 @@ function PopoverPanel({
 export function PopoverTitle({ className, ...props }: HTMLAttributes<HTMLHeadingElement>) {
   const { ids, registerTitle } = usePopoverContext("PopoverTitle");
   useLayoutEffect(registerTitle, [registerTitle]);
-  return <h2 {...props} id={ids.title} className={cx("axe-popover__title", className)} />;
+  return <h2 {...props} id={ids.title} className={cx("nexa-popover__title", className)} />;
 }
 
 /** Supporting text; describes the popover (aria-describedby). */
 export function PopoverDescription({ className, ...props }: HTMLAttributes<HTMLParagraphElement>) {
   const { ids, registerDescription } = usePopoverContext("PopoverDescription");
   useLayoutEffect(registerDescription, [registerDescription]);
-  return <p {...props} id={ids.description} className={cx("axe-popover__description", className)} />;
+  return <p {...props} id={ids.description} className={cx("nexa-popover__description", className)} />;
 }
 
 /** The main content; scrolls when there is not enough room on screen. */
 export function PopoverBody({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div {...props} className={cx("axe-popover__body", className)} />;
+  return <div {...props} className={cx("nexa-popover__body", className)} />;
 }
 
 export type PopoverCloseProps = ButtonProps;

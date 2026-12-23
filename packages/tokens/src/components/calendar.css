@@ -1,82 +1,82 @@
 /*
- * Calendar styles. Class names come from @axe-ui/core (getCalendarClassName).
+ * Calendar styles. Class names come from @nexa-ui/core (getCalendarClassName).
  * The button in a cell is the day; the cell behind it paints the period, so
  * the colour runs on between the days.
  */
 
-.axe-calendar,
-.axe-calendar *,
-.axe-calendar *::before,
-.axe-calendar *::after {
+.nexa-calendar,
+.nexa-calendar *,
+.nexa-calendar *::before,
+.nexa-calendar *::after {
   box-sizing: border-box;
 }
 
-.axe-calendar {
+.nexa-calendar {
   --_cell: 2.25rem;
-  --_gap: var(--axe-space-2);
-  --_hover: var(--axe-color-surface-muted);
+  --_gap: var(--nexa-space-2);
+  --_hover: var(--nexa-color-surface-muted);
 
   display: inline-flex;
   flex-direction: column;
   gap: var(--_gap);
   width: max-content;
-  font-family: var(--axe-font-family);
-  font-size: var(--axe-font-size-sm);
-  color: var(--axe-color-text);
+  font-family: var(--nexa-font-family);
+  font-size: var(--nexa-font-size-sm);
+  color: var(--nexa-color-text);
 }
 /* Surfaces that float have the same colour as surface-muted in the dark theme, so mix a visible step. */
-[data-axe-theme="dark"] .axe-calendar {
-  --_hover: color-mix(in srgb, var(--axe-color-text) 12%, transparent);
+[data-nexa-theme="dark"] .nexa-calendar {
+  --_hover: color-mix(in srgb, var(--nexa-color-text) 12%, transparent);
 }
-.axe-calendar--sm {
+.nexa-calendar--sm {
   --_cell: 1.875rem;
 
-  font-size: var(--axe-font-size-xs);
+  font-size: var(--nexa-font-size-xs);
 }
-.axe-calendar--lg {
+.nexa-calendar--lg {
   --_cell: 2.75rem;
 
-  font-size: var(--axe-font-size-md);
+  font-size: var(--nexa-font-size-md);
 }
 
-.axe-calendar button {
+.nexa-calendar button {
   border: 0;
   background: transparent;
   color: inherit;
   font: inherit;
   cursor: pointer;
 }
-.axe-calendar button:focus-visible {
-  outline: 2px solid var(--axe-color-focus);
+.nexa-calendar button:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
   outline-offset: 1px;
 }
-.axe-calendar button[aria-disabled="true"] {
+.nexa-calendar button[aria-disabled="true"] {
   cursor: not-allowed;
 }
 
-.axe-calendar__header {
+.nexa-calendar__header {
   display: flex;
   align-items: center;
 }
-.axe-calendar__titles {
+.nexa-calendar__titles {
   display: flex;
   flex: 1;
-  gap: var(--axe-space-5);
+  gap: var(--nexa-space-5);
 }
-.axe-calendar__title {
+.nexa-calendar__title {
   flex: 1;
   text-align: center;
-  font-weight: var(--axe-font-weight-semibold);
+  font-weight: var(--nexa-font-weight-semibold);
 }
-.axe-calendar button.axe-calendar__title {
-  padding: var(--axe-space-1) var(--axe-space-2);
-  border-radius: var(--axe-radius-sm);
-  font-weight: var(--axe-font-weight-semibold);
+.nexa-calendar button.nexa-calendar__title {
+  padding: var(--nexa-space-1) var(--nexa-space-2);
+  border-radius: var(--nexa-radius-sm);
+  font-weight: var(--nexa-font-weight-semibold);
 }
-.axe-calendar__title::first-letter {
+.nexa-calendar__title::first-letter {
   text-transform: uppercase;
 }
-.axe-calendar__nav {
+.nexa-calendar__nav {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
@@ -84,69 +84,69 @@
   width: 2rem;
   height: 2rem;
   padding: 0;
-  border-radius: var(--axe-radius-sm);
+  border-radius: var(--nexa-radius-sm);
 }
-.axe-calendar__nav > svg {
+.nexa-calendar__nav > svg {
   width: 1.125rem;
   height: 1.125rem;
 }
-[dir="rtl"] .axe-calendar__nav > svg {
+[dir="rtl"] .nexa-calendar__nav > svg {
   scale: -1 1;
 }
-.axe-calendar__nav[aria-disabled="true"] {
+.nexa-calendar__nav[aria-disabled="true"] {
   opacity: 0.35;
 }
-.axe-calendar__nav:hover:not([aria-disabled="true"]),
-button.axe-calendar__title:hover {
+.nexa-calendar__nav:hover:not([aria-disabled="true"]),
+button.nexa-calendar__title:hover {
   background: var(--_hover);
 }
 
 /* Days */
-.axe-calendar__months {
+.nexa-calendar__months {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: var(--axe-space-5);
+  gap: var(--nexa-space-5);
 }
-.axe-calendar__grid {
+.nexa-calendar__grid {
   border-collapse: collapse;
   border-spacing: 0;
 }
-.axe-calendar__weekday,
-.axe-calendar__week-number {
+.nexa-calendar__weekday,
+.nexa-calendar__week-number {
   width: var(--_cell);
   height: var(--_cell);
   padding: 0;
-  color: var(--axe-color-text-muted);
-  font-size: var(--axe-font-size-xs);
-  font-weight: var(--axe-font-weight-medium);
+  color: var(--nexa-color-text-muted);
+  font-size: var(--nexa-font-size-xs);
+  font-weight: var(--nexa-font-weight-medium);
   text-align: center;
 }
-.axe-calendar__week-number {
+.nexa-calendar__week-number {
   font-weight: normal;
   font-variant-numeric: tabular-nums;
 }
-.axe-calendar__cell {
+.nexa-calendar__cell {
   width: var(--_cell);
   height: var(--_cell);
   padding: 1px 0;
   text-align: center;
 }
-.axe-calendar__cell[data-in-range] {
-  background: var(--axe-color-primary-subtle);
+.nexa-calendar__cell[data-in-range] {
+  background: var(--nexa-color-primary-subtle);
   background-clip: content-box;
 }
-.axe-calendar__cell[data-range-start],
-.axe-calendar__cell[data-in-range]:first-of-type {
-  border-start-start-radius: var(--axe-radius-md);
-  border-end-start-radius: var(--axe-radius-md);
+.nexa-calendar__cell[data-range-start],
+.nexa-calendar__cell[data-in-range]:first-of-type {
+  border-start-start-radius: var(--nexa-radius-md);
+  border-end-start-radius: var(--nexa-radius-md);
 }
-.axe-calendar__cell[data-range-end],
-.axe-calendar__cell[data-in-range]:last-of-type {
-  border-start-end-radius: var(--axe-radius-md);
-  border-end-end-radius: var(--axe-radius-md);
+.nexa-calendar__cell[data-range-end],
+.nexa-calendar__cell[data-in-range]:last-of-type {
+  border-start-end-radius: var(--nexa-radius-md);
+  border-end-end-radius: var(--nexa-radius-md);
 }
-.axe-calendar__day {
+.nexa-calendar__day {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -155,102 +155,102 @@ button.axe-calendar__title:hover {
   width: 100%;
   height: calc(var(--_cell) - 2px);
   padding: 0;
-  border-radius: var(--axe-radius-md);
+  border-radius: var(--nexa-radius-md);
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
 }
-.axe-calendar__day:hover:not([aria-disabled="true"], [data-selected]),
-.axe-calendar__period:hover:not([aria-disabled="true"], [data-selected]) {
+.nexa-calendar__day:hover:not([aria-disabled="true"], [data-selected]),
+.nexa-calendar__period:hover:not([aria-disabled="true"], [data-selected]) {
   background: var(--_hover);
 }
-.axe-calendar [data-in-range] .axe-calendar__day:not([data-selected]) {
-  color: var(--axe-color-primary-text);
+.nexa-calendar [data-in-range] .nexa-calendar__day:not([data-selected]) {
+  color: var(--nexa-color-primary-text);
 }
-.axe-calendar .axe-calendar__day[data-outside]:not([data-selected]) {
-  color: var(--axe-color-text-muted);
+.nexa-calendar .nexa-calendar__day[data-outside]:not([data-selected]) {
+  color: var(--nexa-color-text-muted);
   opacity: 0.7;
 }
-.axe-calendar__day[aria-current],
-.axe-calendar__period[aria-current] {
-  box-shadow: inset 0 0 0 1px var(--axe-color-primary);
-  font-weight: var(--axe-font-weight-semibold);
+.nexa-calendar__day[aria-current],
+.nexa-calendar__period[aria-current] {
+  box-shadow: inset 0 0 0 1px var(--nexa-color-primary);
+  font-weight: var(--nexa-font-weight-semibold);
 }
-.axe-calendar .axe-calendar__day[data-selected],
-.axe-calendar .axe-calendar__period[data-selected] {
-  background: var(--axe-color-primary);
-  color: var(--axe-color-primary-contrast);
-  font-weight: var(--axe-font-weight-semibold);
+.nexa-calendar .nexa-calendar__day[data-selected],
+.nexa-calendar .nexa-calendar__period[data-selected] {
+  background: var(--nexa-color-primary);
+  color: var(--nexa-color-primary-contrast);
+  font-weight: var(--nexa-font-weight-semibold);
 }
-.axe-calendar .axe-calendar__day[data-selected]:hover:not([aria-disabled="true"]) {
-  background: var(--axe-color-primary-hover);
+.nexa-calendar .nexa-calendar__day[data-selected]:hover:not([aria-disabled="true"]) {
+  background: var(--nexa-color-primary-hover);
 }
-.axe-calendar__day[aria-disabled="true"],
-.axe-calendar__period[aria-disabled="true"] {
+.nexa-calendar__day[aria-disabled="true"],
+.nexa-calendar__period[aria-disabled="true"] {
   opacity: 0.35;
   text-decoration: line-through;
 }
 
 /* Months and years, as wide as the days they replace */
-.axe-calendar__periods {
+.nexa-calendar__periods {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: var(--axe-space-1);
+  gap: var(--nexa-space-1);
   min-width: calc(var(--_cell) * 7);
   min-height: calc(var(--_cell) * 6);
 }
-.axe-calendar__period-row {
+.nexa-calendar__period-row {
   display: grid;
   flex: 1;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--axe-space-1);
+  gap: var(--nexa-space-1);
 }
-.axe-calendar__period-cell {
+.nexa-calendar__period-cell {
   display: flex;
 }
-.axe-calendar__period {
+.nexa-calendar__period {
   flex: 1;
-  padding: var(--axe-space-2);
-  border-radius: var(--axe-radius-md);
+  padding: var(--nexa-space-2);
+  border-radius: var(--nexa-radius-md);
 }
 
-.axe-calendar__footer {
+.nexa-calendar__footer {
   display: flex;
   justify-content: center;
   padding-top: var(--_gap);
-  border-top: 1px solid var(--axe-color-border);
+  border-top: 1px solid var(--nexa-color-border);
 }
-.axe-calendar button.axe-calendar__today {
-  padding: var(--axe-space-1) var(--axe-space-3);
-  border-radius: var(--axe-radius-sm);
-  color: var(--axe-color-primary);
-  font-weight: var(--axe-font-weight-medium);
+.nexa-calendar button.nexa-calendar__today {
+  padding: var(--nexa-space-1) var(--nexa-space-3);
+  border-radius: var(--nexa-radius-sm);
+  color: var(--nexa-color-primary);
+  font-weight: var(--nexa-font-weight-medium);
 }
-.axe-calendar__today:hover:not([aria-disabled="true"]) {
+.nexa-calendar__today:hover:not([aria-disabled="true"]) {
   background: var(--_hover);
 }
 
 /* States */
-.axe-calendar--disabled {
+.nexa-calendar--disabled {
   opacity: 0.55;
 }
-.axe-calendar--disabled .axe-calendar__day {
+.nexa-calendar--disabled .nexa-calendar__day {
   opacity: 1;
   text-decoration: none;
 }
-.axe-calendar--readonly .axe-calendar__day {
+.nexa-calendar--readonly .nexa-calendar__day {
   cursor: default;
 }
 
 /* Windows high contrast mode drops backgrounds; outlines stay visible. */
 @media (forced-colors: active) {
-  .axe-calendar .axe-calendar__day[data-selected],
-  .axe-calendar .axe-calendar__period[data-selected] {
+  .nexa-calendar .nexa-calendar__day[data-selected],
+  .nexa-calendar .nexa-calendar__period[data-selected] {
     background: Highlight;
     color: HighlightText;
     forced-color-adjust: none;
   }
-  .axe-calendar__cell[data-in-range] {
+  .nexa-calendar__cell[data-in-range] {
     outline: 1px solid Highlight;
     outline-offset: -2px;
   }

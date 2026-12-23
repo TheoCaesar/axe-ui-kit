@@ -1,6 +1,6 @@
 /*
- * Button styles, shared by @axe-ui/react and @axe-ui/angular.
- * Class names come from @axe-ui/core (getButtonClassName).
+ * Button styles, shared by @nexa-ui/react and @nexa-ui/angular.
+ * Class names come from @nexa-ui/core (getButtonClassName).
  * Every value is a token, so theming means overriding CSS variables.
  */
 
@@ -9,186 +9,186 @@
  * sizes never overflow their container. Set here instead of relying on a
  * global CSS reset, because many apps (and Storybook) have none.
  */
-.axe-button,
-.axe-button *,
-.axe-button *::before,
-.axe-button *::after {
+.nexa-button,
+.nexa-button *,
+.nexa-button *::before,
+.nexa-button *::after {
   box-sizing: border-box;
 }
 
-.axe-button {
-  --_bg: var(--axe-color-primary);
-  --_bg-hover: var(--axe-color-primary-hover);
-  --_fg: var(--axe-color-primary-contrast);
+.nexa-button {
+  --_bg: var(--nexa-color-primary);
+  --_bg-hover: var(--nexa-color-primary-hover);
+  --_fg: var(--nexa-color-primary-contrast);
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--axe-space-2);
+  gap: var(--nexa-space-2);
   border: 1px solid transparent;
-  border-radius: var(--axe-radius-md);
+  border-radius: var(--nexa-radius-md);
   background: var(--_bg);
   color: var(--_fg);
-  font-family: var(--axe-font-family);
-  font-weight: var(--axe-font-weight-semibold);
+  font-family: var(--nexa-font-family);
+  font-weight: var(--nexa-font-weight-semibold);
   line-height: 1.25;
   cursor: pointer;
   user-select: none;
   transition:
-    background-color var(--axe-motion-duration-fast) var(--axe-motion-easing),
-    box-shadow var(--axe-motion-duration-fast) var(--axe-motion-easing);
+    background-color var(--nexa-motion-duration-fast) var(--nexa-motion-easing),
+    box-shadow var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
 }
 
-.axe-button:hover:not(:disabled, [aria-disabled="true"]) {
+.nexa-button:hover:not(:disabled, [aria-disabled="true"]) {
   background: var(--_bg-hover);
 }
 
-.axe-button:focus-visible {
-  outline: 2px solid var(--axe-color-focus);
+.nexa-button:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
   outline-offset: 2px;
 }
 
-.axe-button:disabled,
-.axe-button[aria-disabled="true"] {
+.nexa-button:disabled,
+.nexa-button[aria-disabled="true"] {
   cursor: not-allowed;
   opacity: 0.55;
 }
 
 /* Variants */
-.axe-button--secondary {
-  --_bg: var(--axe-color-secondary);
-  --_bg-hover: var(--axe-color-secondary-hover);
-  --_fg: var(--axe-color-secondary-contrast);
+.nexa-button--secondary {
+  --_bg: var(--nexa-color-secondary);
+  --_bg-hover: var(--nexa-color-secondary-hover);
+  --_fg: var(--nexa-color-secondary-contrast);
 }
-.axe-button--ghost {
+.nexa-button--ghost {
   --_bg: transparent;
-  --_bg-hover: var(--axe-color-secondary);
-  --_fg: var(--axe-color-text);
+  --_bg-hover: var(--nexa-color-secondary);
+  --_fg: var(--nexa-color-text);
 }
-.axe-button--danger {
-  --_bg: var(--axe-color-danger);
-  --_bg-hover: var(--axe-color-danger-hover);
-  --_fg: var(--axe-color-danger-contrast);
+.nexa-button--danger {
+  --_bg: var(--nexa-color-danger);
+  --_bg-hover: var(--nexa-color-danger-hover);
+  --_fg: var(--nexa-color-danger-contrast);
 }
 
 /*
  * Colours. Each sets four values, and the variant picks from them. Green and
  * blue are mixed with their text colour, or white on them is hard to read.
  */
-.axe-button--color-primary {
-  --_color: var(--axe-color-primary);
-  --_contrast: var(--axe-color-primary-contrast);
-  --_subtle: var(--axe-color-primary-subtle);
-  --_text: var(--axe-color-primary-text);
+.nexa-button--color-primary {
+  --_color: var(--nexa-color-primary);
+  --_contrast: var(--nexa-color-primary-contrast);
+  --_subtle: var(--nexa-color-primary-subtle);
+  --_text: var(--nexa-color-primary-text);
 }
-.axe-button--color-success {
-  --_color: color-mix(in srgb, var(--axe-color-success), var(--axe-color-success-text));
-  --_contrast: var(--axe-color-success-contrast);
-  --_subtle: var(--axe-color-success-subtle);
-  --_text: var(--axe-color-success-text);
+.nexa-button--color-success {
+  --_color: color-mix(in srgb, var(--nexa-color-success), var(--nexa-color-success-text));
+  --_contrast: var(--nexa-color-success-contrast);
+  --_subtle: var(--nexa-color-success-subtle);
+  --_text: var(--nexa-color-success-text);
 }
-.axe-button--color-warning {
-  --_color: var(--axe-color-warning);
-  --_contrast: var(--axe-color-warning-contrast);
-  --_subtle: var(--axe-color-warning-subtle);
-  --_text: var(--axe-color-warning-text);
+.nexa-button--color-warning {
+  --_color: var(--nexa-color-warning);
+  --_contrast: var(--nexa-color-warning-contrast);
+  --_subtle: var(--nexa-color-warning-subtle);
+  --_text: var(--nexa-color-warning-text);
 }
-.axe-button--color-danger {
-  --_color: var(--axe-color-danger);
-  --_contrast: var(--axe-color-danger-contrast);
-  --_subtle: var(--axe-color-danger-subtle);
-  --_text: var(--axe-color-danger-text);
+.nexa-button--color-danger {
+  --_color: var(--nexa-color-danger);
+  --_contrast: var(--nexa-color-danger-contrast);
+  --_subtle: var(--nexa-color-danger-subtle);
+  --_text: var(--nexa-color-danger-text);
 }
-.axe-button--color-info {
-  --_color: color-mix(in srgb, var(--axe-color-info), var(--axe-color-info-text));
-  --_contrast: var(--axe-color-info-contrast);
-  --_subtle: var(--axe-color-info-subtle);
-  --_text: var(--axe-color-info-text);
+.nexa-button--color-info {
+  --_color: color-mix(in srgb, var(--nexa-color-info), var(--nexa-color-info-text));
+  --_contrast: var(--nexa-color-info-contrast);
+  --_subtle: var(--nexa-color-info-subtle);
+  --_text: var(--nexa-color-info-text);
 }
-.axe-button--primary[class*="axe-button--color-"] {
+.nexa-button--primary[class*="nexa-button--color-"] {
   --_bg: var(--_color);
-  --_bg-hover: color-mix(in srgb, var(--_color) 85%, var(--axe-color-text));
+  --_bg-hover: color-mix(in srgb, var(--_color) 85%, var(--nexa-color-text));
   --_fg: var(--_contrast);
 }
-.axe-button--secondary[class*="axe-button--color-"] {
+.nexa-button--secondary[class*="nexa-button--color-"] {
   --_bg: var(--_subtle);
   --_bg-hover: color-mix(in srgb, var(--_text) 15%, var(--_subtle));
   --_fg: var(--_text);
 }
-.axe-button--ghost[class*="axe-button--color-"] {
+.nexa-button--ghost[class*="nexa-button--color-"] {
   --_bg-hover: var(--_subtle);
   --_fg: var(--_text);
 }
 
 /* Icons grow with the text. No specificity, so any class of your own wins. */
-:where(.axe-button > svg:not([width])) {
+:where(.nexa-button > svg:not([width])) {
   flex-shrink: 0;
   width: 1.25em;
   height: 1.25em;
 }
 
 /* Sizes */
-.axe-button--sm {
-  padding: var(--axe-space-1) var(--axe-space-3);
-  font-size: var(--axe-font-size-sm);
+.nexa-button--sm {
+  padding: var(--nexa-space-1) var(--nexa-space-3);
+  font-size: var(--nexa-font-size-sm);
 }
-.axe-button--md {
-  padding: var(--axe-space-2) var(--axe-space-4);
-  font-size: var(--axe-font-size-md);
+.nexa-button--md {
+  padding: var(--nexa-space-2) var(--nexa-space-4);
+  font-size: var(--nexa-font-size-md);
 }
-.axe-button--lg {
-  padding: var(--axe-space-3) var(--axe-space-6);
-  font-size: var(--axe-font-size-lg);
+.nexa-button--lg {
+  padding: var(--nexa-space-3) var(--nexa-space-6);
+  font-size: var(--nexa-font-size-lg);
 }
 
 /* As high as a button with text, and just as wide. */
-.axe-button--icon-only {
-  --_pad: var(--axe-space-2);
+.nexa-button--icon-only {
+  --_pad: var(--nexa-space-2);
 
   min-width: calc(1.25em + 2 * var(--_pad) + 2px);
   min-height: calc(1.25em + 2 * var(--_pad) + 2px);
   padding: var(--_pad);
 }
-.axe-button--icon-only.axe-button--sm {
-  --_pad: var(--axe-space-1);
+.nexa-button--icon-only.nexa-button--sm {
+  --_pad: var(--nexa-space-1);
 }
-.axe-button--icon-only.axe-button--lg {
-  --_pad: var(--axe-space-3);
+.nexa-button--icon-only.nexa-button--lg {
+  --_pad: var(--nexa-space-3);
 }
-.axe-button--icon-only.axe-button--loading > svg {
+.nexa-button--icon-only.nexa-button--loading > svg {
   display: none;
 }
 
-.axe-button--full-width {
+.nexa-button--full-width {
   display: flex;
   width: 100%;
 }
 
 /* Loading: a spinner via ::before, the label stays readable. */
-.axe-button--loading {
+.nexa-button--loading {
   cursor: progress;
 }
-.axe-button--loading::before {
+.nexa-button--loading::before {
   content: "";
   width: 1em;
   height: 1em;
   border: 2px solid currentColor;
   border-right-color: transparent;
-  border-radius: var(--axe-radius-full);
-  animation: axe-spin 0.7s linear infinite;
+  border-radius: var(--nexa-radius-full);
+  animation: nexa-spin 0.7s linear infinite;
 }
 
-@keyframes axe-spin {
+@keyframes nexa-spin {
   to {
     transform: rotate(360deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .axe-button {
+  .nexa-button {
     transition: none;
   }
-  .axe-button--loading::before {
+  .nexa-button--loading::before {
     animation-duration: 2s;
   }
 }

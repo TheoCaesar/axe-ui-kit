@@ -1,16 +1,16 @@
 /*
- * Spinner styles. Class names come from @axe-ui/core (getSpinnerClassName).
+ * Spinner styles. Class names come from @nexa-ui/core (getSpinnerClassName).
  */
 
-.axe-spinner,
-.axe-spinner * {
+.nexa-spinner,
+.nexa-spinner * {
   box-sizing: border-box;
 }
 
-.axe-spinner {
+.nexa-spinner {
   --_size: 1.5rem;
   --_thickness: 0.125em;
-  --_color: var(--axe-color-primary);
+  --_color: var(--nexa-color-primary);
   --_duration: 0.7s;
 
   display: inline-flex;
@@ -22,17 +22,17 @@
   vertical-align: middle;
 }
 
-.axe-spinner__circle {
+.nexa-spinner__circle {
   width: 100%;
   height: 100%;
   border: max(2px, calc(var(--_thickness) / 1.5)) solid var(--_color);
   border-inline-end-color: transparent;
-  border-radius: var(--axe-radius-full);
-  animation: axe-spin var(--_duration) linear infinite;
+  border-radius: var(--nexa-radius-full);
+  animation: nexa-spin var(--_duration) linear infinite;
 }
 
 /* Visually hidden, still read by screen readers. */
-.axe-spinner__label {
+.nexa-spinner__label {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -45,57 +45,57 @@
 }
 
 /* Sizes */
-.axe-spinner--xs {
+.nexa-spinner--xs {
   --_size: 0.75rem;
 }
-.axe-spinner--sm {
+.nexa-spinner--sm {
   --_size: 1rem;
 }
-.axe-spinner--lg {
+.nexa-spinner--lg {
   --_size: 2.25rem;
 }
-.axe-spinner--xl {
+.nexa-spinner--xl {
   --_size: 3rem;
 }
 
 /* Thickness */
-.axe-spinner--thin {
+.nexa-spinner--thin {
   --_thickness: 0.075em;
 }
-.axe-spinner--thick {
+.nexa-spinner--thick {
   --_thickness: 0.2em;
 }
 
 /* Speed */
-.axe-spinner--slow {
+.nexa-spinner--slow {
   --_duration: 1.2s;
 }
-.axe-spinner--fast {
+.nexa-spinner--fast {
   --_duration: 0.45s;
 }
 
 /* Colours */
-.axe-spinner--current {
+.nexa-spinner--current {
   --_color: currentColor;
 }
-.axe-spinner--neutral {
-  --_color: var(--axe-color-text-muted);
+.nexa-spinner--neutral {
+  --_color: var(--nexa-color-text-muted);
 }
-.axe-spinner--success {
-  --_color: var(--axe-color-success);
+.nexa-spinner--success {
+  --_color: var(--nexa-color-success);
 }
-.axe-spinner--warning {
-  --_color: var(--axe-color-warning);
+.nexa-spinner--warning {
+  --_color: var(--nexa-color-warning);
 }
-.axe-spinner--danger {
-  --_color: var(--axe-color-danger);
+.nexa-spinner--danger {
+  --_color: var(--nexa-color-danger);
 }
-.axe-spinner--info {
-  --_color: var(--axe-color-info);
+.nexa-spinner--info {
+  --_color: var(--nexa-color-info);
 }
 
 /* Also defined by other components; repeated so this file works on its own. */
-@keyframes axe-spin {
+@keyframes nexa-spin {
   to {
     transform: rotate(360deg);
   }
@@ -103,7 +103,7 @@
 
 /* Slower, not stopped: a frozen spinner looks like a hang. */
 @media (prefers-reduced-motion: reduce) {
-  .axe-spinner__circle {
+  .nexa-spinner__circle {
     animation-duration: 2s;
   }
 }

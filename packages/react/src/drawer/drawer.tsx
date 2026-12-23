@@ -10,7 +10,7 @@ import {
   getDrawerSwipeDirection,
   resolveDrawerOptions,
   type DrawerOptions,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import { useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {

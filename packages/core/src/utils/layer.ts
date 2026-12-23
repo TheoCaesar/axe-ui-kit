@@ -13,7 +13,7 @@ import { Keys } from "./keys";
  */
 
 /** Marks elements that belong to no layer, e.g. toasts: using them never closes or traps anything. */
-export const LAYER_EXEMPT_ATTRIBUTE = "data-axe-layer-exempt";
+export const LAYER_EXEMPT_ATTRIBUTE = "data-nexa-layer-exempt";
 
 /** Anything that can tell whether a node is inside it (a real HTMLElement fits). */
 export interface LayerElement {

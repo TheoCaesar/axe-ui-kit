@@ -1,7 +1,7 @@
-import { TEXTAREA_RESIZE, TEXTAREA_SIZES, TEXTAREA_VARIANTS } from "@axe-ui/core";
+import { TEXTAREA_RESIZE, TEXTAREA_SIZES, TEXTAREA_VARIANTS } from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@analogjs/storybook-angular";
 import { FormControl, ReactiveFormsModule, Validators } from "@angular/forms";
-import { AxeTextarea } from "./textarea";
+import { NexaTextarea } from "./textarea";
 
 type Args = {
   label: string;
@@ -51,8 +51,8 @@ const meta: Meta<Args> = {
   },
   render: (args) => ({
     props: args,
-    moduleMetadata: { imports: [AxeTextarea] },
-    template: `<axe-textarea [label]="label" [(value)]="value" [placeholder]="placeholder" [variant]="variant"
+    moduleMetadata: { imports: [NexaTextarea] },
+    template: `<nexa-textarea [label]="label" [(value)]="value" [placeholder]="placeholder" [variant]="variant"
       [size]="size" [resize]="resize" [autoResize]="autoResize" [rows]="rows" [maxRows]="maxRows"
       [maxLength]="maxLength" [showCount]="showCount" [disabled]="disabled" [readOnly]="readOnly"
       [invalid]="invalid" [fullWidth]="fullWidth" [helperText]="helperText" [errorText]="errorText" />`,
@@ -85,8 +85,8 @@ export const ReactiveForm: Story = {
         validators: [Validators.required, Validators.minLength(10)],
       }),
     },
-    moduleMetadata: { imports: [AxeTextarea, ReactiveFormsModule] },
-    template: `<axe-textarea label="Feedback" [formControl]="control" autoResize [maxRows]="6"
+    moduleMetadata: { imports: [NexaTextarea, ReactiveFormsModule] },
+    template: `<nexa-textarea label="Feedback" [formControl]="control" autoResize [maxRows]="6"
       errorText="Please write at least 10 characters." />
       <p>status: {{ control.status }}</p>`,
   }),

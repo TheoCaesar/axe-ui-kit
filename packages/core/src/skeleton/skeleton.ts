@@ -7,12 +7,12 @@ import { resolveOptions } from "../utils/resolve";
  *
  * Anatomy:
  *
- *   span.axe-skeleton                  one shape: text line, circle, rectangle or rounded rectangle
+ *   span.nexa-skeleton                  one shape: text line, circle, rectangle or rounded rectangle
  *
- *   div.axe-skeleton-text              several text lines (the last one shorter)
- *     span.axe-skeleton.axe-skeleton--text  × lines
+ *   div.nexa-skeleton-text              several text lines (the last one shorter)
+ *     span.nexa-skeleton.nexa-skeleton--text  × lines
  *
- *   span.axe-skeleton.axe-skeleton--has-children
+ *   span.nexa-skeleton.nexa-skeleton--has-children
  *     …the real content, invisible     the skeleton takes the content's size (MUI's "infer from children")
  *
  * With `loading: false` the wrappers render the content itself instead (Chakra's isLoaded).
@@ -39,7 +39,7 @@ export const SKELETON_DEFAULTS: ResolvedSkeletonOptions = {
   animation: "pulse",
 };
 
-export const SKELETON_CLASS = "axe-skeleton";
+export const SKELETON_CLASS = "nexa-skeleton";
 
 export function resolveSkeletonOptions(options: SkeletonOptions = {}): ResolvedSkeletonOptions {
   return resolveOptions(SKELETON_DEFAULTS, options);
@@ -94,4 +94,4 @@ export function getSkeletonLineWidths(lines: number, lastLineWidth = "60%"): str
   return Array.from({ length: count }, (_, i) => (i === count - 1 && count > 1 ? lastLineWidth : "100%"));
 }
 
-export const SKELETON_TEXT_CLASS = "axe-skeleton-text";
+export const SKELETON_TEXT_CLASS = "nexa-skeleton-text";

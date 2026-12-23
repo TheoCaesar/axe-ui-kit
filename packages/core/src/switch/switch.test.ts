@@ -13,7 +13,7 @@ const ids = getSwitchIds("s");
 
 describe("getSwitchClassName", () => {
   it("builds BEM classes from options", () => {
-    expect(getSwitchClassName()).toBe("axe-switch axe-switch--md");
+    expect(getSwitchClassName()).toBe("nexa-switch nexa-switch--md");
     expect(
       getSwitchClassName({
         size: "lg",
@@ -23,10 +23,10 @@ describe("getSwitchClassName", () => {
         showIcons: true,
       }),
     ).toBe(
-      "axe-switch axe-switch--lg axe-switch--success axe-switch--label-start axe-switch--checked axe-switch--icons",
+      "nexa-switch nexa-switch--lg nexa-switch--success nexa-switch--label-start nexa-switch--checked nexa-switch--icons",
     );
     expect(getSwitchClassName({ disabled: true, readOnly: true, invalid: true, loading: true })).toBe(
-      "axe-switch axe-switch--md axe-switch--disabled axe-switch--readonly axe-switch--invalid axe-switch--loading",
+      "nexa-switch nexa-switch--md nexa-switch--disabled nexa-switch--readonly nexa-switch--invalid nexa-switch--loading",
     );
   });
 });

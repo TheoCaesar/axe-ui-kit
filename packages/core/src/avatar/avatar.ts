@@ -11,15 +11,15 @@ import { resolveOptions } from "../utils/resolve";
  *
  * Anatomy:
  *
- *   span.axe-avatar                    root, role="img" + aria-label (the name), size/shape/colour classes
- *     img.axe-avatar__image            hidden until loaded; alt="" (the root already has the name)
- *     span.axe-avatar__initials        or
- *     svg.axe-avatar__icon             the fallback
- *     span.axe-avatar__status          optional presence dot (online, away, busy, offline)
+ *   span.nexa-avatar                    root, role="img" + aria-label (the name), size/shape/colour classes
+ *     img.nexa-avatar__image            hidden until loaded; alt="" (the root already has the name)
+ *     span.nexa-avatar__initials        or
+ *     svg.nexa-avatar__icon             the fallback
+ *     span.nexa-avatar__status          optional presence dot (online, away, busy, offline)
  *
- *   div.axe-avatar-group               a row of overlapping avatars
+ *   div.nexa-avatar-group               a row of overlapping avatars
  *     …avatars
- *     span.axe-avatar.axe-avatar--surplus   "+3" for the ones that didn't fit
+ *     span.nexa-avatar.nexa-avatar--surplus   "+3" for the ones that didn't fit
  */
 
 export const AVATAR_SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
@@ -60,7 +60,7 @@ export const AVATAR_DEFAULTS: ResolvedAvatarOptions = {
   status: null,
 };
 
-export const AVATAR_CLASS = "axe-avatar";
+export const AVATAR_CLASS = "nexa-avatar";
 
 export function resolveAvatarOptions(options: AvatarOptions = {}): ResolvedAvatarOptions {
   return resolveOptions(AVATAR_DEFAULTS, options);
@@ -168,7 +168,7 @@ export interface AvatarGroupOptions {
   shape?: AvatarShape;
 }
 
-export const AVATAR_GROUP_CLASS = "axe-avatar-group";
+export const AVATAR_GROUP_CLASS = "nexa-avatar-group";
 
 export function getAvatarGroupClassName(options: AvatarGroupOptions = {}): string {
   return cx(AVATAR_GROUP_CLASS, `${AVATAR_GROUP_CLASS}--${options.spacing ?? "md"}`);

@@ -11,30 +11,30 @@ import {
   type AlertRole,
   type AlertStatus,
   type AlertVariant,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 
-/** Replaces the default status icon: `<svg axeAlertIcon …>`. Decorative. */
-@Directive({ selector: "[axeAlertIcon]" })
-export class AxeAlertIcon {}
+/** Replaces the default status icon: `<svg nexaAlertIcon …>`. Decorative. */
+@Directive({ selector: "[nexaAlertIcon]" })
+export class NexaAlertIcon {}
 
-/** Buttons or links at the end of the alert: `<button axeButton axeAlertAction>Undo</button>`. */
-@Directive({ selector: "[axeAlertAction]" })
-export class AxeAlertAction {}
+/** Buttons or links at the end of the alert: `<button nexaButton nexaAlertAction>Undo</button>`. */
+@Directive({ selector: "[nexaAlertAction]" })
+export class NexaAlertAction {}
 
 /**
  * A message about something that happened or needs attention. The projected
  * content is the message.
  *
- *   <axe-alert status="success" alertTitle="Saved">Your changes are live.</axe-alert>
- *   <axe-alert status="danger" variant="accent" closable>
- *     Upload failed. <button axeButton size="sm" axeAlertAction>Retry</button>
- *   </axe-alert>
+ *   <nexa-alert status="success" alertTitle="Saved">Your changes are live.</nexa-alert>
+ *   <nexa-alert status="danger" variant="accent" closable>
+ *     Upload failed. <button nexaButton size="sm" nexaAlertAction>Retry</button>
+ *   </nexa-alert>
  *
  * Live regions announce content that appears: show the alert with `@if` when
  * the event happens rather than having it in the page from the start.
  */
 @Component({
-  selector: "axe-alert",
+  selector: "nexa-alert",
   host: {
     "[class]": "className()",
     "[attr.role]": "attrs().role ?? null",
@@ -43,8 +43,8 @@ export class AxeAlertAction {}
   },
   template: `
     @if (!hideIcon()) {
-      <span class="axe-alert__icon" aria-hidden="true">
-        <ng-content select="[axeAlertIcon]" />
+      <span class="nexa-alert__icon" aria-hidden="true">
+        <ng-content select="[nexaAlertIcon]" />
         @if (!customIcon()) {
           <svg
             viewBox="0 0 24 24"
@@ -59,15 +59,15 @@ export class AxeAlertAction {}
         }
       </span>
     }
-    <div class="axe-alert__content">
+    <div class="nexa-alert__content">
       @if (alertTitle()) {
-        <div class="axe-alert__title" [id]="ids.title">{{ alertTitle() }}</div>
+        <div class="nexa-alert__title" [id]="ids.title">{{ alertTitle() }}</div>
       }
-      <div class="axe-alert__description" [id]="ids.description"><ng-content /></div>
+      <div class="nexa-alert__description" [id]="ids.description"><ng-content /></div>
     </div>
-    <div class="axe-alert__actions"><ng-content select="[axeAlertAction]" /></div>
+    <div class="nexa-alert__actions"><ng-content select="[nexaAlertAction]" /></div>
     @if (closable()) {
-      <button type="button" class="axe-alert__close" [attr.aria-label]="closeLabel()" (click)="close()">
+      <button type="button" class="nexa-alert__close" [attr.aria-label]="closeLabel()" (click)="close()">
         <svg
           viewBox="0 0 24 24"
           fill="none"
@@ -82,7 +82,7 @@ export class AxeAlertAction {}
     }
   `,
 })
-export class AxeAlert {
+export class NexaAlert {
   readonly status = input<AlertStatus>();
   readonly variant = input<AlertVariant>();
   /** "alert" (assertive), "status" (polite) or "none". Default depends on the status. */
@@ -99,9 +99,9 @@ export class AxeAlert {
   /** Visibility; the close button sets it to false. Supports `[(open)]` and `(openChange)`. */
   readonly open = model(true);
 
-  protected readonly ids = getAlertIds(createId("axe-alert"));
+  protected readonly ids = getAlertIds(createId("nexa-alert"));
   protected readonly closePath = ALERT_CLOSE_ICON_PATH;
-  protected readonly customIcon = contentChild(AxeAlertIcon);
+  protected readonly customIcon = contentChild(NexaAlertIcon);
 
   private readonly options = computed<AlertOptions>(() => ({
     status: this.status(),
@@ -120,4 +120,4 @@ export class AxeAlert {
 }
 
 /** Everything needed for alerts, for one `imports` entry. */
-export const AXE_ALERT = [AxeAlert, AxeAlertIcon, AxeAlertAction] as const;
+export const NEXA_ALERT = [NexaAlert, NexaAlertIcon, NexaAlertAction] as const;

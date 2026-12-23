@@ -1,22 +1,22 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
-import { AXE_STEPPER } from "./stepper";
+import { NEXA_STEPPER } from "./stepper";
 
 @Component({
-  imports: [AXE_STEPPER],
+  imports: [NEXA_STEPPER],
   template: `
-    <axe-stepper [(value)]="step" [clickable]="clickable()">
-      <ol axeStepperList aria-label="Checkout">
-        <li axeStep label="Address"></li>
-        <li axeStep label="Payment" optional><i axeStepIcon>P</i>Inline</li>
-        <li axeStep label="Review" error></li>
+    <nexa-stepper [(value)]="step" [clickable]="clickable()">
+      <ol nexaStepperList aria-label="Checkout">
+        <li nexaStep label="Address"></li>
+        <li nexaStep label="Payment" optional><i nexaStepIcon>P</i>Inline</li>
+        <li nexaStep label="Review" error></li>
       </ol>
-      <div [axeStepperPanel]="0">A</div>
-      <div [axeStepperPanel]="1">B</div>
-      <div axeStepperPanel="complete">Done</div>
-      <button axeStepperPrevious>Back</button>
-      <button axeStepperNext>Next</button>
-    </axe-stepper>
+      <div [nexaStepperPanel]="0">A</div>
+      <div [nexaStepperPanel]="1">B</div>
+      <div nexaStepperPanel="complete">Done</div>
+      <button nexaStepperPrevious>Back</button>
+      <button nexaStepperNext>Next</button>
+    </nexa-stepper>
   `,
 })
 class Host {
@@ -28,18 +28,18 @@ async function setup() {
   const fixture = TestBed.createComponent(Host);
   await fixture.whenStable();
   const root: HTMLElement = fixture.nativeElement;
-  const back = root.querySelector<HTMLButtonElement>("[axeStepperPrevious]")!;
-  const next = root.querySelector<HTMLButtonElement>("[axeStepperNext]")!;
+  const back = root.querySelector<HTMLButtonElement>("[nexaStepperPrevious]")!;
+  const next = root.querySelector<HTMLButtonElement>("[nexaStepperNext]")!;
   const click = async (el: HTMLElement) => {
     el.click();
     await fixture.whenStable();
   };
-  const panel = () => root.querySelector(".axe-stepper__panel:not([hidden])")?.textContent;
-  const current = () => root.querySelector("[aria-current=step] .axe-stepper__label")?.textContent;
+  const panel = () => root.querySelector(".nexa-stepper__panel:not([hidden])")?.textContent;
+  const current = () => root.querySelector("[aria-current=step] .nexa-stepper__label")?.textContent;
   return { fixture, host: fixture.componentInstance, root, back, next, click, panel, current };
 }
 
-describe("AxeStepper", () => {
+describe("NexaStepper", () => {
   it("walks through the steps to the end", async () => {
     const { host, root, back, next, click, panel, current } = await setup();
     expect(current()).toBe("Address");
@@ -50,7 +50,7 @@ describe("AxeStepper", () => {
     expect([current(), panel()]).toEqual(["Payment", "B"]);
     const [first, second, third] = [...root.querySelectorAll("li")];
     expect(first!.textContent).toContain("Completed");
-    expect(second!.querySelector(".axe-stepper__indicator")!.textContent).toBe("P");
+    expect(second!.querySelector(".nexa-stepper__indicator")!.textContent).toBe("P");
     expect(second!.textContent).toContain("Optional");
     expect(third!.textContent).toContain("Error");
     await click(next);
@@ -65,7 +65,7 @@ describe("AxeStepper", () => {
     host.step.set(1);
     host.clickable.set(true);
     await fixture.whenStable();
-    const headers = [...root.querySelectorAll<HTMLElement>(".axe-stepper__header")];
+    const headers = [...root.querySelectorAll<HTMLElement>(".nexa-stepper__header")];
     expect(headers.map((h) => h.tagName)).toEqual(["BUTTON", "BUTTON", "DIV"]);
     await click(headers[0]!);
     expect(host.step()).toBe(0);

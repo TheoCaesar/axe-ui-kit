@@ -13,16 +13,16 @@ const ids = getTextareaIds("t");
 describe("getTextareaClassName", () => {
   it("builds BEM classes", () => {
     expect(getTextareaClassName()).toBe(
-      "axe-textarea axe-textarea--outline axe-textarea--md axe-textarea--resize-vertical",
+      "nexa-textarea nexa-textarea--outline nexa-textarea--md nexa-textarea--resize-vertical",
     );
     expect(getTextareaClassName({ variant: "filled", resize: "both", invalid: true, fullWidth: true })).toBe(
-      "axe-textarea axe-textarea--filled axe-textarea--md axe-textarea--resize-both axe-textarea--invalid axe-textarea--full-width",
+      "nexa-textarea nexa-textarea--filled nexa-textarea--md nexa-textarea--resize-both nexa-textarea--invalid nexa-textarea--full-width",
     );
   });
 
   it("turns the drag handle off while auto-resizing", () => {
     expect(getTextareaClassName({ autoResize: true, resize: "both" })).toBe(
-      "axe-textarea axe-textarea--outline axe-textarea--md axe-textarea--resize-none axe-textarea--auto-resize",
+      "nexa-textarea nexa-textarea--outline nexa-textarea--md nexa-textarea--resize-none nexa-textarea--auto-resize",
     );
   });
 });

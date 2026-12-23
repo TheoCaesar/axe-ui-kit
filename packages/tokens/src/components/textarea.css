@@ -1,68 +1,68 @@
 /*
- * Textarea styles. Class names come from @axe-ui/core (getTextareaClassName).
+ * Textarea styles. Class names come from @nexa-ui/core (getTextareaClassName).
  * Mirrors input.css so a form mixing both looks consistent.
  */
 
-.axe-textarea,
-.axe-textarea *,
-.axe-textarea *::before,
-.axe-textarea *::after {
+.nexa-textarea,
+.nexa-textarea *,
+.nexa-textarea *::before,
+.nexa-textarea *::after {
   box-sizing: border-box;
 }
 
-.axe-textarea {
-  --_border: var(--axe-color-border);
-  --_border-hover: var(--axe-color-border-hover);
-  --_accent: var(--axe-color-primary);
-  --_bg: var(--axe-color-surface);
-  --_px: var(--axe-space-3);
-  --_py: var(--axe-space-2);
-  --_font-size: var(--axe-font-size-md);
+.nexa-textarea {
+  --_border: var(--nexa-color-border);
+  --_border-hover: var(--nexa-color-border-hover);
+  --_accent: var(--nexa-color-primary);
+  --_bg: var(--nexa-color-surface);
+  --_px: var(--nexa-space-3);
+  --_py: var(--nexa-space-2);
+  --_font-size: var(--nexa-font-size-md);
 
   display: inline-flex;
   flex-direction: column;
-  gap: var(--axe-space-1);
+  gap: var(--nexa-space-1);
   min-width: 16rem;
-  font-family: var(--axe-font-family);
-  color: var(--axe-color-text);
+  font-family: var(--nexa-font-family);
+  color: var(--nexa-color-text);
 }
 
-.axe-textarea--full-width {
+.nexa-textarea--full-width {
   display: flex;
   width: 100%;
 }
 
-.axe-textarea__label {
-  font-size: var(--axe-font-size-sm);
-  font-weight: var(--axe-font-weight-medium);
+.nexa-textarea__label {
+  font-size: var(--nexa-font-size-sm);
+  font-weight: var(--nexa-font-weight-medium);
 }
 
-.axe-textarea__required {
+.nexa-textarea__required {
   margin-inline-start: 0.125rem;
-  color: var(--axe-color-danger);
+  color: var(--nexa-color-danger);
 }
 
-.axe-textarea__control {
+.nexa-textarea__control {
   display: flex;
   border: 1px solid var(--_border);
-  border-radius: var(--axe-radius-md);
+  border-radius: var(--nexa-radius-md);
   background: var(--_bg);
   font-size: var(--_font-size);
   transition:
-    border-color var(--axe-motion-duration-fast) var(--axe-motion-easing),
-    box-shadow var(--axe-motion-duration-fast) var(--axe-motion-easing);
+    border-color var(--nexa-motion-duration-fast) var(--nexa-motion-easing),
+    box-shadow var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
 }
 
-.axe-textarea__control:hover {
+.nexa-textarea__control:hover {
   border-color: var(--_border-hover);
 }
 
-.axe-textarea__control:focus-within {
+.nexa-textarea__control:focus-within {
   border-color: var(--_accent);
   box-shadow: 0 0 0 1px var(--_accent);
 }
 
-.axe-textarea__native {
+.nexa-textarea__native {
   flex: 1;
   width: 100%;
   min-width: 0;
@@ -77,107 +77,107 @@
   outline: none;
 }
 
-.axe-textarea__native::placeholder {
-  color: var(--axe-color-text-muted);
+.nexa-textarea__native::placeholder {
+  color: var(--nexa-color-text-muted);
   opacity: 1;
 }
 
 /* The drag handle */
-.axe-textarea--resize-none .axe-textarea__native {
+.nexa-textarea--resize-none .nexa-textarea__native {
   resize: none;
 }
-.axe-textarea--resize-vertical .axe-textarea__native {
+.nexa-textarea--resize-vertical .nexa-textarea__native {
   resize: vertical;
 }
-.axe-textarea--resize-horizontal .axe-textarea__native {
+.nexa-textarea--resize-horizontal .nexa-textarea__native {
   resize: horizontal;
 }
-.axe-textarea--resize-both .axe-textarea__native {
+.nexa-textarea--resize-both .nexa-textarea__native {
   resize: both;
 }
 
 /* Auto-resize sets the height inline; the scrollbar appears only past maxRows. */
-.axe-textarea--auto-resize .axe-textarea__native {
+.nexa-textarea--auto-resize .nexa-textarea__native {
   overflow-y: hidden;
 }
 
-.axe-textarea__footer {
+.nexa-textarea__footer {
   display: flex;
   justify-content: space-between;
-  gap: var(--axe-space-2);
-  font-size: var(--axe-font-size-xs);
-  color: var(--axe-color-text-muted);
+  gap: var(--nexa-space-2);
+  font-size: var(--nexa-font-size-xs);
+  color: var(--nexa-color-text-muted);
 }
 
-.axe-textarea__helper,
-.axe-textarea__error {
+.nexa-textarea__helper,
+.nexa-textarea__error {
   margin: 0;
 }
-.axe-textarea__error {
-  color: var(--axe-color-danger);
+.nexa-textarea__error {
+  color: var(--nexa-color-danger);
 }
 
-.axe-textarea__count {
+.nexa-textarea__count {
   margin-inline-start: auto;
   font-variant-numeric: tabular-nums;
 }
 
 /* Variants */
-.axe-textarea--filled {
-  --_bg: var(--axe-color-surface-muted);
+.nexa-textarea--filled {
+  --_bg: var(--nexa-color-surface-muted);
   --_border: transparent;
 }
 
-.axe-textarea--underline .axe-textarea__control {
+.nexa-textarea--underline .nexa-textarea__control {
   border-width: 0 0 1px;
   border-radius: 0;
   background: transparent;
 }
-.axe-textarea--underline {
+.nexa-textarea--underline {
   --_px: 0;
 }
-.axe-textarea--underline .axe-textarea__control:focus-within {
+.nexa-textarea--underline .nexa-textarea__control:focus-within {
   box-shadow: 0 1px 0 0 var(--_accent);
 }
 
 /* Sizes */
-.axe-textarea--sm {
-  --_px: var(--axe-space-2);
-  --_py: var(--axe-space-1);
-  --_font-size: var(--axe-font-size-sm);
+.nexa-textarea--sm {
+  --_px: var(--nexa-space-2);
+  --_py: var(--nexa-space-1);
+  --_font-size: var(--nexa-font-size-sm);
 }
-.axe-textarea--lg {
-  --_px: var(--axe-space-4);
-  --_py: var(--axe-space-3);
-  --_font-size: var(--axe-font-size-lg);
+.nexa-textarea--lg {
+  --_px: var(--nexa-space-4);
+  --_py: var(--nexa-space-3);
+  --_font-size: var(--nexa-font-size-lg);
 }
 
 /* States */
-.axe-textarea--invalid {
-  --_border: var(--axe-color-danger);
-  --_border-hover: var(--axe-color-danger);
-  --_accent: var(--axe-color-danger);
+.nexa-textarea--invalid {
+  --_border: var(--nexa-color-danger);
+  --_border-hover: var(--nexa-color-danger);
+  --_accent: var(--nexa-color-danger);
 }
 
-.axe-textarea--readonly .axe-textarea__control {
-  background: var(--axe-color-surface-muted);
+.nexa-textarea--readonly .nexa-textarea__control {
+  background: var(--nexa-color-surface-muted);
 }
-.axe-textarea--readonly .axe-textarea__control:focus-within {
+.nexa-textarea--readonly .nexa-textarea__control:focus-within {
   box-shadow: none;
 }
 
-.axe-textarea--disabled {
+.nexa-textarea--disabled {
   opacity: 0.55;
 }
-.axe-textarea--disabled .axe-textarea__native {
+.nexa-textarea--disabled .nexa-textarea__native {
   cursor: not-allowed;
 }
-.axe-textarea--disabled .axe-textarea__control:hover {
+.nexa-textarea--disabled .nexa-textarea__control:hover {
   border-color: var(--_border);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .axe-textarea__control {
+  .nexa-textarea__control {
     transition: none;
   }
 }

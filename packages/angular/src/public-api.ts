@@ -1,88 +1,96 @@
 /*
- * Public API of @axe-ui/angular. Anything not exported here is private.
+ * Public API of @nexa-ui/angular. Anything not exported here is private.
  */
-export { AXE_ALERT, AxeAlert, AxeAlertAction, AxeAlertIcon } from "./lib/alert/alert";
-export { AXE_AVATAR, AxeAvatar, AxeAvatarFallback, AxeAvatarGroup } from "./lib/avatar/avatar";
-export { AxeBadge, AxeBadgeAnchor } from "./lib/badge/badge";
-export { AxeButton } from "./lib/button/button";
-export { AxeCheckbox } from "./lib/checkbox/checkbox";
-export { AxeInput } from "./lib/input/input";
-export { AxePasswordInput, passwordRulesValidator } from "./lib/input/password-input";
-export { AxeCircularProgress, AxeProgress } from "./lib/progress/progress";
-export { AXE_RADIO, AxeRadio, AxeRadioGroup } from "./lib/radio/radio";
-export { AxeSkeleton } from "./lib/skeleton/skeleton";
-export { AxeSpinner } from "./lib/spinner/spinner";
-export { AxeSwitch } from "./lib/switch/switch";
-export { AxeTextarea } from "./lib/textarea/textarea";
+export { NEXA_ALERT, NexaAlert, NexaAlertAction, NexaAlertIcon } from "./lib/alert/alert";
+export { NEXA_AVATAR, NexaAvatar, NexaAvatarFallback, NexaAvatarGroup } from "./lib/avatar/avatar";
+export { NexaBadge, NexaBadgeAnchor } from "./lib/badge/badge";
+export { NexaButton } from "./lib/button/button";
+export { NexaCheckbox } from "./lib/checkbox/checkbox";
+export { NexaInput } from "./lib/input/input";
+export { NexaPasswordInput, passwordRulesValidator } from "./lib/input/password-input";
+export { NexaCircularProgress, NexaProgress } from "./lib/progress/progress";
+export { NEXA_RADIO, NexaRadio, NexaRadioGroup } from "./lib/radio/radio";
+export { NexaSkeleton } from "./lib/skeleton/skeleton";
+export { NexaSpinner } from "./lib/spinner/spinner";
+export { NexaSwitch } from "./lib/switch/switch";
+export { NexaTextarea } from "./lib/textarea/textarea";
 export {
-  AXE_DIALOG,
-  AxeDialog,
-  AxeDialogBody,
-  AxeDialogClose,
-  AxeDialogDescription,
-  AxeDialogFooter,
-  AxeDialogTitle,
-  AxeDialogTrigger,
+  NEXA_DIALOG,
+  NexaDialog,
+  NexaDialogBody,
+  NexaDialogClose,
+  NexaDialogDescription,
+  NexaDialogFooter,
+  NexaDialogTitle,
+  NexaDialogTrigger,
 } from "./lib/dialog/dialog";
-export { AXE_TABS, AxeTab, AxeTabBadge, AxeTabIcon, AxeTabList, AxeTabPanel, AxeTabs } from "./lib/tabs/tabs";
-export { AxeTooltip } from "./lib/tooltip/tooltip";
 export {
-  AXE_POPOVER,
-  AxePopover,
-  AxePopoverBody,
-  AxePopoverClose,
-  AxePopoverDescription,
-  AxePopoverTitle,
-  AxePopoverTrigger,
+  NEXA_TABS,
+  NexaTab,
+  NexaTabBadge,
+  NexaTabIcon,
+  NexaTabList,
+  NexaTabPanel,
+  NexaTabs,
+} from "./lib/tabs/tabs";
+export { NexaTooltip } from "./lib/tooltip/tooltip";
+export {
+  NEXA_POPOVER,
+  NexaPopover,
+  NexaPopoverBody,
+  NexaPopoverClose,
+  NexaPopoverDescription,
+  NexaPopoverTitle,
+  NexaPopoverTrigger,
 } from "./lib/popover/popover";
 export {
-  AXE_MENU,
-  AxeContextMenuTrigger,
-  AxeMenu,
-  AxeMenuCheckboxItem,
-  AxeMenuGroup,
-  AxeMenuIcon,
-  AxeMenuItem,
-  AxeMenuRadioGroup,
-  AxeMenuRadioItem,
-  AxeMenuSeparator,
-  AxeMenuTrigger,
+  NEXA_MENU,
+  NexaContextMenuTrigger,
+  NexaMenu,
+  NexaMenuCheckboxItem,
+  NexaMenuGroup,
+  NexaMenuIcon,
+  NexaMenuItem,
+  NexaMenuRadioGroup,
+  NexaMenuRadioItem,
+  NexaMenuSeparator,
+  NexaMenuTrigger,
 } from "./lib/menu/menu";
-export { AXE_DRAWER, AxeDrawer, AxeDrawerClose, AxeDrawerTrigger } from "./lib/drawer/drawer";
-export { AxeToast, AxeToaster } from "./lib/toast/toast";
-export type { AxeToastContent } from "./lib/toast/toast";
+export { NEXA_DRAWER, NexaDrawer, NexaDrawerClose, NexaDrawerTrigger } from "./lib/drawer/drawer";
+export { NexaToast, NexaToaster } from "./lib/toast/toast";
+export type { NexaToastContent } from "./lib/toast/toast";
 export {
-  AXE_ACCORDION,
-  AxeAccordion,
-  AxeAccordionChevron,
-  AxeAccordionHeading,
-  AxeAccordionIcon,
-  AxeAccordionItem,
+  NEXA_ACCORDION,
+  NexaAccordion,
+  NexaAccordionChevron,
+  NexaAccordionHeading,
+  NexaAccordionIcon,
+  NexaAccordionItem,
 } from "./lib/accordion/accordion";
-export { AxePagination } from "./lib/pagination/pagination";
+export { NexaPagination } from "./lib/pagination/pagination";
 export {
-  AXE_STEPPER,
-  AxeStep,
-  AxeStepIcon,
-  AxeStepper,
-  AxeStepperList,
-  AxeStepperNext,
-  AxeStepperPanel,
-  AxeStepperPrevious,
+  NEXA_STEPPER,
+  NexaStep,
+  NexaStepIcon,
+  NexaStepper,
+  NexaStepperList,
+  NexaStepperNext,
+  NexaStepperPanel,
+  NexaStepperPrevious,
 } from "./lib/stepper/stepper";
-export { AxeOption } from "./lib/listbox/listbox";
-export { AxeSelect, AxeSelectValue } from "./lib/select/select";
-export { AxeCombobox } from "./lib/combobox/combobox";
-export { AxeSlider } from "./lib/slider/slider";
-export { AxeCalendar, AxeCalendarDay } from "./lib/calendar/calendar";
-export { AxeDatePicker } from "./lib/date-picker/date-picker";
-export { AXE_DATA_TABLE, AxeDataTable } from "./lib/data-table/data-table";
+export { NexaOption } from "./lib/listbox/listbox";
+export { NexaSelect, NexaSelectValue } from "./lib/select/select";
+export { NexaCombobox } from "./lib/combobox/combobox";
+export { NexaSlider } from "./lib/slider/slider";
+export { NexaCalendar, NexaCalendarDay } from "./lib/calendar/calendar";
+export { NexaDatePicker } from "./lib/date-picker/date-picker";
+export { NEXA_DATA_TABLE, NexaDataTable } from "./lib/data-table/data-table";
 export {
-  AxeTableBulkActions,
-  AxeTableCell,
-  AxeTableDetail,
-  AxeTableEmpty,
-  AxeTableFooter,
-  AxeTableHeader,
-  AxeTableToolbar,
+  NexaTableBulkActions,
+  NexaTableCell,
+  NexaTableDetail,
+  NexaTableEmpty,
+  NexaTableFooter,
+  NexaTableHeader,
+  NexaTableToolbar,
 } from "./lib/data-table/data-table-parts";

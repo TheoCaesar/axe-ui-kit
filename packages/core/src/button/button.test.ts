@@ -20,9 +20,9 @@ describe("resolveButtonOptions", () => {
 
 describe("getButtonClassName", () => {
   it("builds BEM classes", () => {
-    expect(getButtonClassName()).toBe("axe-button axe-button--primary axe-button--md");
+    expect(getButtonClassName()).toBe("nexa-button nexa-button--primary nexa-button--md");
     expect(getButtonClassName({ variant: "ghost", size: "lg", fullWidth: true, loading: true })).toBe(
-      "axe-button axe-button--ghost axe-button--lg axe-button--full-width axe-button--loading",
+      "nexa-button nexa-button--ghost nexa-button--lg nexa-button--full-width nexa-button--loading",
     );
   });
 });
@@ -30,7 +30,7 @@ describe("getButtonClassName", () => {
 describe("colour and icon", () => {
   it("adds a class for each, and none by default", () => {
     expect(getButtonClassName({ variant: "secondary", color: "success", iconOnly: true })).toBe(
-      "axe-button axe-button--secondary axe-button--md axe-button--color-success axe-button--icon-only",
+      "nexa-button nexa-button--secondary nexa-button--md nexa-button--color-success nexa-button--icon-only",
     );
   });
 

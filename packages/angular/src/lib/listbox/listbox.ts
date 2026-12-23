@@ -1,4 +1,4 @@
-/** Shared by Select and Combobox. Only AxeOption is public. */
+/** Shared by Select and Combobox. Only NexaOption is public. */
 import { NgTemplateOutlet } from "@angular/common";
 import {
   Component,
@@ -44,28 +44,28 @@ import {
   type InputVariant,
   type ListboxOption,
   type SelectOptions,
-} from "@axe-ui/core";
-import { AxeFloatingInputs, optionalNumber } from "../utils/floating";
+} from "@nexa-ui/core";
+import { NexaFloatingInputs, optionalNumber } from "../utils/floating";
 
 /**
- * Draws options your own way, inside <axe-select> or <axe-combobox>:
- * `<ng-template axeOption let-option let-selected="selected">{{ option.label }}</ng-template>`
+ * Draws options your own way, inside <nexa-select> or <nexa-combobox>:
+ * `<ng-template nexaOption let-option let-selected="selected">{{ option.label }}</ng-template>`
  */
-@Directive({ selector: "ng-template[axeOption]" })
-export class AxeOption {
+@Directive({ selector: "ng-template[nexaOption]" })
+export class NexaOption {
   /** @internal */
   readonly template = inject<TemplateRef<unknown>>(TemplateRef);
 }
 
 /** The open list, moved to <body>. */
 @Component({
-  selector: "axe-listbox-popup",
+  selector: "nexa-listbox-popup",
   imports: [NgTemplateOutlet],
   host: { style: "display: contents" },
   template: `
     <div #panel [class]="className()" (mousedown)="$event.preventDefault()">
       <div
-        class="axe-listbox__list"
+        class="nexa-listbox__list"
         [id]="attrs().id"
         [attr.role]="attrs().role"
         [attr.aria-multiselectable]="attrs()['aria-multiselectable'] ?? null"
@@ -74,18 +74,18 @@ export class AxeOption {
       >
         @for (group of groups(); track group.label ?? "") {
           <div
-            class="axe-listbox__group"
+            class="nexa-listbox__group"
             [attr.role]="group.label === undefined ? 'presentation' : 'group'"
             [attr.aria-labelledby]="group.label === undefined ? null : group.id"
           >
             @if (group.label !== undefined) {
-              <div class="axe-listbox__group-label" role="presentation" [id]="group.id">
+              <div class="nexa-listbox__group-label" role="presentation" [id]="group.id">
                 {{ group.label }}
               </div>
             }
             @for (row of group.rows; track row.option.value) {
               <div
-                class="axe-listbox__option"
+                class="nexa-listbox__option"
                 [id]="row.attrs.id"
                 [attr.role]="row.attrs.role"
                 [attr.aria-selected]="row.attrs['aria-selected']"
@@ -94,7 +94,7 @@ export class AxeOption {
                 (pointermove)="onPointerMove($event, row.index, row.option)"
                 (click)="choose.emit(row.index)"
               >
-                <span class="axe-listbox__option-text">
+                <span class="nexa-listbox__option-text">
                   @if (optionTemplate(); as template) {
                     <ng-container
                       [ngTemplateOutlet]="template"
@@ -107,18 +107,18 @@ export class AxeOption {
                   } @else {
                     @for (part of row.parts; track $index) {
                       @if (part.match) {
-                        <mark class="axe-listbox__match">{{ part.text }}</mark>
+                        <mark class="nexa-listbox__match">{{ part.text }}</mark>
                       } @else {
                         <span>{{ part.text }}</span>
                       }
                     }
                     @if (row.option.description) {
-                      <span class="axe-listbox__option-description">{{ row.option.description }}</span>
+                      <span class="nexa-listbox__option-description">{{ row.option.description }}</span>
                     }
                   }
                 </span>
                 @if (row.selected) {
-                  <span class="axe-listbox__check" aria-hidden="true">
+                  <span class="nexa-listbox__check" aria-hidden="true">
                     <svg
                       viewBox="0 0 24 24"
                       fill="none"
@@ -135,11 +135,11 @@ export class AxeOption {
           </div>
         }
       </div>
-      <div class="axe-listbox__status" role="status">{{ status() }}</div>
+      <div class="nexa-listbox__status" role="status">{{ status() }}</div>
     </div>
   `,
 })
-export class AxeListboxPopup {
+export class NexaListboxPopup {
   readonly baseId = input.required<string>();
   readonly anchor = input.required<HTMLElement>();
   readonly options = input.required<readonly ListboxOption[]>();
@@ -252,7 +252,7 @@ export class AxeListboxPopup {
 
 /** Everything the Select and Combobox fields have in common: inputs, forms and the open list. */
 @Directive()
-export abstract class AxeListboxField extends AxeFloatingInputs implements ControlValueAccessor, DoCheck {
+export abstract class NexaListboxField extends NexaFloatingInputs implements ControlValueAccessor, DoCheck {
   /** The choices. Use `group` on an option to put it under a heading. */
   readonly options = input<readonly ListboxOption[]>([]);
   readonly variant = input<InputVariant>();
@@ -296,12 +296,12 @@ export abstract class AxeListboxField extends AxeFloatingInputs implements Contr
   protected readonly checkPath = LISTBOX_CHECK_ICON_PATH;
   protected readonly chevronPath = LISTBOX_CHEVRON_ICON_PATH;
   protected readonly clearPath = LISTBOX_CLEAR_ICON_PATH;
-  protected readonly baseId = createId("axe-listbox-field");
+  protected readonly baseId = createId("nexa-listbox-field");
   protected readonly ids = computed(() => {
     const ids = getSelectIds(this.baseId);
     return { ...ids, input: this.inputId() ?? ids.input };
   });
-  protected readonly optionTemplate = contentChild(AxeOption);
+  protected readonly optionTemplate = contentChild(NexaOption);
 
   // State that comes from Angular forms rather than from inputs.
   private readonly formDisabled = signal(false);

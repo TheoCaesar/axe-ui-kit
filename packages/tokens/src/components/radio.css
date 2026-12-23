@@ -1,75 +1,75 @@
 /*
- * Radio group styles. Class names come from @axe-ui/core (getRadioGroupClassName,
+ * Radio group styles. Class names come from @nexa-ui/core (getRadioGroupClassName,
  * getRadioClassName). Each native <input type="radio"> is stretched over its
  * circle with opacity 0, like the checkbox.
  */
 
-.axe-radio-group,
-.axe-radio-group *,
-.axe-radio-group *::before,
-.axe-radio-group *::after {
+.nexa-radio-group,
+.nexa-radio-group *,
+.nexa-radio-group *::before,
+.nexa-radio-group *::after {
   box-sizing: border-box;
 }
 
-.axe-radio-group {
+.nexa-radio-group {
   --_size: 1.125rem;
   --_dot: 0.5rem;
-  --_accent: var(--axe-color-primary);
-  --_accent-fg: var(--axe-color-primary-contrast);
-  --_border: var(--axe-color-border);
-  --_font-size: var(--axe-font-size-md);
+  --_accent: var(--nexa-color-primary);
+  --_accent-fg: var(--nexa-color-primary-contrast);
+  --_border: var(--nexa-color-border);
+  --_font-size: var(--nexa-font-size-md);
 
   display: inline-flex;
   flex-direction: column;
-  gap: var(--axe-space-2);
+  gap: var(--nexa-space-2);
   margin: 0;
   padding: 0;
   border: 0;
-  font-family: var(--axe-font-family);
+  font-family: var(--nexa-font-family);
   font-size: var(--_font-size);
-  color: var(--axe-color-text);
+  color: var(--nexa-color-text);
 }
 
-.axe-radio-group__label {
-  font-size: var(--axe-font-size-sm);
-  font-weight: var(--axe-font-weight-medium);
+.nexa-radio-group__label {
+  font-size: var(--nexa-font-size-sm);
+  font-weight: var(--nexa-font-weight-medium);
 }
 
-.axe-radio-group__required {
+.nexa-radio-group__required {
   margin-inline-start: 0.125rem;
-  color: var(--axe-color-danger);
+  color: var(--nexa-color-danger);
 }
 
-.axe-radio-group__items {
+.nexa-radio-group__items {
   display: flex;
   flex-direction: column;
-  gap: var(--axe-space-2);
+  gap: var(--nexa-space-2);
 }
-.axe-radio-group--horizontal .axe-radio-group__items {
+.nexa-radio-group--horizontal .nexa-radio-group__items {
   flex-direction: row;
   flex-wrap: wrap;
-  gap: var(--axe-space-2) var(--axe-space-5);
+  gap: var(--nexa-space-2) var(--nexa-space-5);
 }
 
-.axe-radio {
+.nexa-radio {
   display: flex;
   flex-direction: column;
   gap: 0.125rem;
 }
 
-.axe-radio__main {
+.nexa-radio__main {
   display: inline-flex;
   align-items: center;
-  gap: var(--axe-space-2);
+  gap: var(--nexa-space-2);
   cursor: pointer;
 }
 
-.axe-radio-group--label-start .axe-radio__main {
+.nexa-radio-group--label-start .nexa-radio__main {
   flex-direction: row-reverse;
   justify-content: flex-end;
 }
 
-.axe-radio__control {
+.nexa-radio__control {
   position: relative;
   display: inline-flex;
   flex-shrink: 0;
@@ -77,7 +77,7 @@
   height: var(--_size);
 }
 
-.axe-radio__input {
+.nexa-radio__input {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -88,117 +88,117 @@
   z-index: 1;
 }
 
-.axe-radio__circle {
+.nexa-radio__circle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 100%;
   height: 100%;
   border: 2px solid var(--_border);
-  border-radius: var(--axe-radius-full);
-  background: var(--axe-color-surface);
+  border-radius: var(--nexa-radius-full);
+  background: var(--nexa-color-surface);
   transition:
-    background-color var(--axe-motion-duration-fast) var(--axe-motion-easing),
-    border-color var(--axe-motion-duration-fast) var(--axe-motion-easing);
+    background-color var(--nexa-motion-duration-fast) var(--nexa-motion-easing),
+    border-color var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
 }
 
-.axe-radio__circle::after {
+.nexa-radio__circle::after {
   content: "";
   width: var(--_dot);
   height: var(--_dot);
-  border-radius: var(--axe-radius-full);
+  border-radius: var(--nexa-radius-full);
   background: var(--_accent-fg);
   transform: scale(0);
-  transition: transform var(--axe-motion-duration-fast) var(--axe-motion-easing);
+  transition: transform var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
 }
 
-.axe-radio__main:hover .axe-radio__circle {
-  border-color: var(--axe-color-border-hover);
+.nexa-radio__main:hover .nexa-radio__circle {
+  border-color: var(--nexa-color-border-hover);
 }
 
-.axe-radio__input:focus-visible + .axe-radio__circle {
-  outline: 2px solid var(--axe-color-focus);
+.nexa-radio__input:focus-visible + .nexa-radio__circle {
+  outline: 2px solid var(--nexa-color-focus);
   outline-offset: 2px;
 }
 
 /* Checked */
-.axe-radio--checked .axe-radio__circle,
-.axe-radio--checked .axe-radio__main:hover .axe-radio__circle {
+.nexa-radio--checked .nexa-radio__circle,
+.nexa-radio--checked .nexa-radio__main:hover .nexa-radio__circle {
   border-color: var(--_accent);
   background: var(--_accent);
 }
-.axe-radio--checked .axe-radio__circle::after {
+.nexa-radio--checked .nexa-radio__circle::after {
   transform: scale(1);
 }
 
 /* Outline variant: white circle, coloured ring and dot. */
-.axe-radio-group--outline {
+.nexa-radio-group--outline {
   --_accent-fg: var(--_accent);
 }
-.axe-radio-group--outline .axe-radio--checked .axe-radio__circle {
-  background: var(--axe-color-surface);
+.nexa-radio-group--outline .nexa-radio--checked .nexa-radio__circle {
+  background: var(--nexa-color-surface);
 }
 
-.axe-radio__label:empty {
+.nexa-radio__label:empty {
   display: none;
 }
 
-.axe-radio__description {
+.nexa-radio__description {
   margin: 0;
-  padding-inline-start: calc(var(--_size) + var(--axe-space-2));
-  font-size: var(--axe-font-size-xs);
-  color: var(--axe-color-text-muted);
+  padding-inline-start: calc(var(--_size) + var(--nexa-space-2));
+  font-size: var(--nexa-font-size-xs);
+  color: var(--nexa-color-text-muted);
 }
 
-.axe-radio-group__helper,
-.axe-radio-group__error {
+.nexa-radio-group__helper,
+.nexa-radio-group__error {
   margin: 0;
-  font-size: var(--axe-font-size-xs);
-  color: var(--axe-color-text-muted);
+  font-size: var(--nexa-font-size-xs);
+  color: var(--nexa-color-text-muted);
 }
-.axe-radio-group__error {
-  color: var(--axe-color-danger);
+.nexa-radio-group__error {
+  color: var(--nexa-color-danger);
 }
 
 /* Sizes */
-.axe-radio-group--sm {
+.nexa-radio-group--sm {
   --_size: 0.875rem;
   --_dot: 0.375rem;
-  --_font-size: var(--axe-font-size-sm);
+  --_font-size: var(--nexa-font-size-sm);
 }
-.axe-radio-group--lg {
+.nexa-radio-group--lg {
   --_size: 1.375rem;
   --_dot: 0.625rem;
-  --_font-size: var(--axe-font-size-lg);
+  --_font-size: var(--nexa-font-size-lg);
 }
 
 /* States */
-.axe-radio-group--invalid {
-  --_border: var(--axe-color-danger);
-  --_accent: var(--axe-color-danger);
-  --_accent-fg: var(--axe-color-danger-contrast);
+.nexa-radio-group--invalid {
+  --_border: var(--nexa-color-danger);
+  --_accent: var(--nexa-color-danger);
+  --_accent-fg: var(--nexa-color-danger-contrast);
 }
-.axe-radio-group--outline.axe-radio-group--invalid {
-  --_accent-fg: var(--axe-color-danger);
+.nexa-radio-group--outline.nexa-radio-group--invalid {
+  --_accent-fg: var(--nexa-color-danger);
 }
 
-.axe-radio-group--readonly .axe-radio__main {
+.nexa-radio-group--readonly .nexa-radio__main {
   cursor: default;
 }
 
-.axe-radio--disabled {
+.nexa-radio--disabled {
   opacity: 0.55;
 }
-.axe-radio--disabled .axe-radio__main {
+.nexa-radio--disabled .nexa-radio__main {
   cursor: not-allowed;
 }
-.axe-radio--disabled:not(.axe-radio--checked) .axe-radio__main:hover .axe-radio__circle {
+.nexa-radio--disabled:not(.nexa-radio--checked) .nexa-radio__main:hover .nexa-radio__circle {
   border-color: var(--_border);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .axe-radio__circle,
-  .axe-radio__circle::after {
+  .nexa-radio__circle,
+  .nexa-radio__circle::after {
     transition: none;
   }
 }

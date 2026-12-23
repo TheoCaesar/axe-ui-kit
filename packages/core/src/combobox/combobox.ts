@@ -18,18 +18,18 @@ import { Keys } from "../utils/keys";
  *
  * Anatomy. Like Select, the field uses the Input's classes:
  *
- *   div.axe-input.axe-combobox
- *     label.axe-input__label
- *     div.axe-input__control
- *       span.axe-input__prefix               optional slot
- *       div.axe-combobox__values
- *         span.axe-combobox__chip            one per value with `multiple`, with a × button
- *         input.axe-input__native            role="combobox", aria-autocomplete="list"
- *       span.axe-input__spinner              while loading
- *       button.axe-select__clear
- *       button.axe-select__chevron           opens the whole list; not in the Tab order
- *     div.axe-input__footer
- *   div.axe-listbox                          see listbox.ts
+ *   div.nexa-input.nexa-combobox
+ *     label.nexa-input__label
+ *     div.nexa-input__control
+ *       span.nexa-input__prefix               optional slot
+ *       div.nexa-combobox__values
+ *         span.nexa-combobox__chip            one per value with `multiple`, with a × button
+ *         input.nexa-input__native            role="combobox", aria-autocomplete="list"
+ *       span.nexa-input__spinner              while loading
+ *       button.nexa-select__clear
+ *       button.nexa-select__chevron           opens the whole list; not in the Tab order
+ *     div.nexa-input__footer
+ *   div.nexa-listbox                          see listbox.ts
  *
  * Text and value are two things. What you type only searches; the value
  * changes when an option is chosen. Leaving the field puts the text of the
@@ -41,9 +41,9 @@ export interface ComboboxOptions extends SelectOptions {
   creatable?: boolean;
 }
 
-export const COMBOBOX_CLASS = "axe-combobox";
+export const COMBOBOX_CLASS = "nexa-combobox";
 /** The value of the "Create …" row. */
-export const COMBOBOX_CREATE_VALUE = "__axe-create__";
+export const COMBOBOX_CREATE_VALUE = "__nexa-create__";
 
 export function getComboboxClassName(options: ComboboxOptions = {}): string {
   return cx(

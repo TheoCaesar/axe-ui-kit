@@ -9,7 +9,7 @@ import {
   showsCheckboxError,
   type CheckboxOptions,
   type CheckedState,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import {
   useEffect,
   useId,
@@ -46,7 +46,7 @@ export interface CheckboxProps extends NativeCheckboxProps, Omit<CheckboxOptions
 }
 
 const CheckIcon = () => (
-  <svg className="axe-checkbox__icon axe-checkbox__icon--check" viewBox="0 0 16 16" aria-hidden="true">
+  <svg className="nexa-checkbox__icon nexa-checkbox__icon--check" viewBox="0 0 16 16" aria-hidden="true">
     <path
       d="M3.5 8.5l3 3 6-7"
       fill="none"
@@ -59,7 +59,7 @@ const CheckIcon = () => (
 );
 
 const DashIcon = () => (
-  <svg className="axe-checkbox__icon axe-checkbox__icon--dash" viewBox="0 0 16 16" aria-hidden="true">
+  <svg className="nexa-checkbox__icon nexa-checkbox__icon--dash" viewBox="0 0 16 16" aria-hidden="true">
     <path d="M4 8h8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
   </svg>
 );
@@ -128,36 +128,36 @@ export function Checkbox({
 
   return (
     <div className={cx(getCheckboxClassName(options), className)} data-state={getCheckboxDataState(checked)}>
-      <label className="axe-checkbox__main">
-        <span className="axe-checkbox__control">
+      <label className="nexa-checkbox__main">
+        <span className="nexa-checkbox__control">
           <input
             {...rest}
             {...attrs}
             ref={mergeRefs(inputRef, ref)}
-            className="axe-checkbox__input"
+            className="nexa-checkbox__input"
             onChange={handleChange}
           />
-          <span className="axe-checkbox__box" aria-hidden="true">
+          <span className="nexa-checkbox__box" aria-hidden="true">
             <CheckIcon />
             <DashIcon />
           </span>
         </span>
-        <span className="axe-checkbox__label">
+        <span className="nexa-checkbox__label">
           {children}
           {required && children != null && (
-            <span className="axe-checkbox__required" aria-hidden="true">
+            <span className="nexa-checkbox__required" aria-hidden="true">
               *
             </span>
           )}
         </span>
       </label>
       {showError ? (
-        <p className="axe-checkbox__error" id={ids.error}>
+        <p className="nexa-checkbox__error" id={ids.error}>
           {errorText}
         </p>
       ) : (
         helperText != null && (
-          <p className="axe-checkbox__helper" id={ids.helper}>
+          <p className="nexa-checkbox__helper" id={ids.helper}>
             {helperText}
           </p>
         )

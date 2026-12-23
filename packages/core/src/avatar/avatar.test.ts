@@ -47,12 +47,12 @@ describe("getAvatarView", () => {
 describe("classes and attributes", () => {
   it("builds classes, resolving the auto colour", () => {
     expect(getAvatarClassName({ color: "info" })).toBe(
-      "axe-avatar axe-avatar--md axe-avatar--circle axe-avatar--info",
+      "nexa-avatar nexa-avatar--md nexa-avatar--circle nexa-avatar--info",
     );
     expect(getAvatarClassName({ size: "xl", shape: "square" }, "Ada Lovelace")).toBe(
-      `axe-avatar axe-avatar--xl axe-avatar--square axe-avatar--${getAvatarColor("Ada Lovelace")}`,
+      `nexa-avatar nexa-avatar--xl nexa-avatar--square nexa-avatar--${getAvatarColor("Ada Lovelace")}`,
     );
-    expect(getAvatarStatusClassName("busy")).toBe("axe-avatar__status axe-avatar__status--busy");
+    expect(getAvatarStatusClassName("busy")).toBe("nexa-avatar__status nexa-avatar__status--busy");
   });
 
   it("names the image after the person and the status", () => {
@@ -69,6 +69,6 @@ describe("AvatarGroup", () => {
     expect(getAvatarGroupLayout(4, 4)).toEqual({ visible: 4, surplus: 0 });
     expect(getAvatarGroupLayout(5)).toEqual({ visible: 5, surplus: 0 });
     expect(getAvatarGroupLayout(5, 1)).toEqual({ visible: 0, surplus: 5 });
-    expect(getAvatarGroupClassName({ spacing: "lg" })).toBe("axe-avatar-group axe-avatar-group--lg");
+    expect(getAvatarGroupClassName({ spacing: "lg" })).toBe("nexa-avatar-group nexa-avatar-group--lg");
   });
 });

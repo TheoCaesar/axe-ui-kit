@@ -1,8 +1,25 @@
 {
-  "name": "@axe-ui/tokens",
-  "version": "0.0.0",
-  "description": "Design tokens (CSS custom properties + typed JS) and shared component styles for axe-ui.",
+  "name": "@nexa-ui/tokens",
+  "version": "0.1.0",
+  "description": "Design tokens (CSS custom properties + typed JS) and shared component styles for nexa-ui.",
+  "keywords": [
+    "design-tokens",
+    "css",
+    "css-variables",
+    "theme",
+    "dark-mode",
+    "ui"
+  ],
   "license": "MIT",
+  "homepage": "https://github.com/TheoCaesar/axe-ui-kit#readme",
+  "bugs": {
+    "url": "https://github.com/TheoCaesar/axe-ui-kit/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TheoCaesar/axe-ui-kit.git",
+    "directory": "packages/tokens"
+  },
   "type": "module",
   "sideEffects": [
     "**/*.css"
@@ -13,14 +30,15 @@
       "default": "./dist/index.js"
     },
     "./tokens.css": "./dist/tokens.css",
-    "./axe-ui.css": "./dist/axe-ui.css",
+    "./nexa-ui.css": "./dist/nexa-ui.css",
     "./components/*.css": "./dist/components/*.css",
     "./package.json": "./package.json"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "CHANGELOG.md"
   ],
   "publishConfig": {
     "access": "public"
@@ -33,8 +51,8 @@
     "check-types": "tsc --noEmit"
   },
   "devDependencies": {
-    "@axe-ui/eslint-config": "workspace:*",
-    "@axe-ui/typescript-config": "workspace:*",
+    "@nexa-ui/eslint-config": "workspace:*",
+    "@nexa-ui/typescript-config": "workspace:*",
     "@types/node": "24.19.5",
     "eslint": "10.9.1",
     "tsdown": "0.23.10",

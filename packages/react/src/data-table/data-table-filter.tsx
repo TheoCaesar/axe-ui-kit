@@ -6,7 +6,7 @@ import {
   type DataTableFilterValue,
   type DataTableLabels,
   type DataTableRange,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import { useId } from "react";
 import { Button } from "../button/button";
 import { Checkbox } from "../checkbox/checkbox";
@@ -59,7 +59,7 @@ export function DataTableFilterField<T>({
         />
       );
     return (
-      <fieldset className="axe-data-table__options" aria-label={name}>
+      <fieldset className="nexa-data-table__options" aria-label={name}>
         {options.map((option) => (
           <Checkbox
             key={option.value}
@@ -108,7 +108,7 @@ export function DataTableFilterField<T>({
       );
     };
     return (
-      <div className="axe-data-table__range" role="group" aria-label={name}>
+      <div className="nexa-data-table__range" role="group" aria-label={name}>
         {field("min")}
         {field("max")}
       </div>
@@ -139,7 +139,7 @@ export function DataTableFilterButton<T>(props: DataTableFilterProps<T>) {
         <button
           type="button"
           id={id}
-          className="axe-data-table__icon-button"
+          className="nexa-data-table__icon-button"
           aria-label={labels.filter(column.header)}
           data-active={active ? "" : undefined}
           data-no-drag=""
@@ -148,7 +148,7 @@ export function DataTableFilterButton<T>(props: DataTableFilterProps<T>) {
         </button>
       </PopoverTrigger>
       <PopoverContent size="sm" placement="bottom-start" aria-label={labels.filter(column.header)}>
-        <div className="axe-data-table__filter">
+        <div className="nexa-data-table__filter">
           <DataTableFilterField {...props} />
           <Button size="sm" variant="ghost" disabled={!active} onClick={() => onChange(undefined)}>
             {labels.clearFilter}

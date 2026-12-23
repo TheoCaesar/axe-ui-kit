@@ -29,7 +29,7 @@ function Basic(props: StepperProps) {
   );
 }
 const button = (name: string | RegExp) => screen.getByRole("button", { name });
-const current = () => document.querySelector("[aria-current=step] .axe-stepper__label")?.textContent;
+const current = () => document.querySelector("[aria-current=step] .nexa-stepper__label")?.textContent;
 
 describe("<Stepper>", () => {
   it("walks through the steps to the end", () => {
@@ -65,7 +65,7 @@ describe("<Stepper>", () => {
   it("shows optional and error states", () => {
     render(<Basic />);
     expect(screen.getByText("Optional")).toBeTruthy();
-    expect(screen.getByText("Error").className).toBe("axe-stepper__status");
+    expect(screen.getByText("Error").className).toBe("nexa-stepper__status");
   });
 
   it("lets a click handler stop the step", () => {

@@ -7,15 +7,15 @@ import { cx } from "../utils/cx";
  *
  * Anatomy:
  *
- *   div.axe-password                       root
- *     div.axe-input …                      the normal Input, type password/text
- *       button.axe-password__toggle        in the Input's suffix slot
- *     div.axe-password__strength           optional
- *       div.axe-password__meter            role="meter", 4 segments
- *       span.axe-password__strength-label  "Strength: Good"
- *     ul.axe-password__rules               optional checklist
- *       li.axe-password__rule(--met)
- *     span.axe-password__status            visually hidden, aria-live="polite"
+ *   div.nexa-password                       root
+ *     div.nexa-input …                      the normal Input, type password/text
+ *       button.nexa-password__toggle        in the Input's suffix slot
+ *     div.nexa-password__strength           optional
+ *       div.nexa-password__meter            role="meter", 4 segments
+ *       span.nexa-password__strength-label  "Strength: Good"
+ *     ul.nexa-password__rules               optional checklist
+ *       li.nexa-password__rule(--met)
+ *     span.nexa-password__status            visually hidden, aria-live="polite"
  *
  * Accessibility: the checklist is linked to the input with aria-describedby,
  * so screen readers read the requirements when the field is focused. While
@@ -142,7 +142,7 @@ export const PASSWORD_STRENGTH_LABELS: Record<PasswordStrengthLevel, string> = {
 };
 
 export function getPasswordClassName(options: { fullWidth?: boolean } = {}): string {
-  return cx("axe-password", options.fullWidth && "axe-password--full-width");
+  return cx("nexa-password", options.fullWidth && "nexa-password--full-width");
 }
 
 export interface PasswordIds {

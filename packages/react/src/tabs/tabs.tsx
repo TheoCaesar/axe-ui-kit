@@ -12,7 +12,7 @@ import {
   getTabsKeyAction,
   resolveTabsOptions,
   type TabsOptions,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import {
   createContext,
   useContext,
@@ -57,7 +57,7 @@ interface TabInfo {
 function readTabs(root: HTMLElement | null): TabInfo[] {
   if (!root) return [];
   return Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"][data-value]'))
-    .filter((el) => el.closest(".axe-tabs") === root)
+    .filter((el) => el.closest(".nexa-tabs") === root)
     .map((element) => ({ value: element.dataset.value ?? "", disabled: element.disabled, element }));
 }
 
@@ -156,7 +156,7 @@ export function TabsList({ className, onKeyDown, ...props }: TabsListProps) {
     onKeyDown?.(event);
     const action = getTabsKeyAction(event.key, options);
     if (!action || event.defaultPrevented) return;
-    const tabs = readTabs(event.currentTarget.closest<HTMLElement>(".axe-tabs"));
+    const tabs = readTabs(event.currentTarget.closest<HTMLElement>(".nexa-tabs"));
     const current = tabs.findIndex((t) => t.element === event.target);
     if (current === -1) return;
     const next = tabs[getNextTabIndex(tabs, current, action, resolveTabsOptions(options).loop)];
@@ -170,7 +170,7 @@ export function TabsList({ className, onKeyDown, ...props }: TabsListProps) {
     <div
       {...props}
       {...getTabListAttributes(options)}
-      className={cx("axe-tabs__list", className)}
+      className={cx("nexa-tabs__list", className)}
       onKeyDown={handleKeyDown}
     />
   );
@@ -228,16 +228,16 @@ export function TabsTrigger({
       }}
     >
       {icon != null && (
-        <span className="axe-tabs__icon" aria-hidden="true">
+        <span className="nexa-tabs__icon" aria-hidden="true">
           {icon}
         </span>
       )}
-      {hasLabel && <span className="axe-tabs__label">{children}</span>}
+      {hasLabel && <span className="nexa-tabs__label">{children}</span>}
       {/* The space keeps the accessible name readable ("Inbox 3", not "Inbox3"); flex layout hides it. */}
       {badgeText != null && (
         <>
           {" "}
-          <span className="axe-tabs__badge">{badgeText}</span>
+          <span className="nexa-tabs__badge">{badgeText}</span>
         </>
       )}
     </button>
@@ -255,7 +255,7 @@ export function TabsPanel({ value, className, ...props }: TabsPanelProps) {
     <div
       {...props}
       {...getTabPanelAttributes(selected === value, getTabIds(baseId, value))}
-      className={cx("axe-tabs__panel", className)}
+      className={cx("nexa-tabs__panel", className)}
     />
   );
 }

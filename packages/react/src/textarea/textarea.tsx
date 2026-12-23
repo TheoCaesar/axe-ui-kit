@@ -7,7 +7,7 @@ import {
   getTextareaNativeAttributes,
   showsTextareaError,
   type TextareaOptions,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import {
   useId,
   useLayoutEffect,
@@ -126,22 +126,22 @@ export function Textarea({
   return (
     <div className={cx(getTextareaClassName(options), className)}>
       {label != null && (
-        <label className="axe-textarea__label" id={ids.label} htmlFor={ids.textarea}>
+        <label className="nexa-textarea__label" id={ids.label} htmlFor={ids.textarea}>
           {label}
           {required && (
-            <span className="axe-textarea__required" aria-hidden="true">
+            <span className="nexa-textarea__required" aria-hidden="true">
               *
             </span>
           )}
         </label>
       )}
-      <div className="axe-textarea__control">
+      <div className="nexa-textarea__control">
         <textarea
           {...rest}
           {...native}
           aria-describedby={cx(native["aria-describedby"], ariaDescribedBy) || undefined}
           ref={mergeRefs(textareaRef, ref)}
-          className={cx("axe-textarea__native", textareaClassName)}
+          className={cx("nexa-textarea__native", textareaClassName)}
           rows={rows}
           value={value}
           maxLength={maxLength}
@@ -149,20 +149,20 @@ export function Textarea({
         />
       </div>
       {(helperText != null || showError || countText != null) && (
-        <div className="axe-textarea__footer">
+        <div className="nexa-textarea__footer">
           {showError ? (
-            <p className="axe-textarea__error" id={ids.error}>
+            <p className="nexa-textarea__error" id={ids.error}>
               {errorText}
             </p>
           ) : (
             helperText != null && (
-              <p className="axe-textarea__helper" id={ids.helper}>
+              <p className="nexa-textarea__helper" id={ids.helper}>
                 {helperText}
               </p>
             )
           )}
           {countText != null && (
-            <span className="axe-textarea__count" id={ids.count}>
+            <span className="nexa-textarea__count" id={ids.count}>
               {countText}
             </span>
           )}

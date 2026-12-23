@@ -1,22 +1,22 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { FormControl, ReactiveFormsModule, Validators } from "@angular/forms";
-import { AXE_RADIO } from "./radio";
+import { NEXA_RADIO } from "./radio";
 
 @Component({
-  imports: [AXE_RADIO],
+  imports: [NEXA_RADIO],
   template: `
-    <axe-radio-group
+    <nexa-radio-group
       label="Plan"
       name="plan"
       helperText="You can switch later"
       [(value)]="value"
       [readOnly]="readOnly()"
     >
-      <axe-radio value="free">Free</axe-radio>
-      <axe-radio value="pro" description="For teams">Pro</axe-radio>
-      <axe-radio value="enterprise" disabled>Enterprise</axe-radio>
-    </axe-radio-group>
+      <nexa-radio value="free">Free</nexa-radio>
+      <nexa-radio value="pro" description="For teams">Pro</nexa-radio>
+      <nexa-radio value="enterprise" disabled>Enterprise</nexa-radio>
+    </nexa-radio-group>
   `,
 })
 class PlainHost {
@@ -25,12 +25,12 @@ class PlainHost {
 }
 
 @Component({
-  imports: [AXE_RADIO, ReactiveFormsModule],
+  imports: [NEXA_RADIO, ReactiveFormsModule],
   template: `
-    <axe-radio-group label="Plan" [formControl]="control" errorText="Pick a plan">
-      <axe-radio value="free">Free</axe-radio>
-      <axe-radio value="pro">Pro</axe-radio>
-    </axe-radio-group>
+    <nexa-radio-group label="Plan" [formControl]="control" errorText="Pick a plan">
+      <nexa-radio value="free">Free</nexa-radio>
+      <nexa-radio value="pro">Pro</nexa-radio>
+    </nexa-radio-group>
   `,
 })
 class FormHost {
@@ -41,19 +41,19 @@ function radios(root: HTMLElement): HTMLInputElement[] {
   return Array.from(root.querySelectorAll<HTMLInputElement>("input[type=radio]"));
 }
 
-describe("AxeRadioGroup", () => {
+describe("NexaRadioGroup", () => {
   it("renders a labelled radiogroup of native radios", () => {
     const fixture = TestBed.createComponent(PlainHost);
     fixture.detectChanges();
     const root: HTMLElement = fixture.nativeElement;
-    const group = root.querySelector("axe-radio-group");
+    const group = root.querySelector("nexa-radio-group");
     expect(group?.getAttribute("role")).toBe("radiogroup");
-    expect(group?.getAttribute("aria-labelledby")).toBe(root.querySelector(".axe-radio-group__label")?.id);
-    expect(group?.getAttribute("aria-describedby")).toBe(root.querySelector(".axe-radio-group__helper")?.id);
+    expect(group?.getAttribute("aria-labelledby")).toBe(root.querySelector(".nexa-radio-group__label")?.id);
+    expect(group?.getAttribute("aria-describedby")).toBe(root.querySelector(".nexa-radio-group__helper")?.id);
     const [free, pro, enterprise] = radios(root);
     expect(radios(root).map((r) => r.name)).toEqual(["plan", "plan", "plan"]);
     expect(free?.checked).toBe(true);
-    expect(pro?.getAttribute("aria-describedby")).toBe(root.querySelector(".axe-radio__description")?.id);
+    expect(pro?.getAttribute("aria-describedby")).toBe(root.querySelector(".nexa-radio__description")?.id);
     expect(enterprise?.disabled).toBe(true);
   });
 
@@ -64,7 +64,7 @@ describe("AxeRadioGroup", () => {
     radios(root)[1]?.click();
     fixture.detectChanges();
     expect(fixture.componentInstance.value()).toBe("pro");
-    expect(root.querySelectorAll("axe-radio")[1]?.classList.contains("axe-radio--checked")).toBe(true);
+    expect(root.querySelectorAll("nexa-radio")[1]?.classList.contains("nexa-radio--checked")).toBe(true);
 
     fixture.componentInstance.value.set("free");
     fixture.detectChanges();
@@ -92,7 +92,7 @@ describe("AxeRadioGroup", () => {
       fixture.detectChanges();
       const root: HTMLElement = fixture.nativeElement;
       const { control } = fixture.componentInstance;
-      expect(root.querySelector(".axe-radio-group__required")).not.toBeNull();
+      expect(root.querySelector(".nexa-radio-group__required")).not.toBeNull();
 
       control.setValue("pro");
       fixture.detectChanges();
@@ -104,8 +104,8 @@ describe("AxeRadioGroup", () => {
       control.setValue(null);
       control.markAsTouched();
       fixture.detectChanges();
-      expect(root.querySelector("axe-radio-group")?.getAttribute("aria-invalid")).toBe("true");
-      expect(root.querySelector(".axe-radio-group__error")?.textContent).toContain("Pick a plan");
+      expect(root.querySelector("nexa-radio-group")?.getAttribute("aria-invalid")).toBe("true");
+      expect(root.querySelector(".nexa-radio-group__error")?.textContent).toContain("Pick a plan");
 
       control.disable();
       fixture.detectChanges();

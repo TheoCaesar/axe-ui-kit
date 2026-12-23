@@ -15,7 +15,7 @@ import {
   type ProgressColor,
   type ProgressOptions,
   type ProgressSize,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 
 const optionalNumber = (v: unknown) => (v == null || v === "" ? null : numberAttribute(v));
 
@@ -55,25 +55,25 @@ abstract class ProgressBase {
 /**
  * A horizontal bar. Leave out `value` for "working on it, no idea how long".
  *
- *   <axe-progress label="Uploading" [value]="40" showValue />
- *   <axe-progress ariaLabel="Loading" />
+ *   <nexa-progress label="Uploading" [value]="40" showValue />
+ *   <nexa-progress ariaLabel="Loading" />
  */
 @Component({
-  selector: "axe-progress",
+  selector: "nexa-progress",
   host: { "[class]": "className()" },
   template: `
     @if (label() || (showValue() && valueText() !== null)) {
-      <div class="axe-progress__header">
+      <div class="nexa-progress__header">
         @if (label()) {
-          <span class="axe-progress__label" [id]="labelId">{{ label() }}</span>
+          <span class="nexa-progress__label" [id]="labelId">{{ label() }}</span>
         }
         @if (showValue() && valueText() !== null) {
-          <span class="axe-progress__value" aria-hidden="true">{{ valueText() }}</span>
+          <span class="nexa-progress__value" aria-hidden="true">{{ valueText() }}</span>
         }
       </div>
     }
     <div
-      class="axe-progress__track"
+      class="nexa-progress__track"
       [attr.role]="attrs().role"
       [attr.aria-valuemin]="attrs()['aria-valuemin']"
       [attr.aria-valuemax]="attrs()['aria-valuemax']"
@@ -84,13 +84,13 @@ abstract class ProgressBase {
       [attr.aria-label]="label() ? null : (ariaLabel() ?? null)"
     >
       @if (bufferTransform(); as transform) {
-        <div class="axe-progress__buffer" [style.transform]="transform"></div>
+        <div class="nexa-progress__buffer" [style.transform]="transform"></div>
       }
-      <div class="axe-progress__bar" [style.transform]="indeterminate() ? null : barTransform()"></div>
+      <div class="nexa-progress__bar" [style.transform]="indeterminate() ? null : barTransform()"></div>
     </div>
   `,
 })
-export class AxeProgress extends ProgressBase {
+export class NexaProgress extends ProgressBase {
   /** Diagonal stripes on the bar. */
   readonly striped = input(false, { transform: booleanAttribute });
   /** The stripes move. */
@@ -102,7 +102,7 @@ export class AxeProgress extends ProgressBase {
   /** Accessible name when there is no visible label. */
   readonly ariaLabel = input<string>();
 
-  protected readonly labelId = createId("axe-progress-label");
+  protected readonly labelId = createId("nexa-progress-label");
 
   protected readonly options = computed<ProgressOptions>(() => ({
     value: this.value(),
@@ -129,10 +129,10 @@ export class AxeProgress extends ProgressBase {
 /**
  * A ring. Leave out `value` for a spinning, indeterminate one. Name it with `aria-label`.
  *
- *   <axe-circular-progress [value]="72" showValue aria-label="Storage used" />
+ *   <nexa-circular-progress [value]="72" showValue aria-label="Storage used" />
  */
 @Component({
-  selector: "axe-circular-progress",
+  selector: "nexa-circular-progress",
   host: {
     "[class]": "className()",
     "[attr.role]": "attrs().role",
@@ -145,14 +145,14 @@ export class AxeProgress extends ProgressBase {
   template: `
     <svg [attr.viewBox]="g().viewBox" aria-hidden="true">
       <circle
-        class="axe-progress-circle__track"
+        class="nexa-progress-circle__track"
         [attr.cx]="g().center"
         [attr.cy]="g().center"
         [attr.r]="g().radius"
         [attr.stroke-width]="g().strokeWidth"
       />
       <circle
-        class="axe-progress-circle__bar"
+        class="nexa-progress-circle__bar"
         [attr.cx]="g().center"
         [attr.cy]="g().center"
         [attr.r]="g().radius"
@@ -162,11 +162,11 @@ export class AxeProgress extends ProgressBase {
       />
     </svg>
     @if (showValue() && valueText() !== null) {
-      <span class="axe-progress-circle__value" aria-hidden="true">{{ valueText() }}</span>
+      <span class="nexa-progress-circle__value" aria-hidden="true">{{ valueText() }}</span>
     }
   `,
 })
-export class AxeCircularProgress extends ProgressBase {
+export class NexaCircularProgress extends ProgressBase {
   protected readonly options = computed<ProgressOptions>(() => ({
     value: this.value(),
     min: this.min(),

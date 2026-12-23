@@ -1,11 +1,11 @@
-import { INPUT_SIZES, INPUT_VARIANTS, type ListboxOption } from "@axe-ui/core";
+import { INPUT_SIZES, INPUT_VARIANTS, type ListboxOption } from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@analogjs/storybook-angular";
 import { FormControl, ReactiveFormsModule, Validators } from "@angular/forms";
-import { AxeAvatar } from "../avatar/avatar";
-import { AxeButton } from "../button/button";
-import { AXE_DIALOG } from "../dialog/dialog";
-import { AxeOption } from "../listbox/listbox";
-import { AxeSelect, AxeSelectValue } from "./select";
+import { NexaAvatar } from "../avatar/avatar";
+import { NexaButton } from "../button/button";
+import { NEXA_DIALOG } from "../dialog/dialog";
+import { NexaOption } from "../listbox/listbox";
+import { NexaSelect, NexaSelectValue } from "./select";
 
 const fruit: ListboxOption[] = [
   { value: "apple", label: "Apple" },
@@ -67,8 +67,8 @@ const meta: Meta<Args> = {
   },
   render: (args) => ({
     props: args,
-    moduleMetadata: { imports: [AxeSelect] },
-    template: `<div style="width: 16rem"><axe-select [label]="label" [helperText]="helperText" [errorText]="errorText"
+    moduleMetadata: { imports: [NexaSelect] },
+    template: `<div style="width: 16rem"><nexa-select [label]="label" [helperText]="helperText" [errorText]="errorText"
       [options]="options" [(value)]="value" [variant]="variant" [size]="size" [multiple]="multiple"
       [maxShown]="maxShown" [clearable]="clearable" [disabled]="disabled" [readOnly]="readOnly" [required]="required"
       [invalid]="invalid" [loading]="loading" [fullWidth]="fullWidth" /></div>`,
@@ -95,11 +95,11 @@ export const Multiple: Story = {
 export const Sizes: Story = {
   render: () => ({
     props: { fruit },
-    moduleMetadata: { imports: [AxeSelect] },
+    moduleMetadata: { imports: [NexaSelect] },
     template: `<div style="display: grid; gap: 1rem">
-      <axe-select label="sm" size="sm" [options]="fruit" />
-      <axe-select label="md" size="md" [options]="fruit" />
-      <axe-select label="lg" size="lg" [options]="fruit" />
+      <nexa-select label="sm" size="sm" [options]="fruit" />
+      <nexa-select label="md" size="md" [options]="fruit" />
+      <nexa-select label="lg" size="lg" [options]="fruit" />
     </div>`,
   }),
 };
@@ -113,8 +113,8 @@ export const Descriptions: Story = {
         { value: "admin", label: "Admin", description: "Can also manage people" },
       ],
     },
-    moduleMetadata: { imports: [AxeSelect] },
-    template: `<axe-select label="Role" value="editor" [options]="roles" />`,
+    moduleMetadata: { imports: [NexaSelect] },
+    template: `<nexa-select label="Role" value="editor" [options]="roles" />`,
   }),
 };
 
@@ -123,8 +123,8 @@ export const LongList: Story = {
     props: {
       years: Array.from({ length: 100 }, (_, i) => String(2026 - i)).map((y) => ({ value: y, label: y })),
     },
-    moduleMetadata: { imports: [AxeSelect] },
-    template: `<axe-select label="Year" value="1990" [options]="years" />`,
+    moduleMetadata: { imports: [NexaSelect] },
+    template: `<nexa-select label="Year" value="1990" [options]="years" />`,
   }),
 };
 
@@ -137,39 +137,39 @@ export const CustomRendering: Story = {
         { value: "3", label: "Alan Turing" },
       ],
     },
-    moduleMetadata: { imports: [AxeSelect, AxeSelectValue, AxeOption, AxeAvatar] },
-    template: `<axe-select label="Assignee" value="1" [options]="people">
-      <ng-template axeOption let-person>
+    moduleMetadata: { imports: [NexaSelect, NexaSelectValue, NexaOption, NexaAvatar] },
+    template: `<nexa-select label="Assignee" value="1" [options]="people">
+      <ng-template nexaOption let-person>
         <span style="display: flex; align-items: center; gap: 0.5rem">
-          <axe-avatar [name]="person.label" size="xs" /> {{ person.label }}
+          <nexa-avatar [name]="person.label" size="xs" /> {{ person.label }}
         </span>
       </ng-template>
-      <ng-template axeSelectValue let-people>
+      <ng-template nexaSelectValue let-people>
         <span style="display: flex; align-items: center; gap: 0.5rem">
-          <axe-avatar [name]="people[0].label" size="xs" /> {{ people[0].label }}
+          <nexa-avatar [name]="people[0].label" size="xs" /> {{ people[0].label }}
         </span>
       </ng-template>
-    </axe-select>`,
+    </nexa-select>`,
   }),
 };
 
 export const InDialog: Story = {
   render: () => ({
     props: { fruit },
-    moduleMetadata: { imports: [AxeSelect, AxeButton, ...AXE_DIALOG] },
-    template: `<button axeButton [axeDialogTrigger]="dialog">Open dialog</button>
-      <axe-dialog #dialog>
-        <h2 axeDialogTitle>Order</h2>
-        <div axeDialogBody><axe-select label="Fruit" fullWidth [options]="fruit" /></div>
-      </axe-dialog>`,
+    moduleMetadata: { imports: [NexaSelect, NexaButton, ...NEXA_DIALOG] },
+    template: `<button nexaButton [nexaDialogTrigger]="dialog">Open dialog</button>
+      <nexa-dialog #dialog>
+        <h2 nexaDialogTitle>Order</h2>
+        <div nexaDialogBody><nexa-select label="Fruit" fullWidth [options]="fruit" /></div>
+      </nexa-dialog>`,
   }),
 };
 
 export const ReactiveForm: Story = {
   render: () => ({
     props: { fruit, control: new FormControl<string | null>(null, Validators.required) },
-    moduleMetadata: { imports: [AxeSelect, ReactiveFormsModule] },
-    template: `<axe-select label="Fruit" helperText="Leave it empty to see the error."
+    moduleMetadata: { imports: [NexaSelect, ReactiveFormsModule] },
+    template: `<nexa-select label="Fruit" helperText="Leave it empty to see the error."
       errorText="Choose a fruit." [options]="fruit" [formControl]="control" />
       <p>Value: {{ control.value ?? "none" }}</p>`,
   }),

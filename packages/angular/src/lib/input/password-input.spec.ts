@@ -1,12 +1,12 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { FormControl, ReactiveFormsModule, Validators } from "@angular/forms";
-import { getDefaultPasswordRules, passwordRules } from "@axe-ui/core";
-import { AxePasswordInput, passwordRulesValidator } from "./password-input";
+import { getDefaultPasswordRules, passwordRules } from "@nexa-ui/core";
+import { NexaPasswordInput, passwordRulesValidator } from "./password-input";
 
 @Component({
-  imports: [AxePasswordInput],
-  template: `<axe-password-input
+  imports: [NexaPasswordInput],
+  template: `<nexa-password-input
     label="New password"
     rules
     showStrength
@@ -22,8 +22,8 @@ class PlainHost {
 const rules = getDefaultPasswordRules();
 
 @Component({
-  imports: [AxePasswordInput, ReactiveFormsModule],
-  template: `<axe-password-input
+  imports: [NexaPasswordInput, ReactiveFormsModule],
+  template: `<nexa-password-input
     label="Password"
     errorText="Meet every requirement"
     [rules]="rules"
@@ -39,8 +39,8 @@ class FormHost {
 }
 
 @Component({
-  imports: [AxePasswordInput],
-  template: `<axe-password-input label="Password" [rules]="rules" value="ada-lovelace" />`,
+  imports: [NexaPasswordInput],
+  template: `<nexa-password-input label="Password" [rules]="rules" value="ada-lovelace" />`,
 })
 class CustomRulesHost {
   readonly rules = [
@@ -60,13 +60,13 @@ function type(input: HTMLInputElement, text: string) {
   input.dispatchEvent(new Event("input"));
 }
 
-describe("AxePasswordInput", () => {
+describe("NexaPasswordInput", () => {
   it("toggles visibility with an accessible toggle button", () => {
     const fixture = TestBed.createComponent(PlainHost);
     fixture.detectChanges();
     const root: HTMLElement = fixture.nativeElement;
     const input = query<HTMLInputElement>(root, "input");
-    const toggle = query<HTMLButtonElement>(root, ".axe-password__toggle");
+    const toggle = query<HTMLButtonElement>(root, ".nexa-password__toggle");
     expect(input.type).toBe("password");
     expect(input.getAttribute("autocomplete")).toBe("new-password");
     expect(input.getAttribute("spellcheck")).toBe("false");
@@ -86,7 +86,7 @@ describe("AxePasswordInput", () => {
     fixture.detectChanges();
     const root: HTMLElement = fixture.nativeElement;
     const input = query<HTMLInputElement>(root, "input");
-    const list = query<HTMLUListElement>(root, ".axe-password__rules");
+    const list = query<HTMLUListElement>(root, ".nexa-password__rules");
     const live = query(root, "[aria-live='polite']");
     expect(input.getAttribute("aria-describedby")).toBe(list.id);
     expect(list.getAttribute("aria-label")).toBe("Password must contain:");
@@ -97,8 +97,8 @@ describe("AxePasswordInput", () => {
     fixture.detectChanges();
     expect(fixture.componentInstance.value()).toBe("abc");
     expect(live.textContent).toBe("1 of 5 requirements met");
-    expect(root.querySelectorAll(".axe-password__rule--met")).toHaveLength(1);
-    expect(query(root, ".axe-password__rule--met").textContent).toContain("A lowercase letter: met");
+    expect(root.querySelectorAll(".nexa-password__rule--met")).toHaveLength(1);
+    expect(query(root, ".nexa-password__rule--met").textContent).toContain("A lowercase letter: met");
 
     type(input, "abcdefgH1!");
     fixture.detectChanges();
@@ -113,8 +113,8 @@ describe("AxePasswordInput", () => {
     const fixture = TestBed.createComponent(CustomRulesHost);
     fixture.detectChanges();
     const items = (fixture.nativeElement as HTMLElement).querySelectorAll("li");
-    expect(items[0]?.classList).toContain("axe-password__rule--met");
-    expect(items[1]?.classList).not.toContain("axe-password__rule--met");
+    expect(items[0]?.classList).toContain("nexa-password__rule--met");
+    expect(items[1]?.classList).not.toContain("nexa-password__rule--met");
   });
 
   it("works with reactive forms and the rules validator", () => {
@@ -129,7 +129,7 @@ describe("AxePasswordInput", () => {
     expect(control.value).toBe("abc");
     expect(control.errors?.["passwordRules"].unmet).toEqual(["min-length", "uppercase", "number", "symbol"]);
     expect(input.getAttribute("aria-invalid")).toBe("true");
-    expect(query(root, ".axe-input__error").textContent).toContain("Meet every requirement");
+    expect(query(root, ".nexa-input__error").textContent).toContain("Meet every requirement");
 
     type(input, "abcdefgH1!");
     fixture.detectChanges();
@@ -138,6 +138,6 @@ describe("AxePasswordInput", () => {
     control.disable();
     fixture.detectChanges();
     expect(input.disabled).toBe(true);
-    expect(query<HTMLButtonElement>(root, ".axe-password__toggle").disabled).toBe(true);
+    expect(query<HTMLButtonElement>(root, ".nexa-password__toggle").disabled).toBe(true);
   });
 });

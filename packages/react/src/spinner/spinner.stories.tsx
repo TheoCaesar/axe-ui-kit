@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { SPINNER_COLORS, SPINNER_SIZES, SPINNER_SPEEDS, SPINNER_THICKNESSES } from "@axe-ui/core";
+import { SPINNER_COLORS, SPINNER_SIZES, SPINNER_SPEEDS, SPINNER_THICKNESSES } from "@nexa-ui/core";
 import { Spinner } from "./spinner";
 
 const meta = {
@@ -48,7 +48,7 @@ export const Slow: Story = { args: { speed: "slow" } };
 /** `color="current"` follows the text colour around it. */
 export const InheritsTextColor: Story = {
   render: () => (
-    <p style={{ color: "var(--axe-color-danger)", display: "flex", gap: 8, alignItems: "center" }}>
+    <p style={{ color: "var(--nexa-color-danger)", display: "flex", gap: 8, alignItems: "center" }}>
       <Spinner size="sm" color="current" label="Deleting" /> Deleting…
     </p>
   ),

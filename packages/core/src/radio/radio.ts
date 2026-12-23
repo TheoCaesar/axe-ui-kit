@@ -13,17 +13,17 @@ import { resolveOptions } from "../utils/resolve";
  *
  * Anatomy:
  *
- *   div.axe-radio-group                    root, role="radiogroup", modifier classes
- *     span.axe-radio-group__label          the group's label (aria-labelledby)
- *     div.axe-radio-group__items           the radios, in a column or a row
- *       div.axe-radio                      one option
- *         label.axe-radio__main
- *           span.axe-radio__control
- *             input.axe-radio__input       the real radio (opacity 0)
- *             span.axe-radio__circle       what you see; the dot is a ::after
- *           span.axe-radio__label
- *         p.axe-radio__description         optional, per option (aria-describedby)
- *     p.axe-radio-group__helper | p.axe-radio-group__error
+ *   div.nexa-radio-group                    root, role="radiogroup", modifier classes
+ *     span.nexa-radio-group__label          the group's label (aria-labelledby)
+ *     div.nexa-radio-group__items           the radios, in a column or a row
+ *       div.nexa-radio                      one option
+ *         label.nexa-radio__main
+ *           span.nexa-radio__control
+ *             input.nexa-radio__input       the real radio (opacity 0)
+ *             span.nexa-radio__circle       what you see; the dot is a ::after
+ *           span.nexa-radio__label
+ *         p.nexa-radio__description         optional, per option (aria-describedby)
+ *     p.nexa-radio-group__helper | p.nexa-radio-group__error
  */
 
 export const RADIO_VARIANTS = ["solid", "outline"] as const;
@@ -63,8 +63,8 @@ export const RADIO_GROUP_DEFAULTS: ResolvedRadioGroupOptions = {
   invalid: false,
 };
 
-export const RADIO_GROUP_CLASS = "axe-radio-group";
-export const RADIO_CLASS = "axe-radio";
+export const RADIO_GROUP_CLASS = "nexa-radio-group";
+export const RADIO_CLASS = "nexa-radio";
 
 export function resolveRadioGroupOptions(options: RadioGroupOptions = {}): ResolvedRadioGroupOptions {
   return resolveOptions(RADIO_GROUP_DEFAULTS, options);

@@ -1,5 +1,5 @@
 /*
- * Checkbox styles. Class names come from @axe-ui/core (getCheckboxClassName).
+ * Checkbox styles. Class names come from @nexa-ui/core (getCheckboxClassName).
  * The native <input> is stretched over the box with opacity 0, so clicks,
  * Space and focus all go to the real checkbox; the box mirrors its state.
  */
@@ -9,41 +9,41 @@
  * sizes never overflow their container. Set here instead of relying on a
  * global CSS reset, because many apps (and Storybook) have none.
  */
-.axe-checkbox,
-.axe-checkbox *,
-.axe-checkbox *::before,
-.axe-checkbox *::after {
+.nexa-checkbox,
+.nexa-checkbox *,
+.nexa-checkbox *::before,
+.nexa-checkbox *::after {
   box-sizing: border-box;
 }
 
-.axe-checkbox {
+.nexa-checkbox {
   --_size: 1.125rem;
-  --_accent: var(--axe-color-primary);
-  --_accent-fg: var(--axe-color-primary-contrast);
-  --_border: var(--axe-color-border);
-  --_font-size: var(--axe-font-size-md);
+  --_accent: var(--nexa-color-primary);
+  --_accent-fg: var(--nexa-color-primary-contrast);
+  --_border: var(--nexa-color-border);
+  --_font-size: var(--nexa-font-size-md);
 
   display: inline-flex;
   flex-direction: column;
-  gap: var(--axe-space-1);
-  font-family: var(--axe-font-family);
+  gap: var(--nexa-space-1);
+  font-family: var(--nexa-font-family);
   font-size: var(--_font-size);
-  color: var(--axe-color-text);
+  color: var(--nexa-color-text);
 }
 
-.axe-checkbox__main {
+.nexa-checkbox__main {
   display: inline-flex;
   align-items: center;
-  gap: var(--axe-space-2);
+  gap: var(--nexa-space-2);
   cursor: pointer;
 }
 
-.axe-checkbox--label-start .axe-checkbox__main {
+.nexa-checkbox--label-start .nexa-checkbox__main {
   flex-direction: row-reverse;
   justify-content: flex-end;
 }
 
-.axe-checkbox__control {
+.nexa-checkbox__control {
   position: relative;
   display: inline-flex;
   flex-shrink: 0;
@@ -51,7 +51,7 @@
   height: var(--_size);
 }
 
-.axe-checkbox__input {
+.nexa-checkbox__input {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -62,112 +62,112 @@
   z-index: 1;
 }
 
-.axe-checkbox__box {
+.nexa-checkbox__box {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 100%;
   height: 100%;
   border: 2px solid var(--_border);
-  border-radius: var(--axe-radius-sm);
-  background: var(--axe-color-surface);
+  border-radius: var(--nexa-radius-sm);
+  background: var(--nexa-color-surface);
   color: var(--_accent-fg);
   transition:
-    background-color var(--axe-motion-duration-fast) var(--axe-motion-easing),
-    border-color var(--axe-motion-duration-fast) var(--axe-motion-easing);
+    background-color var(--nexa-motion-duration-fast) var(--nexa-motion-easing),
+    border-color var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
 }
 
-.axe-checkbox__icon {
+.nexa-checkbox__icon {
   display: none;
   width: 80%;
   height: 80%;
 }
 
-.axe-checkbox__main:hover .axe-checkbox__box {
-  border-color: var(--axe-color-border-hover);
+.nexa-checkbox__main:hover .nexa-checkbox__box {
+  border-color: var(--nexa-color-border-hover);
 }
 
-.axe-checkbox__input:focus-visible + .axe-checkbox__box {
-  outline: 2px solid var(--axe-color-focus);
+.nexa-checkbox__input:focus-visible + .nexa-checkbox__box {
+  outline: 2px solid var(--nexa-color-focus);
   outline-offset: 2px;
 }
 
 /* Checked and indeterminate */
-.axe-checkbox--checked .axe-checkbox__box,
-.axe-checkbox--indeterminate .axe-checkbox__box,
-.axe-checkbox--checked .axe-checkbox__main:hover .axe-checkbox__box,
-.axe-checkbox--indeterminate .axe-checkbox__main:hover .axe-checkbox__box {
+.nexa-checkbox--checked .nexa-checkbox__box,
+.nexa-checkbox--indeterminate .nexa-checkbox__box,
+.nexa-checkbox--checked .nexa-checkbox__main:hover .nexa-checkbox__box,
+.nexa-checkbox--indeterminate .nexa-checkbox__main:hover .nexa-checkbox__box {
   border-color: var(--_accent);
   background: var(--_accent);
 }
-.axe-checkbox--checked .axe-checkbox__icon--check,
-.axe-checkbox--indeterminate .axe-checkbox__icon--dash {
+.nexa-checkbox--checked .nexa-checkbox__icon--check,
+.nexa-checkbox--indeterminate .nexa-checkbox__icon--dash {
   display: block;
 }
 
 /* Outline variant: the box stays empty, only the mark is coloured. */
-.axe-checkbox--outline {
+.nexa-checkbox--outline {
   --_accent-fg: var(--_accent);
 }
-.axe-checkbox--outline.axe-checkbox--checked .axe-checkbox__box,
-.axe-checkbox--outline.axe-checkbox--indeterminate .axe-checkbox__box {
-  background: var(--axe-color-surface);
+.nexa-checkbox--outline.nexa-checkbox--checked .nexa-checkbox__box,
+.nexa-checkbox--outline.nexa-checkbox--indeterminate .nexa-checkbox__box {
+  background: var(--nexa-color-surface);
 }
 
-.axe-checkbox__label:empty {
+.nexa-checkbox__label:empty {
   display: none;
 }
 
-.axe-checkbox__helper,
-.axe-checkbox__error {
+.nexa-checkbox__helper,
+.nexa-checkbox__error {
   margin: 0;
   /* Line up with the label text, not the box. */
-  padding-inline-start: calc(var(--_size) + var(--axe-space-2));
-  font-size: var(--axe-font-size-xs);
-  color: var(--axe-color-text-muted);
+  padding-inline-start: calc(var(--_size) + var(--nexa-space-2));
+  font-size: var(--nexa-font-size-xs);
+  color: var(--nexa-color-text-muted);
 }
-.axe-checkbox__error {
-  color: var(--axe-color-danger);
+.nexa-checkbox__error {
+  color: var(--nexa-color-danger);
 }
 
-.axe-checkbox__required {
+.nexa-checkbox__required {
   margin-inline-start: 0.125rem;
-  color: var(--axe-color-danger);
+  color: var(--nexa-color-danger);
 }
 
 /* Sizes */
-.axe-checkbox--sm {
+.nexa-checkbox--sm {
   --_size: 0.875rem;
-  --_font-size: var(--axe-font-size-sm);
+  --_font-size: var(--nexa-font-size-sm);
 }
-.axe-checkbox--lg {
+.nexa-checkbox--lg {
   --_size: 1.375rem;
-  --_font-size: var(--axe-font-size-lg);
+  --_font-size: var(--nexa-font-size-lg);
 }
 
 /* States */
-.axe-checkbox--invalid {
-  --_border: var(--axe-color-danger);
-  --_accent: var(--axe-color-danger);
-  --_accent-fg: var(--axe-color-danger-contrast);
+.nexa-checkbox--invalid {
+  --_border: var(--nexa-color-danger);
+  --_accent: var(--nexa-color-danger);
+  --_accent-fg: var(--nexa-color-danger-contrast);
 }
-.axe-checkbox--outline.axe-checkbox--invalid {
-  --_accent-fg: var(--axe-color-danger);
+.nexa-checkbox--outline.nexa-checkbox--invalid {
+  --_accent-fg: var(--nexa-color-danger);
 }
 
-.axe-checkbox--readonly .axe-checkbox__main {
+.nexa-checkbox--readonly .nexa-checkbox__main {
   cursor: default;
 }
 
-.axe-checkbox--disabled {
+.nexa-checkbox--disabled {
   opacity: 0.55;
 }
-.axe-checkbox--disabled .axe-checkbox__main {
+.nexa-checkbox--disabled .nexa-checkbox__main {
   cursor: not-allowed;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .axe-checkbox__box {
+  .nexa-checkbox__box {
     transition: none;
   }
 }

@@ -1,13 +1,13 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { FormControl, ReactiveFormsModule, Validators } from "@angular/forms";
-import type { CheckedState } from "@axe-ui/core";
-import { AxeCheckbox } from "./checkbox";
+import type { CheckedState } from "@nexa-ui/core";
+import { NexaCheckbox } from "./checkbox";
 
 @Component({
-  imports: [AxeCheckbox],
-  template: `<axe-checkbox [(checked)]="checked" [readOnly]="readOnly()" helperText="Optional"
-    >Accept</axe-checkbox
+  imports: [NexaCheckbox],
+  template: `<nexa-checkbox [(checked)]="checked" [readOnly]="readOnly()" helperText="Optional"
+    >Accept</nexa-checkbox
   >`,
 })
 class PlainHost {
@@ -16,8 +16,8 @@ class PlainHost {
 }
 
 @Component({
-  imports: [AxeCheckbox, ReactiveFormsModule],
-  template: `<axe-checkbox [formControl]="control" errorText="Please accept">Terms</axe-checkbox>`,
+  imports: [NexaCheckbox, ReactiveFormsModule],
+  template: `<nexa-checkbox [formControl]="control" errorText="Please accept">Terms</nexa-checkbox>`,
 })
 class FormHost {
   readonly control = new FormControl(false, { nonNullable: true, validators: [Validators.requiredTrue] });
@@ -29,19 +29,19 @@ function box(root: HTMLElement): HTMLInputElement {
   return el;
 }
 
-describe("AxeCheckbox", () => {
+describe("NexaCheckbox", () => {
   it("toggles through [(checked)] and reflects state in classes", () => {
     const fixture = TestBed.createComponent(PlainHost);
     fixture.detectChanges();
     const root: HTMLElement = fixture.nativeElement;
     const input = box(root);
-    expect(input.getAttribute("aria-describedby")).toBe(root.querySelector(".axe-checkbox__helper")?.id);
+    expect(input.getAttribute("aria-describedby")).toBe(root.querySelector(".nexa-checkbox__helper")?.id);
 
     input.click();
     fixture.detectChanges();
     expect(fixture.componentInstance.checked()).toBe(true);
-    expect(root.querySelector("axe-checkbox")?.getAttribute("data-state")).toBe("checked");
-    expect(root.querySelector("axe-checkbox")?.classList.contains("axe-checkbox--checked")).toBe(true);
+    expect(root.querySelector("nexa-checkbox")?.getAttribute("data-state")).toBe("checked");
+    expect(root.querySelector("nexa-checkbox")?.classList.contains("nexa-checkbox--checked")).toBe(true);
   });
 
   it("shows indeterminate and resolves it to checked on click", () => {
@@ -91,13 +91,13 @@ describe("AxeCheckbox", () => {
       fixture.detectChanges();
       const root: HTMLElement = fixture.nativeElement;
       const input = box(root);
-      expect(root.querySelector(".axe-checkbox__required")).not.toBeNull();
-      expect(root.querySelector(".axe-checkbox__error")).toBeNull();
+      expect(root.querySelector(".nexa-checkbox__required")).not.toBeNull();
+      expect(root.querySelector(".nexa-checkbox__error")).toBeNull();
 
       input.dispatchEvent(new Event("blur"));
       fixture.detectChanges();
       expect(input.getAttribute("aria-invalid")).toBe("true");
-      expect(root.querySelector(".axe-checkbox__error")?.textContent).toContain("Please accept");
+      expect(root.querySelector(".nexa-checkbox__error")?.textContent).toContain("Please accept");
     });
 
     it("follows the control's disabled state", () => {

@@ -1,4 +1,4 @@
-import { passwordRules } from "@axe-ui/core";
+import { passwordRules } from "@nexa-ui/core";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { PasswordInput } from "./password-input";
@@ -35,7 +35,7 @@ describe("<PasswordInput>", () => {
     fireEvent.change(input, { target: { value: "abc" } });
     expect(live.textContent).toBe("1 of 5 requirements met");
     expect(screen.getByText("A lowercase letter").closest("li")?.className).toContain(
-      "axe-password__rule--met",
+      "nexa-password__rule--met",
     );
     expect(screen.getByText("A lowercase letter").textContent).toBe("A lowercase letter: met");
 

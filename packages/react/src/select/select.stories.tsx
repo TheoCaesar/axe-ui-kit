@@ -1,4 +1,4 @@
-import { INPUT_SIZES, INPUT_VARIANTS, type ListboxOption } from "@axe-ui/core";
+import { INPUT_SIZES, INPUT_VARIANTS, type ListboxOption } from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { Avatar } from "../avatar/avatar";

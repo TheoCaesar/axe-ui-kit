@@ -28,10 +28,10 @@ const key = (name: string, init = {}) => ({
 describe("slider", () => {
   it("builds class names", () => {
     expect(getSliderClassName()).toBe(
-      "axe-slider axe-slider--md axe-slider--primary axe-slider--bubble-auto",
+      "nexa-slider nexa-slider--md nexa-slider--primary nexa-slider--bubble-auto",
     );
     expect(getSliderClassName({ vertical: true, marks: [{ value: 1, label: "One" }] })).toContain(
-      "axe-slider--vertical axe-slider--labelled",
+      "nexa-slider--vertical nexa-slider--labelled",
     );
   });
 

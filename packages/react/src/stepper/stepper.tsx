@@ -14,7 +14,7 @@ import {
   type StepOptions,
   type StepperLabels,
   type StepperOptions,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import {
   Children,
   createContext,
@@ -129,7 +129,7 @@ export function StepperList({ children, className, ...props }: HTMLAttributes<HT
   const count = steps.length;
   useLayoutEffect(() => setCount(count), [setCount, count]);
   return (
-    <ol {...props} className={cx("axe-stepper__list", className)}>
+    <ol {...props} className={cx("nexa-stepper__list", className)}>
       {steps.map((step, index) => (
         <StepIndexContext.Provider key={index} value={index}>
           {step}
@@ -173,23 +173,23 @@ export function Step({
   const statusText = getStepStatusText(indicator, labels);
 
   const header = {
-    className: "axe-stepper__header",
+    className: "nexa-stepper__header",
     "aria-current": status === "current" ? ("step" as const) : undefined,
     children: (
       <>
-        <span className="axe-stepper__indicator" aria-hidden="true">
+        <span className="nexa-stepper__indicator" aria-hidden="true">
           {indicator === "error" && <PathIcon d={STEPPER_ERROR_ICON_PATH} />}
-          {indicator === "loading" && <span className="axe-stepper__spinner" />}
+          {indicator === "loading" && <span className="nexa-stepper__spinner" />}
           {indicator === "check" && <PathIcon d={STEPPER_CHECK_ICON_PATH} />}
           {indicator === "number" && (icon ?? index + 1)}
         </span>
-        <span className="axe-stepper__text">
-          <span className="axe-stepper__label" id={getStepIds(baseId, index).label}>
+        <span className="nexa-stepper__text">
+          <span className="nexa-stepper__label" id={getStepIds(baseId, index).label}>
             {label}
           </span>
-          {description != null && <span className="axe-stepper__description">{description}</span>}
-          {optional && <span className="axe-stepper__optional">{labels.optional}</span>}
-          {statusText && <span className="axe-stepper__status">{statusText}</span>}
+          {description != null && <span className="nexa-stepper__description">{description}</span>}
+          {optional && <span className="nexa-stepper__optional">{labels.optional}</span>}
+          {statusText && <span className="nexa-stepper__status">{statusText}</span>}
         </span>
       </>
     ),
@@ -201,9 +201,9 @@ export function Step({
       ) : (
         <div {...header} />
       )}
-      <span className="axe-stepper__separator" aria-hidden="true" />
+      <span className="nexa-stepper__separator" aria-hidden="true" />
       {children != null && (
-        <div className="axe-stepper__inline" hidden={status !== "current"}>
+        <div className="nexa-stepper__inline" hidden={status !== "current"}>
           {children}
         </div>
       )}
@@ -228,7 +228,7 @@ export function StepperPanel({ step, className, ...props }: StepperPanelProps) {
       aria-labelledby={ids?.label}
       {...props}
       hidden={!visible}
-      className={cx("axe-stepper__panel", className)}
+      className={cx("nexa-stepper__panel", className)}
     />
   );
 }

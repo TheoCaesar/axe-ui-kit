@@ -1,8 +1,8 @@
-import { SLIDER_BUBBLES, SLIDER_COLORS, SLIDER_SIZES, SLIDER_TRACKS, type SliderMark } from "@axe-ui/core";
+import { SLIDER_BUBBLES, SLIDER_COLORS, SLIDER_SIZES, SLIDER_TRACKS, type SliderMark } from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@analogjs/storybook-angular";
 import { FormControl, ReactiveFormsModule, Validators } from "@angular/forms";
-import { AxeInput } from "../input/input";
-import { AxeSlider } from "./slider";
+import { NexaInput } from "../input/input";
+import { NexaSlider } from "./slider";
 
 type Args = {
   label: string;
@@ -61,8 +61,8 @@ const meta: Meta<Args> = {
   },
   render: (args) => ({
     props: args,
-    moduleMetadata: { imports: [AxeSlider] },
-    template: `<div style="width: 20rem"><axe-slider [label]="label" [errorText]="errorText" [(value)]="value"
+    moduleMetadata: { imports: [NexaSlider] },
+    template: `<div style="width: 20rem"><nexa-slider [label]="label" [errorText]="errorText" [(value)]="value"
       [min]="min" [max]="max" [step]="step" [minDistance]="minDistance" [marks]="marks" [size]="size"
       [color]="color" [track]="track" [origin]="origin" [bubble]="bubble" [showValue]="showValue"
       [formatValue]="formatValue" [thumbLabels]="thumbLabels" [reversed]="reversed" [disabled]="disabled"
@@ -108,11 +108,11 @@ export const OnlyTheMarks: Story = { args: { ...MarksWithLabels.args, step: null
 
 export const Sizes: Story = {
   render: () => ({
-    moduleMetadata: { imports: [AxeSlider] },
+    moduleMetadata: { imports: [NexaSlider] },
     template: `<div style="display: grid; gap: 2rem; width: 20rem">
-      <axe-slider label="sm" size="sm" [value]="50" />
-      <axe-slider label="md" size="md" [value]="50" />
-      <axe-slider label="lg" size="lg" [value]="50" />
+      <nexa-slider label="sm" size="sm" [value]="50" />
+      <nexa-slider label="md" size="md" [value]="50" />
+      <nexa-slider label="lg" size="lg" [value]="50" />
     </div>`,
   }),
 };
@@ -120,9 +120,9 @@ export const Sizes: Story = {
 export const Colors: Story = {
   render: () => ({
     props: { colors: SLIDER_COLORS },
-    moduleMetadata: { imports: [AxeSlider] },
+    moduleMetadata: { imports: [NexaSlider] },
     template: `<div style="display: grid; gap: 2rem; width: 20rem">
-      @for (color of colors; track color) { <axe-slider [label]="color" [color]="color" [value]="50" /> }
+      @for (color of colors; track color) { <nexa-slider [label]="color" [color]="color" [value]="50" /> }
     </div>`,
   }),
 };
@@ -130,26 +130,26 @@ export const Colors: Story = {
 export const Vertical: Story = {
   render: () => ({
     props: { temperatures },
-    moduleMetadata: { imports: [AxeSlider] },
+    moduleMetadata: { imports: [NexaSlider] },
     template: `<div style="display: flex; gap: 3rem">
-      <axe-slider vertical ariaLabel="Bass" [value]="30" />
-      <axe-slider vertical ariaLabel="Middle" [value]="[30, 70]" />
-      <axe-slider vertical ariaLabel="Temperature" [value]="37" [marks]="temperatures" />
+      <nexa-slider vertical ariaLabel="Bass" [value]="30" />
+      <nexa-slider vertical ariaLabel="Middle" [value]="[30, 70]" />
+      <nexa-slider vertical ariaLabel="Temperature" [value]="37" [marks]="temperatures" />
     </div>`,
   }),
 };
 
 export const WithIcons: Story = {
   render: () => ({
-    moduleMetadata: { imports: [AxeSlider] },
-    template: `<div style="width: 20rem"><axe-slider label="Volume" [value]="40">
-      <svg axePrefix width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    moduleMetadata: { imports: [NexaSlider] },
+    template: `<div style="width: 20rem"><nexa-slider label="Volume" [value]="40">
+      <svg nexaPrefix width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M11 5 6 9H2v6h4l5 4z" />
       </svg>
-      <svg axeSuffix width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg nexaSuffix width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />
       </svg>
-    </axe-slider></div>`,
+    </nexa-slider></div>`,
   }),
 };
 
@@ -157,11 +157,11 @@ export const WithIcons: Story = {
 export const WithNumberField: Story = {
   render: () => ({
     props: { value: 30, clamp: (text: string) => Math.min(100, Math.max(0, Number(text) || 0)) },
-    moduleMetadata: { imports: [AxeSlider, AxeInput] },
+    moduleMetadata: { imports: [NexaSlider, NexaInput] },
     template: `<div style="display: flex; align-items: end; gap: 1rem; width: 26rem">
-      <axe-slider style="flex: 1" label="Width" [(value)]="value" />
-      <axe-input style="flex: none" ariaLabel="Width in percent" type="number" size="sm" [value]="'' + value"
-        (valueChange)="value = clamp($event)"><span axeSuffix>%</span></axe-input>
+      <nexa-slider style="flex: 1" label="Width" [(value)]="value" />
+      <nexa-input style="flex: none" ariaLabel="Width in percent" type="number" size="sm" [value]="'' + value"
+        (valueChange)="value = clamp($event)"><span nexaSuffix>%</span></nexa-input>
     </div>`,
   }),
 };
@@ -170,9 +170,9 @@ export const WithNumberField: Story = {
 export const ChangeAndCommit: Story = {
   render: () => ({
     props: { value: [20, 60], committed: [20, 60] },
-    moduleMetadata: { imports: [AxeSlider] },
+    moduleMetadata: { imports: [NexaSlider] },
     template: `<div style="width: 20rem">
-      <axe-slider label="Price" [(value)]="value" (valueCommit)="committed = $event" />
+      <nexa-slider label="Price" [(value)]="value" (valueCommit)="committed = $event" />
       <p>Now {{ value.join("–") }}, searched for {{ committed.join("–") }}</p>
     </div>`,
   }),
@@ -180,9 +180,9 @@ export const ChangeAndCommit: Story = {
 
 export const RightToLeft: Story = {
   render: () => ({
-    moduleMetadata: { imports: [AxeSlider] },
+    moduleMetadata: { imports: [NexaSlider] },
     template: `<div dir="rtl" style="width: 20rem">
-      <axe-slider label="Volume (right to left)" showValue marks step="10" [value]="30" />
+      <nexa-slider label="Volume (right to left)" showValue marks step="10" [value]="30" />
     </div>`,
   }),
 };
@@ -190,9 +190,9 @@ export const RightToLeft: Story = {
 export const ReactiveForm: Story = {
   render: () => ({
     props: { control: new FormControl(40, Validators.max(80)) },
-    moduleMetadata: { imports: [AxeSlider, ReactiveFormsModule] },
+    moduleMetadata: { imports: [NexaSlider, ReactiveFormsModule] },
     template: `<div style="width: 20rem">
-      <axe-slider label="Volume" helperText="Go above 80 to see the error." errorText="80 at most."
+      <nexa-slider label="Volume" helperText="Go above 80 to see the error." errorText="80 at most."
         [formControl]="control" />
       <p>Value: {{ control.value }}</p>
     </div>`,

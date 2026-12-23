@@ -1,8 +1,8 @@
-import { ACCORDION_CHEVRON_POSITIONS, ACCORDION_SIZES, ACCORDION_VARIANTS } from "@axe-ui/core";
+import { ACCORDION_CHEVRON_POSITIONS, ACCORDION_SIZES, ACCORDION_VARIANTS } from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@analogjs/storybook-angular";
 import { signal } from "@angular/core";
-import { AxeButton } from "../button/button";
-import { AXE_ACCORDION } from "./accordion";
+import { NexaButton } from "../button/button";
+import { NEXA_ACCORDION } from "./accordion";
 
 type Args = {
   variant: (typeof ACCORDION_VARIANTS)[number];
@@ -14,17 +14,17 @@ type Args = {
   value: string[];
 };
 
-const imports = [...AXE_ACCORDION];
+const imports = [...NEXA_ACCORDION];
 const items = `
-  <axe-accordion-item value="shipping" heading="How long does shipping take?">
+  <nexa-accordion-item value="shipping" heading="How long does shipping take?">
     Two to four working days. You get a tracking link by email.
-  </axe-accordion-item>
-  <axe-accordion-item value="returns" heading="Can I return an item?">
+  </nexa-accordion-item>
+  <nexa-accordion-item value="returns" heading="Can I return an item?">
     Yes, within 30 days and free of charge, as long as it is unused.
-  </axe-accordion-item>
-  <axe-accordion-item value="payment" heading="Which payment methods do you accept?">
+  </nexa-accordion-item>
+  <nexa-accordion-item value="payment" heading="Which payment methods do you accept?">
     Cards, bank transfer and most mobile wallets.
-  </axe-accordion-item>`;
+  </nexa-accordion-item>`;
 
 const meta: Meta<Args> = {
   title: "Components/Accordion",
@@ -46,8 +46,8 @@ const meta: Meta<Args> = {
     props: args,
     moduleMetadata: { imports },
     template: `<div style="width: min(32rem, 90vw)">
-      <axe-accordion [variant]="variant" [size]="size" [chevronPosition]="chevronPosition" [multiple]="multiple"
-        [collapsible]="collapsible" [disabled]="disabled" [(value)]="value">${items}</axe-accordion>
+      <nexa-accordion [variant]="variant" [size]="size" [chevronPosition]="chevronPosition" [multiple]="multiple"
+        [collapsible]="collapsible" [disabled]="disabled" [(value)]="value">${items}</nexa-accordion>
     </div>`,
   }),
 };
@@ -67,9 +67,9 @@ export const Sizes: Story = {
   render: () => ({
     moduleMetadata: { imports },
     template: `<div style="width: min(32rem, 90vw); display: grid; gap: 2rem">
-      <axe-accordion size="sm" variant="contained">${items}</axe-accordion>
-      <axe-accordion size="md" variant="contained">${items}</axe-accordion>
-      <axe-accordion size="lg" variant="contained">${items}</axe-accordion>
+      <nexa-accordion size="sm" variant="contained">${items}</nexa-accordion>
+      <nexa-accordion size="md" variant="contained">${items}</nexa-accordion>
+      <nexa-accordion size="lg" variant="contained">${items}</nexa-accordion>
     </div>`,
   }),
 };
@@ -78,17 +78,17 @@ export const IconsAndDescriptions: Story = {
   render: () => ({
     moduleMetadata: { imports },
     template: `<div style="width: min(32rem, 90vw)">
-      <axe-accordion variant="separated" [value]="['profile']">
-        <axe-accordion-item value="profile" heading="Profile" description="Name, photo and contact details">
-          <svg axeAccordionIcon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <nexa-accordion variant="separated" [value]="['profile']">
+        <nexa-accordion-item value="profile" heading="Profile" description="Name, photo and contact details">
+          <svg nexaAccordionIcon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
           </svg>
           Your profile is visible to your team.
-        </axe-accordion-item>
-        <axe-accordion-item value="billing" heading="Billing" description="Only for administrators" disabled>
+        </nexa-accordion-item>
+        <nexa-accordion-item value="billing" heading="Billing" description="Only for administrators" disabled>
           Invoices
-        </axe-accordion-item>
-      </axe-accordion>
+        </nexa-accordion-item>
+      </nexa-accordion>
     </div>`,
   }),
 };
@@ -101,12 +101,12 @@ export const Controlled: Story = {
         open,
         toggleAll: () => open.set(open().length ? [] : ["shipping", "returns", "payment"]),
       },
-      moduleMetadata: { imports: [...imports, AxeButton] },
+      moduleMetadata: { imports: [...imports, NexaButton] },
       template: `<div style="width: min(32rem, 90vw)">
-        <button axeButton size="sm" variant="secondary" (click)="toggleAll()">
+        <button nexaButton size="sm" variant="secondary" (click)="toggleAll()">
           {{ open().length ? "Close all" : "Open all" }}
         </button>
-        <axe-accordion multiple [value]="open()" (valueChange)="open.set($event)">${items}</axe-accordion>
+        <nexa-accordion multiple [value]="open()" (valueChange)="open.set($event)">${items}</nexa-accordion>
       </div>`,
     };
   },

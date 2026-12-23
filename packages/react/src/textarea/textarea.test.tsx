@@ -52,6 +52,6 @@ describe("<Textarea>", () => {
     const field = screen.getByRole<HTMLTextAreaElement>("textbox");
     // jsdom has no layout (scrollHeight 0), so this is the minimum: 2 rows × 1.5 × 16px.
     expect(field.style.height).toBe("48px");
-    expect(field.closest(".axe-textarea")?.className).toContain("axe-textarea--resize-none");
+    expect(field.closest(".nexa-textarea")?.className).toContain("nexa-textarea--resize-none");
   });
 });

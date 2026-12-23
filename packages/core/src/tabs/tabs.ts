@@ -9,13 +9,13 @@ import { resolveOptions } from "../utils/resolve";
  *
  * Anatomy:
  *
- *   div.axe-tabs                       root, modifier classes
- *     div.axe-tabs__list               role="tablist"
- *       button.axe-tabs__tab           role="tab", one per tab
- *         span.axe-tabs__icon          optional icon (decorative, aria-hidden)
- *         span.axe-tabs__label         the text (may be left out for icon-only tabs)
- *         span.axe-tabs__badge         optional count or status, e.g. "3" or "99+"
- *     div.axe-tabs__panel              role="tabpanel", one per tab
+ *   div.nexa-tabs                       root, modifier classes
+ *     div.nexa-tabs__list               role="tablist"
+ *       button.nexa-tabs__tab           role="tab", one per tab
+ *         span.nexa-tabs__icon          optional icon (decorative, aria-hidden)
+ *         span.nexa-tabs__label         the text (may be left out for icon-only tabs)
+ *         span.nexa-tabs__badge         optional count or status, e.g. "3" or "99+"
+ *     div.nexa-tabs__panel              role="tabpanel", one per tab
  *
  * Keyboard: only the active tab is in the Tab order ("roving tabindex").
  * Arrow keys move between tabs (Left/Right, or Up/Down when vertical), Home
@@ -67,7 +67,7 @@ export const TABS_DEFAULTS: ResolvedTabsOptions = {
   dir: "ltr",
 };
 
-export const TABS_CLASS = "axe-tabs";
+export const TABS_CLASS = "nexa-tabs";
 
 export function resolveTabsOptions(options: TabsOptions = {}): ResolvedTabsOptions {
   return resolveOptions(TABS_DEFAULTS, options);

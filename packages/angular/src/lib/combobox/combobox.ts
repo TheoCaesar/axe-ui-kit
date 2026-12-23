@@ -22,45 +22,45 @@ import {
   layerStack,
   toggleListboxValue,
   type ComboboxFilter,
-} from "@axe-ui/core";
-import { AxeListboxField, AxeListboxPopup } from "../listbox/listbox";
+} from "@nexa-ui/core";
+import { NexaListboxField, NexaListboxPopup } from "../listbox/listbox";
 import { optionalNumber } from "../utils/floating";
 
 /**
  * A text field that searches a list of options (autocomplete).
  *
- *   <axe-combobox label="Country" [options]="countries" [(value)]="country" />
- *   <axe-combobox label="Country" [options]="countries" [formControl]="country" />
+ *   <nexa-combobox label="Country" [options]="countries" [(value)]="country" />
+ *   <nexa-combobox label="Country" [options]="countries" [formControl]="country" />
  *
  * `multiple` shows chosen options as chips. For options from a server set
  * `[filter]="false"` and `loading`, and load in `(inputChange)`.
  */
 @Component({
-  selector: "axe-combobox",
-  imports: [AxeListboxPopup],
+  selector: "nexa-combobox",
+  imports: [NexaListboxPopup],
   host: { "[class]": "className()" },
   template: `
     @if (label()) {
-      <label class="axe-input__label" [id]="ids().label" [for]="ids().input">
+      <label class="nexa-input__label" [id]="ids().label" [for]="ids().input">
         {{ label() }}
         @if (isRequired()) {
-          <span class="axe-input__required" aria-hidden="true">*</span>
+          <span class="nexa-input__required" aria-hidden="true">*</span>
         }
       </label>
     }
-    <div class="axe-input__control" #control (mousedown)="keepFocus($event)">
-      <span class="axe-input__prefix"><ng-content select="[axePrefix]" /></span>
-      <div class="axe-combobox__values">
+    <div class="nexa-input__control" #control (mousedown)="keepFocus($event)">
+      <span class="nexa-input__prefix"><ng-content select="[nexaPrefix]" /></span>
+      <div class="nexa-combobox__values">
         @if (multiple()) {
           @for (chip of chips(); track chip.value) {
-            <span class="axe-combobox__chip">
-              <span class="axe-combobox__chip-label">{{ chip.label }}</span>
+            <span class="nexa-combobox__chip">
+              <span class="nexa-combobox__chip-label">{{ chip.label }}</span>
               @if (!locked()) {
                 <!-- Not in the Tab order: Backspace removes chips from the keyboard. -->
                 <button
                   type="button"
                   tabindex="-1"
-                  class="axe-combobox__chip-remove"
+                  class="nexa-combobox__chip-remove"
                   [attr.aria-label]="removeLabel()(chip.label)"
                   (click)="remove(chip.value)"
                 >
@@ -81,7 +81,7 @@ import { optionalNumber } from "../utils/floating";
         <input
           #native
           type="text"
-          class="axe-input__native"
+          class="nexa-input__native"
           autocomplete="off"
           [id]="attrs().id"
           [value]="text()"
@@ -106,10 +106,10 @@ import { optionalNumber } from "../utils/floating";
         />
       </div>
       @if (loading()) {
-        <span class="axe-input__spinner" aria-hidden="true"></span>
+        <span class="nexa-input__spinner" aria-hidden="true"></span>
       }
       @if (clearVisible()) {
-        <button type="button" class="axe-select__clear" [attr.aria-label]="clearLabel()" (click)="clear()">
+        <button type="button" class="nexa-select__clear" [attr.aria-label]="clearLabel()" (click)="clear()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <path [attr.d]="clearPath" />
           </svg>
@@ -118,7 +118,7 @@ import { optionalNumber } from "../utils/floating";
       <button
         type="button"
         tabindex="-1"
-        class="axe-select__chevron"
+        class="nexa-select__chevron"
         [disabled]="locked()"
         [attr.aria-label]="toggleLabel()"
         [attr.aria-expanded]="open()"
@@ -131,12 +131,12 @@ import { optionalNumber } from "../utils/floating";
       </button>
     </div>
     @if (showError()) {
-      <div class="axe-input__footer">
-        <p class="axe-input__error" [id]="ids().error">{{ errorText() }}</p>
+      <div class="nexa-input__footer">
+        <p class="nexa-input__error" [id]="ids().error">{{ errorText() }}</p>
       </div>
     } @else if (helperText()) {
-      <div class="axe-input__footer">
-        <p class="axe-input__helper" [id]="ids().helper">{{ helperText() }}</p>
+      <div class="nexa-input__footer">
+        <p class="nexa-input__helper" [id]="ids().helper">{{ helperText() }}</p>
       </div>
     }
     @if (name()) {
@@ -145,7 +145,7 @@ import { optionalNumber } from "../utils/floating";
       }
     }
     @if (open()) {
-      <axe-listbox-popup
+      <nexa-listbox-popup
         [baseId]="baseId"
         [anchor]="control"
         [options]="items()"
@@ -167,7 +167,7 @@ import { optionalNumber } from "../utils/floating";
     }
   `,
 })
-export class AxeCombobox extends AxeListboxField {
+export class NexaCombobox extends NexaListboxField {
   readonly placeholder = input<string>();
   /** "contains" (default), "startsWith", your own test, or `false` when a server filters. */
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- so a test can take the app's own option type

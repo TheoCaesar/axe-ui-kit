@@ -14,7 +14,7 @@ describe("<Badge>", () => {
     const badge = screen.getByTestId("b");
     expect(badge.textContent).toBe("Paid");
     expect(badge.className).toBe(
-      "axe-badge axe-badge--solid axe-badge--success axe-badge--md axe-badge--pill",
+      "nexa-badge nexa-badge--solid nexa-badge--success nexa-badge--md nexa-badge--pill",
     );
   });
 });
@@ -26,7 +26,7 @@ describe("<BadgeAnchor>", () => {
         <button>Inbox</button>
       </BadgeAnchor>,
     );
-    const indicator = container.querySelector(".axe-badge--floating");
+    const indicator = container.querySelector(".nexa-badge--floating");
     expect(indicator?.textContent).toBe("99+");
     expect(indicator?.getAttribute("aria-hidden")).toBeNull();
     expect(screen.getByRole("button", { name: "Inbox" })).toBeTruthy();
@@ -38,20 +38,20 @@ describe("<BadgeAnchor>", () => {
         <span>Mail</span>
       </BadgeAnchor>,
     );
-    expect(container.querySelector(".axe-badge--floating")?.getAttribute("aria-hidden")).toBe("true");
-    expect(screen.getByText("4 unread messages").className).toBe("axe-badge-anchor__sr");
+    expect(container.querySelector(".nexa-badge--floating")?.getAttribute("aria-hidden")).toBe("true");
+    expect(screen.getByText("4 unread messages").className).toBe("nexa-badge-anchor__sr");
   });
 
   it("hides for zero and when invisible, and shows dots", () => {
     const { container, rerender } = render(<BadgeAnchor content={0}>x</BadgeAnchor>);
-    expect(container.querySelector(".axe-badge--hidden")).not.toBeNull();
+    expect(container.querySelector(".nexa-badge--hidden")).not.toBeNull();
 
     rerender(
       <BadgeAnchor content={3} invisible label="3 new">
         x
       </BadgeAnchor>,
     );
-    expect(container.querySelector(".axe-badge--hidden")).not.toBeNull();
+    expect(container.querySelector(".nexa-badge--hidden")).not.toBeNull();
     expect(screen.queryByText("3 new")).toBeNull();
 
     rerender(
@@ -59,9 +59,9 @@ describe("<BadgeAnchor>", () => {
         x
       </BadgeAnchor>,
     );
-    const dot = container.querySelector(".axe-badge--dot");
+    const dot = container.querySelector(".nexa-badge--dot");
     expect(dot?.textContent).toBe("");
     expect(dot?.getAttribute("aria-hidden")).toBe("true");
-    expect(dot?.className).toContain("axe-badge--circular");
+    expect(dot?.className).toContain("nexa-badge--circular");
   });
 });

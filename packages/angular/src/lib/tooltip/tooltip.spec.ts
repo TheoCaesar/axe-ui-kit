@@ -1,13 +1,13 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
-import { resetHoverGroup, type TooltipRelationship } from "@axe-ui/core";
-import { AxeTooltip } from "./tooltip";
+import { resetHoverGroup, type TooltipRelationship } from "@nexa-ui/core";
+import { NexaTooltip } from "./tooltip";
 
 @Component({
-  imports: [AxeTooltip],
+  imports: [NexaTooltip],
   template: `
     <button
-      [axeTooltip]="text()"
+      [nexaTooltip]="text()"
       [tooltipRelationship]="relationship()"
       tooltipOpenDelay="0"
       tooltipCloseDelay="0"
@@ -15,7 +15,7 @@ import { AxeTooltip } from "./tooltip";
     >
       ×
     </button>
-    <button [axeTooltip]="rich" tooltipOpenDelay="0">Rich</button>
+    <button [nexaTooltip]="rich" tooltipOpenDelay="0">Rich</button>
     <ng-template #rich
       >Some <b>{{ word() }}</b></ng-template
     >
@@ -40,7 +40,7 @@ async function setup() {
 }
 const tip = () => document.querySelector<HTMLElement>("[role=tooltip]");
 
-describe("AxeTooltip", () => {
+describe("NexaTooltip", () => {
   it("shows on hover in <body>, describes the trigger, and cleans up after itself", async () => {
     const { button, send } = await setup();
     await send(button, "pointerenter");

@@ -1,93 +1,93 @@
 /*
- * Popover styles. Class names come from @axe-ui/core (getPopoverClassName).
- * The arrow (.axe-floating-arrow) is styled in tooltip.css.
+ * Popover styles. Class names come from @nexa-ui/core (getPopoverClassName).
+ * The arrow (.nexa-floating-arrow) is styled in tooltip.css.
  */
 
-.axe-popover,
-.axe-popover *,
-.axe-popover *::before,
-.axe-popover *::after {
+.nexa-popover,
+.nexa-popover *,
+.nexa-popover *::before,
+.nexa-popover *::after {
   box-sizing: border-box;
 }
 
-.axe-popover {
-  --_bg: var(--axe-color-surface-raised);
-  --_border: var(--axe-color-border);
+.nexa-popover {
+  --_bg: var(--nexa-color-surface-raised);
+  --_border: var(--nexa-color-border);
   --_width: 20rem;
 
   position: absolute;
   top: 0;
   left: 0;
-  z-index: var(--axe-z-overlay);
+  z-index: var(--nexa-z-overlay);
   width: var(--_width);
-  max-width: min(var(--_width), var(--axe-available-width, 100vw));
-  padding: var(--axe-space-4);
+  max-width: min(var(--_width), var(--nexa-available-width, 100vw));
+  padding: var(--nexa-space-4);
   border: 1px solid var(--_border);
-  border-radius: var(--axe-radius-md);
+  border-radius: var(--nexa-radius-md);
   background: var(--_bg);
-  color: var(--axe-color-text);
-  box-shadow: var(--axe-shadow-md);
-  font-family: var(--axe-font-family);
-  font-size: var(--axe-font-size-sm);
+  color: var(--nexa-color-text);
+  box-shadow: var(--nexa-shadow-md);
+  font-family: var(--nexa-font-family);
+  font-size: var(--nexa-font-size-sm);
   line-height: 1.5;
-  animation: axe-popover-in var(--axe-motion-duration-fast) var(--axe-motion-easing);
+  animation: nexa-popover-in var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
 }
 
-.axe-popover:focus {
+.nexa-popover:focus {
   outline: none;
 }
-.axe-popover:focus-visible {
-  outline: 2px solid var(--axe-color-focus);
+.nexa-popover:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
   outline-offset: 2px;
 }
 
 /* Sizes */
-.axe-popover--auto {
+.nexa-popover--auto {
   width: max-content;
-  max-width: var(--axe-available-width, 100vw);
+  max-width: var(--nexa-available-width, 100vw);
 }
-.axe-popover--sm {
+.nexa-popover--sm {
   --_width: 14rem;
 
-  padding: var(--axe-space-3);
+  padding: var(--nexa-space-3);
 }
-.axe-popover--lg {
+.nexa-popover--lg {
   --_width: 28rem;
 
-  padding: var(--axe-space-5);
+  padding: var(--nexa-space-5);
 }
-.axe-popover--match-trigger {
-  min-width: var(--axe-anchor-width);
+.nexa-popover--match-trigger {
+  min-width: var(--nexa-anchor-width);
 }
 
-.axe-popover__title {
+.nexa-popover__title {
   margin: 0;
-  font-size: var(--axe-font-size-md);
-  font-weight: var(--axe-font-weight-semibold);
+  font-size: var(--nexa-font-size-md);
+  font-weight: var(--nexa-font-weight-semibold);
   line-height: 1.3;
 }
-.axe-popover--closable .axe-popover__title {
-  padding-inline-end: var(--axe-space-6);
+.nexa-popover--closable .nexa-popover__title {
+  padding-inline-end: var(--nexa-space-6);
 }
 
-.axe-popover__description {
-  margin: var(--axe-space-1) 0 0;
-  color: var(--axe-color-text-muted);
+.nexa-popover__description {
+  margin: var(--nexa-space-1) 0 0;
+  color: var(--nexa-color-text-muted);
 }
 
 /* Scrolls when the content is taller than the free space. */
-.axe-popover__body {
-  max-height: calc(var(--axe-available-height, 100vh) - 6rem);
-  margin: var(--axe-space-3) calc(var(--axe-space-1) * -1) calc(var(--axe-space-1) * -1);
+.nexa-popover__body {
+  max-height: calc(var(--nexa-available-height, 100vh) - 6rem);
+  margin: var(--nexa-space-3) calc(var(--nexa-space-1) * -1) calc(var(--nexa-space-1) * -1);
   /* Room for focus rings, see dialog.css. */
-  padding: var(--axe-space-1);
+  padding: var(--nexa-space-1);
   overflow-y: auto;
 }
 
-.axe-popover__close {
+.nexa-popover__close {
   position: absolute;
-  top: var(--axe-space-2);
-  inset-inline-end: var(--axe-space-2);
+  top: var(--nexa-space-2);
+  inset-inline-end: var(--nexa-space-2);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -95,25 +95,25 @@
   height: 1.75rem;
   padding: 0;
   border: 0;
-  border-radius: var(--axe-radius-sm);
+  border-radius: var(--nexa-radius-sm);
   background: transparent;
-  color: var(--axe-color-text-muted);
+  color: var(--nexa-color-text-muted);
   cursor: pointer;
 }
-.axe-popover__close > svg {
+.nexa-popover__close > svg {
   width: 1rem;
   height: 1rem;
 }
-.axe-popover__close:hover {
-  background: var(--axe-color-secondary);
-  color: var(--axe-color-text);
+.nexa-popover__close:hover {
+  background: var(--nexa-color-secondary);
+  color: var(--nexa-color-text);
 }
-.axe-popover__close:focus-visible {
-  outline: 2px solid var(--axe-color-focus);
+.nexa-popover__close:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
   outline-offset: 1px;
 }
 
-@keyframes axe-popover-in {
+@keyframes nexa-popover-in {
   from {
     opacity: 0;
     scale: 0.97;
@@ -121,7 +121,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .axe-popover {
+  .nexa-popover {
     animation: none;
   }
 }

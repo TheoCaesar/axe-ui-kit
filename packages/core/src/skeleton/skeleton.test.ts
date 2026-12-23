@@ -3,12 +3,12 @@ import { getSkeletonClassName, getSkeletonLineWidths, getSkeletonStyle, toCssSiz
 
 describe("getSkeletonClassName", () => {
   it("builds classes, leaving out animation none", () => {
-    expect(getSkeletonClassName()).toBe("axe-skeleton axe-skeleton--text axe-skeleton--pulse");
+    expect(getSkeletonClassName()).toBe("nexa-skeleton nexa-skeleton--text nexa-skeleton--pulse");
     expect(getSkeletonClassName({ variant: "circular", animation: "wave" })).toBe(
-      "axe-skeleton axe-skeleton--circular axe-skeleton--wave",
+      "nexa-skeleton nexa-skeleton--circular nexa-skeleton--wave",
     );
     expect(getSkeletonClassName({ variant: "rounded", animation: "none" }, true)).toBe(
-      "axe-skeleton axe-skeleton--rounded axe-skeleton--has-children",
+      "nexa-skeleton nexa-skeleton--rounded nexa-skeleton--has-children",
     );
   });
 });

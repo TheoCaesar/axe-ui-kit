@@ -7,9 +7,9 @@ import { resolveOptions } from "../utils/resolve";
  *
  * Anatomy:
  *
- *   span.axe-spinner                   root, role="status", size/colour/thickness/speed classes
- *     span.axe-spinner__circle         the turning ring (a border with one transparent side)
- *     span.axe-spinner__label          visually hidden "Loading" for screen readers
+ *   span.nexa-spinner                   root, role="status", size/colour/thickness/speed classes
+ *     span.nexa-spinner__circle         the turning ring (a border with one transparent side)
+ *     span.nexa-spinner__label          visually hidden "Loading" for screen readers
  */
 
 export const SPINNER_SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
@@ -47,7 +47,7 @@ export const SPINNER_DEFAULTS: ResolvedSpinnerOptions = {
   speed: "normal",
 };
 
-export const SPINNER_CLASS = "axe-spinner";
+export const SPINNER_CLASS = "nexa-spinner";
 
 export function resolveSpinnerOptions(options: SpinnerOptions = {}): ResolvedSpinnerOptions {
   return resolveOptions(SPINNER_DEFAULTS, options);

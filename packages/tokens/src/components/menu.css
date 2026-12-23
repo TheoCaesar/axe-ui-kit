@@ -1,54 +1,54 @@
 /*
- * Menu styles. Class names come from @axe-ui/core (getMenuClassName,
+ * Menu styles. Class names come from @nexa-ui/core (getMenuClassName,
  * getMenuItemClassName). The item under the mouse has focus (see attachMenu),
  * so :focus is the only highlight.
  */
 
-.axe-menu,
-.axe-menu *,
-.axe-menu *::before,
-.axe-menu *::after {
+.nexa-menu,
+.nexa-menu *,
+.nexa-menu *::before,
+.nexa-menu *::after {
   box-sizing: border-box;
 }
 
-.axe-menu {
+.nexa-menu {
   position: absolute;
   top: 0;
   left: 0;
-  z-index: var(--axe-z-overlay);
+  z-index: var(--nexa-z-overlay);
   width: max-content;
   min-width: 10rem;
-  max-width: min(22rem, var(--axe-available-width, 100vw));
+  max-width: min(22rem, var(--nexa-available-width, 100vw));
   /* Long menus scroll instead of leaving the screen. */
-  max-height: var(--axe-available-height, 100vh);
+  max-height: var(--nexa-available-height, 100vh);
   overflow-y: auto;
-  padding: var(--axe-space-1);
-  border: 1px solid var(--axe-color-border);
-  border-radius: var(--axe-radius-md);
-  background: var(--axe-color-surface-raised);
-  color: var(--axe-color-text);
-  box-shadow: var(--axe-shadow-md);
-  font-family: var(--axe-font-family);
-  font-size: var(--axe-font-size-sm);
+  padding: var(--nexa-space-1);
+  border: 1px solid var(--nexa-color-border);
+  border-radius: var(--nexa-radius-md);
+  background: var(--nexa-color-surface-raised);
+  color: var(--nexa-color-text);
+  box-shadow: var(--nexa-shadow-md);
+  font-family: var(--nexa-font-family);
+  font-size: var(--nexa-font-size-sm);
   line-height: 1.4;
-  animation: axe-menu-in var(--axe-motion-duration-fast) var(--axe-motion-easing);
+  animation: nexa-menu-in var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
 }
-.axe-menu:focus {
+.nexa-menu:focus {
   outline: none;
 }
-.axe-menu--match-trigger {
-  min-width: var(--axe-anchor-width);
+.nexa-menu--match-trigger {
+  min-width: var(--nexa-anchor-width);
 }
 
-.axe-menu__item {
+.nexa-menu__item {
   display: flex;
   align-items: center;
-  gap: var(--axe-space-2);
+  gap: var(--nexa-space-2);
   width: 100%;
   margin: 0;
-  padding: var(--axe-space-2);
+  padding: var(--nexa-space-2);
   border: 0;
-  border-radius: var(--axe-radius-sm);
+  border-radius: var(--nexa-radius-sm);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -57,56 +57,56 @@
   cursor: pointer;
   user-select: none;
 }
-.axe-menu__item:focus,
-.axe-menu__item[data-state="open"] {
+.nexa-menu__item:focus,
+.nexa-menu__item[data-state="open"] {
   outline: none;
-  background: var(--axe-color-surface-muted);
+  background: var(--nexa-color-surface-muted);
 }
-.axe-menu__item[aria-disabled="true"] {
+.nexa-menu__item[aria-disabled="true"] {
   opacity: 0.5;
   cursor: not-allowed;
 }
 /* The raised surface equals surface-muted in the dark theme, so mix a visible step. */
-[data-axe-theme="dark"] .axe-menu__item:focus,
-[data-axe-theme="dark"] .axe-menu__item[data-state="open"] {
-  background: color-mix(in srgb, var(--axe-color-text) 12%, transparent);
+[data-nexa-theme="dark"] .nexa-menu__item:focus,
+[data-nexa-theme="dark"] .nexa-menu__item[data-state="open"] {
+  background: color-mix(in srgb, var(--nexa-color-text) 12%, transparent);
 }
 /* Windows high contrast mode drops backgrounds; an outline stays visible. */
 @media (forced-colors: active) {
-  .axe-menu__item:focus {
+  .nexa-menu__item:focus {
     outline: 2px solid Highlight;
     outline-offset: -2px;
   }
 }
 
-.axe-menu__item--success {
-  color: var(--axe-color-success-text);
+.nexa-menu__item--success {
+  color: var(--nexa-color-success-text);
 }
-.axe-menu__item--success:focus {
-  background: var(--axe-color-success-subtle);
+.nexa-menu__item--success:focus {
+  background: var(--nexa-color-success-subtle);
 }
-.axe-menu__item--warning {
-  color: var(--axe-color-warning-text);
+.nexa-menu__item--warning {
+  color: var(--nexa-color-warning-text);
 }
-.axe-menu__item--warning:focus {
-  background: var(--axe-color-warning-subtle);
+.nexa-menu__item--warning:focus {
+  background: var(--nexa-color-warning-subtle);
 }
-.axe-menu__item--danger {
-  color: var(--axe-color-danger);
+.nexa-menu__item--danger {
+  color: var(--nexa-color-danger);
 }
-.axe-menu__item--danger:focus {
-  background: var(--axe-color-danger-subtle);
-  color: var(--axe-color-danger-text);
+.nexa-menu__item--danger:focus {
+  background: var(--nexa-color-danger-subtle);
+  color: var(--nexa-color-danger-text);
 }
 
 /* Lines up with items that have an icon or a check mark. */
-.axe-menu__item--inset {
-  padding-inline-start: calc(var(--axe-space-2) * 2 + 1rem);
+.nexa-menu__item--inset {
+  padding-inline-start: calc(var(--nexa-space-2) * 2 + 1rem);
 }
 
-.axe-menu__item-icon,
-.axe-menu__item-indicator,
-.axe-menu__item-chevron {
+.nexa-menu__item-icon,
+.nexa-menu__item-indicator,
+.nexa-menu__item-chevron {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
@@ -114,63 +114,63 @@
   width: 1rem;
   height: 1rem;
 }
-.axe-menu__item-icon > svg,
-.axe-menu__item-indicator > svg,
-.axe-menu__item-chevron > svg {
+.nexa-menu__item-icon > svg,
+.nexa-menu__item-indicator > svg,
+.nexa-menu__item-chevron > svg {
   width: 100%;
   height: 100%;
 }
-.axe-menu__item-icon:empty {
+.nexa-menu__item-icon:empty {
   display: none;
 }
-.axe-menu__item-indicator {
-  color: var(--axe-color-primary);
+.nexa-menu__item-indicator {
+  color: var(--nexa-color-primary);
 }
-.axe-menu__item-dot {
+.nexa-menu__item-dot {
   width: 0.5rem;
   height: 0.5rem;
-  border-radius: var(--axe-radius-full);
+  border-radius: var(--nexa-radius-full);
   background: currentColor;
 }
-.axe-menu__item-label {
+.nexa-menu__item-label {
   flex: 1;
   min-width: 0;
 }
-.axe-menu__item-shortcut {
-  margin-inline-start: var(--axe-space-5);
-  color: var(--axe-color-text-muted);
-  font-size: var(--axe-font-size-xs);
+.nexa-menu__item-shortcut {
+  margin-inline-start: var(--nexa-space-5);
+  color: var(--nexa-color-text-muted);
+  font-size: var(--nexa-font-size-xs);
 }
-.axe-menu__item-chevron {
+.nexa-menu__item-chevron {
   margin-inline-end: -0.25rem;
-  color: var(--axe-color-text-muted);
+  color: var(--nexa-color-text-muted);
 }
-[dir="rtl"] .axe-menu__item-chevron {
+[dir="rtl"] .nexa-menu__item-chevron {
   transform: scaleX(-1);
 }
 
-.axe-menu__group-label {
-  padding: var(--axe-space-2) var(--axe-space-2) var(--axe-space-1);
-  color: var(--axe-color-text-muted);
-  font-size: var(--axe-font-size-xs);
-  font-weight: var(--axe-font-weight-semibold);
+.nexa-menu__group-label {
+  padding: var(--nexa-space-2) var(--nexa-space-2) var(--nexa-space-1);
+  color: var(--nexa-color-text-muted);
+  font-size: var(--nexa-font-size-xs);
+  font-weight: var(--nexa-font-weight-semibold);
 }
 
-.axe-menu__separator {
+.nexa-menu__separator {
   height: 1px;
-  margin: var(--axe-space-1) calc(var(--axe-space-1) * -1);
-  background: var(--axe-color-border);
+  margin: var(--nexa-space-1) calc(var(--nexa-space-1) * -1);
+  background: var(--nexa-color-border);
 }
 
-.axe-menu--sm {
+.nexa-menu--sm {
   min-width: 8rem;
-  font-size: var(--axe-font-size-xs);
+  font-size: var(--nexa-font-size-xs);
 }
-.axe-menu--sm .axe-menu__item {
-  padding-block: var(--axe-space-1);
+.nexa-menu--sm .nexa-menu__item {
+  padding-block: var(--nexa-space-1);
 }
 
-@keyframes axe-menu-in {
+@keyframes nexa-menu-in {
   from {
     opacity: 0;
     scale: 0.98;
@@ -178,7 +178,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .axe-menu {
+  .nexa-menu {
     animation: none;
   }
 }

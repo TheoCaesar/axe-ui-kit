@@ -1,11 +1,11 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
-import { AxePagination } from "./pagination";
+import { NexaPagination } from "./pagination";
 
 @Component({
-  imports: [AxePagination],
+  imports: [NexaPagination],
   template: `
-    <axe-pagination
+    <nexa-pagination
       [total]="97"
       [(page)]="page"
       [(pageSize)]="pageSize"
@@ -32,11 +32,11 @@ async function setup() {
     item(label).click();
     await fixture.whenStable();
   };
-  const range = () => root.querySelector(".axe-pagination__range")!.textContent;
+  const range = () => root.querySelector(".nexa-pagination__range")!.textContent;
   return { fixture, host: fixture.componentInstance, root, item, click, range };
 }
 
-describe("AxePagination", () => {
+describe("NexaPagination", () => {
   it("changes page and marks the current one", async () => {
     const { host, root, item, click, range } = await setup();
     expect(root.querySelector("[role=navigation]")!.getAttribute("aria-label")).toBe("Pagination");

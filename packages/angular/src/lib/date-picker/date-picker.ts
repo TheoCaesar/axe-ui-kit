@@ -38,42 +38,42 @@ import {
   type ISODate,
   type InputSize,
   type InputVariant,
-} from "@axe-ui/core";
-import { AxeCalendar, AxeCalendarDay, AxeCalendarInputs } from "../calendar/calendar";
-import { AXE_POPOVER } from "../popover/popover";
+} from "@nexa-ui/core";
+import { NexaCalendar, NexaCalendarDay, NexaCalendarInputs } from "../calendar/calendar";
+import { NEXA_POPOVER } from "../popover/popover";
 import { optionalNumber } from "../utils/floating";
 
 /**
  * A text field for a date, with a calendar to pick it from.
  *
- *   <axe-date-picker label="Birthday" [(value)]="date" />                         "2026-12-22"
- *   <axe-date-picker label="Stay" mode="range" [formControl]="stayControl" />     { start, end }
+ *   <nexa-date-picker label="Birthday" [(value)]="date" />                         "2026-12-22"
+ *   <nexa-date-picker label="Stay" mode="range" [formControl]="stayControl" />     { start, end }
  *
- * `axePrefix` on an element puts it before the text.
+ * `nexaPrefix` on an element puts it before the text.
  */
 @Component({
-  selector: "axe-date-picker",
-  imports: [AxeCalendar, ...AXE_POPOVER],
+  selector: "nexa-date-picker",
+  imports: [NexaCalendar, ...NEXA_POPOVER],
   host: { "[class]": "className()" },
   template: `
     @if (label()) {
-      <label class="axe-input__label" [id]="ids().label" [attr.for]="ids().input">
+      <label class="nexa-input__label" [id]="ids().label" [attr.for]="ids().input">
         {{ label() }}
         @if (field().required) {
-          <span class="axe-input__required" aria-hidden="true">*</span>
+          <span class="nexa-input__required" aria-hidden="true">*</span>
         }
       </label>
     }
-    <div class="axe-input__control" #control (focusout)="onLeave($event, control)">
-      <span class="axe-input__prefix"><ng-content select="[axePrefix]" /></span>
+    <div class="nexa-input__control" #control (focusout)="onLeave($event, control)">
+      <span class="nexa-input__prefix"><ng-content select="[nexaPrefix]" /></span>
       @for (item of inputs(); track $index) {
         @if ($index === 1) {
-          <span class="axe-date-picker__separator" aria-hidden="true">–</span>
+          <span class="nexa-date-picker__separator" aria-hidden="true">–</span>
         }
         <input
           type="text"
           autocomplete="off"
-          class="axe-input__native"
+          class="nexa-input__native"
           [id]="item.id"
           [value]="item.text"
           [disabled]="native().disabled"
@@ -93,7 +93,7 @@ import { optionalNumber } from "../utils/floating";
       @if (clearVisible()) {
         <button
           type="button"
-          class="axe-date-picker__clear"
+          class="nexa-date-picker__clear"
           [attr.aria-label]="texts().clear"
           (click)="clear()"
         >
@@ -104,10 +104,10 @@ import { optionalNumber } from "../utils/floating";
       }
       <button
         type="button"
-        class="axe-date-picker__toggle"
+        class="nexa-date-picker__toggle"
         [attr.aria-label]="texts().open"
         [disabled]="locked()"
-        [axePopoverTrigger]="popover"
+        [nexaPopoverTrigger]="popover"
         (click)="opener.set(null); keepFocus.set(false)"
       >
         <svg
@@ -122,11 +122,11 @@ import { optionalNumber } from "../utils/floating";
         </svg>
       </button>
     </div>
-    <axe-popover
+    <nexa-popover
       #popover
       size="auto"
       modal
-      panelClass="axe-date-picker__popover"
+      panelClass="nexa-date-picker__popover"
       [(open)]="open"
       [ariaLabel]="texts().open"
       [anchor]="control"
@@ -142,13 +142,13 @@ import { optionalNumber } from "../utils/floating";
       [strategy]="strategy()"
     >
       @if (open()) {
-        <div class="axe-date-picker__panel" #panel>
+        <div class="nexa-date-picker__panel" #panel>
           @if (presetItems().length > 0) {
-            <div class="axe-date-picker__presets" role="group" [attr.aria-label]="texts().presets">
+            <div class="nexa-date-picker__presets" role="group" [attr.aria-label]="texts().presets">
               @for (item of presetItems(); track item.preset.label) {
                 <button
                   type="button"
-                  class="axe-date-picker__preset"
+                  class="nexa-date-picker__preset"
                   [attr.aria-pressed]="item.active"
                   [disabled]="item.disabled"
                   (click)="choosePreset(item.preset)"
@@ -158,7 +158,7 @@ import { optionalNumber } from "../utils/floating";
               }
             </div>
           }
-          <axe-calendar
+          <nexa-calendar
             focusOnOpen
             [mode]="mode()"
             [value]="value()"
@@ -186,14 +186,14 @@ import { optionalNumber } from "../utils/floating";
           />
         </div>
       }
-    </axe-popover>
+    </nexa-popover>
     @if (showError()) {
-      <div class="axe-input__footer">
-        <p class="axe-input__error" [id]="ids().error">{{ errorText() }}</p>
+      <div class="nexa-input__footer">
+        <p class="nexa-input__error" [id]="ids().error">{{ errorText() }}</p>
       </div>
     } @else if (helperText()) {
-      <div class="axe-input__footer">
-        <p class="axe-input__helper" [id]="ids().helper">{{ helperText() }}</p>
+      <div class="nexa-input__footer">
+        <p class="nexa-input__helper" [id]="ids().helper">{{ helperText() }}</p>
       </div>
     }
     @if (name()) {
@@ -211,7 +211,7 @@ import { optionalNumber } from "../utils/floating";
     }
   `,
 })
-export class AxeDatePicker extends AxeCalendarInputs {
+export class NexaDatePicker extends NexaCalendarInputs {
   readonly variant = input<InputVariant>();
   readonly size = input<InputSize>();
   readonly required = input(false, { transform: booleanAttribute });
@@ -252,7 +252,7 @@ export class AxeDatePicker extends AxeCalendarInputs {
   readonly calendarLabels = input<Partial<CalendarLabels>>();
   readonly calendarSize = input<CalendarSize>();
 
-  // Where the calendar opens; the same as for <axe-popover>.
+  // Where the calendar opens; the same as for <nexa-popover>.
   readonly placement = input<FloatingPlacement>("bottom-start");
   readonly offset = input(4, { transform: optionalNumber });
   readonly crossOffset = input(undefined, { transform: optionalNumber });
@@ -267,10 +267,10 @@ export class AxeDatePicker extends AxeCalendarInputs {
   protected readonly calendarPath = CALENDAR_ICON_PATH;
   protected readonly clearPath = LISTBOX_CLEAR_ICON_PATH;
   protected readonly toDates = toCalendarDates;
-  protected readonly dayTemplate = contentChild(AxeCalendarDay);
+  protected readonly dayTemplate = contentChild(NexaCalendarDay);
   private readonly control = viewChild.required<ElementRef<HTMLElement>>("control");
   private readonly panel = viewChild<ElementRef<HTMLElement>>("panel");
-  private readonly baseId = createId("axe-date-picker");
+  private readonly baseId = createId("nexa-date-picker");
   /** What is being typed in each field; null when not typing. */
   private readonly typed = signal<readonly (string | null)[]>([null, null]);
   /** A period of which only one end has been typed. */

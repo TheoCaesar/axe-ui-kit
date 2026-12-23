@@ -1,8 +1,13 @@
-import { STEPPER_LABEL_POSITIONS, STEPPER_ORIENTATIONS, STEPPER_SIZES, STEPPER_VARIANTS } from "@axe-ui/core";
+import {
+  STEPPER_LABEL_POSITIONS,
+  STEPPER_ORIENTATIONS,
+  STEPPER_SIZES,
+  STEPPER_VARIANTS,
+} from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@analogjs/storybook-angular";
-import { AxeButton } from "../button/button";
-import { AxeInput } from "../input/input";
-import { AXE_STEPPER } from "./stepper";
+import { NexaButton } from "../button/button";
+import { NexaInput } from "../input/input";
+import { NEXA_STEPPER } from "./stepper";
 
 type Args = {
   orientation: (typeof STEPPER_ORIENTATIONS)[number];
@@ -14,10 +19,10 @@ type Args = {
   value: number;
 };
 
-const imports = [...AXE_STEPPER, AxeButton, AxeInput];
+const imports = [...NEXA_STEPPER, NexaButton, NexaInput];
 const buttons = `<div style="display: flex; gap: 0.5rem; margin-top: 1.5rem">
-  <button axeButton axeStepperPrevious variant="secondary">Back</button>
-  <button axeButton axeStepperNext>Next</button>
+  <button nexaButton nexaStepperPrevious variant="secondary">Back</button>
+  <button nexaButton nexaStepperNext>Next</button>
 </div>`;
 
 const meta: Meta<Args> = {
@@ -41,15 +46,15 @@ const meta: Meta<Args> = {
     props: args,
     moduleMetadata: { imports },
     template: `<div style="width: min(44rem, 90vw)">
-      <axe-stepper [orientation]="orientation" [variant]="variant" [size]="size" [labelPosition]="labelPosition"
+      <nexa-stepper [orientation]="orientation" [variant]="variant" [size]="size" [labelPosition]="labelPosition"
         [clickable]="clickable" [linear]="linear" [(value)]="value">
-        <ol axeStepperList aria-label="Checkout">
-          <li axeStep label="Address" description="Where to send it"></li>
-          <li axeStep label="Payment" description="Card or invoice"></li>
-          <li axeStep label="Review" description="Check your order"></li>
+        <ol nexaStepperList aria-label="Checkout">
+          <li nexaStep label="Address" description="Where to send it"></li>
+          <li nexaStep label="Payment" description="Card or invoice"></li>
+          <li nexaStep label="Review" description="Check your order"></li>
         </ol>
         ${buttons}
-      </axe-stepper>
+      </nexa-stepper>
     </div>`,
   }),
 };
@@ -66,11 +71,11 @@ export const Vertical: Story = { args: { orientation: "vertical" } };
 export const VerticalDot: Story = { args: { orientation: "vertical", variant: "dot" } };
 export const Clickable: Story = { args: { clickable: true, linear: false } };
 
-const small = (size: string) => `<axe-stepper size="${size}" [value]="1">
-  <ol axeStepperList aria-label="Size ${size}">
-    <li axeStep label="Address"></li><li axeStep label="Payment"></li><li axeStep label="Review"></li>
+const small = (size: string) => `<nexa-stepper size="${size}" [value]="1">
+  <ol nexaStepperList aria-label="Size ${size}">
+    <li nexaStep label="Address"></li><li nexaStep label="Payment"></li><li nexaStep label="Review"></li>
   </ol>
-</axe-stepper>`;
+</nexa-stepper>`;
 export const Sizes: Story = {
   render: () => ({
     moduleMetadata: { imports },
@@ -84,15 +89,15 @@ export const States: Story = {
   render: () => ({
     moduleMetadata: { imports },
     template: `<div style="width: min(48rem, 90vw)">
-      <axe-stepper [value]="2">
-        <ol axeStepperList aria-label="Release">
-          <li axeStep label="Build"></li>
-          <li axeStep label="Test" error description="2 tests failed"></li>
-          <li axeStep label="Deploy" loading></li>
-          <li axeStep label="Announce" optional></li>
-          <li axeStep label="Archive" disabled><span axeStepIcon>★</span></li>
+      <nexa-stepper [value]="2">
+        <ol nexaStepperList aria-label="Release">
+          <li nexaStep label="Build"></li>
+          <li nexaStep label="Test" error description="2 tests failed"></li>
+          <li nexaStep label="Deploy" loading></li>
+          <li nexaStep label="Announce" optional></li>
+          <li nexaStep label="Archive" disabled><span nexaStepIcon>★</span></li>
         </ol>
-      </axe-stepper>
+      </nexa-stepper>
     </div>`,
   }),
 };
@@ -102,16 +107,16 @@ export const WithPanels: Story = {
   render: () => ({
     moduleMetadata: { imports },
     template: `<div style="width: min(40rem, 90vw)">
-      <axe-stepper clickable>
-        <ol axeStepperList aria-label="Sign up">
-          <li axeStep label="Account"></li>
-          <li axeStep label="Profile"></li>
+      <nexa-stepper clickable>
+        <ol nexaStepperList aria-label="Sign up">
+          <li nexaStep label="Account"></li>
+          <li nexaStep label="Profile"></li>
         </ol>
-        <div [axeStepperPanel]="0"><axe-input label="Email" type="email" /></div>
-        <div [axeStepperPanel]="1"><axe-input label="Display name" /></div>
-        <div axeStepperPanel="complete">All done, welcome!</div>
+        <div [nexaStepperPanel]="0"><nexa-input label="Email" type="email" /></div>
+        <div [nexaStepperPanel]="1"><nexa-input label="Display name" /></div>
+        <div nexaStepperPanel="complete">All done, welcome!</div>
         ${buttons}
-      </axe-stepper>
+      </nexa-stepper>
     </div>`,
   }),
 };
@@ -120,16 +125,16 @@ export const VerticalWithContent: Story = {
   render: () => ({
     moduleMetadata: { imports },
     template: `<div style="width: min(28rem, 90vw)">
-      <axe-stepper orientation="vertical">
-        <ol axeStepperList aria-label="Setup">
-          <li axeStep label="Install" description="One command">
+      <nexa-stepper orientation="vertical">
+        <ol nexaStepperList aria-label="Setup">
+          <li nexaStep label="Install" description="One command">
             Run the installer and wait for it to finish. ${buttons}
           </li>
-          <li axeStep label="Connect">Enter the address of your server. ${buttons}</li>
-          <li axeStep label="Finish">Check that everything works. ${buttons}</li>
+          <li nexaStep label="Connect">Enter the address of your server. ${buttons}</li>
+          <li nexaStep label="Finish">Check that everything works. ${buttons}</li>
         </ol>
-        <div axeStepperPanel="complete">Everything is set up.</div>
-      </axe-stepper>
+        <div nexaStepperPanel="complete">Everything is set up.</div>
+      </nexa-stepper>
     </div>`,
   }),
 };

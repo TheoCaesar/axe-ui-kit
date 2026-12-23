@@ -8,13 +8,13 @@ import { resolveOptions } from "../utils/resolve";
  *
  * Anatomy:
  *
- *   div.axe-checkbox                       root, modifier classes, data-state
- *     label.axe-checkbox__main
- *       span.axe-checkbox__control
- *         input.axe-checkbox__input        the real checkbox (opacity 0)
- *         span.axe-checkbox__box           what you see; holds check and dash icons
- *       span.axe-checkbox__label           the text
- *     p.axe-checkbox__helper | p.axe-checkbox__error
+ *   div.nexa-checkbox                       root, modifier classes, data-state
+ *     label.nexa-checkbox__main
+ *       span.nexa-checkbox__control
+ *         input.nexa-checkbox__input        the real checkbox (opacity 0)
+ *         span.nexa-checkbox__box           what you see; holds check and dash icons
+ *       span.nexa-checkbox__label           the text
+ *     p.nexa-checkbox__helper | p.nexa-checkbox__error
  *
  * The helper/error text lives outside the <label> so it is not part of the
  * accessible name; it is linked with aria-describedby instead.
@@ -57,7 +57,7 @@ export const CHECKBOX_DEFAULTS: ResolvedCheckboxOptions = {
   invalid: false,
 };
 
-export const CHECKBOX_CLASS = "axe-checkbox";
+export const CHECKBOX_CLASS = "nexa-checkbox";
 
 export function resolveCheckboxOptions(options: CheckboxOptions = {}): ResolvedCheckboxOptions {
   return resolveOptions(CHECKBOX_DEFAULTS, options);

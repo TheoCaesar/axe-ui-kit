@@ -131,7 +131,7 @@ export interface PositionFloatingConfig {
  * Results are written straight to the element, so moving never re-renders a
  * component:
  *   style left/top, data-placement (the side really used),
- *   --axe-anchor-width, --axe-available-width, --axe-available-height,
+ *   --nexa-anchor-width, --nexa-available-width, --nexa-available-height,
  *   data-reference-hidden while the trigger is scrolled out of view.
  */
 export function positionFloating(config: PositionFloatingConfig): () => void {
@@ -158,9 +158,9 @@ export function positionFloating(config: PositionFloatingConfig): () => void {
           padding,
           apply({ availableWidth, availableHeight, rects }) {
             const px = (n: number) => `${Math.max(0, Math.floor(n))}px`;
-            floating.style.setProperty("--axe-available-width", px(availableWidth));
-            floating.style.setProperty("--axe-available-height", px(availableHeight));
-            floating.style.setProperty("--axe-anchor-width", `${rects.reference.width}px`);
+            floating.style.setProperty("--nexa-available-width", px(availableWidth));
+            floating.style.setProperty("--nexa-available-height", px(availableHeight));
+            floating.style.setProperty("--nexa-anchor-width", `${rects.reference.width}px`);
           },
         }),
         arrow ? arrowMiddleware({ element: arrow as never, padding: 8 }) : false,

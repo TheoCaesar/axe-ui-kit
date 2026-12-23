@@ -8,5 +8,5 @@ changed and how (patch, minor or major), plus a line for the changelog.
   CHANGELOG.md entries.
 - `pnpm release` builds, tests and publishes the bumped packages to npm.
 
-Each package is versioned on its own, so a fix in `@axe-ui/react` doesn't force
-a new `@axe-ui/angular` release. Docs: https://github.com/changesets/changesets
+Each package is versioned on its own, so a fix in `@nexa-ui/react` doesn't force
+a new `@nexa-ui/angular` release. Docs: https://github.com/changesets/changesets

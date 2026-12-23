@@ -32,8 +32,8 @@ import {
   type InputVariant,
   type PasswordRule,
   type PasswordStrengthLevel,
-} from "@axe-ui/core";
-import { AxeInput } from "./input";
+} from "@nexa-ui/core";
+import { NexaInput } from "./input";
 
 /**
  * Validator for Angular forms: fails with `{ passwordRules: { unmet: ["uppercase", …] } }`
@@ -55,19 +55,19 @@ export function passwordRulesValidator(
 }
 
 /**
- * Password field: <axe-input> with a show/hide toggle, plus an optional live
+ * Password field: <nexa-input> with a show/hide toggle, plus an optional live
  * requirements checklist and strength meter. Works with `[(value)]`,
- * reactive forms and ngModel, like <axe-input>.
+ * reactive forms and ngModel, like <nexa-input>.
  *
- *   <axe-password-input label="New password" rules showStrength [formControl]="password" />
- *   <axe-password-input label="New password" [rules]="myRules" />
+ *   <nexa-password-input label="New password" rules showStrength [formControl]="password" />
+ *   <nexa-password-input label="New password" [rules]="myRules" />
  */
 @Component({
-  selector: "axe-password-input",
-  imports: [AxeInput],
+  selector: "nexa-password-input",
+  imports: [NexaInput],
   host: { "[class]": "className()", "(focusout)": "onTouched()" },
   template: `
-    <axe-input
+    <nexa-input
       [label]="label()"
       [helperText]="helperText()"
       [errorText]="errorText()"
@@ -95,8 +95,8 @@ export function passwordRulesValidator(
     >
       @if (!hideToggle()) {
         <button
-          axeSuffix
-          class="axe-password__toggle"
+          nexaSuffix
+          class="nexa-password__toggle"
           [attr.type]="toggleAttrs().type"
           [attr.aria-label]="toggleAttrs()['aria-label']"
           [attr.aria-pressed]="toggleAttrs()['aria-pressed']"
@@ -128,11 +128,11 @@ export function passwordRulesValidator(
           </svg>
         </button>
       }
-    </axe-input>
+    </nexa-input>
     @if (showStrength()) {
-      <div class="axe-password__strength" [attr.data-level]="strength().level" [id]="ids.strength">
+      <div class="nexa-password__strength" [attr.data-level]="strength().level" [id]="ids.strength">
         <div
-          class="axe-password__meter"
+          class="nexa-password__meter"
           [attr.role]="meterAttrs().role"
           [attr.aria-label]="meterAttrs()['aria-label']"
           [attr.aria-valuemin]="meterAttrs()['aria-valuemin']"
@@ -141,17 +141,20 @@ export function passwordRulesValidator(
           [attr.aria-valuetext]="meterAttrs()['aria-valuetext']"
         >
           @for (n of segments; track n) {
-            <span class="axe-password__segment" [attr.data-filled]="n <= strength().score ? '' : null"></span>
+            <span
+              class="nexa-password__segment"
+              [attr.data-filled]="n <= strength().score ? '' : null"
+            ></span>
           }
         </div>
-        <span class="axe-password__strength-label" aria-hidden="true">{{ strengthText() }}</span>
+        <span class="nexa-password__strength-label" aria-hidden="true">{{ strengthText() }}</span>
       </div>
     }
     @if (hasRules()) {
-      <ul class="axe-password__rules" [id]="ids.rules" [attr.aria-label]="rulesLabel()">
+      <ul class="nexa-password__rules" [id]="ids.rules" [attr.aria-label]="rulesLabel()">
         @for (rule of results(); track rule.id) {
-          <li class="axe-password__rule" [class.axe-password__rule--met]="rule.met">
-            <span class="axe-password__rule-icon" aria-hidden="true">
+          <li class="nexa-password__rule" [class.nexa-password__rule--met]="rule.met">
+            <span class="nexa-password__rule-icon" aria-hidden="true">
               <svg
                 viewBox="0 0 24 24"
                 fill="none"
@@ -170,7 +173,7 @@ export function passwordRulesValidator(
             </span>
             <span
               >{{ rule.label
-              }}<span class="axe-password__sr-only"
+              }}<span class="nexa-password__sr-only"
                 >: {{ rule.met ? ruleMetLabel() : ruleUnmetLabel() }}</span
               ></span
             >
@@ -178,12 +181,12 @@ export function passwordRulesValidator(
         }
       </ul>
       <!-- Polite live region: its text changes only when the met count changes. -->
-      <span class="axe-password__sr-only" aria-live="polite" aria-atomic="true">{{ summary() }}</span>
+      <span class="nexa-password__sr-only" aria-live="polite" aria-atomic="true">{{ summary() }}</span>
     }
   `,
 })
-export class AxePasswordInput implements ControlValueAccessor, DoCheck {
-  // Same as <axe-input>.
+export class NexaPasswordInput implements ControlValueAccessor, DoCheck {
+  // Same as <nexa-input>.
   readonly variant = input<InputVariant>();
   readonly size = input<InputSize>();
   readonly disabled = input(false, { transform: booleanAttribute });
@@ -211,7 +214,7 @@ export class AxePasswordInput implements ControlValueAccessor, DoCheck {
   readonly hideToggle = input(false, { transform: booleanAttribute });
   /**
    * Requirements checklist. Empty attribute or `true` uses the default rules;
-   * pass an array for your own (see `passwordRules` in @axe-ui/core).
+   * pass an array for your own (see `passwordRules` in @nexa-ui/core).
    */
   readonly rules = input<PasswordRule[] | boolean, unknown>(false, {
     transform: (v: unknown) => (Array.isArray(v) ? (v as PasswordRule[]) : booleanAttribute(v)),
@@ -227,7 +230,7 @@ export class AxePasswordInput implements ControlValueAccessor, DoCheck {
   /** Password shown as text. Supports `[(visible)]`. */
   readonly visible = model(false);
 
-  protected readonly ids = getPasswordIds(createId("axe-password"));
+  protected readonly ids = getPasswordIds(createId("nexa-password"));
   protected readonly segments = [1, 2, 3, 4];
   protected readonly resolvedInputId = computed(() => this.inputId() ?? `${this.ids.rules}-input`);
 
@@ -235,7 +238,7 @@ export class AxePasswordInput implements ControlValueAccessor, DoCheck {
   protected readonly controlInvalid = signal(false);
   private readonly controlRequired = signal(false);
   private readonly ngControl = inject(NgControl, { self: true, optional: true });
-  private readonly field = viewChild.required(AxeInput);
+  private readonly field = viewChild.required(NexaInput);
 
   protected readonly isDisabled = computed(() => this.disabled() || this.formDisabled());
   protected readonly isRequired = computed(() => this.required() || this.controlRequired());

@@ -8,13 +8,13 @@ import { cx } from "../utils/cx";
  *
  * Anatomy (in <body>, placed by positionFloating):
  *
- *   div.axe-listbox                         the panel; scrolls
- *     div.axe-listbox__list                 role="listbox"
- *       div.axe-listbox__group              role="group" with .axe-listbox__group-label
- *       div.axe-listbox__option             role="option", aria-selected, data-active
- *         span.axe-listbox__option-text     label and .axe-listbox__option-description
- *         span.axe-listbox__check           ✓ when selected
- *     div.axe-listbox__status               "No results" / "Loading…"
+ *   div.nexa-listbox                         the panel; scrolls
+ *     div.nexa-listbox__list                 role="listbox"
+ *       div.nexa-listbox__group              role="group" with .nexa-listbox__group-label
+ *       div.nexa-listbox__option             role="option", aria-selected, data-active
+ *         span.nexa-listbox__option-text     label and .nexa-listbox__option-description
+ *         span.nexa-listbox__check           ✓ when selected
+ *     div.nexa-listbox__status               "No results" / "Loading…"
  *
  * Focus never enters the list. It stays on the select or the text field, and
  * aria-activedescendant tells screen readers which option is highlighted. That
@@ -39,7 +39,7 @@ export interface ListboxOption {
 export type ListboxValue = string | readonly string[] | null | undefined;
 
 export type ListboxSize = "sm" | "md" | "lg";
-export const LISTBOX_CLASS = "axe-listbox";
+export const LISTBOX_CLASS = "nexa-listbox";
 /** SVG path data (24×24, 2px stroke). */
 export const LISTBOX_CHECK_ICON_PATH = "M20 6 9 17l-5-5";
 export const LISTBOX_CHEVRON_ICON_PATH = "m6 9 6 6 6-6";

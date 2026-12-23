@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@analogjs/storybook-angular";
 import { JsonPipe } from "@angular/common";
 import { FormControl, ReactiveFormsModule, Validators } from "@angular/forms";
-import { getDefaultPasswordRules, passwordRules } from "@axe-ui/core";
-import { AxePasswordInput, passwordRulesValidator } from "./password-input";
+import { getDefaultPasswordRules, passwordRules } from "@nexa-ui/core";
+import { NexaPasswordInput, passwordRulesValidator } from "./password-input";
 
 type Args = {
   label: string;
@@ -27,8 +27,8 @@ const meta: Meta<Args> = {
   },
   render: (args) => ({
     props: args,
-    moduleMetadata: { imports: [AxePasswordInput] },
-    template: `<axe-password-input [label]="label" [helperText]="helperText" [rules]="rules"
+    moduleMetadata: { imports: [NexaPasswordInput] },
+    template: `<nexa-password-input [label]="label" [helperText]="helperText" [rules]="rules"
       [showStrength]="showStrength" [disabled]="disabled" [required]="required" [(value)]="value" />`,
   }),
 };
@@ -60,8 +60,8 @@ export const CustomRules: Story = {
         ),
       ],
     },
-    moduleMetadata: { imports: [AxePasswordInput] },
-    template: `<axe-password-input label="New password" [rules]="rules" showStrength />`,
+    moduleMetadata: { imports: [NexaPasswordInput] },
+    template: `<nexa-password-input label="New password" [rules]="rules" showStrength />`,
   }),
 };
 
@@ -77,9 +77,9 @@ export const ReactiveForm: Story = {
           validators: [Validators.required, passwordRulesValidator(rules)],
         }),
       },
-      moduleMetadata: { imports: [AxePasswordInput, ReactiveFormsModule, JsonPipe] },
+      moduleMetadata: { imports: [NexaPasswordInput, ReactiveFormsModule, JsonPipe] },
       template: `<div style="display: grid; gap: 12px; max-width: 320px">
-        <axe-password-input label="New password" errorText="Meet every requirement below."
+        <nexa-password-input label="New password" errorText="Meet every requirement below."
           [rules]="rules" showStrength [formControl]="control" />
         <code>valid: {{ control.valid }} · errors: {{ control.errors | json }}</code>
       </div>`,

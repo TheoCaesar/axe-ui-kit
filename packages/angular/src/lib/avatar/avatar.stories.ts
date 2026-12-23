@@ -1,6 +1,6 @@
-import { AVATAR_COLORS, AVATAR_SHAPES, AVATAR_SIZES, AVATAR_STATUSES } from "@axe-ui/core";
+import { AVATAR_COLORS, AVATAR_SHAPES, AVATAR_SIZES, AVATAR_STATUSES } from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@analogjs/storybook-angular";
-import { AXE_AVATAR } from "./avatar";
+import { NEXA_AVATAR } from "./avatar";
 
 // A small inline SVG "photo", so the stories work offline.
 const photo =
@@ -29,8 +29,8 @@ const meta: Meta<Args> = {
   },
   render: (args) => ({
     props: args,
-    moduleMetadata: { imports: [AXE_AVATAR] },
-    template: `<axe-avatar [name]="name" [src]="src" [size]="size" [shape]="shape" [color]="color" [status]="status" />`,
+    moduleMetadata: { imports: [NEXA_AVATAR] },
+    template: `<nexa-avatar [name]="name" [src]="src" [size]="size" [shape]="shape" [color]="color" [status]="status" />`,
   }),
 };
 
@@ -45,9 +45,9 @@ export const Square: Story = { args: { shape: "square" } };
 export const Sizes: Story = {
   render: () => ({
     props: { sizes: AVATAR_SIZES },
-    moduleMetadata: { imports: [AXE_AVATAR] },
+    moduleMetadata: { imports: [NEXA_AVATAR] },
     template: `<div style="display: flex; gap: 12px; align-items: center">
-      @for (s of sizes; track s) { <axe-avatar name="Ada Lovelace" [size]="s" /> }
+      @for (s of sizes; track s) { <nexa-avatar name="Ada Lovelace" [size]="s" /> }
     </div>`,
   }),
 };
@@ -63,16 +63,16 @@ export const AutoColors: Story = {
         "Tim Berners-Lee",
       ],
     },
-    moduleMetadata: { imports: [AXE_AVATAR] },
-    template: `<div style="display: flex; gap: 12px">@for (n of names; track n) { <axe-avatar [name]="n" /> }</div>`,
+    moduleMetadata: { imports: [NEXA_AVATAR] },
+    template: `<div style="display: flex; gap: 12px">@for (n of names; track n) { <nexa-avatar [name]="n" /> }</div>`,
   }),
 };
 export const Status: Story = {
   render: () => ({
     props: { statuses: AVATAR_STATUSES, photo },
-    moduleMetadata: { imports: [AXE_AVATAR] },
+    moduleMetadata: { imports: [NEXA_AVATAR] },
     template: `<div style="display: flex; gap: 16px">
-      @for (s of statuses; track s) { <axe-avatar name="Ada Lovelace" [src]="photo" [status]="s" size="lg" /> }
+      @for (s of statuses; track s) { <nexa-avatar name="Ada Lovelace" [src]="photo" [status]="s" size="lg" /> }
     </div>`,
   }),
 };
@@ -82,10 +82,10 @@ export const Group: Story = {
       photo,
       names: ["Alan Turing", "Grace Hopper", "Linus Torvalds", "Margaret Hamilton", "Tim Berners-Lee"],
     },
-    moduleMetadata: { imports: [AXE_AVATAR] },
-    template: `<axe-avatar-group [max]="4" aria-label="Project members">
-      <axe-avatar name="Ada Lovelace" [src]="photo" />
-      @for (n of names; track n) { <axe-avatar [name]="n" /> }
-    </axe-avatar-group>`,
+    moduleMetadata: { imports: [NEXA_AVATAR] },
+    template: `<nexa-avatar-group [max]="4" aria-label="Project members">
+      <nexa-avatar name="Ada Lovelace" [src]="photo" />
+      @for (n of names; track n) { <nexa-avatar [name]="n" /> }
+    </nexa-avatar-group>`,
   }),
 };

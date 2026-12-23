@@ -1,4 +1,4 @@
-import { FLOATING_PLACEMENTS, POPOVER_SIZES } from "@axe-ui/core";
+import { FLOATING_PLACEMENTS, POPOVER_SIZES } from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { Avatar } from "../avatar/avatar";

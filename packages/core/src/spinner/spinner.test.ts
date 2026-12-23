@@ -3,9 +3,9 @@ import { getSpinnerAttributes, getSpinnerClassName } from "./spinner";
 
 describe("spinner", () => {
   it("builds classes, leaving out defaults", () => {
-    expect(getSpinnerClassName()).toBe("axe-spinner axe-spinner--md axe-spinner--primary");
+    expect(getSpinnerClassName()).toBe("nexa-spinner nexa-spinner--md nexa-spinner--primary");
     expect(getSpinnerClassName({ size: "xl", color: "current", thickness: "thick", speed: "slow" })).toBe(
-      "axe-spinner axe-spinner--xl axe-spinner--current axe-spinner--thick axe-spinner--slow",
+      "nexa-spinner nexa-spinner--xl nexa-spinner--current nexa-spinner--thick nexa-spinner--slow",
     );
   });
 

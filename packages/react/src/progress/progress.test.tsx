@@ -10,11 +10,11 @@ describe("<Spinner>", () => {
     const { container, rerender } = render(<Spinner size="lg" />);
     const spinner = screen.getByRole("status");
     expect(spinner.textContent).toBe("Loading");
-    expect(spinner.className).toBe("axe-spinner axe-spinner--lg axe-spinner--primary");
+    expect(spinner.className).toBe("nexa-spinner nexa-spinner--lg nexa-spinner--primary");
 
     rerender(<Spinner label={null} />);
     expect(screen.queryByRole("status")).toBeNull();
-    expect(container.querySelector(".axe-spinner")?.getAttribute("aria-hidden")).toBe("true");
+    expect(container.querySelector(".nexa-spinner")?.getAttribute("aria-hidden")).toBe("true");
   });
 });
 
@@ -26,7 +26,7 @@ describe("<Progress>", () => {
     expect(bar.getAttribute("aria-valuemax")).toBe("12");
     expect(bar.getAttribute("aria-valuetext")).toBe("25%");
     expect(screen.getByText("25%").getAttribute("aria-hidden")).toBe("true");
-    expect(container.querySelector<HTMLElement>(".axe-progress__bar")?.style.transform).toBe(
+    expect(container.querySelector<HTMLElement>(".nexa-progress__bar")?.style.transform).toBe(
       "translateX(-75%)",
     );
   });
@@ -45,10 +45,10 @@ describe("<Progress>", () => {
     const bar = screen.getByRole("progressbar", { name: "Files" });
     expect(bar.getAttribute("aria-valuetext")).toBe("2 of 5 files");
     expect(screen.getByText("2 of 5 files")).toBeTruthy();
-    expect(container.querySelector<HTMLElement>(".axe-progress__buffer")?.style.transform).toBe(
+    expect(container.querySelector<HTMLElement>(".nexa-progress__buffer")?.style.transform).toBe(
       "translateX(-20%)",
     );
-    expect(container.querySelector(".axe-progress")?.getAttribute("aria-label")).toBeNull();
+    expect(container.querySelector(".nexa-progress")?.getAttribute("aria-label")).toBeNull();
   });
 
   it("is indeterminate without a value", () => {
@@ -56,7 +56,7 @@ describe("<Progress>", () => {
     const bar = screen.getByRole("progressbar");
     expect(bar.hasAttribute("aria-valuenow")).toBe(false);
     expect(bar.getAttribute("aria-busy")).toBe("true");
-    expect(container.querySelector(".axe-progress")?.className).toContain("axe-progress--indeterminate");
+    expect(container.querySelector(".nexa-progress")?.className).toContain("nexa-progress--indeterminate");
   });
 });
 
@@ -66,13 +66,15 @@ describe("<CircularProgress>", () => {
     const ring = screen.getByRole("progressbar", { name: "Storage" });
     expect(ring.getAttribute("aria-valuenow")).toBe("100");
     expect(screen.getByText("100%")).toBeTruthy();
-    expect(container.querySelector(".axe-progress-circle__bar")?.getAttribute("stroke-dashoffset")).toBe("0");
+    expect(container.querySelector(".nexa-progress-circle__bar")?.getAttribute("stroke-dashoffset")).toBe(
+      "0",
+    );
   });
 
   it("spins when indeterminate", () => {
     const { container } = render(<CircularProgress aria-label="Loading" />);
-    expect(container.querySelector(".axe-progress-circle--indeterminate")).not.toBeNull();
-    expect(container.querySelector(".axe-progress-circle__bar")?.hasAttribute("stroke-dasharray")).toBe(
+    expect(container.querySelector(".nexa-progress-circle--indeterminate")).not.toBeNull();
+    expect(container.querySelector(".nexa-progress-circle__bar")?.hasAttribute("stroke-dasharray")).toBe(
       false,
     );
   });

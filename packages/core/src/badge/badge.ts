@@ -6,15 +6,15 @@ import { resolveOptions } from "../utils/resolve";
  *
  * 1. A standalone label (Chakra's Badge, a status pill): "New", "Beta", "Paid".
  *
- *      span.axe-badge                       variant, colour and size classes
+ *      span.nexa-badge                       variant, colour and size classes
  *
  * 2. A badge on top of something else (MUI's Badge, Mantine's Indicator): an
  *    unread count on a bell icon, a status dot on an avatar.
  *
- *      span.axe-badge-anchor                position: relative, wraps the content
+ *      span.nexa-badge-anchor                position: relative, wraps the content
  *        …the content (icon, button, avatar)
- *        span.axe-badge.axe-badge--floating the count or dot, placed on a corner
- *        span.axe-badge-anchor__sr          optional screen-reader label ("4 unread messages")
+ *        span.nexa-badge.nexa-badge--floating the count or dot, placed on a corner
+ *        span.nexa-badge-anchor__sr          optional screen-reader label ("4 unread messages")
  */
 
 export const BADGE_VARIANTS = ["solid", "subtle", "outline"] as const;
@@ -48,7 +48,7 @@ export const BADGE_DEFAULTS: ResolvedBadgeOptions = {
   pill: false,
 };
 
-export const BADGE_CLASS = "axe-badge";
+export const BADGE_CLASS = "nexa-badge";
 
 export function resolveBadgeOptions(options: BadgeOptions = {}): ResolvedBadgeOptions {
   return resolveOptions(BADGE_DEFAULTS, options);
@@ -129,7 +129,7 @@ export interface BadgeIndicatorState {
 /**
  * Everything about the floating badge of a BadgeAnchor for a given content.
  *
- *   getBadgeIndicator({ max: 99 }, 120) → { text: "99+", visible: true, className: "axe-badge …" }
+ *   getBadgeIndicator({ max: 99 }, 120) → { text: "99+", visible: true, className: "nexa-badge …" }
  *   getBadgeIndicator({}, 0)            → { text: null, visible: false, … }
  *   getBadgeIndicator({ dot: true })    → { text: null, visible: true, … }
  */
@@ -154,4 +154,4 @@ export function getBadgeIndicator(
   return { text, visible, className };
 }
 
-export const BADGE_ANCHOR_CLASS = "axe-badge-anchor";
+export const BADGE_ANCHOR_CLASS = "nexa-badge-anchor";

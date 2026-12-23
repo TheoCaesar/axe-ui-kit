@@ -5,7 +5,7 @@ import {
   getSkeletonLineWidths,
   getSkeletonStyle,
   type SkeletonOptions,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import type { HTMLAttributes, ReactNode, Ref } from "react";
 
 export interface SkeletonProps extends SkeletonOptions, HTMLAttributes<HTMLSpanElement> {

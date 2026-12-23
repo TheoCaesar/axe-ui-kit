@@ -4,7 +4,7 @@ import {
   getSpinnerAttributes,
   getSpinnerClassName,
   type SpinnerOptions,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import type { HTMLAttributes, Ref } from "react";
 
 export interface SpinnerProps extends SpinnerOptions, Omit<HTMLAttributes<HTMLSpanElement>, "color"> {
@@ -39,8 +39,8 @@ export function Spinner({
       ref={ref}
       className={cx(getSpinnerClassName({ size, color, thickness, speed }), className)}
     >
-      <span className="axe-spinner__circle" />
-      {label && <span className="axe-spinner__label">{label}</span>}
+      <span className="nexa-spinner__circle" />
+      {label && <span className="nexa-spinner__label">{label}</span>}
     </span>
   );
 }

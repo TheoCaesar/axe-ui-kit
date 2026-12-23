@@ -1,8 +1,25 @@
 {
-  "name": "@axe-ui/core",
-  "version": "0.0.0",
-  "description": "Framework-agnostic, headless logic for axe-ui components. No framework dependencies.",
+  "name": "@nexa-ui/core",
+  "version": "0.1.0",
+  "description": "Framework-agnostic, headless logic for nexa-ui components. No framework dependencies.",
+  "keywords": [
+    "headless",
+    "ui",
+    "components",
+    "accessibility",
+    "aria",
+    "typescript"
+  ],
   "license": "MIT",
+  "homepage": "https://github.com/TheoCaesar/axe-ui-kit#readme",
+  "bugs": {
+    "url": "https://github.com/TheoCaesar/axe-ui-kit/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TheoCaesar/axe-ui-kit.git",
+    "directory": "packages/core"
+  },
   "type": "module",
   "sideEffects": false,
   "exports": {
@@ -16,7 +33,8 @@
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "CHANGELOG.md"
   ],
   "publishConfig": {
     "access": "public"
@@ -30,8 +48,8 @@
     "check-types": "tsc --noEmit"
   },
   "devDependencies": {
-    "@axe-ui/eslint-config": "workspace:*",
-    "@axe-ui/typescript-config": "workspace:*",
+    "@nexa-ui/eslint-config": "workspace:*",
+    "@nexa-ui/typescript-config": "workspace:*",
     "eslint": "10.9.1",
     "tsdown": "0.23.10",
     "typescript": "6.0.3",

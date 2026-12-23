@@ -14,14 +14,14 @@ const config: StorybookConfig = {
       experimentalZoneless: true,
     },
   },
-  // Read @axe-ui/core from its source, not its dist/ build, so Storybook can
+  // Read @nexa-ui/core from its source, not its dist/ build, so Storybook can
   // never show an older core than the code on disk, and core edits reload live.
   viteFinal: (viteConfig) =>
     mergeConfig(viteConfig, {
       resolve: {
         alias: [
           {
-            find: /^@axe-ui\/core$/,
+            find: /^@nexa-ui\/core$/,
             replacement: fileURLToPath(new URL("../../core/src/index.ts", import.meta.url)),
           },
         ],

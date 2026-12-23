@@ -1,62 +1,62 @@
 /*
- * Tooltip styles. Class names come from @axe-ui/core (getTooltipClassName).
+ * Tooltip styles. Class names come from @nexa-ui/core (getTooltipClassName).
  * left/top are set by positionFloating, which also sets data-placement to the
  * side that was really used.
  */
 
-.axe-tooltip,
-.axe-tooltip * {
+.nexa-tooltip,
+.nexa-tooltip * {
   box-sizing: border-box;
 }
 
-.axe-tooltip {
-  --_bg: var(--axe-color-text);
-  --_fg: var(--axe-color-surface);
+.nexa-tooltip {
+  --_bg: var(--nexa-color-text);
+  --_fg: var(--nexa-color-surface);
   --_border: transparent;
 
   position: absolute;
   top: 0;
   left: 0;
-  z-index: var(--axe-z-tooltip);
+  z-index: var(--nexa-z-tooltip);
   width: max-content;
   max-width: min(20rem, calc(100vw - 1rem));
-  padding: var(--axe-space-1) var(--axe-space-2);
+  padding: var(--nexa-space-1) var(--nexa-space-2);
   border: 1px solid var(--_border);
-  border-radius: var(--axe-radius-sm);
+  border-radius: var(--nexa-radius-sm);
   background: var(--_bg);
   color: var(--_fg);
-  font-family: var(--axe-font-family);
-  font-size: var(--axe-font-size-sm);
+  font-family: var(--nexa-font-family);
+  font-size: var(--nexa-font-size-sm);
   font-weight: 400;
   line-height: 1.4;
   text-align: start;
   overflow-wrap: anywhere;
-  box-shadow: var(--axe-shadow-sm);
-  animation: axe-floating-in var(--axe-motion-duration-fast) var(--axe-motion-easing);
+  box-shadow: var(--nexa-shadow-sm);
+  animation: nexa-floating-in var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
 }
 
-.axe-tooltip--sm {
+.nexa-tooltip--sm {
   padding: 0.125rem 0.375rem;
-  font-size: var(--axe-font-size-xs);
+  font-size: var(--nexa-font-size-xs);
 }
 
-.axe-tooltip--surface {
-  --_bg: var(--axe-color-surface-raised);
-  --_fg: var(--axe-color-text);
-  --_border: var(--axe-color-border);
+.nexa-tooltip--surface {
+  --_bg: var(--nexa-color-surface-raised);
+  --_fg: var(--nexa-color-text);
+  --_border: var(--nexa-color-border);
 
-  box-shadow: var(--axe-shadow-md);
+  box-shadow: var(--nexa-shadow-md);
 }
 
 /* The pointer goes through it, so it closes as soon as the trigger is left. */
-.axe-tooltip--passive {
+.nexa-tooltip--passive {
   pointer-events: none;
 }
 
 /* The trigger was scrolled out of view. */
-.axe-tooltip[data-reference-hidden],
-.axe-popover[data-reference-hidden],
-.axe-menu[data-reference-hidden] {
+.nexa-tooltip[data-reference-hidden],
+.nexa-popover[data-reference-hidden],
+.nexa-menu[data-reference-hidden] {
   visibility: hidden;
 }
 
@@ -64,7 +64,7 @@
  * The arrow of tooltips and popovers: a square turned 45°, half of it behind
  * the panel's edge. It uses the panel's --_bg and --_border.
  */
-.axe-floating-arrow {
+.nexa-floating-arrow {
   position: absolute;
   width: 0.5rem;
   height: 0.5rem;
@@ -73,28 +73,28 @@
   transform: rotate(45deg);
   pointer-events: none;
 }
-[data-placement^="top"] > .axe-floating-arrow {
+[data-placement^="top"] > .nexa-floating-arrow {
   bottom: calc(-0.25rem - 0.5px);
   border-top-color: transparent;
   border-left-color: transparent;
 }
-[data-placement^="bottom"] > .axe-floating-arrow {
+[data-placement^="bottom"] > .nexa-floating-arrow {
   top: calc(-0.25rem - 0.5px);
   border-bottom-color: transparent;
   border-right-color: transparent;
 }
-[data-placement^="left"] > .axe-floating-arrow {
+[data-placement^="left"] > .nexa-floating-arrow {
   right: calc(-0.25rem - 0.5px);
   border-bottom-color: transparent;
   border-left-color: transparent;
 }
-[data-placement^="right"] > .axe-floating-arrow {
+[data-placement^="right"] > .nexa-floating-arrow {
   left: calc(-0.25rem - 0.5px);
   border-top-color: transparent;
   border-right-color: transparent;
 }
 
-@keyframes axe-floating-in {
+@keyframes nexa-floating-in {
   from {
     opacity: 0;
     scale: 0.97;
@@ -102,7 +102,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .axe-tooltip {
+  .nexa-tooltip {
     animation: none;
   }
 }

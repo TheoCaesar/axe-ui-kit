@@ -37,27 +37,27 @@ import {
   type PopoverOptions,
   type PopoverSize,
   type PopoverTriggerMode,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import { isFocusVisible, repairFocus } from "../utils/dom";
-import { AxeFloatingInputs } from "../utils/floating";
+import { NexaFloatingInputs } from "../utils/floating";
 
 /**
  * A small panel next to its trigger, for content people interact with. Moved
  * to <body> while open, so nothing can clip it.
  *
- *   <button axeButton [axePopoverTrigger]="filters">Filters</button>
- *   <axe-popover #filters placement="bottom-start">
- *     <h2 axePopoverTitle>Filters</h2>
- *     <p axePopoverDescription>Narrow down the list.</p>
- *     <div axePopoverBody>…</div>
- *     <button axeButton axePopoverClose>Done</button>
- *   </axe-popover>
+ *   <button nexaButton [nexaPopoverTrigger]="filters">Filters</button>
+ *   <nexa-popover #filters placement="bottom-start">
+ *     <h2 nexaPopoverTitle>Filters</h2>
+ *     <p nexaPopoverDescription>Narrow down the list.</p>
+ *     <div nexaPopoverBody>…</div>
+ *     <button nexaButton nexaPopoverClose>Done</button>
+ *   </nexa-popover>
  *
  * Focus moves in on open and back to the trigger on close. Tabbing out closes
  * it (with `modal`, Tab stays inside). Escape and a press outside close it.
  */
 @Component({
-  selector: "axe-popover",
+  selector: "nexa-popover",
   host: { style: "display: contents" },
   template: `
     @if (open()) {
@@ -79,7 +79,7 @@ import { AxeFloatingInputs } from "../utils/floating";
           <button
             #closeButton
             type="button"
-            class="axe-popover__close"
+            class="nexa-popover__close"
             [attr.aria-label]="closeLabel()"
             (click)="close()"
           >
@@ -97,13 +97,13 @@ import { AxeFloatingInputs } from "../utils/floating";
         }
         <ng-content />
         @if (arrow()) {
-          <span #arrowElement class="axe-floating-arrow" aria-hidden="true"></span>
+          <span #arrowElement class="nexa-floating-arrow" aria-hidden="true"></span>
         }
       </div>
     }
   `,
 })
-export class AxePopover extends AxeFloatingInputs {
+export class NexaPopover extends NexaFloatingInputs {
   readonly size = input<PopoverSize>();
   readonly arrow = input(false, { transform: booleanAttribute });
   /** Keep keyboard focus inside while open. */
@@ -113,7 +113,7 @@ export class AxePopover extends AxeFloatingInputs {
   readonly closeOnOutsidePress = input(true, { transform: booleanAttribute });
   readonly showCloseButton = input(false, { transform: booleanAttribute });
   readonly closeLabel = input("Close");
-  /** Accessible name when there is no axePopoverTitle. Default: the trigger's text. */
+  /** Accessible name when there is no nexaPopoverTitle. Default: the trigger's text. */
   readonly ariaLabel = input<string>();
   /** "hover" also opens on hover and keyboard focus, for preview cards. */
   readonly triggerMode = input<PopoverTriggerMode>("click");
@@ -136,8 +136,8 @@ export class AxePopover extends AxeFloatingInputs {
   /** Emitted every time the popover closes. */
   readonly closed = output<void>();
 
-  readonly ids = getPopoverIds(createId("axe-popover"));
-  /** @internal The button that opens it; set by AxePopoverTrigger. */
+  readonly ids = getPopoverIds(createId("nexa-popover"));
+  /** @internal The button that opens it; set by NexaPopoverTrigger. */
   readonly trigger = signal<HTMLElement | null>(null);
   /** @internal */
   readonly intent = createHoverIntent({
@@ -205,7 +205,7 @@ export class AxePopover extends AxeFloatingInputs {
     else this.show();
   }
 
-  /** @internal Used by AxePopoverTitle / AxePopoverDescription. */
+  /** @internal Used by NexaPopoverTitle / NexaPopoverDescription. */
   register(part: "title" | "description"): () => void {
     const counter = part === "title" ? this.titles : this.descriptions;
     counter.update((n) => n + 1);
@@ -290,9 +290,9 @@ export class AxePopover extends AxeFloatingInputs {
   }
 }
 
-/** Opens and closes the given popover: `<button axeButton [axePopoverTrigger]="pop">`. */
+/** Opens and closes the given popover: `<button nexaButton [nexaPopoverTrigger]="pop">`. */
 @Directive({
-  selector: "[axePopoverTrigger]",
+  selector: "[nexaPopoverTrigger]",
   host: {
     "[attr.aria-haspopup]": "attrs()['aria-haspopup']",
     "[attr.aria-expanded]": "attrs()['aria-expanded']",
@@ -306,8 +306,8 @@ export class AxePopover extends AxeFloatingInputs {
     "(keydown.tab)": "onTab($event)",
   },
 })
-export class AxePopoverTrigger implements OnInit {
-  readonly popover = input.required<AxePopover>({ alias: "axePopoverTrigger" });
+export class NexaPopoverTrigger implements OnInit {
+  readonly popover = input.required<NexaPopover>({ alias: "nexaPopoverTrigger" });
   protected readonly hover = computed(() => this.popover().triggerMode() === "hover");
   protected readonly attrs = computed(() =>
     getPopoverTriggerAttributes(this.popover().open(), this.popover().ids),
@@ -340,18 +340,18 @@ export class AxePopoverTrigger implements OnInit {
 }
 
 /** Closes the surrounding popover on click. */
-@Directive({ selector: "[axePopoverClose]", host: { "(click)": "popover.close()" } })
-export class AxePopoverClose {
-  protected readonly popover = inject(AxePopover);
+@Directive({ selector: "[nexaPopoverClose]", host: { "(click)": "popover.close()" } })
+export class NexaPopoverClose {
+  protected readonly popover = inject(NexaPopover);
 }
 
 /** The popover's heading; names it (aria-labelledby). */
 @Directive({
-  selector: "[axePopoverTitle]",
-  host: { class: "axe-popover__title", "[id]": "popover.ids.title" },
+  selector: "[nexaPopoverTitle]",
+  host: { class: "nexa-popover__title", "[id]": "popover.ids.title" },
 })
-export class AxePopoverTitle {
-  protected readonly popover = inject(AxePopover);
+export class NexaPopoverTitle {
+  protected readonly popover = inject(NexaPopover);
   constructor() {
     inject(DestroyRef).onDestroy(this.popover.register("title"));
   }
@@ -359,26 +359,26 @@ export class AxePopoverTitle {
 
 /** Supporting text; describes the popover (aria-describedby). */
 @Directive({
-  selector: "[axePopoverDescription]",
-  host: { class: "axe-popover__description", "[id]": "popover.ids.description" },
+  selector: "[nexaPopoverDescription]",
+  host: { class: "nexa-popover__description", "[id]": "popover.ids.description" },
 })
-export class AxePopoverDescription {
-  protected readonly popover = inject(AxePopover);
+export class NexaPopoverDescription {
+  protected readonly popover = inject(NexaPopover);
   constructor() {
     inject(DestroyRef).onDestroy(this.popover.register("description"));
   }
 }
 
 /** The main content; scrolls when there is not enough room on screen. */
-@Directive({ selector: "[axePopoverBody]", host: { class: "axe-popover__body" } })
-export class AxePopoverBody {}
+@Directive({ selector: "[nexaPopoverBody]", host: { class: "nexa-popover__body" } })
+export class NexaPopoverBody {}
 
 /** Everything needed for popovers, for one `imports` entry. */
-export const AXE_POPOVER = [
-  AxePopover,
-  AxePopoverTrigger,
-  AxePopoverClose,
-  AxePopoverTitle,
-  AxePopoverDescription,
-  AxePopoverBody,
+export const NEXA_POPOVER = [
+  NexaPopover,
+  NexaPopoverTrigger,
+  NexaPopoverClose,
+  NexaPopoverTitle,
+  NexaPopoverDescription,
+  NexaPopoverBody,
 ] as const;

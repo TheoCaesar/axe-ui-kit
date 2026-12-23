@@ -9,11 +9,11 @@ describe("<Alert>", () => {
   it("renders a polite status with title, message and icon", () => {
     const { container } = render(<Alert title="Saved">Your changes are live.</Alert>);
     const alert = screen.getByRole("status");
-    expect(alert.className).toBe("axe-alert axe-alert--info axe-alert--subtle");
+    expect(alert.className).toBe("nexa-alert nexa-alert--info nexa-alert--subtle");
     expect(alert.getAttribute("data-status")).toBe("info");
-    expect(screen.getByText("Saved").className).toBe("axe-alert__title");
-    expect(screen.getByText("Your changes are live.").className).toBe("axe-alert__description");
-    expect(container.querySelector(".axe-alert__icon svg")).not.toBeNull();
+    expect(screen.getByText("Saved").className).toBe("nexa-alert__title");
+    expect(screen.getByText("Your changes are live.").className).toBe("nexa-alert__description");
+    expect(container.querySelector(".nexa-alert__icon svg")).not.toBeNull();
   });
 
   it("is an assertive alert for errors, with an action", () => {
@@ -23,7 +23,7 @@ describe("<Alert>", () => {
       </Alert>,
     );
     const alert = screen.getByRole("alert");
-    expect(alert.className).toContain("axe-alert--danger");
+    expect(alert.className).toContain("nexa-alert--danger");
     expect(screen.getByRole("button", { name: "Retry" })).toBeTruthy();
   });
 
@@ -35,8 +35,8 @@ describe("<Alert>", () => {
         Hi
       </Alert>,
     );
-    expect(container.querySelector(".axe-alert__icon")).toBeNull();
-    expect(container.querySelector(".axe-alert")?.getAttribute("role")).toBeNull();
+    expect(container.querySelector(".nexa-alert__icon")).toBeNull();
+    expect(container.querySelector(".nexa-alert")?.getAttribute("role")).toBeNull();
   });
 
   it("closes uncontrolled", () => {

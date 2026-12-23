@@ -16,9 +16,9 @@ import type { SwipeDirection } from "../utils/swipe";
  * names and helpers, and only adds the edge, the sizes, the slide animation
  * and swiping it away.
  *
- *   div.axe-dialog-overlay.axe-drawer-overlay
- *     div.axe-dialog.axe-drawer          the panel
- *       span.axe-drawer__handle          optional grab handle (decorative)
+ *   div.nexa-dialog-overlay.nexa-drawer-overlay
+ *     div.nexa-dialog.nexa-drawer          the panel
+ *       span.nexa-drawer__handle          optional grab handle (decorative)
  *       …                                the dialog's parts
  */
 
@@ -46,10 +46,10 @@ export const DRAWER_DEFAULTS = {
   swipeToClose: true,
 } as const satisfies DrawerOptions;
 
-export const DRAWER_CLASS = "axe-drawer";
-export const DRAWER_OVERLAY_CLASS = "axe-drawer-overlay";
-export const DRAWER_OVERLAY_CLOSING_CLASS = "axe-drawer-overlay--closing";
-export const DRAWER_HANDLE_CLASS = "axe-drawer__handle";
+export const DRAWER_CLASS = "nexa-drawer";
+export const DRAWER_OVERLAY_CLASS = "nexa-drawer-overlay";
+export const DRAWER_OVERLAY_CLOSING_CLASS = "nexa-drawer-overlay--closing";
+export const DRAWER_HANDLE_CLASS = "nexa-drawer__handle";
 
 export function resolveDrawerOptions(options: DrawerOptions = {}) {
   const { placement, size, swipeToClose, showHandle, ...dialog } = options;

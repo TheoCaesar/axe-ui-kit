@@ -7,13 +7,13 @@ import { resolveOptions } from "../utils/resolve";
  *
  * Anatomy:
  *
- *   div.axe-alert                      root, role="alert" or "status", status and variant classes
- *     span.axe-alert__icon             status icon (decorative)
- *     div.axe-alert__content
- *       div.axe-alert__title           optional, bold
- *       div.axe-alert__description     the message
- *     div.axe-alert__actions           optional buttons ("Undo", "Retry")
- *     button.axe-alert__close          optional dismiss button
+ *   div.nexa-alert                      root, role="alert" or "status", status and variant classes
+ *     span.nexa-alert__icon             status icon (decorative)
+ *     div.nexa-alert__content
+ *       div.nexa-alert__title           optional, bold
+ *       div.nexa-alert__description     the message
+ *     div.nexa-alert__actions           optional buttons ("Undo", "Retry")
+ *     button.nexa-alert__close          optional dismiss button
  *
  * Screen readers: role="alert" is an assertive live region (interrupts the
  * user), role="status" a polite one (waits for a pause). Errors and warnings
@@ -54,7 +54,7 @@ export const ALERT_DEFAULTS: Required<Omit<AlertOptions, "role">> = {
   hideIcon: false,
 };
 
-export const ALERT_CLASS = "axe-alert";
+export const ALERT_CLASS = "nexa-alert";
 
 export function getDefaultAlertRole(status: AlertStatus): "alert" | "status" {
   return status === "danger" || status === "warning" ? "alert" : "status";

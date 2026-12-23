@@ -7,29 +7,29 @@ import {
   type SpinnerSize,
   type SpinnerSpeed,
   type SpinnerThickness,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 
 /**
  * A turning ring for waits of unknown length.
  *
- *   <axe-spinner />
- *   <axe-spinner size="sm" color="current" [label]="null" />   inside a busy button
+ *   <nexa-spinner />
+ *   <nexa-spinner size="sm" color="current" [label]="null" />   inside a busy button
  */
 @Component({
-  selector: "axe-spinner",
+  selector: "nexa-spinner",
   host: {
     "[class]": "className()",
     "[attr.role]": "attrs().role ?? null",
     "[attr.aria-hidden]": "attrs()['aria-hidden'] ?? null",
   },
   template: `
-    <span class="axe-spinner__circle"></span>
+    <span class="nexa-spinner__circle"></span>
     @if (label()) {
-      <span class="axe-spinner__label">{{ label() }}</span>
+      <span class="nexa-spinner__label">{{ label() }}</span>
     }
   `,
 })
-export class AxeSpinner {
+export class NexaSpinner {
   readonly size = input<SpinnerSize>();
   readonly color = input<SpinnerColor>();
   readonly thickness = input<SpinnerThickness>();

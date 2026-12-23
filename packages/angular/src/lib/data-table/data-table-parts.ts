@@ -1,4 +1,4 @@
-/** Parts of <axe-data-table>. Only the ng-template directives are public. */
+/** Parts of <nexa-data-table>. Only the ng-template directives are public. */
 import {
   Component,
   Directive,
@@ -39,71 +39,71 @@ import {
   type DataTableSize,
   type DataTableState,
   type ResolvedDataTableOptions,
-} from "@axe-ui/core";
-import { AxeButton } from "../button/button";
-import { AxeCheckbox } from "../checkbox/checkbox";
-import { AxeDatePicker } from "../date-picker/date-picker";
-import { AxeInput } from "../input/input";
-import { AXE_MENU } from "../menu/menu";
-import { AXE_POPOVER } from "../popover/popover";
-import { AxeSelect } from "../select/select";
+} from "@nexa-ui/core";
+import { NexaButton } from "../button/button";
+import { NexaCheckbox } from "../checkbox/checkbox";
+import { NexaDatePicker } from "../date-picker/date-picker";
+import { NexaInput } from "../input/input";
+import { NEXA_MENU } from "../menu/menu";
+import { NEXA_POPOVER } from "../popover/popover";
+import { NexaSelect } from "../select/select";
 
 /** Turns a state into the next one. */
 export type DataTableChange = (state: DataTableState) => DataTableState;
 
 /** Base of the templates that belong to one column. */
 @Directive()
-export abstract class AxeTableColumnTemplate {
+export abstract class NexaTableColumnTemplate {
   /** Id of the column. */
   abstract readonly column: () => string;
   readonly template = inject<TemplateRef<unknown>>(TemplateRef);
 }
 
-/** Draws the cells of a column: `<ng-template axeTableCell="name" let-row let-value="value">`. */
-@Directive({ selector: "ng-template[axeTableCell]" })
-export class AxeTableCell extends AxeTableColumnTemplate {
-  readonly column = input.required<string>({ alias: "axeTableCell" });
+/** Draws the cells of a column: `<ng-template nexaTableCell="name" let-row let-value="value">`. */
+@Directive({ selector: "ng-template[nexaTableCell]" })
+export class NexaTableCell extends NexaTableColumnTemplate {
+  readonly column = input.required<string>({ alias: "nexaTableCell" });
 }
 
-/** Draws the title of a column: `<ng-template axeTableHeader="name">`. */
-@Directive({ selector: "ng-template[axeTableHeader]" })
-export class AxeTableHeader extends AxeTableColumnTemplate {
-  readonly column = input.required<string>({ alias: "axeTableHeader" });
+/** Draws the title of a column: `<ng-template nexaTableHeader="name">`. */
+@Directive({ selector: "ng-template[nexaTableHeader]" })
+export class NexaTableHeader extends NexaTableColumnTemplate {
+  readonly column = input.required<string>({ alias: "nexaTableHeader" });
 }
 
-/** Footer of a column, with every row that passes the filters: `<ng-template axeTableFooter="name" let-rows>`. */
-@Directive({ selector: "ng-template[axeTableFooter]" })
-export class AxeTableFooter extends AxeTableColumnTemplate {
-  readonly column = input.required<string>({ alias: "axeTableFooter" });
+/** Footer of a column, with every row that passes the filters: `<ng-template nexaTableFooter="name" let-rows>`. */
+@Directive({ selector: "ng-template[nexaTableFooter]" })
+export class NexaTableFooter extends NexaTableColumnTemplate {
+  readonly column = input.required<string>({ alias: "nexaTableFooter" });
 }
 
-/** Content below a row, opened with a button: `<ng-template axeTableDetail let-row>`. */
-@Directive({ selector: "ng-template[axeTableDetail]" })
-export class AxeTableDetail {
+/** Content below a row, opened with a button: `<ng-template nexaTableDetail let-row>`. */
+@Directive({ selector: "ng-template[nexaTableDetail]" })
+export class NexaTableDetail {
   readonly template = inject<TemplateRef<unknown>>(TemplateRef);
 }
 
-/** Your own buttons in the toolbar: `<ng-template axeTableToolbar>`. */
-@Directive({ selector: "ng-template[axeTableToolbar]" })
-export class AxeTableToolbar {
+/** Your own buttons in the toolbar: `<ng-template nexaTableToolbar>`. */
+@Directive({ selector: "ng-template[nexaTableToolbar]" })
+export class NexaTableToolbar {
   readonly template = inject<TemplateRef<unknown>>(TemplateRef);
 }
 
-/** Buttons for the selected rows, or the one selected row: `<ng-template axeTableBulkActions let-rows let-ids="ids">`. */
-@Directive({ selector: "ng-template[axeTableBulkActions]" })
-export class AxeTableBulkActions {
+/** Buttons for the selected rows, or the one selected row: `<ng-template nexaTableBulkActions let-rows let-ids="ids">`. */
+@Directive({ selector: "ng-template[nexaTableBulkActions]" })
+export class NexaTableBulkActions {
   readonly template = inject<TemplateRef<unknown>>(TemplateRef);
 }
 
-/** Shown when there is no data at all: `<ng-template axeTableEmpty>`. */
-@Directive({ selector: "ng-template[axeTableEmpty]" })
-export class AxeTableEmpty {
+/** Shown when there is no data at all: `<ng-template nexaTableEmpty>`. */
+@Directive({ selector: "ng-template[nexaTableEmpty]" })
+export class NexaTableEmpty {
   readonly template = inject<TemplateRef<unknown>>(TemplateRef);
 }
 
 /** An icon of the table. On the <svg> itself, because the styles of buttons expect that as their child. */
 @Component({
-  selector: "svg[axeDataTableIcon]",
+  selector: "svg[nexaDataTableIcon]",
   host: {
     viewBox: "0 0 24 24",
     fill: "none",
@@ -115,20 +115,20 @@ export class AxeTableEmpty {
   },
   template: `<svg:path [attr.d]="d()" />`,
 })
-export class AxeDataTableIcon {
+export class NexaDataTableIcon {
   readonly d = input.required<string>();
 }
 
 /** The field(s) of one filter. */
 @Component({
-  selector: "axe-data-table-filter",
-  imports: [AxeInput, AxeSelect, AxeCheckbox, AxeDatePicker],
+  selector: "nexa-data-table-filter",
+  imports: [NexaInput, NexaSelect, NexaCheckbox, NexaDatePicker],
   host: { style: "display: contents" },
   template: `
     @switch (column().filter) {
       @case ("select") {
         @if (compact()) {
-          <axe-select
+          <nexa-select
             size="sm"
             fullWidth
             multiple
@@ -144,22 +144,22 @@ export class AxeDataTableIcon {
             (valueChange)="changed.emit($event)"
           />
         } @else {
-          <fieldset class="axe-data-table__options" [attr.aria-label]="name()">
+          <fieldset class="nexa-data-table__options" [attr.aria-label]="name()">
             @for (option of options(); track option.value) {
-              <axe-checkbox
+              <nexa-checkbox
                 size="sm"
                 [checked]="chosen().includes(option.value)"
                 (checkedChange)="choose(option.value, $event === true)"
-                >{{ option.label }}</axe-checkbox
+                >{{ option.label }}</nexa-checkbox
               >
             }
           </fieldset>
         }
       }
       @case ("number") {
-        <div class="axe-data-table__range" role="group" [attr.aria-label]="name()">
+        <div class="nexa-data-table__range" role="group" [attr.aria-label]="name()">
           @for (end of ends; track end) {
-            <axe-input
+            <nexa-input
               type="number"
               size="sm"
               fullWidth
@@ -173,9 +173,9 @@ export class AxeDataTableIcon {
         </div>
       }
       @case ("date") {
-        <div class="axe-data-table__range" role="group" [attr.aria-label]="name()">
+        <div class="nexa-data-table__range" role="group" [attr.aria-label]="name()">
           @for (end of ends; track end) {
-            <axe-date-picker
+            <nexa-date-picker
               size="sm"
               fullWidth
               clearable
@@ -192,7 +192,7 @@ export class AxeDataTableIcon {
         </div>
       }
       @default {
-        <axe-input
+        <nexa-input
           size="sm"
           fullWidth
           clearable
@@ -205,7 +205,7 @@ export class AxeDataTableIcon {
     }
   `,
 })
-export class AxeDataTableFilter<T> {
+export class NexaDataTableFilter<T> {
   readonly column = input.required<DataTableColumn<T>>();
   readonly value = input<DataTableFilterValue>();
   readonly data = input.required<readonly T[]>();
@@ -250,12 +250,12 @@ export class AxeDataTableFilter<T> {
 
 /** What is in a header: title, sort button, filter, menu and the handle to resize. */
 @Component({
-  selector: "axe-data-table-head",
-  imports: [NgTemplateOutlet, AXE_MENU, AXE_POPOVER, AxeButton, AxeDataTableFilter, AxeDataTableIcon],
+  selector: "nexa-data-table-head",
+  imports: [NgTemplateOutlet, NEXA_MENU, NEXA_POPOVER, NexaButton, NexaDataTableFilter, NexaDataTableIcon],
   host: { style: "display: contents" },
   template: `
     <ng-template #title>
-      <span class="axe-data-table__title">
+      <span class="nexa-data-table__title">
         @if (titleTemplate(); as custom) {
           <ng-container [ngTemplateOutlet]="custom" />
         } @else {
@@ -264,18 +264,18 @@ export class AxeDataTableFilter<T> {
       </span>
     </ng-template>
 
-    <div class="axe-data-table__head-content">
+    <div class="nexa-data-table__head-content">
       @if (can().sort) {
         <button
           type="button"
-          class="axe-data-table__sort"
+          class="nexa-data-table__sort"
           [attr.data-sorted]="sort() ? '' : null"
           (click)="onSort($event)"
         >
           <ng-container [ngTemplateOutlet]="title" />
-          <svg axeDataTableIcon [d]="icons[sort() ?? 'unsorted']" />
+          <svg nexaDataTableIcon [d]="icons[sort() ?? 'unsorted']" />
           @if (sortOrder(); as order) {
-            <span class="axe-data-table__sort-order">&ngsp;{{ order }}</span>
+            <span class="nexa-data-table__sort-order">&ngsp;{{ order }}</span>
           }
         </button>
       } @else {
@@ -284,22 +284,22 @@ export class AxeDataTableFilter<T> {
       @if (can().filter && options().filterDisplay === "popover") {
         <button
           type="button"
-          class="axe-data-table__icon-button"
+          class="nexa-data-table__icon-button"
           data-no-drag
-          [axePopoverTrigger]="filter"
+          [nexaPopoverTrigger]="filter"
           [attr.aria-label]="labels().filter(column().header)"
           [attr.data-active]="filtered() ? '' : null"
         >
-          <svg axeDataTableIcon [d]="icons.filter" />
+          <svg nexaDataTableIcon [d]="icons.filter" />
         </button>
-        <axe-popover
+        <nexa-popover
           #filter
           size="sm"
           placement="bottom-start"
           [ariaLabel]="labels().filter(column().header)"
         >
-          <div class="axe-data-table__filter">
-            <axe-data-table-filter
+          <div class="nexa-data-table__filter">
+            <nexa-data-table-filter
               [column]="column()"
               [value]="state().filters[column().id]"
               [data]="data()"
@@ -308,7 +308,7 @@ export class AxeDataTableFilter<T> {
               (changed)="setFilter($event)"
             />
             <button
-              axeButton
+              nexaButton
               size="sm"
               variant="ghost"
               [disabled]="!filtered()"
@@ -317,73 +317,73 @@ export class AxeDataTableFilter<T> {
               {{ labels().clearFilter }}
             </button>
           </div>
-        </axe-popover>
+        </nexa-popover>
       }
       @if (hasMenu()) {
         <button
           type="button"
-          class="axe-data-table__icon-button"
+          class="nexa-data-table__icon-button"
           data-no-drag
-          [axeMenuTrigger]="menu"
+          [nexaMenuTrigger]="menu"
           [attr.aria-label]="labels().columnMenu(column().header)"
         >
-          <svg axeDataTableIcon [d]="icons.menu" />
+          <svg nexaDataTableIcon [d]="icons.menu" />
         </button>
-        <axe-menu #menu size="sm">
+        <nexa-menu #menu size="sm">
           @if (can().sort) {
-            <button axeMenuItem [disabled]="sort() === 'asc'" (click)="setSort('asc')">
+            <button nexaMenuItem [disabled]="sort() === 'asc'" (click)="setSort('asc')">
               {{ labels().sortAsc }}
             </button>
-            <button axeMenuItem [disabled]="sort() === 'desc'" (click)="setSort('desc')">
+            <button nexaMenuItem [disabled]="sort() === 'desc'" (click)="setSort('desc')">
               {{ labels().sortDesc }}
             </button>
             @if (sort()) {
-              <button axeMenuItem (click)="setSort(null)">{{ labels().clearSort }}</button>
+              <button nexaMenuItem (click)="setSort(null)">{{ labels().clearSort }}</button>
             }
           }
           @if (can().group) {
             @if (can().sort) {
-              <axe-menu-separator />
+              <nexa-menu-separator />
             }
-            <button axeMenuItem [disabled]="isLast()" (click)="group()">{{ labels().groupBy }}</button>
+            <button nexaMenuItem [disabled]="isLast()" (click)="group()">{{ labels().groupBy }}</button>
           }
           @if (can().pin) {
             @if (can().sort || can().group) {
-              <axe-menu-separator />
+              <nexa-menu-separator />
             }
             @if (view().pin !== "start") {
-              <button axeMenuItem (click)="pin('start')">{{ labels().pinStart }}</button>
+              <button nexaMenuItem (click)="pin('start')">{{ labels().pinStart }}</button>
             }
             @if (view().pin !== "end") {
-              <button axeMenuItem (click)="pin('end')">{{ labels().pinEnd }}</button>
+              <button nexaMenuItem (click)="pin('end')">{{ labels().pinEnd }}</button>
             }
             @if (view().pin) {
-              <button axeMenuItem (click)="pin(null)">{{ labels().unpin }}</button>
+              <button nexaMenuItem (click)="pin(null)">{{ labels().unpin }}</button>
             }
           }
           @if (can().reorder) {
             @if (can().sort || can().group || can().pin) {
-              <axe-menu-separator />
+              <nexa-menu-separator />
             }
-            <button axeMenuItem [disabled]="before() === null" (click)="move(before(), 'before')">
+            <button nexaMenuItem [disabled]="before() === null" (click)="move(before(), 'before')">
               {{ labels().moveStart }}
             </button>
-            <button axeMenuItem [disabled]="after() === null" (click)="move(after(), 'after')">
+            <button nexaMenuItem [disabled]="after() === null" (click)="move(after(), 'after')">
               {{ labels().moveEnd }}
             </button>
           }
           @if (can().hide) {
             @if (can().sort || can().group || can().pin || can().reorder) {
-              <axe-menu-separator />
+              <nexa-menu-separator />
             }
-            <button axeMenuItem [disabled]="isLast()" (click)="hide()">{{ labels().hide }}</button>
+            <button nexaMenuItem [disabled]="isLast()" (click)="hide()">{{ labels().hide }}</button>
           }
-        </axe-menu>
+        </nexa-menu>
       }
     </div>
     @if (can().resize) {
       <span
-        class="axe-data-table__resize"
+        class="nexa-data-table__resize"
         role="separator"
         aria-orientation="vertical"
         tabindex="0"
@@ -393,7 +393,7 @@ export class AxeDataTableFilter<T> {
     }
   `,
 })
-export class AxeDataTableHead<T> {
+export class NexaDataTableHead<T> {
   readonly view = input.required<DataTableColumnView<T>>();
   readonly views = input.required<ReadonlyArray<DataTableColumnView<T>>>();
   readonly columns = input.required<ReadonlyArray<DataTableColumn<T>>>();
@@ -453,15 +453,15 @@ export class AxeDataTableHead<T> {
 
 /** Search, the app's own buttons, and the menus for how the table looks. */
 @Component({
-  selector: "axe-data-table-toolbar",
-  imports: [NgTemplateOutlet, AXE_MENU, AxeButton, AxeInput, AxeDataTableIcon],
+  selector: "nexa-data-table-toolbar",
+  imports: [NgTemplateOutlet, NEXA_MENU, NexaButton, NexaInput, NexaDataTableIcon],
   host: { style: "display: contents" },
   template: `
     @if (visible()) {
-      <div class="axe-data-table__toolbar">
+      <div class="nexa-data-table__toolbar">
         @if (options().showSearch) {
-          <div class="axe-data-table__search">
-            <axe-input
+          <div class="nexa-data-table__search">
+            <nexa-input
               type="search"
               size="sm"
               fullWidth
@@ -475,20 +475,20 @@ export class AxeDataTableHead<T> {
           </div>
         }
         @if (filtered()) {
-          <button axeButton size="sm" variant="ghost" (click)="clear()">{{ labels().clearFilters }}</button>
+          <button nexaButton size="sm" variant="ghost" (click)="clear()">{{ labels().clearFilters }}</button>
         }
-        <span class="axe-data-table__spacer"></span>
+        <span class="nexa-data-table__spacer"></span>
         @if (template(); as own) {
           <ng-container [ngTemplateOutlet]="own" />
         }
         @if (options().showColumns) {
-          <button axeButton size="sm" variant="ghost" [axeMenuTrigger]="columnsMenu">
-            <svg axeDataTableIcon [d]="icons.columns" />{{ labels().columns }}
+          <button nexaButton size="sm" variant="ghost" [nexaMenuTrigger]="columnsMenu">
+            <svg nexaDataTableIcon [d]="icons.columns" />{{ labels().columns }}
           </button>
-          <axe-menu #columnsMenu size="sm" placement="bottom-end">
+          <nexa-menu #columnsMenu size="sm" placement="bottom-end">
             @for (column of hideable(); track column.id) {
               <button
-                axeMenuCheckboxItem
+                nexaMenuCheckboxItem
                 [checked]="isShown(column.id)"
                 [disabled]="isShown(column.id) && shownCount() === 1"
                 (checkedChange)="setShown(column.id, $event)"
@@ -496,49 +496,49 @@ export class AxeDataTableHead<T> {
                 {{ column.header }}
               </button>
             }
-          </axe-menu>
+          </nexa-menu>
         }
         @if (options().showDensity) {
-          <button axeButton size="sm" variant="ghost" [axeMenuTrigger]="densityMenu">
-            <svg axeDataTableIcon [d]="icons.density" />{{ labels().density }}
+          <button nexaButton size="sm" variant="ghost" [nexaMenuTrigger]="densityMenu">
+            <svg nexaDataTableIcon [d]="icons.density" />{{ labels().density }}
           </button>
-          <axe-menu #densityMenu size="sm" placement="bottom-end">
-            <axe-menu-group
-              axeMenuRadioGroup
+          <nexa-menu #densityMenu size="sm" placement="bottom-end">
+            <nexa-menu-group
+              nexaMenuRadioGroup
               [attr.aria-label]="labels().density"
               [value]="state().density ?? options().size"
               (valueChange)="setDensity($event)"
             >
               @for (size of sizes; track size) {
-                <button axeMenuRadioItem [value]="size">{{ labels().densities[size] }}</button>
+                <button nexaMenuRadioItem [value]="size">{{ labels().densities[size] }}</button>
               }
-            </axe-menu-group>
-          </axe-menu>
+            </nexa-menu-group>
+          </nexa-menu>
         }
         @if (options().showExport) {
-          <button axeButton size="sm" variant="ghost" (click)="exportCsv.emit()">
-            <svg axeDataTableIcon [d]="icons.export" />{{ labels().export }}
+          <button nexaButton size="sm" variant="ghost" (click)="exportCsv.emit()">
+            <svg nexaDataTableIcon [d]="icons.export" />{{ labels().export }}
           </button>
         }
       </div>
     }
     @if (grouped().length > 0) {
-      <div class="axe-data-table__groups">
+      <div class="nexa-data-table__groups">
         @for (column of grouped(); track column.id) {
           <button
             type="button"
-            class="axe-data-table__chip"
+            class="nexa-data-table__chip"
             [attr.aria-label]="labels().ungroup(column.header)"
             (click)="ungroup(column.id)"
           >
-            {{ column.header }}<svg axeDataTableIcon [d]="clearIcon" />
+            {{ column.header }}<svg nexaDataTableIcon [d]="clearIcon" />
           </button>
         }
       </div>
     }
   `,
 })
-export class AxeDataTableToolbar<T> {
+export class NexaDataTableToolbar<T> {
   readonly columns = input.required<ReadonlyArray<DataTableColumn<T>>>();
   readonly state = input.required<DataTableState>();
   readonly options = input.required<ResolvedDataTableOptions>();

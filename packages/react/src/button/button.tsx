@@ -4,7 +4,7 @@ import {
   getButtonAttributes,
   getButtonClassName,
   type ButtonOptions,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import type { ButtonHTMLAttributes, MouseEvent, Ref } from "react";
 
 export interface ButtonProps
@@ -13,9 +13,9 @@ export interface ButtonProps
 }
 
 /**
- * React wrapper around the headless button in @axe-ui/core.
+ * React wrapper around the headless button in @nexa-ui/core.
  * All logic (classes, ARIA, inert clicks) comes from the core; this file only
- * maps it onto JSX. Import "@axe-ui/tokens/axe-ui.css" once in your app for styles.
+ * maps it onto JSX. Import "@nexa-ui/tokens/nexa-ui.css" once in your app for styles.
  */
 export function Button({
   variant,

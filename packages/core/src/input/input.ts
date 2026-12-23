@@ -5,19 +5,19 @@ import { resolveOptions } from "../utils/resolve";
 /**
  * Headless text Input (a "text field" in Material/MUI terms).
  *
- * Anatomy (class names; styles live in @axe-ui/tokens):
+ * Anatomy (class names; styles live in @nexa-ui/tokens):
  *
- *   div.axe-input                      root, carries the modifier classes
- *     label.axe-input__label           optional, linked with for/id
- *     div.axe-input__control           the visible box with the border
- *       span.axe-input__prefix         optional slot (icon, "https://", "$" …)
- *       input.axe-input__native        the real <input>
- *       span.axe-input__spinner        while loading
- *       button.axe-input__clear        when clearable and there is a value
- *       span.axe-input__suffix         optional slot
- *     div.axe-input__footer
- *       p.axe-input__helper | p.axe-input__error
- *       span.axe-input__count          when showCount and maxLength are set
+ *   div.nexa-input                      root, carries the modifier classes
+ *     label.nexa-input__label           optional, linked with for/id
+ *     div.nexa-input__control           the visible box with the border
+ *       span.nexa-input__prefix         optional slot (icon, "https://", "$" …)
+ *       input.nexa-input__native        the real <input>
+ *       span.nexa-input__spinner        while loading
+ *       button.nexa-input__clear        when clearable and there is a value
+ *       span.nexa-input__suffix         optional slot
+ *     div.nexa-input__footer
+ *       p.nexa-input__helper | p.nexa-input__error
+ *       span.nexa-input__count          when showCount and maxLength are set
  */
 
 export const INPUT_VARIANTS = ["outline", "filled", "underline"] as const;
@@ -58,7 +58,7 @@ export const INPUT_DEFAULTS: ResolvedInputOptions = {
   fullWidth: false,
 };
 
-export const INPUT_CLASS = "axe-input";
+export const INPUT_CLASS = "nexa-input";
 
 export function resolveInputOptions(options: InputOptions = {}): ResolvedInputOptions {
   return resolveOptions(INPUT_DEFAULTS, options);

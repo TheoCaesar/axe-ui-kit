@@ -10,7 +10,7 @@ import {
   shouldBlockRadioKey,
   showsRadioGroupError,
   type RadioGroupOptions,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import {
   createContext,
   useContext,
@@ -126,23 +126,23 @@ export function RadioGroup({
         onKeyDown={handleKeyDown}
       >
         {label != null && (
-          <span className="axe-radio-group__label" id={ids.label}>
+          <span className="nexa-radio-group__label" id={ids.label}>
             {label}
             {required && (
-              <span className="axe-radio-group__required" aria-hidden="true">
+              <span className="nexa-radio-group__required" aria-hidden="true">
                 *
               </span>
             )}
           </span>
         )}
-        <div className="axe-radio-group__items">{children}</div>
+        <div className="nexa-radio-group__items">{children}</div>
         {showError ? (
-          <p className="axe-radio-group__error" id={ids.error}>
+          <p className="nexa-radio-group__error" id={ids.error}>
             {errorText}
           </p>
         ) : (
           helperText != null && (
-            <p className="axe-radio-group__helper" id={ids.helper}>
+            <p className="nexa-radio-group__helper" id={ids.helper}>
               {helperText}
             </p>
           )
@@ -201,22 +201,22 @@ export function Radio({
 
   return (
     <div className={cx(getRadioClassName(ctx.options, item), className)}>
-      <label className="axe-radio__main">
-        <span className="axe-radio__control">
+      <label className="nexa-radio__main">
+        <span className="nexa-radio__control">
           <input
             {...rest}
             {...getRadioInputAttributes(ctx.options, item, ids, { description: hasDescription })}
             ref={ref}
-            className="axe-radio__input"
+            className="nexa-radio__input"
             onClick={handleClick}
             onChange={handleChange}
           />
-          <span className="axe-radio__circle" aria-hidden="true" />
+          <span className="nexa-radio__circle" aria-hidden="true" />
         </span>
-        <span className="axe-radio__label">{children}</span>
+        <span className="nexa-radio__label">{children}</span>
       </label>
       {hasDescription && (
-        <p className="axe-radio__description" id={ids.description}>
+        <p className="nexa-radio__description" id={ids.description}>
           {description}
         </p>
       )}

@@ -1,6 +1,6 @@
 import { Component, computed, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
-import { AxeCombobox } from "./combobox";
+import { NexaCombobox } from "./combobox";
 
 const countries = [
   { value: "br", label: "Brazil" },
@@ -9,9 +9,9 @@ const countries = [
 ];
 
 @Component({
-  imports: [AxeCombobox],
+  imports: [NexaCombobox],
   template: `
-    <axe-combobox
+    <nexa-combobox
       label="Country"
       clearable
       creatable
@@ -28,8 +28,8 @@ class SingleHost {
 }
 
 @Component({
-  imports: [AxeCombobox],
-  template: `<axe-combobox label="C" multiple hideSelected [options]="countries" [(value)]="value" />`,
+  imports: [NexaCombobox],
+  template: `<nexa-combobox label="C" multiple hideSelected [options]="countries" [(value)]="value" />`,
 })
 class MultipleHost {
   readonly countries = countries;
@@ -37,8 +37,8 @@ class MultipleHost {
 }
 
 @Component({
-  imports: [AxeCombobox],
-  template: `<axe-combobox
+  imports: [NexaCombobox],
+  template: `<nexa-combobox
     label="C"
     [filter]="false"
     [options]="found()"
@@ -76,7 +76,7 @@ async function setup<T>(host: new () => T) {
   return { fixture, host: fixture.componentInstance, root, field, press, type, options, names, click };
 }
 
-describe("AxeCombobox", () => {
+describe("NexaCombobox", () => {
   afterEach(() => TestBed.resetTestingModule());
 
   it("filters while typing and chooses with Enter", async () => {

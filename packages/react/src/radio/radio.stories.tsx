@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { RADIO_ORIENTATIONS, RADIO_SIZES, RADIO_VARIANTS } from "@axe-ui/core";
+import { RADIO_ORIENTATIONS, RADIO_SIZES, RADIO_VARIANTS } from "@nexa-ui/core";
 import { useState } from "react";
 import { Radio, RadioGroup } from "./radio";
 

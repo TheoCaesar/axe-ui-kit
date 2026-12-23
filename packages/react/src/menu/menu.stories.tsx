@@ -1,4 +1,4 @@
-import { FLOATING_PLACEMENTS, MENU_SIZES } from "@axe-ui/core";
+import { FLOATING_PLACEMENTS, MENU_SIZES } from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import {

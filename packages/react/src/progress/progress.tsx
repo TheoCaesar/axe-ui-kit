@@ -12,7 +12,7 @@ import {
   isProgressIndeterminate,
   resolveProgressOptions,
   type ProgressOptions,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import { useId, type HTMLAttributes, type ReactNode, type Ref } from "react";
 
 interface SharedProgressProps
@@ -71,32 +71,32 @@ export function Progress({
   return (
     <div {...rest} ref={ref} className={cx(getProgressClassName(options), className)}>
       {(label != null || (showValue && valueText != null)) && (
-        <div className="axe-progress__header">
+        <div className="nexa-progress__header">
           {label != null && (
-            <span className="axe-progress__label" id={labelId}>
+            <span className="nexa-progress__label" id={labelId}>
               {label}
             </span>
           )}
           {showValue && valueText != null && (
-            <span className="axe-progress__value" aria-hidden="true">
+            <span className="nexa-progress__value" aria-hidden="true">
               {valueText}
             </span>
           )}
         </div>
       )}
       <div
-        className="axe-progress__track"
+        className="nexa-progress__track"
         {...getProgressAttributes(options, valueText, label != null ? labelId : null)}
         aria-label={label == null ? ariaLabel : undefined}
       >
         {bufferPercent != null && !indeterminate && (
           <div
-            className="axe-progress__buffer"
+            className="nexa-progress__buffer"
             style={{ transform: getLinearProgressTransform(bufferPercent) }}
           />
         )}
         <div
-          className="axe-progress__bar"
+          className="nexa-progress__bar"
           style={indeterminate ? undefined : { transform: getLinearProgressTransform(percent) }}
         />
       </div>
@@ -139,14 +139,14 @@ export function CircularProgress({
     >
       <svg viewBox={g.viewBox} aria-hidden="true">
         <circle
-          className="axe-progress-circle__track"
+          className="nexa-progress-circle__track"
           cx={g.center}
           cy={g.center}
           r={g.radius}
           strokeWidth={g.strokeWidth}
         />
         <circle
-          className="axe-progress-circle__bar"
+          className="nexa-progress-circle__bar"
           cx={g.center}
           cy={g.center}
           r={g.radius}
@@ -158,7 +158,7 @@ export function CircularProgress({
         />
       </svg>
       {showValue && valueText != null && (
-        <span className="axe-progress-circle__value" aria-hidden="true">
+        <span className="nexa-progress-circle__value" aria-hidden="true">
           {valueText}
         </span>
       )}

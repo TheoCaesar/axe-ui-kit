@@ -14,7 +14,7 @@ import {
   type ToastData,
   type Toaster as ToasterStore,
   type ToasterOptions,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import { useEffect, useLayoutEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { AlertIcon } from "../alert/alert";
@@ -84,7 +84,7 @@ export function Toaster({
     <section
       {...getToasterAttributes(label)}
       ref={regionRef}
-      className="axe-toaster"
+      className="nexa-toaster"
       data-paused={paused ? "" : undefined}
     >
       {groupToastsByPlacement(toasts).map((group) => (
@@ -144,7 +144,7 @@ function ToastItem({
       aria-atomic="true"
     >
       {t.icon !== false && (
-        <span className="axe-toast__icon" aria-hidden="true">
+        <span className="nexa-toast__icon" aria-hidden="true">
           {t.icon ??
             (t.status === "loading" ? (
               <Spinner size="sm" color="current" label={null} />
@@ -153,14 +153,14 @@ function ToastItem({
             ))}
         </span>
       )}
-      <div className="axe-toast__content" role={getToastRole(t.status)}>
-        {t.title != null && <div className="axe-toast__title">{t.title}</div>}
-        {t.description != null && <div className="axe-toast__description">{t.description}</div>}
+      <div className="nexa-toast__content" role={getToastRole(t.status)}>
+        {t.title != null && <div className="nexa-toast__title">{t.title}</div>}
+        {t.description != null && <div className="nexa-toast__description">{t.description}</div>}
       </div>
       {action && (
         <button
           type="button"
-          className="axe-toast__action"
+          className="nexa-toast__action"
           title={action.altText}
           onClick={() => {
             action.onClick();
@@ -173,7 +173,7 @@ function ToastItem({
       {t.closable && (
         <button
           type="button"
-          className="axe-toast__close"
+          className="nexa-toast__close"
           aria-label={closeLabel}
           onClick={() => dismiss("close")}
         >
@@ -183,7 +183,7 @@ function ToastItem({
       {t.showProgress && Number.isFinite(t.duration) && (
         <span
           key={t.revision}
-          className="axe-toast__progress"
+          className="nexa-toast__progress"
           style={{ animationDuration: `${t.duration}ms` }}
           aria-hidden="true"
         />

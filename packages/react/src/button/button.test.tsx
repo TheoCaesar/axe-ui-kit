@@ -12,7 +12,7 @@ describe("<Button>", () => {
       </Button>,
     );
     const button = screen.getByRole("button", { name: "Save" });
-    expect(button.className).toBe("axe-button axe-button--secondary axe-button--sm");
+    expect(button.className).toBe("nexa-button nexa-button--secondary nexa-button--sm");
     expect(button.getAttribute("type")).toBe("button");
   });
 
@@ -23,8 +23,8 @@ describe("<Button>", () => {
       </Button>,
     );
     const button = screen.getByRole("button", { name: "Delete" });
-    expect(button.classList.contains("axe-button--color-danger")).toBe(true);
-    expect(button.classList.contains("axe-button--icon-only")).toBe(true);
+    expect(button.classList.contains("nexa-button--color-danger")).toBe(true);
+    expect(button.classList.contains("nexa-button--icon-only")).toBe(true);
     expect(button.hasAttribute("color")).toBe(false);
   });
 

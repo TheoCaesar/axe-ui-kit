@@ -25,39 +25,39 @@ import {
   type InputOptions,
   type InputSize,
   type InputVariant,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 
 /**
  * Text field. Works three ways:
  *
- *   <axe-input label="Email" [(value)]="email" />                 plain two-way binding
- *   <axe-input label="Email" [formControl]="emailCtrl" />         reactive forms
- *   <axe-input label="Email" name="email" [(ngModel)]="email" />  template-driven forms
+ *   <nexa-input label="Email" [(value)]="email" />                 plain two-way binding
+ *   <nexa-input label="Email" [formControl]="emailCtrl" />         reactive forms
+ *   <nexa-input label="Email" name="email" [(ngModel)]="email" />  template-driven forms
  *
  * With forms, the field turns red by itself once the control is invalid and
  * touched (or dirty), and shows a required marker when the control has
  * Validators.required.
  *
- * Projected slots: put `axePrefix` / `axeSuffix` on any element.
- *   <axe-input label="Price"><span axePrefix>$</span></axe-input>
+ * Projected slots: put `nexaPrefix` / `nexaSuffix` on any element.
+ *   <nexa-input label="Price"><span nexaPrefix>$</span></nexa-input>
  */
 @Component({
-  selector: "axe-input",
+  selector: "nexa-input",
   host: { "[class]": "className()" },
   template: `
     @if (label()) {
-      <label class="axe-input__label" [id]="ids.label" [for]="resolvedInputId()">
+      <label class="nexa-input__label" [id]="ids.label" [for]="resolvedInputId()">
         {{ label() }}
         @if (isRequired()) {
-          <span class="axe-input__required" aria-hidden="true">*</span>
+          <span class="nexa-input__required" aria-hidden="true">*</span>
         }
       </label>
     }
-    <div class="axe-input__control">
-      <span class="axe-input__prefix"><ng-content select="[axePrefix]" /></span>
+    <div class="nexa-input__control">
+      <span class="nexa-input__prefix"><ng-content select="[nexaPrefix]" /></span>
       <input
         #native
-        class="axe-input__native"
+        class="nexa-input__native"
         [id]="resolvedInputId()"
         [attr.type]="type()"
         [value]="value()"
@@ -80,30 +80,30 @@ import {
         (blur)="onTouched()"
       />
       @if (loading()) {
-        <span class="axe-input__spinner" aria-hidden="true"></span>
+        <span class="nexa-input__spinner" aria-hidden="true"></span>
       }
       @if (clearVisible()) {
-        <button type="button" class="axe-input__clear" [attr.aria-label]="clearLabel()" (click)="clear()">
+        <button type="button" class="nexa-input__clear" [attr.aria-label]="clearLabel()" (click)="clear()">
           <span aria-hidden="true">×</span>
         </button>
       }
-      <span class="axe-input__suffix"><ng-content select="[axeSuffix]" /></span>
+      <span class="nexa-input__suffix"><ng-content select="[nexaSuffix]" /></span>
     </div>
     @if (helperText() || showError() || countText() !== null) {
-      <div class="axe-input__footer">
+      <div class="nexa-input__footer">
         @if (showError()) {
-          <p class="axe-input__error" [id]="ids.error">{{ errorText() }}</p>
+          <p class="nexa-input__error" [id]="ids.error">{{ errorText() }}</p>
         } @else if (helperText()) {
-          <p class="axe-input__helper" [id]="ids.helper">{{ helperText() }}</p>
+          <p class="nexa-input__helper" [id]="ids.helper">{{ helperText() }}</p>
         }
         @if (countText() !== null) {
-          <span class="axe-input__count" [id]="ids.count">{{ countText() }}</span>
+          <span class="nexa-input__count" [id]="ids.count">{{ countText() }}</span>
         }
       </div>
     }
   `,
 })
-export class AxeInput implements ControlValueAccessor, DoCheck {
+export class NexaInput implements ControlValueAccessor, DoCheck {
   readonly variant = input<InputVariant>();
   readonly size = input<InputSize>();
   readonly disabled = input(false, { transform: booleanAttribute });
@@ -140,7 +140,7 @@ export class AxeInput implements ControlValueAccessor, DoCheck {
   readonly ariaDescribedBy = input<string>();
   /**
    * Id for the native <input>; generated when not given. (Not called "id",
-   * because a static id attribute would also land on the <axe-input> host.)
+   * because a static id attribute would also land on the <nexa-input> host.)
    */
   readonly inputId = input<string>();
 
@@ -149,7 +149,7 @@ export class AxeInput implements ControlValueAccessor, DoCheck {
   /** Emitted after the clear button or Escape emptied the field. */
   readonly cleared = output<void>();
 
-  protected readonly ids = getInputIds(createId("axe-input"));
+  protected readonly ids = getInputIds(createId("nexa-input"));
   protected readonly resolvedInputId = computed(() => this.inputId() ?? this.ids.input);
 
   // State that comes from Angular forms rather than from inputs.

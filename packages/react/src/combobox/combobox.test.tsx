@@ -14,7 +14,7 @@ const field = () => screen.getByRole<HTMLInputElement>("combobox");
 const press = (key: string) => fireEvent.keyDown(field(), { key });
 const type = (text: string) => fireEvent.change(field(), { target: { value: text } });
 const names = () => screen.queryAllByRole("option").map((o) => o.textContent);
-const chips = () => [...document.querySelectorAll(".axe-combobox__chip")].map((c) => c.textContent);
+const chips = () => [...document.querySelectorAll(".nexa-combobox__chip")].map((c) => c.textContent);
 
 describe("<Combobox>", () => {
   it("filters while typing and chooses the first match with Enter", () => {

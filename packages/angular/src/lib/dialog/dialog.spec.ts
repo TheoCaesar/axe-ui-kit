@@ -1,29 +1,29 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
-import { AxeButton } from "../button/button";
-import { AxeInput } from "../input/input";
-import { AXE_DIALOG } from "./dialog";
+import { NexaButton } from "../button/button";
+import { NexaInput } from "../input/input";
+import { NEXA_DIALOG } from "./dialog";
 
 @Component({
-  imports: [AXE_DIALOG, AxeButton, AxeInput],
+  imports: [NEXA_DIALOG, NexaButton, NexaInput],
   template: `
-    <button axeButton [axeDialogTrigger]="dlg">Open</button>
-    <axe-dialog #dlg [(open)]="open" [closeOnBackdropClick]="backdrop()" (closed)="results.push($event)">
-      <h2 axeDialogTitle>Edit profile</h2>
-      <p axeDialogDescription>Make changes here.</p>
-      <div axeDialogBody>
-        <axe-input label="Name" />
-        <button axeButton [axeDialogTrigger]="inner">Open inner</button>
-        <axe-dialog #inner dialogRole="alertdialog">
-          <h2 axeDialogTitle>Inner</h2>
-          <button axeButton axeDialogClose="done">Done</button>
-          <button axeButton axeDialogClose="discard" closeAll>Discard all</button>
-        </axe-dialog>
+    <button nexaButton [nexaDialogTrigger]="dlg">Open</button>
+    <nexa-dialog #dlg [(open)]="open" [closeOnBackdropClick]="backdrop()" (closed)="results.push($event)">
+      <h2 nexaDialogTitle>Edit profile</h2>
+      <p nexaDialogDescription>Make changes here.</p>
+      <div nexaDialogBody>
+        <nexa-input label="Name" />
+        <button nexaButton [nexaDialogTrigger]="inner">Open inner</button>
+        <nexa-dialog #inner dialogRole="alertdialog">
+          <h2 nexaDialogTitle>Inner</h2>
+          <button nexaButton nexaDialogClose="done">Done</button>
+          <button nexaButton nexaDialogClose="discard" closeAll>Discard all</button>
+        </nexa-dialog>
       </div>
-      <div axeDialogFooter>
-        <button axeButton axeDialogClose="cancel">Cancel</button>
+      <div nexaDialogFooter>
+        <button nexaButton nexaDialogClose="cancel">Cancel</button>
       </div>
-    </axe-dialog>
+    </nexa-dialog>
   `,
 })
 class Host {
@@ -57,7 +57,7 @@ const press = (key: string, init: KeyboardEventInit = {}) =>
     new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true, ...init }),
   );
 
-describe("AxeDialog", () => {
+describe("NexaDialog", () => {
   afterEach(() => {
     document.body.style.overflow = "";
   });
@@ -82,7 +82,7 @@ describe("AxeDialog", () => {
   it("focuses the first field, locks scroll, restores both on close and emits the result", async () => {
     const { fixture, trigger, openDialog, settle } = await setup();
     await openDialog();
-    expect(document.activeElement).toBe(document.querySelector("axe-input input"));
+    expect(document.activeElement).toBe(document.querySelector("nexa-input input"));
     expect(document.body.style.overflow).toBe("hidden");
 
     button("Cancel").click();

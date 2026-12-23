@@ -17,7 +17,7 @@ import {
   shouldCloseOnEscape,
   type DialogIds,
   type DialogOptions,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import {
   createContext,
   useCallback,
@@ -332,7 +332,7 @@ export function DialogPanel({
           <button
             ref={closeRef}
             type="button"
-            className="axe-dialog__close"
+            className="nexa-dialog__close"
             aria-label={closeLabel}
             onClick={() => ctx.setOpen(false)}
           >
@@ -349,24 +349,24 @@ export function DialogPanel({
 export function DialogTitle({ className, ...props }: HTMLAttributes<HTMLHeadingElement>) {
   const { ids, registerTitle } = useDialogContext("DialogTitle");
   useLayoutEffect(registerTitle, [registerTitle]);
-  return <h2 {...props} id={ids.title} className={cx("axe-dialog__title", className)} />;
+  return <h2 {...props} id={ids.title} className={cx("nexa-dialog__title", className)} />;
 }
 
 /** Supporting text; describes the dialog (aria-describedby). */
 export function DialogDescription({ className, ...props }: HTMLAttributes<HTMLParagraphElement>) {
   const { ids, registerDescription } = useDialogContext("DialogDescription");
   useLayoutEffect(registerDescription, [registerDescription]);
-  return <p {...props} id={ids.description} className={cx("axe-dialog__description", className)} />;
+  return <p {...props} id={ids.description} className={cx("nexa-dialog__description", className)} />;
 }
 
 /** The main content; scrolls when the dialog is taller than the screen. */
 export function DialogBody({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div {...props} className={cx("axe-dialog__body", className)} />;
+  return <div {...props} className={cx("nexa-dialog__body", className)} />;
 }
 
 /** Row of actions at the bottom. */
 export function DialogFooter({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div {...props} className={cx("axe-dialog__footer", className)} />;
+  return <div {...props} className={cx("nexa-dialog__footer", className)} />;
 }
 
 export interface DialogCloseProps extends ButtonProps {

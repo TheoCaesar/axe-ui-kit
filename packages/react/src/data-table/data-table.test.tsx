@@ -1,4 +1,4 @@
-import type { DataTableState } from "@axe-ui/core";
+import type { DataTableState } from "@nexa-ui/core";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { useState } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -34,7 +34,7 @@ const setup = (props: Partial<DataTableProps<Person>> = {}) =>
 
 const bodyRows = () => [...document.querySelectorAll("tbody > tr")] as HTMLElement[];
 const names = () =>
-  bodyRows().map((row) => row.querySelector("td:not(.axe-data-table__control)")?.textContent);
+  bodyRows().map((row) => row.querySelector("td:not(.nexa-data-table__control)")?.textContent);
 const click = (name: string | RegExp, role = "button", init = {}) =>
   fireEvent.click(screen.getByRole(role, { name }), init);
 const menuItem = (menu: string, item: string) => {
@@ -76,7 +76,7 @@ describe("<DataTable>", () => {
     const field = screen.getByRole("searchbox", { name: "Search" });
     fireEvent.change(field, { target: { value: "sales" } });
     expect(names()).toEqual(["Cleo", "Bo"]);
-    expect(document.querySelector(".axe-data-table > [role=status]")!.textContent).toBe("2 results");
+    expect(document.querySelector(".nexa-data-table > [role=status]")!.textContent).toBe("2 results");
     fireEvent.change(field, { target: { value: "xyz" } });
     expect(screen.getByText("No results found")).toBeTruthy();
   });
@@ -216,7 +216,7 @@ describe("<DataTable>", () => {
     const data = Array.from({ length: 1000 }, (_, i) => ({ id: `${i}`, name: `P${i}`, team: "", age: i }));
     setup({ data, virtual: true, pagination: false, maxHeight: 400 });
     expect(bodyRows().length).toBeLessThan(20);
-    const scroller = document.querySelector(".axe-data-table__scroller")!;
+    const scroller = document.querySelector(".nexa-data-table__scroller")!;
     Object.defineProperty(scroller, "clientHeight", { value: 400 });
     scroller.scrollTop = 24_000;
     fireEvent.scroll(scroller);
@@ -227,7 +227,7 @@ describe("<DataTable>", () => {
 
   it("shows that it is loading, empty or broken", () => {
     const { rerender } = setup({ loading: true, data: [] });
-    expect(document.querySelectorAll("tbody .axe-skeleton").length).toBe(30);
+    expect(document.querySelectorAll("tbody .nexa-skeleton").length).toBe(30);
     const table = (props: Partial<DataTableProps<Person>>) => (
       <DataTable aria-label="People" columns={columns} data={[]} {...props} />
     );
@@ -306,7 +306,7 @@ describe("<DataTable>", () => {
       ),
     };
     setup({ columns: [...columns, actions], onRowClick });
-    const cells = [...document.querySelectorAll("td > .axe-data-table__actions")];
+    const cells = [...document.querySelectorAll("td > .nexa-data-table__actions")];
     expect(cells.map((cell) => cell.childElementCount)).toEqual([2, 1, 1]);
     expect(screen.getByRole<HTMLButtonElement>("button", { name: "Edit Adam" }).disabled).toBe(true);
     click("Edit Bo");

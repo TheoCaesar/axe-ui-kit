@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { BADGE_COLORS, BADGE_OVERLAPS, BADGE_PLACEMENTS, BADGE_SIZES, BADGE_VARIANTS } from "@axe-ui/core";
+import { BADGE_COLORS, BADGE_OVERLAPS, BADGE_PLACEMENTS, BADGE_SIZES, BADGE_VARIANTS } from "@nexa-ui/core";
 import { useState } from "react";
 import { Button } from "../button/button";
 import { Badge, BadgeAnchor } from "./badge";
@@ -71,7 +71,7 @@ const Circle = () => (
       width: 40,
       height: 40,
       borderRadius: "50%",
-      background: "var(--axe-color-primary-subtle)",
+      background: "var(--nexa-color-primary-subtle)",
     }}
   />
 );

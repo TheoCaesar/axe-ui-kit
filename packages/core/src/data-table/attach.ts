@@ -7,11 +7,11 @@ import { DATA_TABLE_DEFAULT_MIN_WIDTH } from "./data-table";
  * render them:
  *
  *   th[data-column="name"]            every column, also those with checkboxes
- *   th[data-pin="start|end"]          pinned: gets --axe-pin-<index>
+ *   th[data-pin="start|end"]          pinned: gets --nexa-pin-<index>
  *   th[data-reorder]                  can be dragged to another place
  *   [data-resize="name"]              the handle at the end of a header
  *
- * The scroller itself gets --axe-view-width.
+ * The scroller itself gets --nexa-view-width.
  */
 
 interface Rect {
@@ -107,14 +107,14 @@ export function attachDataTable(
 
   const update = () => {
     // Details below a row are as wide as what you see, not as the whole table.
-    scroller.style.setProperty("--axe-view-width", `${scroller.clientWidth}px`);
+    scroller.style.setProperty("--nexa-view-width", `${scroller.clientWidth}px`);
     const heads = getHeads();
     const widths = heads.map((head) => head.getBoundingClientRect().width);
     const place = (pin: "start" | "end", indexes: number[]) => {
       let offset = 0;
       for (const index of indexes) {
         if (heads[index]!.getAttribute("data-pin") !== pin) continue;
-        scroller.style.setProperty(`--axe-pin-${index}`, `${offset}px`);
+        scroller.style.setProperty(`--nexa-pin-${index}`, `${offset}px`);
         offset += widths[index]!;
       }
     };

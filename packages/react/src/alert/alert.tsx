@@ -8,7 +8,7 @@ import {
   resolveAlertOptions,
   type AlertOptions,
   type AlertStatus,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import { useId, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { useControllableState } from "../utils/use-controllable-state";
 
@@ -94,27 +94,27 @@ export function Alert({
       className={cx(getAlertClassName(options), className)}
     >
       {!resolved.hideIcon && (
-        <span className="axe-alert__icon" aria-hidden="true">
+        <span className="nexa-alert__icon" aria-hidden="true">
           {icon ?? <AlertIcon status={resolved.status} />}
         </span>
       )}
-      <div className="axe-alert__content">
+      <div className="nexa-alert__content">
         {title != null && (
-          <div className="axe-alert__title" id={ids.title}>
+          <div className="nexa-alert__title" id={ids.title}>
             {title}
           </div>
         )}
         {children != null && (
-          <div className="axe-alert__description" id={ids.description}>
+          <div className="nexa-alert__description" id={ids.description}>
             {children}
           </div>
         )}
       </div>
-      {action != null && <div className="axe-alert__actions">{action}</div>}
+      {action != null && <div className="nexa-alert__actions">{action}</div>}
       {resolved.closable && (
         <button
           type="button"
-          className="axe-alert__close"
+          className="nexa-alert__close"
           aria-label={closeLabel}
           onClick={() => setOpen(false)}
         >

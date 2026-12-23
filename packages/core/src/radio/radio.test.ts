@@ -16,7 +16,7 @@ const groupIds = getRadioGroupIds("g");
 describe("getRadioGroupClassName", () => {
   it("builds BEM classes", () => {
     expect(getRadioGroupClassName()).toBe(
-      "axe-radio-group axe-radio-group--solid axe-radio-group--md axe-radio-group--vertical",
+      "nexa-radio-group nexa-radio-group--solid nexa-radio-group--md nexa-radio-group--vertical",
     );
     expect(
       getRadioGroupClassName({
@@ -29,7 +29,7 @@ describe("getRadioGroupClassName", () => {
         invalid: true,
       }),
     ).toBe(
-      "axe-radio-group axe-radio-group--outline axe-radio-group--lg axe-radio-group--horizontal axe-radio-group--label-start axe-radio-group--disabled axe-radio-group--readonly axe-radio-group--invalid",
+      "nexa-radio-group nexa-radio-group--outline nexa-radio-group--lg nexa-radio-group--horizontal nexa-radio-group--label-start nexa-radio-group--disabled nexa-radio-group--readonly nexa-radio-group--invalid",
     );
   });
 });
@@ -87,9 +87,9 @@ describe("radios", () => {
   it("knows when it is checked", () => {
     expect(isRadioChecked(item)).toBe(true);
     expect(isRadioChecked({ value: "a", selected: null })).toBe(false);
-    expect(getRadioClassName({}, item)).toBe("axe-radio axe-radio--checked");
+    expect(getRadioClassName({}, item)).toBe("nexa-radio nexa-radio--checked");
     expect(getRadioClassName({ disabled: true }, { ...item, selected: null })).toBe(
-      "axe-radio axe-radio--disabled",
+      "nexa-radio nexa-radio--disabled",
     );
   });
 });

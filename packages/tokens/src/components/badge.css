@@ -1,40 +1,40 @@
 /*
- * Badge styles. Class names come from @axe-ui/core (getBadgeClassName,
+ * Badge styles. Class names come from @nexa-ui/core (getBadgeClassName,
  * getBadgeIndicator). Each colour sets four private variables; each variant
  * picks the ones it needs.
  */
 
-.axe-badge,
-.axe-badge *,
-.axe-badge-anchor,
-.axe-badge-anchor *,
-.axe-badge-anchor *::before,
-.axe-badge-anchor *::after {
+.nexa-badge,
+.nexa-badge *,
+.nexa-badge-anchor,
+.nexa-badge-anchor *,
+.nexa-badge-anchor *::before,
+.nexa-badge-anchor *::after {
   box-sizing: border-box;
 }
 
-.axe-badge {
+.nexa-badge {
   /* Colour (set per colour below; neutral by default) */
-  --_solid-bg: var(--axe-color-text-muted);
-  --_solid-fg: var(--axe-color-surface);
-  --_subtle-bg: var(--axe-color-surface-muted);
-  --_subtle-fg: var(--axe-color-text);
+  --_solid-bg: var(--nexa-color-text-muted);
+  --_solid-fg: var(--nexa-color-surface);
+  --_subtle-bg: var(--nexa-color-surface-muted);
+  --_subtle-fg: var(--nexa-color-text);
   /* Size */
   --_height: 1.375rem;
-  --_px: var(--axe-space-2);
-  --_font-size: var(--axe-font-size-xs);
+  --_px: var(--nexa-space-2);
+  --_font-size: var(--nexa-font-size-xs);
 
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--axe-space-1);
+  gap: var(--nexa-space-1);
   height: var(--_height);
   padding: 0 var(--_px);
   border: 1px solid transparent;
-  border-radius: var(--axe-radius-sm);
-  font-family: var(--axe-font-family);
+  border-radius: var(--nexa-radius-sm);
+  font-family: var(--nexa-font-family);
   font-size: var(--_font-size);
-  font-weight: var(--axe-font-weight-semibold);
+  font-weight: var(--nexa-font-weight-semibold);
   font-variant-numeric: tabular-nums;
   line-height: 1;
   white-space: nowrap;
@@ -42,78 +42,78 @@
 }
 
 /* Variants */
-.axe-badge--solid {
+.nexa-badge--solid {
   background: var(--_solid-bg);
   color: var(--_solid-fg);
 }
-.axe-badge--subtle {
+.nexa-badge--subtle {
   background: var(--_subtle-bg);
   color: var(--_subtle-fg);
 }
-.axe-badge--outline {
+.nexa-badge--outline {
   border-color: currentColor;
   background: transparent;
   color: var(--_subtle-fg);
 }
 
 /* Colours */
-.axe-badge--primary {
-  --_solid-bg: var(--axe-color-primary);
-  --_solid-fg: var(--axe-color-primary-contrast);
-  --_subtle-bg: var(--axe-color-primary-subtle);
-  --_subtle-fg: var(--axe-color-primary-text);
+.nexa-badge--primary {
+  --_solid-bg: var(--nexa-color-primary);
+  --_solid-fg: var(--nexa-color-primary-contrast);
+  --_subtle-bg: var(--nexa-color-primary-subtle);
+  --_subtle-fg: var(--nexa-color-primary-text);
 }
-.axe-badge--success {
-  --_solid-bg: var(--axe-color-success);
-  --_solid-fg: var(--axe-color-success-contrast);
-  --_subtle-bg: var(--axe-color-success-subtle);
-  --_subtle-fg: var(--axe-color-success-text);
+.nexa-badge--success {
+  --_solid-bg: var(--nexa-color-success);
+  --_solid-fg: var(--nexa-color-success-contrast);
+  --_subtle-bg: var(--nexa-color-success-subtle);
+  --_subtle-fg: var(--nexa-color-success-text);
 }
-.axe-badge--warning {
-  --_solid-bg: var(--axe-color-warning);
-  --_solid-fg: var(--axe-color-warning-contrast);
-  --_subtle-bg: var(--axe-color-warning-subtle);
-  --_subtle-fg: var(--axe-color-warning-text);
+.nexa-badge--warning {
+  --_solid-bg: var(--nexa-color-warning);
+  --_solid-fg: var(--nexa-color-warning-contrast);
+  --_subtle-bg: var(--nexa-color-warning-subtle);
+  --_subtle-fg: var(--nexa-color-warning-text);
 }
-.axe-badge--danger {
-  --_solid-bg: var(--axe-color-danger);
-  --_solid-fg: var(--axe-color-danger-contrast);
-  --_subtle-bg: var(--axe-color-danger-subtle);
-  --_subtle-fg: var(--axe-color-danger-text);
+.nexa-badge--danger {
+  --_solid-bg: var(--nexa-color-danger);
+  --_solid-fg: var(--nexa-color-danger-contrast);
+  --_subtle-bg: var(--nexa-color-danger-subtle);
+  --_subtle-fg: var(--nexa-color-danger-text);
 }
-.axe-badge--info {
-  --_solid-bg: var(--axe-color-info);
-  --_solid-fg: var(--axe-color-info-contrast);
-  --_subtle-bg: var(--axe-color-info-subtle);
-  --_subtle-fg: var(--axe-color-info-text);
+.nexa-badge--info {
+  --_solid-bg: var(--nexa-color-info);
+  --_solid-fg: var(--nexa-color-info-contrast);
+  --_subtle-bg: var(--nexa-color-info-subtle);
+  --_subtle-fg: var(--nexa-color-info-text);
 }
 
 /* Sizes */
-.axe-badge--sm {
+.nexa-badge--sm {
   --_height: 1.125rem;
   --_px: 0.375rem;
   --_font-size: 0.6875rem;
 }
-.axe-badge--lg {
+.nexa-badge--lg {
   --_height: 1.75rem;
-  --_px: var(--axe-space-3);
-  --_font-size: var(--axe-font-size-sm);
+  --_px: var(--nexa-space-3);
+  --_font-size: var(--nexa-font-size-sm);
 }
 
-.axe-badge--pill {
-  border-radius: var(--axe-radius-full);
+.nexa-badge--pill {
+  border-radius: var(--nexa-radius-full);
 }
 
 /* ---------- Floating badge on top of other content ---------- */
 
-.axe-badge-anchor {
+.nexa-badge-anchor {
   position: relative;
   display: inline-flex;
   flex-shrink: 0;
   vertical-align: middle;
 }
 
-.axe-badge--floating {
+.nexa-badge--floating {
   --_tx: 50%;
   --_ty: -50%;
   --_dir: 1;
@@ -124,29 +124,29 @@
   z-index: 1;
   min-width: var(--_height);
   padding: 0 0.3125rem;
-  border-radius: var(--axe-radius-full);
+  border-radius: var(--nexa-radius-full);
   /* A ring in the page colour separates the badge from what it sits on. */
-  box-shadow: 0 0 0 2px var(--axe-color-surface);
+  box-shadow: 0 0 0 2px var(--nexa-color-surface);
   pointer-events: none;
   transform: translate(calc(var(--_tx) * var(--_dir)), var(--_ty)) scale(var(--_scale));
-  transition: transform var(--axe-motion-duration-normal) var(--axe-motion-easing);
+  transition: transform var(--nexa-motion-duration-normal) var(--nexa-motion-easing);
 }
 
-.axe-badge--top-end {
+.nexa-badge--top-end {
   top: var(--_offset);
   inset-inline-end: var(--_offset);
 }
-.axe-badge--top-start {
+.nexa-badge--top-start {
   --_tx: -50%;
   top: var(--_offset);
   inset-inline-start: var(--_offset);
 }
-.axe-badge--bottom-end {
+.nexa-badge--bottom-end {
   --_ty: 50%;
   bottom: var(--_offset);
   inset-inline-end: var(--_offset);
 }
-.axe-badge--bottom-start {
+.nexa-badge--bottom-start {
   --_tx: -50%;
   --_ty: 50%;
   bottom: var(--_offset);
@@ -154,34 +154,34 @@
 }
 
 /* A round avatar's corner is empty; move the badge onto its edge (MUI uses 14%). */
-.axe-badge--circular {
+.nexa-badge--circular {
   --_offset: 14%;
 }
 
 /* "end" is on the left in right-to-left text, so the horizontal shift flips too. */
-[dir="rtl"] .axe-badge--floating {
+[dir="rtl"] .nexa-badge--floating {
   --_dir: -1;
 }
 
-.axe-badge--dot {
+.nexa-badge--dot {
   --_height: 0.625rem;
   min-width: 0;
   width: var(--_height);
   padding: 0;
 }
-.axe-badge--dot.axe-badge--md {
+.nexa-badge--dot.nexa-badge--md {
   --_height: 0.75rem;
 }
-.axe-badge--dot.axe-badge--lg {
+.nexa-badge--dot.nexa-badge--lg {
   --_height: 0.875rem;
 }
 
-.axe-badge--hidden {
+.nexa-badge--hidden {
   --_scale: 0;
 }
 
 /* Visually hidden, still read by screen readers. */
-.axe-badge-anchor__sr {
+.nexa-badge-anchor__sr {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -194,7 +194,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .axe-badge--floating {
+  .nexa-badge--floating {
     transition: none;
   }
 }

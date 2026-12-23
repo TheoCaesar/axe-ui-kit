@@ -1,4 +1,4 @@
-import { INPUT_SIZES, INPUT_VARIANTS, addDays, getToday, getWeekday, startOfMonth } from "@axe-ui/core";
+import { INPUT_SIZES, INPUT_VARIANTS, addDays, getToday, getWeekday, startOfMonth } from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { Button } from "../button/button";

@@ -14,10 +14,10 @@ Before you push: `pnpm lint`, `pnpm check-types`, `pnpm test`.
 
 ```
 packages/
-  core/                 @axe-ui/core      headless logic (no framework, no global document/window)
-  tokens/               @axe-ui/tokens    design tokens + component CSS
-  react/                @axe-ui/react     React wrappers (+ Storybook in .storybook/)
-  angular/              @axe-ui/angular   Angular wrappers (+ Storybook in .storybook/)
+  core/                 @nexa-ui/core      headless logic (no framework, no global document/window)
+  tokens/               @nexa-ui/tokens    design tokens + component CSS
+  react/                @nexa-ui/react     React wrappers (+ Storybook in .storybook/)
+  angular/              @nexa-ui/angular   Angular wrappers (+ Storybook in .storybook/)
   typescript-config/    shared tsconfig presets (private)
   eslint-config/        shared ESLint rules (private)
 .changeset/             pending release notes (Changesets)
@@ -38,14 +38,14 @@ Use Button as the reference: every new component touches the same four places.
    - Something that pops up? Reuse `positionFloating`, `openLayer`, `createHoverIntent` and `attachSwipe`.
    - Tests next to it in `<name>.test.ts`, export it from `src/index.ts`.
 2. **Tokens** – `packages/tokens/src/components/<name>.css`
-   - Style the class names the core produces, using only `var(--axe-…)` tokens. Add new tokens to
-     `src/tokens.ts` if needed. The build copies the file to `dist/components/` and appends it to `axe-ui.css`.
+   - Style the class names the core produces, using only `var(--nexa-…)` tokens. Add new tokens to
+     `src/tokens.ts` if needed. The build copies the file to `dist/components/` and appends it to `nexa-ui.css`.
 3. **React** – `packages/react/src/<name>/<name>.tsx`
    - Call the core functions and spread their results onto JSX. Add `<name>.test.tsx` and
      `<name>.stories.tsx`, export from `src/index.ts`.
 4. **Angular** – `packages/angular/src/lib/<name>/<name>.ts`
    - A standalone component or directive with signal `input()`s, feeding a `computed()` that calls the core.
-     Prefer attribute selectors on native elements (`button[axeButton]`) for accessibility. Add `<name>.spec.ts`
+     Prefer attribute selectors on native elements (`button[nexaButton]`) for accessibility. Add `<name>.spec.ts`
      and `<name>.stories.ts`, export from `src/public-api.ts`.
 
 Then add a changeset (below).
@@ -65,12 +65,14 @@ one line for the changelog. Commit the generated `.changeset/*.md` file with you
 
 1. `pnpm version-packages` – applies the changesets: bumps versions, updates `CHANGELOG.md` files and internal
    dependency ranges. Review and commit.
-2. `npm login` (once per machine), then `pnpm release` – builds, lints, tests and type-checks everything, then
-   publishes every package whose version is not on npm yet.
+2. `pnpm release` – builds, lints, tests and type-checks everything, then publishes every package whose version
+   is not on npm yet. It asks you to confirm in the browser.
+
+[docs/PUBLISHING.md](docs/PUBLISHING.md) explains every step, from the npm account to later versions.
 
 Notes:
 
-- `@axe-ui/angular` publishes its built `dist/` folder (`publishConfig.directory`), as Angular libraries must.
+- `@nexa-ui/angular` publishes its built `dist/` folder (`publishConfig.directory`), as Angular libraries must.
   pnpm rewrites `workspace:^` dependency ranges into real versions when packing.
 - Packages are versioned independently. If you'd rather keep React and Angular on the same version, add them to
   `"fixed"` in `.changeset/config.json`.
@@ -78,5 +80,7 @@ Notes:
 ## Conventions
 
 - TypeScript strict mode everywhere; Prettier owns formatting (`pnpm format`).
-- CSS classes use BEM with the `axe-` prefix: `axe-button`, `axe-button--primary`.
-- CSS variables use `--axe-<group>-<name>`, e.g. `--axe-color-primary`.
+- CSS classes use BEM with the `nexa-` prefix: `nexa-button`, `nexa-button--primary`.
+- CSS variables use `--nexa-<group>-<name>`, e.g. `--nexa-color-primary`.
+- One prefix everywhere, `nexa`: packages `@nexa-ui/*`, Angular classes `NexaButton`, selectors `nexaButton` and
+  `nexa-input`, injection tokens `NEXA_…`, the theme attribute `data-nexa-theme`. React components have no prefix.

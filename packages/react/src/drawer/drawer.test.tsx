@@ -36,7 +36,7 @@ describe("<Drawer>", () => {
   it("is a modal dialog on the chosen side", () => {
     const { trigger, drawer } = setup({ placement: "start", size: "lg" });
     expect(drawer.getAttribute("aria-modal")).toBe("true");
-    expect(drawer.className).toContain("axe-drawer--left axe-drawer--lg");
+    expect(drawer.className).toContain("nexa-drawer--left nexa-drawer--lg");
     expect(document.body.style.overflow).toBe("hidden");
     fireEvent.click(screen.getByRole("button", { name: "Done" }));
     expect(screen.queryByRole("dialog")).toBeNull();
@@ -67,13 +67,13 @@ describe("<Drawer>", () => {
     const real = window.getComputedStyle.bind(window);
     vi.spyOn(window, "getComputedStyle").mockImplementation((el, pseudo) => {
       const style = real(el, pseudo);
-      Object.defineProperty(style, "animationName", { value: "axe-drawer-fade-out", configurable: true });
+      Object.defineProperty(style, "animationName", { value: "nexa-drawer-fade-out", configurable: true });
       return style;
     });
     fireEvent.click(screen.getByRole("button", { name: "Done" }));
     const overlay = drawer.parentElement!;
     expect(overlay.isConnected).toBe(true);
-    expect(overlay.className).toContain("axe-drawer-overlay--closing");
+    expect(overlay.className).toContain("nexa-drawer-overlay--closing");
     expect(overlay.hasAttribute("inert")).toBe(true);
     expect(document.activeElement).toBe(trigger);
     expect(document.body.style.overflow).toBe("");

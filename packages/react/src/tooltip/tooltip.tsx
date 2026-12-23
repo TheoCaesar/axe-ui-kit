@@ -8,7 +8,7 @@ import {
   resolveTooltipOptions,
   type FloatingOptions,
   type TooltipOptions,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import {
   useCallback,
   useEffect,

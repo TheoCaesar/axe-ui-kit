@@ -3,9 +3,9 @@ import { getTooltipClassName, getTooltipTriggerAttributes } from "./tooltip";
 
 describe("tooltip", () => {
   it("builds class names", () => {
-    expect(getTooltipClassName()).toBe("axe-tooltip axe-tooltip--inverse axe-tooltip--md");
+    expect(getTooltipClassName()).toBe("nexa-tooltip nexa-tooltip--inverse nexa-tooltip--md");
     expect(getTooltipClassName({ variant: "surface", size: "sm", interactive: false })).toBe(
-      "axe-tooltip axe-tooltip--surface axe-tooltip--sm axe-tooltip--passive",
+      "nexa-tooltip nexa-tooltip--surface nexa-tooltip--sm nexa-tooltip--passive",
     );
   });
   it("describes the trigger while open, keeping other descriptions", () => {

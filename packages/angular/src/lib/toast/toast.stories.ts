@@ -1,42 +1,42 @@
 import { Component, inject, input } from "@angular/core";
 import type { Meta, StoryObj } from "@analogjs/storybook-angular";
-import { TOAST_PLACEMENTS, TOAST_VARIANTS, type ToastPlacement, type ToastVariant } from "@axe-ui/core";
-import { AxeButton } from "../button/button";
-import { AxeToast, AxeToaster } from "./toast";
+import { TOAST_PLACEMENTS, TOAST_VARIANTS, type ToastPlacement, type ToastVariant } from "@nexa-ui/core";
+import { NexaButton } from "../button/button";
+import { NexaToast, NexaToaster } from "./toast";
 
 /** Toasts are shown from code, so the stories need a small component with the service. */
 @Component({
-  selector: "axe-toast-demo",
-  imports: [AxeButton],
+  selector: "nexa-toast-demo",
+  imports: [NexaButton],
   template: `
     <div style="display: flex; flex-wrap: wrap; gap: 8px">
       @switch (demo()) {
         @case ("action") {
-          <button axeButton (click)="archive()">Archive</button>
+          <button nexaButton (click)="archive()">Archive</button>
         }
         @case ("promise") {
-          <button axeButton (click)="upload(true)">Works</button>
-          <button axeButton (click)="upload(false)">Fails</button>
+          <button nexaButton (click)="upload(true)">Works</button>
+          <button nexaButton (click)="upload(false)">Fails</button>
         }
         @case ("placements") {
           @for (placement of placements; track placement) {
-            <button axeButton variant="secondary" (click)="toast.info(placement, { placement })">
+            <button nexaButton variant="secondary" (click)="toast.info(placement, { placement })">
               {{ placement }}
             </button>
           }
         }
         @case ("persistent") {
-          <button axeButton (click)="toast.warning('You are offline', { id: 'offline', duration: forever })">
+          <button nexaButton (click)="toast.warning('You are offline', { id: 'offline', duration: forever })">
             Go offline
           </button>
-          <button axeButton variant="secondary" (click)="toast.dismiss('offline')">Back online</button>
+          <button nexaButton variant="secondary" (click)="toast.dismiss('offline')">Back online</button>
         }
         @default {
-          <button axeButton (click)="toast.success('Profile saved')">Success</button>
-          <button axeButton (click)="toast.info('A new version is available')">Info</button>
-          <button axeButton (click)="toast.warning('Your trial ends tomorrow')">Warning</button>
+          <button nexaButton (click)="toast.success('Profile saved')">Success</button>
+          <button nexaButton (click)="toast.info('A new version is available')">Info</button>
+          <button nexaButton (click)="toast.warning('Your trial ends tomorrow')">Warning</button>
           <button
-            axeButton
+            nexaButton
             (click)="toast.error('Upload failed', { description: 'The file is larger than 10 MB.' })"
           >
             Error
@@ -48,7 +48,7 @@ import { AxeToast, AxeToaster } from "./toast";
 })
 class ToastDemo {
   readonly demo = input("statuses");
-  protected readonly toast = inject(AxeToast);
+  protected readonly toast = inject(NexaToast);
   protected readonly placements = TOAST_PLACEMENTS;
   protected readonly forever = Infinity;
 
@@ -86,10 +86,10 @@ type Args = {
 const story = (demo: string): NonNullable<Story["render"]> => {
   return (args) => ({
     props: args,
-    moduleMetadata: { imports: [ToastDemo, AxeToaster] },
+    moduleMetadata: { imports: [ToastDemo, NexaToaster] },
     template: `
-      <axe-toast-demo demo="${demo}" />
-      <axe-toaster [placement]="placement" [variant]="variant" [duration]="duration" [max]="max"
+      <nexa-toast-demo demo="${demo}" />
+      <nexa-toaster [placement]="placement" [variant]="variant" [duration]="duration" [max]="max"
         [closable]="closable" [showProgress]="showProgress" />`,
   });
 };

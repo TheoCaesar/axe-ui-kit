@@ -1,21 +1,21 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
-import { AXE_ACCORDION } from "./accordion";
+import { NEXA_ACCORDION } from "./accordion";
 
 @Component({
-  imports: [AXE_ACCORDION],
+  imports: [NEXA_ACCORDION],
   template: `
-    <axe-accordion
+    <nexa-accordion
       [(value)]="open"
       [multiple]="multiple()"
       [collapsible]="collapsible()"
       headingLevel="2"
       variant="contained"
     >
-      <axe-accordion-item value="a" heading="One" description="First">A</axe-accordion-item>
-      <axe-accordion-item value="b" heading="Two" disabled>B</axe-accordion-item>
-      <axe-accordion-item value="c"><b axeAccordionHeading>Three</b>C</axe-accordion-item>
-    </axe-accordion>
+      <nexa-accordion-item value="a" heading="One" description="First">A</nexa-accordion-item>
+      <nexa-accordion-item value="b" heading="Two" disabled>B</nexa-accordion-item>
+      <nexa-accordion-item value="c"><b nexaAccordionHeading>Three</b>C</nexa-accordion-item>
+    </nexa-accordion>
   `,
 })
 class Host {
@@ -29,7 +29,7 @@ async function setup() {
   document.body.append(fixture.nativeElement);
   await fixture.whenStable();
   const root: HTMLElement = fixture.nativeElement;
-  const triggers = [...root.querySelectorAll<HTMLButtonElement>(".axe-accordion__trigger")];
+  const triggers = [...root.querySelectorAll<HTMLButtonElement>(".nexa-accordion__trigger")];
   const click = async (index: number) => {
     triggers[index]!.click();
     await fixture.whenStable();
@@ -37,7 +37,7 @@ async function setup() {
   return { fixture, host: fixture.componentInstance, root, triggers, click };
 }
 
-describe("AxeAccordion", () => {
+describe("NexaAccordion", () => {
   it("opens one item at a time, with ARIA wiring", async () => {
     const { host, root, triggers, click } = await setup();
     const panel = root.querySelector(`#${triggers[0]!.getAttribute("aria-controls")}`)!;

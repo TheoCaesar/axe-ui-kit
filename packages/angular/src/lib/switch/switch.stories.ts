@@ -1,7 +1,7 @@
-import { SWITCH_COLORS, SWITCH_SIZES } from "@axe-ui/core";
+import { SWITCH_COLORS, SWITCH_SIZES } from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@analogjs/storybook-angular";
 import { FormControl, ReactiveFormsModule, Validators } from "@angular/forms";
-import { AxeSwitch } from "./switch";
+import { NexaSwitch } from "./switch";
 
 type Args = {
   label: string;
@@ -41,10 +41,10 @@ const meta: Meta<Args> = {
   },
   render: (args) => ({
     props: args,
-    moduleMetadata: { imports: [AxeSwitch] },
-    template: `<axe-switch [(checked)]="checked" [size]="size" [color]="color" [labelPosition]="labelPosition"
+    moduleMetadata: { imports: [NexaSwitch] },
+    template: `<nexa-switch [(checked)]="checked" [size]="size" [color]="color" [labelPosition]="labelPosition"
       [disabled]="disabled" [readOnly]="readOnly" [invalid]="invalid" [loading]="loading" [showIcons]="showIcons"
-      [helperText]="helperText" [errorText]="errorText">{{ label }}</axe-switch>`,
+      [helperText]="helperText" [errorText]="errorText">{{ label }}</nexa-switch>`,
   }),
 };
 
@@ -57,18 +57,18 @@ export const WithIcons: Story = { args: { showIcons: true, checked: true } };
 export const Colors: Story = {
   render: () => ({
     props: { colors: SWITCH_COLORS },
-    moduleMetadata: { imports: [AxeSwitch] },
+    moduleMetadata: { imports: [NexaSwitch] },
     template: `<div style="display: grid; gap: 12px">
-      @for (c of colors; track c) { <axe-switch [color]="c" [checked]="true">{{ c }}</axe-switch> }
+      @for (c of colors; track c) { <nexa-switch [color]="c" [checked]="true">{{ c }}</nexa-switch> }
     </div>`,
   }),
 };
 export const Sizes: Story = {
   render: () => ({
     props: { sizes: SWITCH_SIZES },
-    moduleMetadata: { imports: [AxeSwitch] },
+    moduleMetadata: { imports: [NexaSwitch] },
     template: `<div style="display: grid; gap: 12px">
-      @for (s of sizes; track s) { <axe-switch [size]="s" [checked]="true">Size {{ s }}</axe-switch> }
+      @for (s of sizes; track s) { <nexa-switch [size]="s" [checked]="true">Size {{ s }}</nexa-switch> }
     </div>`,
   }),
 };
@@ -84,8 +84,8 @@ export const Loading: Story = { args: { loading: true, checked: true } };
 export const ReactiveForm: Story = {
   render: () => ({
     props: { control: new FormControl(false, { nonNullable: true, validators: [Validators.requiredTrue] }) },
-    moduleMetadata: { imports: [AxeSwitch, ReactiveFormsModule] },
-    template: `<axe-switch [formControl]="control" errorText="You must accept the terms.">I accept the terms</axe-switch>
+    moduleMetadata: { imports: [NexaSwitch, ReactiveFormsModule] },
+    template: `<nexa-switch [formControl]="control" errorText="You must accept the terms.">I accept the terms</nexa-switch>
       <p>value: {{ control.value }}, status: {{ control.status }}</p>`,
   }),
 };

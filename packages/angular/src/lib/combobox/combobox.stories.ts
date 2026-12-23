@@ -1,8 +1,8 @@
-import { INPUT_SIZES, INPUT_VARIANTS, type ComboboxMatchMode, type ListboxOption } from "@axe-ui/core";
+import { INPUT_SIZES, INPUT_VARIANTS, type ComboboxMatchMode, type ListboxOption } from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@analogjs/storybook-angular";
 import { signal } from "@angular/core";
 import { FormControl, ReactiveFormsModule, Validators } from "@angular/forms";
-import { AxeCombobox } from "./combobox";
+import { NexaCombobox } from "./combobox";
 
 const countries: ListboxOption[] = [
   { value: "br", label: "Brazil", group: "Americas" },
@@ -42,7 +42,7 @@ type Args = {
   autoHighlight: boolean;
 };
 
-const imports = [AxeCombobox];
+const imports = [NexaCombobox];
 
 const meta: Meta<Args> = {
   title: "Components/Combobox",
@@ -77,7 +77,7 @@ const meta: Meta<Args> = {
   render: (args) => ({
     props: args,
     moduleMetadata: { imports },
-    template: `<div style="width: 20rem"><axe-combobox [label]="label" [placeholder]="placeholder"
+    template: `<div style="width: 20rem"><nexa-combobox [label]="label" [placeholder]="placeholder"
       [helperText]="helperText" [errorText]="errorText" [options]="options" [(value)]="value" [filter]="filter"
       [limit]="limit" [variant]="variant" [size]="size" [multiple]="multiple" [hideSelected]="hideSelected"
       [maxSelected]="maxSelected" [clearable]="clearable" [disabled]="disabled" [readOnly]="readOnly"
@@ -123,9 +123,9 @@ export const Sizes: Story = {
     props: { plain },
     moduleMetadata: { imports },
     template: `<div style="display: grid; gap: 1rem">
-      <axe-combobox label="sm" size="sm" [options]="plain" />
-      <axe-combobox label="md" size="md" [options]="plain" />
-      <axe-combobox label="lg" size="lg" [options]="plain" />
+      <nexa-combobox label="sm" size="sm" [options]="plain" />
+      <nexa-combobox label="md" size="md" [options]="plain" />
+      <nexa-combobox label="lg" size="lg" [options]="plain" />
     </div>`,
   }),
 };
@@ -139,7 +139,7 @@ export const Creatable: Story = {
         add: (tag: string) => tags.update((all) => [...all, { value: tag, label: tag }]),
       },
       moduleMetadata: { imports },
-      template: `<div style="width: 20rem"><axe-combobox label="Tags" helperText="Type a new tag and press Enter."
+      template: `<div style="width: 20rem"><nexa-combobox label="Tags" helperText="Type a new tag and press Enter."
         multiple creatable fullWidth [options]="tags()" (optionCreate)="add($event)" /></div>`,
     };
   },
@@ -166,7 +166,7 @@ export const FromServer: Story = {
     return {
       props: { text, loading, options, search },
       moduleMetadata: { imports },
-      template: `<axe-combobox label="Country" [filter]="false" [loading]="loading()" [options]="options()"
+      template: `<nexa-combobox label="Country" [filter]="false" [loading]="loading()" [options]="options()"
         [emptyText]="text() ? 'No results' : 'Type to search'" (inputChange)="search($event)" />`,
     };
   },
@@ -186,7 +186,7 @@ export const ReactiveForm: Story = {
   render: () => ({
     props: { plain, control: new FormControl<string | null>(null, Validators.required) },
     moduleMetadata: { imports: [...imports, ReactiveFormsModule] },
-    template: `<axe-combobox label="Country" errorText="Choose a country." [options]="plain" [formControl]="control" />
+    template: `<nexa-combobox label="Country" errorText="Choose a country." [options]="plain" [formControl]="control" />
       <p>Value: {{ control.value ?? "none" }}</p>`,
   }),
 };

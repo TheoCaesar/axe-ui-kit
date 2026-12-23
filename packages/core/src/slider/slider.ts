@@ -9,19 +9,19 @@ import { resolveOptions } from "../utils/resolve";
  *
  * Anatomy:
  *
- *   div.axe-slider                       root, carries the modifier classes
- *     div.axe-slider__header             optional: label and value text
- *     div.axe-slider__row                optional content before and after the control
- *       div.axe-slider__control          the area that reacts to the pointer
- *         div.axe-slider__rail           positions are percentages of this box
- *           div.axe-slider__track        the full line
- *           div.axe-slider__range        the filled part
- *           span.axe-slider__mark        a dot, with .axe-slider__mark-label
- *           div.axe-slider__thumb        role="slider", one per value
- *             span.axe-slider__bubble    the value above the thumb
- *     div.axe-slider__footer             helper or error text
+ *   div.nexa-slider                       root, carries the modifier classes
+ *     div.nexa-slider__header             optional: label and value text
+ *     div.nexa-slider__row                optional content before and after the control
+ *       div.nexa-slider__control          the area that reacts to the pointer
+ *         div.nexa-slider__rail           positions are percentages of this box
+ *           div.nexa-slider__track        the full line
+ *           div.nexa-slider__range        the filled part
+ *           span.nexa-slider__mark        a dot, with .nexa-slider__mark-label
+ *           div.nexa-slider__thumb        role="slider", one per value
+ *             span.nexa-slider__bubble    the value above the thumb
+ *     div.nexa-slider__footer             helper or error text
  *
- * Positions are written as --axe-slider-* variables; the CSS decides whether
+ * Positions are written as --nexa-slider-* variables; the CSS decides whether
  * they mean left, right (RTL) or bottom (vertical).
  */
 
@@ -92,7 +92,7 @@ export const SLIDER_DEFAULTS: ResolvedSliderOptions = {
   invalid: false,
 };
 
-export const SLIDER_CLASS = "axe-slider";
+export const SLIDER_CLASS = "nexa-slider";
 
 export function resolveSliderOptions(options: SliderOptions = {}): ResolvedSliderOptions {
   return resolveOptions<SliderOptions>(SLIDER_DEFAULTS as Required<SliderOptions>, options);
@@ -189,7 +189,7 @@ function getFilledValues(values: readonly number[], o: ResolvedSliderOptions): [
   return [Math.min(origin, last), Math.max(origin, last)];
 }
 
-/** Position and data attributes of .axe-slider__range. */
+/** Position and data attributes of .nexa-slider__range. */
 export function getSliderRangeAttributes(values: readonly number[], options: SliderOptions = {}) {
   const o = resolveSliderOptions(options);
   const filled = getFilledValues(values, o) ?? [o.min, o.min];
@@ -197,7 +197,7 @@ export function getSliderRangeAttributes(values: readonly number[], options: Sli
   const start = Math.min(a, b);
   const length = Math.abs(b - a);
   return {
-    style: { "--axe-slider-start": `${start}%`, "--axe-slider-length": `${length}%` },
+    style: { "--nexa-slider-start": `${start}%`, "--nexa-slider-length": `${length}%` },
     // The rail is a little shorter than the track, so a filled part that touches an end must go on.
     "data-edge-start": length > 0 && start === 0 ? "" : undefined,
     "data-edge-end": length > 0 && start + length === 100 ? "" : undefined,
@@ -206,7 +206,7 @@ export function getSliderRangeAttributes(values: readonly number[], options: Sli
 
 /** Style variable for a thumb or a mark. */
 export function getSliderPositionStyle(position: number) {
-  return { "--axe-slider-position": `${position}%` };
+  return { "--nexa-slider-position": `${position}%` };
 }
 
 export function getSliderMarks(values: readonly number[], options: SliderOptions = {}): ResolvedSliderMark[] {

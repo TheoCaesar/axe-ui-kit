@@ -1,4 +1,4 @@
-import { CALENDAR_SIZES, addDays, getToday, getWeekday } from "@axe-ui/core";
+import { CALENDAR_SIZES, addDays, getToday, getWeekday } from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { Calendar, type CalendarProps } from "./calendar";

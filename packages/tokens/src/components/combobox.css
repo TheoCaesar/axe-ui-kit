@@ -3,52 +3,52 @@
  * select.css and the open list by listbox.css; only the differences are here.
  */
 
-.axe-combobox .axe-input__control {
+.nexa-combobox .nexa-input__control {
   cursor: text;
 }
-.axe-combobox button.axe-select__chevron {
+.nexa-combobox button.nexa-select__chevron {
   cursor: pointer;
 }
 
-.axe-combobox__values {
+.nexa-combobox__values {
   display: flex;
   flex: 1;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--axe-space-1);
+  gap: var(--nexa-space-1);
   min-width: 0;
 }
-.axe-combobox--multiple .axe-combobox__values {
-  padding-block: var(--axe-space-1);
+.nexa-combobox--multiple .nexa-combobox__values {
+  padding-block: var(--nexa-space-1);
 }
 /* The text field takes the rest of the line, or a new line when there is no room. */
-.axe-combobox--multiple .axe-input__native {
+.nexa-combobox--multiple .nexa-input__native {
   min-width: 4rem;
   padding-block: 0.125rem;
 }
-.axe-combobox .axe-input__native {
+.nexa-combobox .nexa-input__native {
   text-overflow: ellipsis;
 }
 
-.axe-combobox__chip {
+.nexa-combobox__chip {
   display: inline-flex;
   align-items: center;
   gap: 0.125rem;
   max-width: 100%;
-  padding-inline: var(--axe-space-2) var(--axe-space-1);
-  border-radius: var(--axe-radius-sm);
-  background: var(--axe-color-secondary);
-  color: var(--axe-color-secondary-contrast);
+  padding-inline: var(--nexa-space-2) var(--nexa-space-1);
+  border-radius: var(--nexa-radius-sm);
+  background: var(--nexa-color-secondary);
+  color: var(--nexa-color-secondary-contrast);
   font-size: 0.875em;
   line-height: 1.7;
   cursor: default;
 }
-.axe-combobox__chip-label {
+.nexa-combobox__chip-label {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.axe-combobox__chip-remove {
+.nexa-combobox__chip-remove {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
@@ -57,20 +57,20 @@
   height: 1.25em;
   padding: 0;
   border: 0;
-  border-radius: var(--axe-radius-sm);
+  border-radius: var(--nexa-radius-sm);
   background: transparent;
   color: inherit;
   opacity: 0.7;
   cursor: pointer;
 }
-.axe-combobox__chip-remove:hover {
-  background: var(--axe-color-secondary-hover);
+.nexa-combobox__chip-remove:hover {
+  background: var(--nexa-color-secondary-hover);
   opacity: 1;
 }
-.axe-combobox__chip-remove > svg {
+.nexa-combobox__chip-remove > svg {
   width: 80%;
   height: 80%;
 }
-.axe-input--disabled .axe-combobox__chip-remove {
+.nexa-input--disabled .nexa-combobox__chip-remove {
   cursor: not-allowed;
 }

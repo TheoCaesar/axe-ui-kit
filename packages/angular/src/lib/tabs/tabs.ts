@@ -30,23 +30,23 @@ import {
   type TabsSize,
   type TabsVariant,
   type TextDirection,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 
 /**
- *   <axe-tabs [(value)]="tab">
- *     <div axeTabList aria-label="Settings">
- *       <button axeTab value="account">Account</button>
- *       <button axeTab value="password">Password</button>
+ *   <nexa-tabs [(value)]="tab">
+ *     <div nexaTabList aria-label="Settings">
+ *       <button nexaTab value="account">Account</button>
+ *       <button nexaTab value="password">Password</button>
  *     </div>
- *     <div axeTabPanel value="account">…</div>
- *     <div axeTabPanel value="password">…</div>
- *   </axe-tabs>
+ *     <div nexaTabPanel value="account">…</div>
+ *     <div nexaTabPanel value="password">…</div>
+ *   </nexa-tabs>
  *
  * Without a value, the first enabled tab is selected. Panels stay in the DOM
  * (hidden), so their state survives switching tabs.
  */
 @Component({
-  selector: "axe-tabs",
+  selector: "nexa-tabs",
   template: "<ng-content />",
   host: {
     "[class]": "className()",
@@ -54,7 +54,7 @@ import {
     "[attr.dir]": "dir() ?? null",
   },
 })
-export class AxeTabs {
+export class NexaTabs {
   readonly variant = input<TabsVariant>();
   readonly size = input<TabsSize>();
   readonly orientation = input<TabsOrientation>();
@@ -69,12 +69,12 @@ export class AxeTabs {
   readonly value = model<string | undefined>(undefined);
 
   /** @internal */
-  readonly baseId = createId("axe-tabs");
+  readonly baseId = createId("nexa-tabs");
 
-  // forwardRef: AxeTab is declared further down this file. Without it, a dev
-  // build (Storybook) reads AxeTab before the class exists and throws.
-  private readonly allTabs = contentChildren(forwardRef(() => AxeTab), { descendants: true });
-  /** This component's tabs, in order (nested <axe-tabs> have their own). */
+  // forwardRef: NexaTab is declared further down this file. Without it, a dev
+  // build (Storybook) reads NexaTab before the class exists and throws.
+  private readonly allTabs = contentChildren(forwardRef(() => NexaTab), { descendants: true });
+  /** This component's tabs, in order (nested <nexa-tabs> have their own). */
   private readonly tabs = computed(() => this.allTabs().filter((tab) => tab.root === this));
   private readonly tabInfo = computed(() =>
     this.tabs().map((t) => ({ value: t.value(), disabled: t.disabled() })),
@@ -120,28 +120,28 @@ export class AxeTabs {
 
 /** The row (or column) of tabs. Give it an `aria-label`. */
 @Directive({
-  selector: "[axeTabList]",
+  selector: "[nexaTabList]",
   host: {
-    class: "axe-tabs__list",
+    class: "nexa-tabs__list",
     "[attr.role]": "attrs().role",
     "[attr.aria-orientation]": "attrs()['aria-orientation']",
     "[attr.data-orientation]": "attrs()['data-orientation']",
     "(keydown)": "root.handleKeyDown($event)",
   },
 })
-export class AxeTabList {
-  protected readonly root = inject(AxeTabs);
+export class NexaTabList {
+  protected readonly root = inject(NexaTabs);
   protected readonly attrs = computed(() => getTabListAttributes(this.root.resolved()));
 }
 
 /**
  * One tab, on a native <button>. Click, Enter or Space selects it.
  *
- *   <button axeTab value="inbox"><svg axeTabIcon …></svg>Inbox<span axeTabBadge [count]="3"></span></button>
- *   <button axeTab value="home" iconOnly aria-label="Home"><svg axeTabIcon …></svg></button>
+ *   <button nexaTab value="inbox"><svg nexaTabIcon …></svg>Inbox<span nexaTabBadge [count]="3"></span></button>
+ *   <button nexaTab value="home" iconOnly aria-label="Home"><svg nexaTabIcon …></svg></button>
  */
 @Directive({
-  selector: "button[axeTab]",
+  selector: "button[nexaTab]",
   host: {
     "[class]": "className()",
     "[attr.type]": "attrs().type",
@@ -155,14 +155,14 @@ export class AxeTabList {
     "(click)": "root.select(value())",
   },
 })
-export class AxeTab {
+export class NexaTab {
   readonly value = input.required<string>();
   readonly disabled = input(false, { transform: booleanAttribute });
   /** The tab shows only an icon. Give it an aria-label: the icon is hidden from screen readers. */
   readonly iconOnly = input(false, { transform: booleanAttribute });
 
   /** @internal */
-  readonly root = inject(AxeTabs);
+  readonly root = inject(NexaTabs);
   /** @internal */
   readonly element = inject<ElementRef<HTMLButtonElement>>(ElementRef).nativeElement;
 
@@ -180,9 +180,9 @@ export class AxeTab {
 
 /** The content of one tab; hidden while its tab is not selected. */
 @Directive({
-  selector: "[axeTabPanel]",
+  selector: "[nexaTabPanel]",
   host: {
-    class: "axe-tabs__panel",
+    class: "nexa-tabs__panel",
     "[attr.role]": "attrs().role",
     "[id]": "attrs().id",
     "[attr.aria-labelledby]": "attrs()['aria-labelledby']",
@@ -191,9 +191,9 @@ export class AxeTab {
     "[attr.data-state]": "attrs()['data-state']",
   },
 })
-export class AxeTabPanel {
+export class NexaTabPanel {
   readonly value = input.required<string>();
-  private readonly root = inject(AxeTabs);
+  private readonly root = inject(NexaTabs);
   protected readonly attrs = computed(() =>
     getTabPanelAttributes(this.root.selected() === this.value(), getTabIds(this.root.baseId, this.value())),
   );
@@ -201,30 +201,30 @@ export class AxeTabPanel {
 
 /** Marks a tab's icon (any element, e.g. an <svg> or an icon component). Decorative: hidden from screen readers. */
 @Directive({
-  selector: "[axeTabIcon]",
-  host: { class: "axe-tabs__icon", "aria-hidden": "true" },
+  selector: "[nexaTabIcon]",
+  host: { class: "nexa-tabs__icon", "aria-hidden": "true" },
 })
-export class AxeTabIcon {}
+export class NexaTabIcon {}
 
 /**
- * A count or status on a tab. Either project text, `<span axeTabBadge>New</span>`,
- * or pass a number, `<span axeTabBadge [count]="128"></span>`, which shows "99+"
+ * A count or status on a tab. Either project text, `<span nexaTabBadge>New</span>`,
+ * or pass a number, `<span nexaTabBadge [count]="128"></span>`, which shows "99+"
  * above `max` and nothing for 0.
  */
 @Component({
-  selector: "[axeTabBadge]",
+  selector: "[nexaTabBadge]",
   host: {
-    class: "axe-tabs__badge",
+    class: "nexa-tabs__badge",
     "[hidden]": "count() !== undefined && text() === null",
   },
   // The leading space keeps the tab's accessible name readable ("Inbox 3", not "Inbox3").
   template: ` {{ text() }}<ng-content />`,
 })
-export class AxeTabBadge {
+export class NexaTabBadge {
   readonly count = input<number | undefined>(undefined);
   readonly max = input(99);
   protected readonly text = computed(() => getTabBadgeText(this.count(), this.max()));
 }
 
 /** Everything needed for tabs, for one `imports` entry. */
-export const AXE_TABS = [AxeTabs, AxeTabList, AxeTab, AxeTabPanel, AxeTabIcon, AxeTabBadge] as const;
+export const NEXA_TABS = [NexaTabs, NexaTabList, NexaTab, NexaTabPanel, NexaTabIcon, NexaTabBadge] as const;

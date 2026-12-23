@@ -1,9 +1,9 @@
-import { DIALOG_PLACEMENTS, DIALOG_SCROLL_BEHAVIORS, DIALOG_SIZES } from "@axe-ui/core";
+import { DIALOG_PLACEMENTS, DIALOG_SCROLL_BEHAVIORS, DIALOG_SIZES } from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@analogjs/storybook-angular";
-import { AxeButton } from "../button/button";
-import { AxeCheckbox } from "../checkbox/checkbox";
-import { AxeInput } from "../input/input";
-import { AXE_DIALOG } from "./dialog";
+import { NexaButton } from "../button/button";
+import { NexaCheckbox } from "../checkbox/checkbox";
+import { NexaInput } from "../input/input";
+import { NEXA_DIALOG } from "./dialog";
 
 type Args = {
   size: (typeof DIALOG_SIZES)[number];
@@ -15,7 +15,7 @@ type Args = {
   showCloseButton: boolean;
 };
 
-const imports = [AXE_DIALOG, AxeButton, AxeInput, AxeCheckbox];
+const imports = [NEXA_DIALOG, NexaButton, NexaInput, NexaCheckbox];
 
 const meta: Meta<Args> = {
   title: "Components/Dialog",
@@ -37,23 +37,23 @@ const meta: Meta<Args> = {
     props: { ...args, last: "" },
     moduleMetadata: { imports },
     template: `
-      <button axeButton [axeDialogTrigger]="dlg">Edit profile</button>
+      <button nexaButton [nexaDialogTrigger]="dlg">Edit profile</button>
       <p>Last result: {{ last || "–" }}</p>
-      <axe-dialog #dlg [size]="size" [placement]="placement" [scrollBehavior]="scrollBehavior" [modal]="modal"
+      <nexa-dialog #dlg [size]="size" [placement]="placement" [scrollBehavior]="scrollBehavior" [modal]="modal"
         [closeOnEscape]="closeOnEscape" [closeOnBackdropClick]="closeOnBackdropClick" [showCloseButton]="showCloseButton"
         (closed)="last = $any($event) ?? 'dismissed'">
-        <h2 axeDialogTitle>Edit profile</h2>
-        <p axeDialogDescription>Make changes to your profile. Click save when you are done.</p>
-        <div axeDialogBody style="display: grid; gap: 12px">
-          <axe-input label="Name" value="Ada Lovelace" fullWidth />
-          <axe-input label="Username" value="@ada" fullWidth />
-          <axe-checkbox>Make my profile public</axe-checkbox>
+        <h2 nexaDialogTitle>Edit profile</h2>
+        <p nexaDialogDescription>Make changes to your profile. Click save when you are done.</p>
+        <div nexaDialogBody style="display: grid; gap: 12px">
+          <nexa-input label="Name" value="Ada Lovelace" fullWidth />
+          <nexa-input label="Username" value="@ada" fullWidth />
+          <nexa-checkbox>Make my profile public</nexa-checkbox>
         </div>
-        <div axeDialogFooter>
-          <button axeButton variant="secondary" axeDialogClose="cancel">Cancel</button>
-          <button axeButton axeDialogClose="save">Save</button>
+        <div nexaDialogFooter>
+          <button nexaButton variant="secondary" nexaDialogClose="cancel">Cancel</button>
+          <button nexaButton nexaDialogClose="save">Save</button>
         </div>
-      </axe-dialog>`,
+      </nexa-dialog>`,
   }),
 };
 
@@ -76,12 +76,12 @@ const scrollStory = (behavior: "inside" | "outside"): Story => ({
   render: () => ({
     moduleMetadata: { imports },
     template: `
-      <button axeButton [axeDialogTrigger]="dlg">Read terms</button>
-      <axe-dialog #dlg scrollBehavior="${behavior}">
-        <h2 axeDialogTitle>Terms of service</h2>
-        <div axeDialogBody>${longText}</div>
-        <div axeDialogFooter><button axeButton axeDialogClose>Accept</button></div>
-      </axe-dialog>`,
+      <button nexaButton [nexaDialogTrigger]="dlg">Read terms</button>
+      <nexa-dialog #dlg scrollBehavior="${behavior}">
+        <h2 nexaDialogTitle>Terms of service</h2>
+        <div nexaDialogBody>${longText}</div>
+        <div nexaDialogFooter><button nexaButton nexaDialogClose>Accept</button></div>
+      </nexa-dialog>`,
   }),
 });
 
@@ -93,16 +93,16 @@ export const AlertDialog: Story = {
   render: () => ({
     moduleMetadata: { imports },
     template: `
-      <button axeButton variant="danger" [axeDialogTrigger]="dlg">Delete account</button>
-      <axe-dialog #dlg dialogRole="alertdialog" size="sm" [closeOnEscape]="false" [closeOnBackdropClick]="false"
+      <button nexaButton variant="danger" [nexaDialogTrigger]="dlg">Delete account</button>
+      <nexa-dialog #dlg dialogRole="alertdialog" size="sm" [closeOnEscape]="false" [closeOnBackdropClick]="false"
         [showCloseButton]="false">
-        <h2 axeDialogTitle>Delete account?</h2>
-        <p axeDialogDescription>This permanently deletes your account and all of its data.</p>
-        <div axeDialogFooter>
-          <button axeButton variant="secondary" axeDialogClose data-autofocus>Cancel</button>
-          <button axeButton variant="danger" axeDialogClose="delete">Delete</button>
+        <h2 nexaDialogTitle>Delete account?</h2>
+        <p nexaDialogDescription>This permanently deletes your account and all of its data.</p>
+        <div nexaDialogFooter>
+          <button nexaButton variant="secondary" nexaDialogClose data-autofocus>Cancel</button>
+          <button nexaButton variant="danger" nexaDialogClose="delete">Delete</button>
         </div>
-      </axe-dialog>`,
+      </nexa-dialog>`,
   }),
 };
 
@@ -115,24 +115,24 @@ export const Nested: Story = {
     props: { last: "" },
     moduleMetadata: { imports },
     template: `
-      <button axeButton [axeDialogTrigger]="outer">Edit profile</button>
+      <button nexaButton [nexaDialogTrigger]="outer">Edit profile</button>
       <p>Last result: {{ last || "–" }}</p>
-      <axe-dialog #outer (closed)="last = $any($event) ?? 'dismissed'">
-        <h2 axeDialogTitle>Edit profile</h2>
-        <div axeDialogBody><axe-input label="Name" value="Ada Lovelace" fullWidth /></div>
-        <div axeDialogFooter>
-          <button axeButton variant="secondary" [axeDialogTrigger]="confirm">Cancel…</button>
-          <button axeButton axeDialogClose="save">Save</button>
+      <nexa-dialog #outer (closed)="last = $any($event) ?? 'dismissed'">
+        <h2 nexaDialogTitle>Edit profile</h2>
+        <div nexaDialogBody><nexa-input label="Name" value="Ada Lovelace" fullWidth /></div>
+        <div nexaDialogFooter>
+          <button nexaButton variant="secondary" [nexaDialogTrigger]="confirm">Cancel…</button>
+          <button nexaButton nexaDialogClose="save">Save</button>
         </div>
-        <axe-dialog #confirm size="sm" dialogRole="alertdialog" [showCloseButton]="false">
-          <h2 axeDialogTitle>Discard changes?</h2>
-          <p axeDialogDescription>Your edits to the profile will be lost.</p>
-          <div axeDialogFooter>
-            <button axeButton variant="secondary" axeDialogClose data-autofocus>Keep editing</button>
-            <button axeButton variant="danger" axeDialogClose="discard" closeAll>Discard</button>
+        <nexa-dialog #confirm size="sm" dialogRole="alertdialog" [showCloseButton]="false">
+          <h2 nexaDialogTitle>Discard changes?</h2>
+          <p nexaDialogDescription>Your edits to the profile will be lost.</p>
+          <div nexaDialogFooter>
+            <button nexaButton variant="secondary" nexaDialogClose data-autofocus>Keep editing</button>
+            <button nexaButton variant="danger" nexaDialogClose="discard" closeAll>Discard</button>
           </div>
-        </axe-dialog>
-      </axe-dialog>`,
+        </nexa-dialog>
+      </nexa-dialog>`,
   }),
 };
 
@@ -141,12 +141,12 @@ export const TwoWayBinding: Story = {
     props: { open: false },
     moduleMetadata: { imports },
     template: `
-      <button axeButton (click)="open = true">Open with [(open)]</button>
+      <button nexaButton (click)="open = true">Open with [(open)]</button>
       <p>open: {{ open }}</p>
-      <axe-dialog [(open)]="open">
-        <h2 axeDialogTitle>Controlled</h2>
-        <p axeDialogDescription>The parent owns the open state.</p>
-        <div axeDialogFooter><button axeButton variant="secondary" axeDialogClose>Close</button></div>
-      </axe-dialog>`,
+      <nexa-dialog [(open)]="open">
+        <h2 nexaDialogTitle>Controlled</h2>
+        <p nexaDialogDescription>The parent owns the open state.</p>
+        <div nexaDialogFooter><button nexaButton variant="secondary" nexaDialogClose>Close</button></div>
+      </nexa-dialog>`,
   }),
 };

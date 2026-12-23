@@ -14,9 +14,9 @@ import {
 
 describe("class names and attributes", () => {
   it("builds root classes", () => {
-    expect(getTabsClassName()).toBe("axe-tabs axe-tabs--line axe-tabs--md axe-tabs--horizontal");
+    expect(getTabsClassName()).toBe("nexa-tabs nexa-tabs--line nexa-tabs--md nexa-tabs--horizontal");
     expect(getTabsClassName({ variant: "pills", orientation: "vertical", fitted: true, size: "sm" })).toBe(
-      "axe-tabs axe-tabs--pills axe-tabs--sm axe-tabs--vertical axe-tabs--fitted",
+      "nexa-tabs nexa-tabs--pills nexa-tabs--sm nexa-tabs--vertical nexa-tabs--fitted",
     );
   });
 
@@ -40,7 +40,7 @@ describe("class names and attributes", () => {
       tabIndex: 0,
     });
     expect(getTabClassName({ selected: true, focusable: true })).toBe(
-      "axe-tabs__tab axe-tabs__tab--selected",
+      "nexa-tabs__tab nexa-tabs__tab--selected",
     );
     expect(getTabListAttributes({ orientation: "vertical" })["aria-orientation"]).toBe("vertical");
   });
@@ -96,11 +96,11 @@ describe("getFocusableTabValue", () => {
 describe("icons and badges", () => {
   it("adds an icon-position class only when not the default", () => {
     expect(getTabsClassName({ iconPosition: "start" })).toBe(
-      "axe-tabs axe-tabs--line axe-tabs--md axe-tabs--horizontal",
+      "nexa-tabs nexa-tabs--line nexa-tabs--md nexa-tabs--horizontal",
     );
-    expect(getTabsClassName({ iconPosition: "top" })).toContain("axe-tabs--icon-top");
+    expect(getTabsClassName({ iconPosition: "top" })).toContain("nexa-tabs--icon-top");
     expect(getTabClassName({ selected: false, focusable: false, iconOnly: true })).toBe(
-      "axe-tabs__tab axe-tabs__tab--icon-only",
+      "nexa-tabs__tab nexa-tabs__tab--icon-only",
     );
   });
 

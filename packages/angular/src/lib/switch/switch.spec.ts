@@ -1,16 +1,16 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { FormControl, ReactiveFormsModule, Validators } from "@angular/forms";
-import { AxeSwitch } from "./switch";
+import { NexaSwitch } from "./switch";
 
 @Component({
-  imports: [AxeSwitch],
-  template: `<axe-switch
+  imports: [NexaSwitch],
+  template: `<nexa-switch
     [(checked)]="checked"
     [readOnly]="readOnly()"
     [loading]="loading()"
     helperText="Optional"
-    >Wi-Fi</axe-switch
+    >Wi-Fi</nexa-switch
   >`,
 })
 class PlainHost {
@@ -20,8 +20,8 @@ class PlainHost {
 }
 
 @Component({
-  imports: [AxeSwitch, ReactiveFormsModule],
-  template: `<axe-switch [formControl]="control" errorText="Please accept">Terms</axe-switch>`,
+  imports: [NexaSwitch, ReactiveFormsModule],
+  template: `<nexa-switch [formControl]="control" errorText="Please accept">Terms</nexa-switch>`,
 })
 class FormHost {
   readonly control = new FormControl(false, { nonNullable: true, validators: [Validators.requiredTrue] });
@@ -33,20 +33,20 @@ function sw(root: HTMLElement): HTMLInputElement {
   return el;
 }
 
-describe("AxeSwitch", () => {
+describe("NexaSwitch", () => {
   it("toggles through [(checked)] by click and Enter", () => {
     const fixture = TestBed.createComponent(PlainHost);
     fixture.detectChanges();
     const root: HTMLElement = fixture.nativeElement;
     const input = sw(root);
     expect(input.getAttribute("aria-checked")).toBe("false");
-    expect(input.getAttribute("aria-describedby")).toBe(root.querySelector(".axe-switch__helper")?.id);
+    expect(input.getAttribute("aria-describedby")).toBe(root.querySelector(".nexa-switch__helper")?.id);
 
     input.click();
     fixture.detectChanges();
     expect(fixture.componentInstance.checked()).toBe(true);
     expect(input.getAttribute("aria-checked")).toBe("true");
-    expect(root.querySelector("axe-switch")?.getAttribute("data-state")).toBe("checked");
+    expect(root.querySelector("nexa-switch")?.getAttribute("data-state")).toBe("checked");
 
     input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
     fixture.detectChanges();
@@ -93,12 +93,12 @@ describe("AxeSwitch", () => {
       fixture.detectChanges();
       const root: HTMLElement = fixture.nativeElement;
       const input = sw(root);
-      expect(root.querySelector(".axe-switch__required")).not.toBeNull();
+      expect(root.querySelector(".nexa-switch__required")).not.toBeNull();
 
       input.dispatchEvent(new Event("blur"));
       fixture.detectChanges();
       expect(input.getAttribute("aria-invalid")).toBe("true");
-      expect(root.querySelector(".axe-switch__error")?.textContent).toContain("Please accept");
+      expect(root.querySelector(".nexa-switch__error")?.textContent).toContain("Please accept");
 
       fixture.componentInstance.control.disable();
       fixture.detectChanges();

@@ -1,6 +1,6 @@
-import { PROGRESS_COLORS, PROGRESS_SIZES } from "@axe-ui/core";
+import { PROGRESS_COLORS, PROGRESS_SIZES } from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@analogjs/storybook-angular";
-import { AxeCircularProgress, AxeProgress } from "./progress";
+import { NexaCircularProgress, NexaProgress } from "./progress";
 
 type Args = {
   label: string;
@@ -34,8 +34,8 @@ const meta: Meta<Args> = {
   },
   render: (args) => ({
     props: args,
-    moduleMetadata: { imports: [AxeProgress] },
-    template: `<div style="width: 360px"><axe-progress [label]="label" [value]="value" [max]="max" [size]="size"
+    moduleMetadata: { imports: [NexaProgress] },
+    template: `<div style="width: 360px"><nexa-progress [label]="label" [value]="value" [max]="max" [size]="size"
       [color]="color" [striped]="striped" [animated]="animated" [buffer]="buffer" [showValue]="showValue" /></div>`,
   }),
 };
@@ -53,13 +53,13 @@ export const Buffer: Story = { args: { label: "Video", value: 30, buffer: 65 } }
 export const Circular: Story = {
   render: () => ({
     props: { sizes: PROGRESS_SIZES },
-    moduleMetadata: { imports: [AxeCircularProgress] },
+    moduleMetadata: { imports: [NexaCircularProgress] },
     template: `<div style="display: flex; gap: 24px; align-items: center">
       @for (s of sizes; track s) {
-        <axe-circular-progress [size]="s" [value]="72" [showValue]="s === 'lg'" aria-label="Storage used" />
+        <nexa-circular-progress [size]="s" [value]="72" [showValue]="s === 'lg'" aria-label="Storage used" />
       }
-      <axe-circular-progress aria-label="Loading" />
-      <axe-circular-progress aria-label="Loading" size="lg" color="success" />
+      <nexa-circular-progress aria-label="Loading" />
+      <nexa-circular-progress aria-label="Loading" size="lg" color="success" />
     </div>`,
   }),
 };

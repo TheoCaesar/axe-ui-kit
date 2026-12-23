@@ -12,7 +12,7 @@ import {
   type AccordionItemIds,
   type AccordionItemState,
   type AccordionOptions,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import {
   createContext,
   useContext,
@@ -123,7 +123,7 @@ export function AccordionItem({ value, disabled, className, ...props }: Accordio
     <AccordionItemContext.Provider value={{ value, state, ids }}>
       <div
         {...props}
-        className={cx("axe-accordion__item", className)}
+        className={cx("nexa-accordion__item", className)}
         data-state={state.open ? "open" : "closed"}
       />
     </AccordionItemContext.Provider>
@@ -156,26 +156,26 @@ export function AccordionTrigger({
   const { options, toggle } = useAccordion("AccordionTrigger");
   const { value, state, ids } = useAccordionItem("AccordionTrigger");
   return (
-    <div className="axe-accordion__heading" {...getAccordionHeadingAttributes(options)}>
+    <div className="nexa-accordion__heading" {...getAccordionHeadingAttributes(options)}>
       <button
         {...props}
         {...getAccordionTriggerAttributes(state, ids)}
-        className={cx("axe-accordion__trigger", className)}
+        className={cx("nexa-accordion__trigger", className)}
         onClick={(event) => {
           onClick?.(event);
           if (!event.defaultPrevented) toggle(value);
         }}
       >
         {icon != null && (
-          <span className="axe-accordion__icon" aria-hidden="true">
+          <span className="nexa-accordion__icon" aria-hidden="true">
             {icon}
           </span>
         )}
-        <span className="axe-accordion__text">
+        <span className="nexa-accordion__text">
           {children}
-          {description != null && <span className="axe-accordion__description">{description}</span>}
+          {description != null && <span className="nexa-accordion__description">{description}</span>}
         </span>
-        <span className="axe-accordion__chevron" aria-hidden="true">
+        <span className="nexa-accordion__chevron" aria-hidden="true">
           {chevron ?? <PathIcon d={ACCORDION_CHEVRON_ICON_PATH} />}
         </span>
       </button>
@@ -187,9 +187,9 @@ export function AccordionTrigger({
 export function AccordionContent({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   const { state, ids } = useAccordionItem("AccordionContent");
   return (
-    <div className="axe-accordion__panel" {...getAccordionPanelAttributes(state, ids)}>
-      <div className="axe-accordion__clip">
-        <div {...props} className={cx("axe-accordion__content", className)} />
+    <div className="nexa-accordion__panel" {...getAccordionPanelAttributes(state, ids)}>
+      <div className="nexa-accordion__clip">
+        <div {...props} className={cx("nexa-accordion__content", className)} />
       </div>
     </div>
   );

@@ -17,7 +17,7 @@ import {
   toSliderValues,
   type SliderOptions,
   type SliderValue,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import {
   useId,
   useLayoutEffect,
@@ -187,26 +187,26 @@ export function Slider<T extends SliderValue = number>({
       aria-labelledby={values.length > 1 ? (label != null ? ids.label : ariaLabelledBy) : undefined}
     >
       {(label != null || showValue) && (
-        <div className="axe-slider__header">
+        <div className="nexa-slider__header">
           {label != null && (
-            <span className="axe-slider__label" id={ids.label}>
+            <span className="nexa-slider__label" id={ids.label}>
               {label}
             </span>
           )}
           {showValue && (
-            <span className="axe-slider__value" aria-hidden="true">
+            <span className="nexa-slider__value" aria-hidden="true">
               {values.map(formatValue).join(" – ")}
             </span>
           )}
         </div>
       )}
-      <div className="axe-slider__row">
-        {prefix != null && <span className="axe-slider__prefix">{prefix}</span>}
-        <div className="axe-slider__control" ref={controlRef}>
-          <div className="axe-slider__rail" ref={railRef}>
-            <div className="axe-slider__track" data-inverted={inverted} />
+      <div className="nexa-slider__row">
+        {prefix != null && <span className="nexa-slider__prefix">{prefix}</span>}
+        <div className="nexa-slider__control" ref={controlRef}>
+          <div className="nexa-slider__rail" ref={railRef}>
+            <div className="nexa-slider__track" data-inverted={inverted} />
             <div
-              className="axe-slider__range"
+              className="nexa-slider__range"
               {...rangeEdges}
               data-inverted={inverted}
               style={rangeStyle as CSSProperties}
@@ -214,12 +214,12 @@ export function Slider<T extends SliderValue = number>({
             {getSliderMarks(values, options).map((mark) => (
               <span
                 key={mark.value}
-                className="axe-slider__mark"
+                className="nexa-slider__mark"
                 data-active={mark.active ? "" : undefined}
                 style={getSliderPositionStyle(mark.position) as CSSProperties}
                 aria-hidden="true"
               >
-                {mark.label && <span className="axe-slider__mark-label">{mark.label}</span>}
+                {mark.label && <span className="nexa-slider__mark-label">{mark.label}</span>}
               </span>
             ))}
             {values.map((value, index) => {
@@ -234,13 +234,13 @@ export function Slider<T extends SliderValue = number>({
                     labelledBy: ariaLabelledBy,
                     valueText: text,
                   })}
-                  className="axe-slider__thumb"
+                  className="nexa-slider__thumb"
                   data-dragging={dragging === index ? "" : undefined}
                   style={getSliderPositionStyle(getSliderPosition(value, options)) as CSSProperties}
                   onKeyDown={(event) => handleKeyDown(event, index)}
                 >
                   {o.bubble !== "off" && (
-                    <span className="axe-slider__bubble" aria-hidden="true">
+                    <span className="nexa-slider__bubble" aria-hidden="true">
                       {text}
                     </span>
                   )}
@@ -249,16 +249,16 @@ export function Slider<T extends SliderValue = number>({
             })}
           </div>
         </div>
-        {suffix != null && <span className="axe-slider__suffix">{suffix}</span>}
+        {suffix != null && <span className="nexa-slider__suffix">{suffix}</span>}
       </div>
       {(showError || helperText != null) && (
-        <div className="axe-slider__footer">
+        <div className="nexa-slider__footer">
           {showError ? (
-            <p className="axe-slider__error" id={ids.error}>
+            <p className="nexa-slider__error" id={ids.error}>
               {errorText}
             </p>
           ) : (
-            <p className="axe-slider__helper" id={ids.helper}>
+            <p className="nexa-slider__helper" id={ids.helper}>
               {helperText}
             </p>
           )}

@@ -1,4 +1,4 @@
-import { TOAST_PLACEMENTS, TOAST_VARIANTS } from "@axe-ui/core";
+import { TOAST_PLACEMENTS, TOAST_VARIANTS } from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button } from "../button/button";
 import { Toaster, toast } from "./toast";

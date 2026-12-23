@@ -1,4 +1,9 @@
-import { STEPPER_LABEL_POSITIONS, STEPPER_ORIENTATIONS, STEPPER_SIZES, STEPPER_VARIANTS } from "@axe-ui/core";
+import {
+  STEPPER_LABEL_POSITIONS,
+  STEPPER_ORIENTATIONS,
+  STEPPER_SIZES,
+  STEPPER_VARIANTS,
+} from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Input } from "../input/input";
 import {

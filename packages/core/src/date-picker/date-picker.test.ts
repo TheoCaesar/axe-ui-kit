@@ -13,8 +13,8 @@ const options = { locale: "en-US", today: "2026-12-22" };
 
 describe("date picker", () => {
   it("builds class names", () => {
-    expect(getDatePickerClassName({ size: "sm" })).toContain("axe-input--sm axe-date-picker");
-    expect(getDatePickerClassName({ mode: "multiple" })).toContain("axe-date-picker--pick-only");
+    expect(getDatePickerClassName({ size: "sm" })).toContain("nexa-input--sm nexa-date-picker");
+    expect(getDatePickerClassName({ mode: "multiple" })).toContain("nexa-date-picker--pick-only");
   });
 
   it("writes the fields", () => {

@@ -1,39 +1,39 @@
 /*
- * Accordion styles. Class names come from @axe-ui/core (getAccordionClassName).
+ * Accordion styles. Class names come from @nexa-ui/core (getAccordionClassName).
  */
 
-.axe-accordion,
-.axe-accordion *,
-.axe-accordion *::before,
-.axe-accordion *::after {
+.nexa-accordion,
+.nexa-accordion *,
+.nexa-accordion *::before,
+.nexa-accordion *::after {
   box-sizing: border-box;
 }
 
-.axe-accordion {
-  --_py: var(--axe-space-3);
-  --_px: var(--axe-space-4);
-  --_font-size: var(--axe-font-size-md);
+.nexa-accordion {
+  --_py: var(--nexa-space-3);
+  --_px: var(--nexa-space-4);
+  --_font-size: var(--nexa-font-size-md);
 
   display: block;
   width: 100%;
-  font-family: var(--axe-font-family);
+  font-family: var(--nexa-font-family);
   font-size: var(--_font-size);
-  color: var(--axe-color-text);
+  color: var(--nexa-color-text);
 }
 
-.axe-accordion__item {
+.nexa-accordion__item {
   display: block;
 }
 
-.axe-accordion__heading {
+.nexa-accordion__heading {
   margin: 0;
   font: inherit;
 }
 
-.axe-accordion__trigger {
+.nexa-accordion__trigger {
   display: flex;
   align-items: center;
-  gap: var(--axe-space-3);
+  gap: var(--nexa-space-3);
   width: 100%;
   margin: 0;
   padding: var(--_py) var(--_px);
@@ -42,70 +42,70 @@
   background: transparent;
   color: inherit;
   font: inherit;
-  font-weight: var(--axe-font-weight-medium);
+  font-weight: var(--nexa-font-weight-medium);
   line-height: 1.4;
   text-align: start;
   cursor: pointer;
-  transition: background-color var(--axe-motion-duration-fast) var(--axe-motion-easing);
+  transition: background-color var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
 }
-.axe-accordion__trigger:hover:not(:disabled, [aria-disabled="true"]) {
-  background: var(--axe-color-surface-muted);
+.nexa-accordion__trigger:hover:not(:disabled, [aria-disabled="true"]) {
+  background: var(--nexa-color-surface-muted);
 }
-.axe-accordion__trigger:focus-visible {
-  outline: 2px solid var(--axe-color-focus);
+.nexa-accordion__trigger:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
   outline-offset: -2px;
 }
-.axe-accordion__trigger:disabled {
+.nexa-accordion__trigger:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 /* The one item that must stay open: nothing is wrong with it, it just doesn't close. */
-.axe-accordion__trigger[aria-disabled="true"] {
+.nexa-accordion__trigger[aria-disabled="true"] {
   cursor: default;
 }
 
-.axe-accordion__icon {
+.nexa-accordion__icon {
   display: inline-flex;
   flex-shrink: 0;
   width: 1.25em;
   height: 1.25em;
-  color: var(--axe-color-text-muted);
+  color: var(--nexa-color-text-muted);
 }
-.axe-accordion__icon > svg {
+.nexa-accordion__icon > svg {
   width: 100%;
   height: 100%;
 }
 /* Angular always renders the slot; hide it when nothing was projected. */
-.axe-accordion__icon:empty {
+.nexa-accordion__icon:empty {
   display: none;
 }
-.axe-accordion__text {
+.nexa-accordion__text {
   flex: 1;
   min-width: 0;
 }
-.axe-accordion__description {
+.nexa-accordion__description {
   display: block;
-  color: var(--axe-color-text-muted);
-  font-size: var(--axe-font-size-sm);
+  color: var(--nexa-color-text-muted);
+  font-size: var(--nexa-font-size-sm);
   font-weight: 400;
 }
 
-.axe-accordion__chevron {
+.nexa-accordion__chevron {
   display: inline-flex;
   flex-shrink: 0;
   width: 1.125em;
   height: 1.125em;
-  color: var(--axe-color-text-muted);
-  transition: rotate var(--axe-motion-duration-normal) var(--axe-motion-easing);
+  color: var(--nexa-color-text-muted);
+  transition: rotate var(--nexa-motion-duration-normal) var(--nexa-motion-easing);
 }
-.axe-accordion__chevron > svg {
+.nexa-accordion__chevron > svg {
   width: 100%;
   height: 100%;
 }
-.axe-accordion__trigger[data-state="open"] > .axe-accordion__chevron {
+.nexa-accordion__trigger[data-state="open"] > .nexa-accordion__chevron {
   rotate: 180deg;
 }
-.axe-accordion--chevron-start .axe-accordion__chevron {
+.nexa-accordion--chevron-start .nexa-accordion__chevron {
   order: -1;
 }
 
@@ -114,83 +114,83 @@
  * to 1fr, which has the same effect. "visibility" keeps closed content away
  * from the Tab key and from screen readers.
  */
-.axe-accordion__panel {
+.nexa-accordion__panel {
   display: grid;
   grid-template-rows: 0fr;
   visibility: hidden;
   transition:
-    grid-template-rows var(--axe-motion-duration-normal) var(--axe-motion-easing),
-    visibility var(--axe-motion-duration-normal);
+    grid-template-rows var(--nexa-motion-duration-normal) var(--nexa-motion-easing),
+    visibility var(--nexa-motion-duration-normal);
 }
-.axe-accordion__panel[data-state="open"] {
+.nexa-accordion__panel[data-state="open"] {
   grid-template-rows: 1fr;
   visibility: visible;
 }
-.axe-accordion__clip {
+.nexa-accordion__clip {
   min-height: 0;
   overflow: hidden;
 }
-.axe-accordion__content {
-  padding: var(--axe-space-1) var(--_px) var(--axe-space-4);
+.nexa-accordion__content {
+  padding: var(--nexa-space-1) var(--_px) var(--nexa-space-4);
   line-height: 1.6;
 }
 
 /* Variants */
-.axe-accordion--line > .axe-accordion__item {
-  border-bottom: 1px solid var(--axe-color-border);
+.nexa-accordion--line > .nexa-accordion__item {
+  border-bottom: 1px solid var(--nexa-color-border);
 }
-.axe-accordion--contained {
-  border: 1px solid var(--axe-color-border);
-  border-radius: var(--axe-radius-md);
-  background: var(--axe-color-surface);
+.nexa-accordion--contained {
+  border: 1px solid var(--nexa-color-border);
+  border-radius: var(--nexa-radius-md);
+  background: var(--nexa-color-surface);
 }
-.axe-accordion--contained > .axe-accordion__item + .axe-accordion__item {
-  border-top: 1px solid var(--axe-color-border);
+.nexa-accordion--contained > .nexa-accordion__item + .nexa-accordion__item {
+  border-top: 1px solid var(--nexa-color-border);
 }
-.axe-accordion--contained > .axe-accordion__item:first-child {
-  border-start-start-radius: calc(var(--axe-radius-md) - 1px);
-  border-start-end-radius: calc(var(--axe-radius-md) - 1px);
+.nexa-accordion--contained > .nexa-accordion__item:first-child {
+  border-start-start-radius: calc(var(--nexa-radius-md) - 1px);
+  border-start-end-radius: calc(var(--nexa-radius-md) - 1px);
 }
-.axe-accordion--contained > .axe-accordion__item:last-child {
-  border-end-start-radius: calc(var(--axe-radius-md) - 1px);
-  border-end-end-radius: calc(var(--axe-radius-md) - 1px);
+.nexa-accordion--contained > .nexa-accordion__item:last-child {
+  border-end-start-radius: calc(var(--nexa-radius-md) - 1px);
+  border-end-end-radius: calc(var(--nexa-radius-md) - 1px);
 }
-.axe-accordion--contained > .axe-accordion__item > .axe-accordion__heading {
+.nexa-accordion--contained > .nexa-accordion__item > .nexa-accordion__heading {
   border-radius: inherit;
 }
-.axe-accordion--separated {
+.nexa-accordion--separated {
   display: flex;
   flex-direction: column;
-  gap: var(--axe-space-2);
+  gap: var(--nexa-space-2);
 }
-.axe-accordion--separated > .axe-accordion__item {
-  border: 1px solid var(--axe-color-border);
-  border-radius: var(--axe-radius-md);
-  background: var(--axe-color-surface);
+.nexa-accordion--separated > .nexa-accordion__item {
+  border: 1px solid var(--nexa-color-border);
+  border-radius: var(--nexa-radius-md);
+  background: var(--nexa-color-surface);
 }
-.axe-accordion--separated > .axe-accordion__item > .axe-accordion__heading {
-  border-radius: calc(var(--axe-radius-md) - 1px);
+.nexa-accordion--separated > .nexa-accordion__item > .nexa-accordion__heading {
+  border-radius: calc(var(--nexa-radius-md) - 1px);
 }
-.axe-accordion--plain > .axe-accordion__item > .axe-accordion__heading {
-  border-radius: var(--axe-radius-md);
+.nexa-accordion--plain > .nexa-accordion__item > .nexa-accordion__heading {
+  border-radius: var(--nexa-radius-md);
 }
 
 /* Sizes */
-.axe-accordion--sm {
-  --_py: var(--axe-space-2);
-  --_px: var(--axe-space-3);
-  --_font-size: var(--axe-font-size-sm);
+.nexa-accordion--sm {
+  --_py: var(--nexa-space-2);
+  --_px: var(--nexa-space-3);
+  --_font-size: var(--nexa-font-size-sm);
 }
-.axe-accordion--lg {
-  --_py: var(--axe-space-4);
-  --_px: var(--axe-space-5);
-  --_font-size: var(--axe-font-size-lg);
+.nexa-accordion--lg {
+  --_py: var(--nexa-space-4);
+  --_px: var(--nexa-space-5);
+  --_font-size: var(--nexa-font-size-lg);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .axe-accordion__trigger,
-  .axe-accordion__chevron,
-  .axe-accordion__panel {
+  .nexa-accordion__trigger,
+  .nexa-accordion__chevron,
+  .nexa-accordion__panel {
     transition: none;
   }
 }

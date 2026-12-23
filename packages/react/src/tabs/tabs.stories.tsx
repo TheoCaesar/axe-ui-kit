@@ -5,7 +5,7 @@ import {
   TABS_ORIENTATIONS,
   TABS_SIZES,
   TABS_VARIANTS,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import { useState } from "react";
 import { Tabs, TabsList, TabsPanel, TabsTrigger, type TabsProps } from "./tabs";
 

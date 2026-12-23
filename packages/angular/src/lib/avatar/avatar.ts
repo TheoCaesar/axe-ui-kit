@@ -23,21 +23,21 @@ import {
   type AvatarShape,
   type AvatarSize,
   type AvatarStatus,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 
-/** Custom fallback content instead of initials and the person icon: `<svg axeAvatarFallback …>`. */
-@Directive({ selector: "[axeAvatarFallback]" })
-export class AxeAvatarFallback {}
+/** Custom fallback content instead of initials and the person icon: `<svg nexaAvatarFallback …>`. */
+@Directive({ selector: "[nexaAvatarFallback]" })
+export class NexaAvatarFallback {}
 
 /**
  * Overlapping avatars; with `max`, the rest become "+N".
  *
- *   <axe-avatar-group [max]="4" size="sm" aria-label="Project members">
- *     @for (p of people; track p.id) { <axe-avatar [name]="p.name" [src]="p.photo" /> }
- *   </axe-avatar-group>
+ *   <nexa-avatar-group [max]="4" size="sm" aria-label="Project members">
+ *     @for (p of people; track p.id) { <nexa-avatar [name]="p.name" [src]="p.photo" /> }
+ *   </nexa-avatar-group>
  */
 @Component({
-  selector: "axe-avatar-group",
+  selector: "nexa-avatar-group",
   host: { "[class]": "className()", role: "group" },
   template: `
     <ng-content />
@@ -48,7 +48,7 @@ export class AxeAvatarFallback {}
     }
   `,
 })
-export class AxeAvatarGroup {
+export class NexaAvatarGroup {
   /** Most avatars to draw, counting the "+N" one. */
   readonly max = input<number>();
   readonly spacing = input<AvatarGroupSpacing>();
@@ -58,16 +58,16 @@ export class AxeAvatarGroup {
   /** Spoken text of the "+N" avatar. */
   readonly surplusLabel = input<(surplus: number) => string>((n) => `${n} more`);
 
-  private readonly avatars = contentChildren(forwardRef(() => AxeAvatar));
+  private readonly avatars = contentChildren(forwardRef(() => NexaAvatar));
   protected readonly layout = computed(() => getAvatarGroupLayout(this.avatars().length, this.max()));
   protected readonly className = computed(() => getAvatarGroupClassName({ spacing: this.spacing() }));
   protected readonly surplusClassName = computed(
     () =>
-      `${getAvatarClassName({ size: this.size(), shape: this.shape(), color: "neutral" })} axe-avatar--surplus`,
+      `${getAvatarClassName({ size: this.size(), shape: this.shape(), color: "neutral" })} nexa-avatar--surplus`,
   );
 
   /** @internal True for avatars past the `max`. */
-  isHidden(avatar: AxeAvatar): boolean {
+  isHidden(avatar: NexaAvatar): boolean {
     return this.avatars().indexOf(avatar) >= this.layout().visible;
   }
 }
@@ -75,11 +75,11 @@ export class AxeAvatarGroup {
 /**
  * A picture of a person, with initials and an icon as fallbacks.
  *
- *   <axe-avatar name="Ada Lovelace" src="/ada.jpg" status="online" />
- *   <axe-avatar name="Alan Turing" size="lg" shape="square" />
+ *   <nexa-avatar name="Ada Lovelace" src="/ada.jpg" status="online" />
+ *   <nexa-avatar name="Alan Turing" size="lg" shape="square" />
  */
 @Component({
-  selector: "axe-avatar",
+  selector: "nexa-avatar",
   host: {
     "[class]": "className()",
     "[attr.role]": "attrs().role ?? null",
@@ -90,7 +90,7 @@ export class AxeAvatarGroup {
   template: `
     @if (src() && imageState() !== "error") {
       <img
-        class="axe-avatar__image"
+        class="nexa-avatar__image"
         alt=""
         [src]="src()"
         [hidden]="!view().showImage"
@@ -101,12 +101,12 @@ export class AxeAvatarGroup {
       />
     }
     @if (!view().showImage) {
-      <ng-content select="[axeAvatarFallback]" />
+      <ng-content select="[nexaAvatarFallback]" />
       @if (!customFallback()) {
         @if (view().initials) {
-          <span class="axe-avatar__initials" aria-hidden="true">{{ view().initials }}</span>
+          <span class="nexa-avatar__initials" aria-hidden="true">{{ view().initials }}</span>
         } @else {
-          <svg class="axe-avatar__icon" viewBox="0 0 24 24" aria-hidden="true">
+          <svg class="nexa-avatar__icon" viewBox="0 0 24 24" aria-hidden="true">
             <path [attr.d]="iconPath" />
           </svg>
         }
@@ -117,7 +117,7 @@ export class AxeAvatarGroup {
     }
   `,
 })
-export class AxeAvatar {
+export class NexaAvatar {
   /** The person's name: the accessible name, and the source of initials and colour. */
   readonly name = input<string>();
   /** Image URL. Until it loads (or if it fails) the fallback is shown. */
@@ -131,12 +131,12 @@ export class AxeAvatar {
   readonly crossOrigin = input<string>();
   readonly referrerPolicy = input<string>();
 
-  private readonly group = inject(AxeAvatarGroup, { optional: true });
+  private readonly group = inject(NexaAvatarGroup, { optional: true });
 
   /** Starts over at "loading" whenever `src` changes. */
   protected readonly imageState = linkedSignal(() => getInitialAvatarImageState(this.src()));
   protected readonly view = computed(() => getAvatarView(this.name(), this.imageState()));
-  protected readonly customFallback = contentChild(AxeAvatarFallback);
+  protected readonly customFallback = contentChild(NexaAvatarFallback);
   protected readonly iconPath = AVATAR_ICON_PATH;
 
   protected readonly className = computed(() =>
@@ -160,4 +160,4 @@ export class AxeAvatar {
 }
 
 /** Everything needed for avatars, for one `imports` entry. */
-export const AXE_AVATAR = [AxeAvatar, AxeAvatarGroup, AxeAvatarFallback] as const;
+export const NEXA_AVATAR = [NexaAvatar, NexaAvatarGroup, NexaAvatarFallback] as const;

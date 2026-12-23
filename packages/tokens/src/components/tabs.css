@@ -1,5 +1,5 @@
 /*
- * Tabs styles. Class names come from @axe-ui/core (getTabsClassName, getTabClassName).
+ * Tabs styles. Class names come from @nexa-ui/core (getTabsClassName, getTabClassName).
  */
 
 /*
@@ -7,184 +7,184 @@
  * sizes never overflow their container. Set here instead of relying on a
  * global CSS reset, because many apps (and Storybook) have none.
  */
-.axe-tabs,
-.axe-tabs *,
-.axe-tabs *::before,
-.axe-tabs *::after {
+.nexa-tabs,
+.nexa-tabs *,
+.nexa-tabs *::before,
+.nexa-tabs *::after {
   box-sizing: border-box;
 }
 
-.axe-tabs {
-  --_accent: var(--axe-color-primary);
-  --_tab-py: var(--axe-space-2);
-  --_tab-px: var(--axe-space-4);
-  --_font-size: var(--axe-font-size-md);
+.nexa-tabs {
+  --_accent: var(--nexa-color-primary);
+  --_tab-py: var(--nexa-space-2);
+  --_tab-px: var(--nexa-space-4);
+  --_font-size: var(--nexa-font-size-md);
 
   display: flex;
   flex-direction: column;
-  font-family: var(--axe-font-family);
-  color: var(--axe-color-text);
+  font-family: var(--nexa-font-family);
+  color: var(--nexa-color-text);
 }
 
-.axe-tabs--vertical {
+.nexa-tabs--vertical {
   flex-direction: row;
 }
 
-.axe-tabs__list {
+.nexa-tabs__list {
   display: flex;
-  gap: var(--axe-space-1);
+  gap: var(--nexa-space-1);
 }
 
-.axe-tabs--vertical .axe-tabs__list {
+.nexa-tabs--vertical .nexa-tabs__list {
   flex-direction: column;
   flex-shrink: 0;
 }
 
-.axe-tabs__tab {
+.nexa-tabs__tab {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--axe-space-2);
+  gap: var(--nexa-space-2);
   padding: var(--_tab-py) var(--_tab-px);
   border: 0;
   background: transparent;
-  color: var(--axe-color-text-muted);
+  color: var(--nexa-color-text-muted);
   font: inherit;
   font-size: var(--_font-size);
-  font-weight: var(--axe-font-weight-medium);
+  font-weight: var(--nexa-font-weight-medium);
   white-space: nowrap;
   cursor: pointer;
   transition:
-    color var(--axe-motion-duration-fast) var(--axe-motion-easing),
-    background-color var(--axe-motion-duration-fast) var(--axe-motion-easing),
-    border-color var(--axe-motion-duration-fast) var(--axe-motion-easing);
+    color var(--nexa-motion-duration-fast) var(--nexa-motion-easing),
+    background-color var(--nexa-motion-duration-fast) var(--nexa-motion-easing),
+    border-color var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
 }
 
-.axe-tabs__tab:hover:not(:disabled) {
-  color: var(--axe-color-text);
+.nexa-tabs__tab:hover:not(:disabled) {
+  color: var(--nexa-color-text);
 }
 
-.axe-tabs__tab:focus-visible {
-  outline: 2px solid var(--axe-color-focus);
+.nexa-tabs__tab:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
   outline-offset: -2px;
 }
 
-.axe-tabs__tab--selected,
-.axe-tabs__tab--selected:hover:not(:disabled) {
+.nexa-tabs__tab--selected,
+.nexa-tabs__tab--selected:hover:not(:disabled) {
   color: var(--_accent);
 }
 
-.axe-tabs__tab:disabled {
+.nexa-tabs__tab:disabled {
   cursor: not-allowed;
   opacity: 0.5;
 }
 
-.axe-tabs__panel {
-  padding: var(--axe-space-4) 0;
+.nexa-tabs__panel {
+  padding: var(--nexa-space-4) 0;
 }
-.axe-tabs--vertical .axe-tabs__panel {
+.nexa-tabs--vertical .nexa-tabs__panel {
   flex: 1;
-  padding: 0 var(--axe-space-4);
+  padding: 0 var(--nexa-space-4);
 }
 
-.axe-tabs__panel:focus-visible {
-  outline: 2px solid var(--axe-color-focus);
+.nexa-tabs__panel:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
   outline-offset: 2px;
 }
 
-.axe-tabs--fitted .axe-tabs__tab {
+.nexa-tabs--fitted .nexa-tabs__tab {
   flex: 1;
 }
 
 /* Line: an underline marks the selected tab. */
-.axe-tabs--line .axe-tabs__list {
+.nexa-tabs--line .nexa-tabs__list {
   gap: 0;
-  border-bottom: 1px solid var(--axe-color-border);
+  border-bottom: 1px solid var(--nexa-color-border);
 }
-.axe-tabs--line .axe-tabs__tab {
+.nexa-tabs--line .nexa-tabs__tab {
   margin-bottom: -1px;
   border-bottom: 2px solid transparent;
 }
-.axe-tabs--line .axe-tabs__tab--selected {
+.nexa-tabs--line .nexa-tabs__tab--selected {
   border-bottom-color: var(--_accent);
 }
-.axe-tabs--line.axe-tabs--vertical .axe-tabs__list {
+.nexa-tabs--line.nexa-tabs--vertical .nexa-tabs__list {
   border-bottom: 0;
-  border-inline-end: 1px solid var(--axe-color-border);
+  border-inline-end: 1px solid var(--nexa-color-border);
 }
-.axe-tabs--line.axe-tabs--vertical .axe-tabs__tab {
+.nexa-tabs--line.nexa-tabs--vertical .nexa-tabs__tab {
   justify-content: flex-start;
   margin-bottom: 0;
   margin-inline-end: -1px;
   border-bottom: 0;
   border-inline-end: 2px solid transparent;
 }
-.axe-tabs--line.axe-tabs--vertical .axe-tabs__tab--selected {
+.nexa-tabs--line.nexa-tabs--vertical .nexa-tabs__tab--selected {
   border-inline-end-color: var(--_accent);
 }
 
 /* Enclosed: folder-style tabs joined to the panel. */
-.axe-tabs--enclosed .axe-tabs__list {
+.nexa-tabs--enclosed .nexa-tabs__list {
   gap: 0;
-  border-bottom: 1px solid var(--axe-color-border);
+  border-bottom: 1px solid var(--nexa-color-border);
 }
-.axe-tabs--enclosed .axe-tabs__tab {
+.nexa-tabs--enclosed .nexa-tabs__tab {
   margin-bottom: -1px;
   border: 1px solid transparent;
-  border-radius: var(--axe-radius-md) var(--axe-radius-md) 0 0;
+  border-radius: var(--nexa-radius-md) var(--nexa-radius-md) 0 0;
 }
-.axe-tabs--enclosed .axe-tabs__tab--selected {
-  border-color: var(--axe-color-border);
-  border-bottom-color: var(--axe-color-surface);
-  background: var(--axe-color-surface);
+.nexa-tabs--enclosed .nexa-tabs__tab--selected {
+  border-color: var(--nexa-color-border);
+  border-bottom-color: var(--nexa-color-surface);
+  background: var(--nexa-color-surface);
 }
-.axe-tabs--enclosed.axe-tabs--vertical .axe-tabs__list {
+.nexa-tabs--enclosed.nexa-tabs--vertical .nexa-tabs__list {
   border-bottom: 0;
-  border-inline-end: 1px solid var(--axe-color-border);
+  border-inline-end: 1px solid var(--nexa-color-border);
 }
-.axe-tabs--enclosed.axe-tabs--vertical .axe-tabs__tab {
+.nexa-tabs--enclosed.nexa-tabs--vertical .nexa-tabs__tab {
   justify-content: flex-start;
   margin-bottom: 0;
   margin-inline-end: -1px;
-  border-radius: var(--axe-radius-md) 0 0 var(--axe-radius-md);
+  border-radius: var(--nexa-radius-md) 0 0 var(--nexa-radius-md);
 }
-.axe-tabs--enclosed.axe-tabs--vertical .axe-tabs__tab--selected {
-  border-bottom-color: var(--axe-color-border);
-  border-inline-end-color: var(--axe-color-surface);
+.nexa-tabs--enclosed.nexa-tabs--vertical .nexa-tabs__tab--selected {
+  border-bottom-color: var(--nexa-color-border);
+  border-inline-end-color: var(--nexa-color-surface);
 }
 
 /* Pills: the selected tab gets a filled, rounded background. */
-.axe-tabs--pills .axe-tabs__tab {
-  border-radius: var(--axe-radius-full);
+.nexa-tabs--pills .nexa-tabs__tab {
+  border-radius: var(--nexa-radius-full);
 }
-.axe-tabs--pills .axe-tabs__tab:hover:not(:disabled) {
-  background: var(--axe-color-surface-muted);
+.nexa-tabs--pills .nexa-tabs__tab:hover:not(:disabled) {
+  background: var(--nexa-color-surface-muted);
 }
-.axe-tabs--pills .axe-tabs__tab--selected,
-.axe-tabs--pills .axe-tabs__tab--selected:hover:not(:disabled) {
+.nexa-tabs--pills .nexa-tabs__tab--selected,
+.nexa-tabs--pills .nexa-tabs__tab--selected:hover:not(:disabled) {
   background: var(--_accent);
-  color: var(--axe-color-primary-contrast);
+  color: var(--nexa-color-primary-contrast);
 }
-.axe-tabs--pills.axe-tabs--vertical .axe-tabs__tab {
+.nexa-tabs--pills.nexa-tabs--vertical .nexa-tabs__tab {
   justify-content: flex-start;
 }
 
 /* Icons and badges. "order" places them, so the markup order never matters. */
-.axe-tabs__tab {
+.nexa-tabs__tab {
   position: relative;
 }
-.axe-tabs__icon {
+.nexa-tabs__icon {
   display: inline-flex;
   flex-shrink: 0;
   order: -1;
   width: 1.25em;
   height: 1.25em;
 }
-.axe-tabs__icon > svg {
+.nexa-tabs__icon > svg {
   width: 100%;
   height: 100%;
 }
-.axe-tabs__badge {
+.nexa-tabs__badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -192,59 +192,59 @@
   min-width: 1.25rem;
   height: 1.25rem;
   padding: 0 0.375rem;
-  border-radius: var(--axe-radius-full);
-  background: var(--axe-color-surface-muted);
-  color: var(--axe-color-text-muted);
-  font-size: var(--axe-font-size-xs);
-  font-weight: var(--axe-font-weight-semibold);
+  border-radius: var(--nexa-radius-full);
+  background: var(--nexa-color-surface-muted);
+  color: var(--nexa-color-text-muted);
+  font-size: var(--nexa-font-size-xs);
+  font-weight: var(--nexa-font-weight-semibold);
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
-.axe-tabs__tab--selected .axe-tabs__badge {
+.nexa-tabs__tab--selected .nexa-tabs__badge {
   background: var(--_accent);
-  color: var(--axe-color-primary-contrast);
+  color: var(--nexa-color-primary-contrast);
 }
-.axe-tabs--pills .axe-tabs__tab--selected .axe-tabs__badge {
-  background: var(--axe-color-primary-contrast);
+.nexa-tabs--pills .nexa-tabs__tab--selected .nexa-tabs__badge {
+  background: var(--nexa-color-primary-contrast);
   color: var(--_accent);
 }
 
-.axe-tabs--icon-end .axe-tabs__icon,
-.axe-tabs--icon-bottom .axe-tabs__icon {
+.nexa-tabs--icon-end .nexa-tabs__icon,
+.nexa-tabs--icon-bottom .nexa-tabs__icon {
   order: 1;
 }
-.axe-tabs--icon-top .axe-tabs__tab,
-.axe-tabs--icon-bottom .axe-tabs__tab {
+.nexa-tabs--icon-top .nexa-tabs__tab,
+.nexa-tabs--icon-bottom .nexa-tabs__tab {
   flex-direction: column;
-  gap: var(--axe-space-1);
+  gap: var(--nexa-space-1);
 }
 /* Stacked tabs: the badge sits on the icon’s top-right shoulder instead of under the label. */
-.axe-tabs--icon-top .axe-tabs__badge,
-.axe-tabs--icon-bottom .axe-tabs__badge {
+.nexa-tabs--icon-top .nexa-tabs__badge,
+.nexa-tabs--icon-bottom .nexa-tabs__badge {
   position: absolute;
-  top: var(--axe-space-1);
+  top: var(--nexa-space-1);
   left: calc(50% + 0.375em);
 }
 
-.axe-tabs__tab--icon-only {
+.nexa-tabs__tab--icon-only {
   padding-inline: var(--_tab-py);
   min-width: calc(var(--_tab-py) * 2 + 1.25em);
 }
 
 /* Sizes */
-.axe-tabs--sm {
-  --_tab-py: var(--axe-space-1);
-  --_tab-px: var(--axe-space-3);
-  --_font-size: var(--axe-font-size-sm);
+.nexa-tabs--sm {
+  --_tab-py: var(--nexa-space-1);
+  --_tab-px: var(--nexa-space-3);
+  --_font-size: var(--nexa-font-size-sm);
 }
-.axe-tabs--lg {
-  --_tab-py: var(--axe-space-3);
-  --_tab-px: var(--axe-space-5);
-  --_font-size: var(--axe-font-size-lg);
+.nexa-tabs--lg {
+  --_tab-py: var(--nexa-space-3);
+  --_tab-px: var(--nexa-space-5);
+  --_font-size: var(--nexa-font-size-lg);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .axe-tabs__tab {
+  .nexa-tabs__tab {
     transition: none;
   }
 }

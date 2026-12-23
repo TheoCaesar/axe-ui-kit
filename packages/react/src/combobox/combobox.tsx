@@ -19,7 +19,7 @@ import {
   type ComboboxOptions,
   type FloatingOptions,
   type ListboxOption,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import {
   useId,
   useMemo,
@@ -299,19 +299,19 @@ export function Combobox<T extends ListboxOption = ListboxOption>({
       name={name}
       values={values}
     >
-      <div className="axe-input__control" ref={controlRef} onMouseDown={keepFocus}>
-        {prefix != null && <span className="axe-input__prefix">{prefix}</span>}
-        <div className="axe-combobox__values">
+      <div className="nexa-input__control" ref={controlRef} onMouseDown={keepFocus}>
+        {prefix != null && <span className="nexa-input__prefix">{prefix}</span>}
+        <div className="nexa-combobox__values">
           {multiple &&
             values.map((value) => (
-              <span key={value} className="axe-combobox__chip">
-                <span className="axe-combobox__chip-label">{labelOf(value)}</span>
+              <span key={value} className="nexa-combobox__chip">
+                <span className="nexa-combobox__chip-label">{labelOf(value)}</span>
                 {!locked && (
                   <button
                     type="button"
                     // Not in the Tab order: Backspace removes chips from the keyboard.
                     tabIndex={-1}
-                    className="axe-combobox__chip-remove"
+                    className="nexa-combobox__chip-remove"
                     aria-label={removeLabel(labelOf(value))}
                     onClick={() => setValues(values.filter((v) => v !== value))}
                   >
@@ -325,7 +325,7 @@ export function Combobox<T extends ListboxOption = ListboxOption>({
             {...rest}
             {...getComboboxInputAttributes(field, baseId, ids, { open, activeIndex }, parts)}
             ref={mergedRef}
-            className="axe-input__native"
+            className="nexa-input__native"
             placeholder={multiple && values.length > 0 ? undefined : placeholder}
             value={text}
             onChange={(event) => {
@@ -354,16 +354,16 @@ export function Combobox<T extends ListboxOption = ListboxOption>({
             }}
           />
         </div>
-        {loading && <span className="axe-input__spinner" aria-hidden="true" />}
+        {loading && <span className="nexa-input__spinner" aria-hidden="true" />}
         {isSelectClearVisible(field, values) && (
-          <button type="button" className="axe-select__clear" aria-label={clearLabel} onClick={clear}>
+          <button type="button" className="nexa-select__clear" aria-label={clearLabel} onClick={clear}>
             <PathIcon d={LISTBOX_CLEAR_ICON_PATH} />
           </button>
         )}
         <button
           type="button"
           tabIndex={-1}
-          className="axe-select__chevron"
+          className="nexa-select__chevron"
           aria-label={toggleLabel}
           aria-expanded={open}
           disabled={locked}

@@ -20,17 +20,17 @@ import { aggregateColumn, getAggregateText, getColumnText, isFilterEmpty } from 
  *
  * Anatomy:
  *
- *   div.axe-data-table                      root, modifier classes
- *     div.axe-data-table__toolbar           search, own buttons, columns, density, export
- *     div.axe-data-table__bulk              "3 selected" and what can be done with them
- *     div.axe-data-table__frame
- *       div.axe-data-table__scroller        scrolls both ways; has the behaviour of attachDataTable
- *         table.axe-data-table__table
+ *   div.nexa-data-table                      root, modifier classes
+ *     div.nexa-data-table__toolbar           search, own buttons, columns, density, export
+ *     div.nexa-data-table__bulk              "3 selected" and what can be done with them
+ *     div.nexa-data-table__frame
+ *       div.nexa-data-table__scroller        scrolls both ways; has the behaviour of attachDataTable
+ *         table.nexa-data-table__table
  *           caption, colgroup
- *           thead > tr > th.axe-data-table__head   aria-sort
- *           tbody > tr.axe-data-table__row > td.axe-data-table__cell
+ *           thead > tr > th.nexa-data-table__head   aria-sort
+ *           tbody > tr.nexa-data-table__row > td.nexa-data-table__cell
  *           tfoot > tr > td
- *     div.axe-data-table__footer            Pagination
+ *     div.nexa-data-table__footer            Pagination
  *
  * It is a real <table>, not role="grid": screen readers have good commands to
  * read tables, and every button and link in it stays in the normal Tab order.
@@ -40,7 +40,7 @@ import { aggregateColumn, getAggregateText, getColumnText, isFilterEmpty } from 
  * to is worked out in engine.ts.
  */
 
-export const DATA_TABLE_CLASS = "axe-data-table";
+export const DATA_TABLE_CLASS = "nexa-data-table";
 export const DATA_TABLE_DEFAULT_MIN_WIDTH = 60;
 export const DATA_TABLE_DEFAULT_WIDTH = 160;
 /** Width of the columns with a checkbox or an open/close button, in px. */
@@ -351,7 +351,7 @@ export function getColumnViews<T>(
   const views: Array<Omit<DataTableColumnView<T>, "pinEdge" | "style">> = [
     ...controls.map((kind) => ({
       kind,
-      id: `axe-${kind}`,
+      id: `nexa-${kind}`,
       pin: controlPin as DataTablePin | null,
       width: DATA_TABLE_CONTROL_WIDTH,
     })),
@@ -372,7 +372,7 @@ export function getColumnViews<T>(
       (view.pin === "end" && views[index - 1]?.pin !== "end");
     const style: Record<string, string> = {};
     // How far from the edge depends on the real widths: attachDataTable measures them.
-    if (view.pin) style[`inset-inline-${view.pin}`] = `var(--axe-pin-${index}, 0px)`;
+    if (view.pin) style[`inset-inline-${view.pin}`] = `var(--nexa-pin-${index}, 0px)`;
     if (!fixed && view.column) {
       if (view.column.minWidth) style["min-width"] = `${view.column.minWidth}px`;
       if (view.column.maxWidth) style["max-width"] = `${view.column.maxWidth}px`;

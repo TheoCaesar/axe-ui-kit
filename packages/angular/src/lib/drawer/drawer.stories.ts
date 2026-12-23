@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@analogjs/storybook-angular";
-import { DRAWER_PLACEMENTS, DRAWER_SIZES, type DrawerPlacement, type DrawerSize } from "@axe-ui/core";
-import { AxeButton } from "../button/button";
-import { AxeInput } from "../input/input";
-import { AXE_MENU } from "../menu/menu";
-import { AXE_DRAWER } from "./drawer";
+import { DRAWER_PLACEMENTS, DRAWER_SIZES, type DrawerPlacement, type DrawerSize } from "@nexa-ui/core";
+import { NexaButton } from "../button/button";
+import { NexaInput } from "../input/input";
+import { NEXA_MENU } from "../menu/menu";
+import { NEXA_DRAWER } from "./drawer";
 
 type Args = {
   placement: DrawerPlacement;
@@ -14,7 +14,7 @@ type Args = {
   closeOnBackdropClick: boolean;
   showCloseButton: boolean;
 };
-const imports = [AXE_DRAWER, AXE_MENU, AxeButton, AxeInput];
+const imports = [NEXA_DRAWER, NEXA_MENU, NexaButton, NexaInput];
 const longText = Array.from(
   { length: 40 },
   (_, i) => `<p>Paragraph ${i + 1}. Only this part scrolls; the title and the buttons stay.</p>`,
@@ -39,22 +39,22 @@ const meta: Meta<Args> = {
     props: { ...args, last: "" },
     moduleMetadata: { imports },
     template: `
-      <button axeButton [axeDrawerTrigger]="drawer">Edit profile</button>
+      <button nexaButton [nexaDrawerTrigger]="drawer">Edit profile</button>
       <p>Last result: {{ last || "–" }}</p>
-      <axe-drawer #drawer [placement]="placement" [size]="size" [modal]="modal" [swipeToClose]="swipeToClose"
+      <nexa-drawer #drawer [placement]="placement" [size]="size" [modal]="modal" [swipeToClose]="swipeToClose"
         [closeOnEscape]="closeOnEscape" [closeOnBackdropClick]="closeOnBackdropClick"
         [showCloseButton]="showCloseButton" (closed)="last = $any($event) ?? 'dismissed'">
-        <h2 axeDrawerTitle>Edit profile</h2>
-        <p axeDrawerDescription>Changes are saved when you click Save.</p>
-        <div axeDrawerBody style="display: grid; gap: 12px; align-content: start">
-          <axe-input label="Name" value="Ada Lovelace" fullWidth />
-          <axe-input label="Username" value="@ada" fullWidth />
+        <h2 nexaDrawerTitle>Edit profile</h2>
+        <p nexaDrawerDescription>Changes are saved when you click Save.</p>
+        <div nexaDrawerBody style="display: grid; gap: 12px; align-content: start">
+          <nexa-input label="Name" value="Ada Lovelace" fullWidth />
+          <nexa-input label="Username" value="@ada" fullWidth />
         </div>
-        <div axeDrawerFooter>
-          <button axeButton variant="secondary" axeDrawerClose="cancel">Cancel</button>
-          <button axeButton axeDrawerClose="save">Save</button>
+        <div nexaDrawerFooter>
+          <button nexaButton variant="secondary" nexaDrawerClose="cancel">Cancel</button>
+          <button nexaButton nexaDrawerClose="save">Save</button>
         </div>
-      </axe-drawer>`,
+      </nexa-drawer>`,
   }),
 };
 
@@ -75,12 +75,12 @@ export const LongContent: Story = {
   render: () => ({
     moduleMetadata: { imports },
     template: `
-      <button axeButton [axeDrawerTrigger]="terms">Read terms</button>
-      <axe-drawer #terms>
-        <h2 axeDrawerTitle>Terms of service</h2>
-        <div axeDrawerBody>${longText}</div>
-        <div axeDrawerFooter><button axeButton axeDrawerClose>Accept</button></div>
-      </axe-drawer>`,
+      <button nexaButton [nexaDrawerTrigger]="terms">Read terms</button>
+      <nexa-drawer #terms>
+        <h2 nexaDrawerTitle>Terms of service</h2>
+        <div nexaDrawerBody>${longText}</div>
+        <div nexaDrawerFooter><button nexaButton nexaDrawerClose>Accept</button></div>
+      </nexa-drawer>`,
   }),
 };
 
@@ -89,16 +89,16 @@ export const WithMenu: Story = {
   render: () => ({
     moduleMetadata: { imports },
     template: `
-      <button axeButton [axeDrawerTrigger]="order">Open order</button>
-      <axe-drawer #order>
-        <h2 axeDrawerTitle>Order 1042</h2>
-        <div axeDrawerBody>
-          <button axeButton variant="secondary" [axeMenuTrigger]="actions">Actions</button>
-          <axe-menu #actions>
-            <button axeMenuItem>Print</button>
-            <button axeMenuItem color="danger">Cancel order</button>
-          </axe-menu>
+      <button nexaButton [nexaDrawerTrigger]="order">Open order</button>
+      <nexa-drawer #order>
+        <h2 nexaDrawerTitle>Order 1042</h2>
+        <div nexaDrawerBody>
+          <button nexaButton variant="secondary" [nexaMenuTrigger]="actions">Actions</button>
+          <nexa-menu #actions>
+            <button nexaMenuItem>Print</button>
+            <button nexaMenuItem color="danger">Cancel order</button>
+          </nexa-menu>
         </div>
-      </axe-drawer>`,
+      </nexa-drawer>`,
   }),
 };

@@ -8,19 +8,19 @@ import {
   type BadgePlacement,
   type BadgeSize,
   type BadgeVariant,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 
 /**
  * A small status label on any element.
  *
- *   <span axeBadge color="success">Paid</span>
- *   <span axeBadge variant="solid" color="primary" pill>New</span>
+ *   <span nexaBadge color="success">Paid</span>
+ *   <span nexaBadge variant="solid" color="primary" pill>New</span>
  */
 @Directive({
-  selector: "[axeBadge]",
+  selector: "[nexaBadge]",
   host: { "[class]": "className()" },
 })
-export class AxeBadge {
+export class NexaBadge {
   readonly variant = input<BadgeVariant>();
   readonly color = input<BadgeColor>();
   readonly size = input<BadgeSize>();
@@ -34,16 +34,16 @@ export class AxeBadge {
 /**
  * Puts a count or a dot on a corner of its content.
  *
- *   <axe-badge-anchor [content]="unread" [label]="unread + ' unread messages'">
- *     <button axeButton variant="ghost" aria-label="Messages">…</button>
- *   </axe-badge-anchor>
- *   <axe-badge-anchor dot color="success" overlap="circular" placement="bottom-end" label="Online">…</axe-badge-anchor>
+ *   <nexa-badge-anchor [content]="unread" [label]="unread + ' unread messages'">
+ *     <button nexaButton variant="ghost" aria-label="Messages">…</button>
+ *   </nexa-badge-anchor>
+ *   <nexa-badge-anchor dot color="success" overlap="circular" placement="bottom-end" label="Online">…</nexa-badge-anchor>
  *
  * `label` is what screen readers hear instead of the bare number. Without it
  * the count is read as shown; a dot without a label is silent.
  */
 @Component({
-  selector: "axe-badge-anchor",
+  selector: "nexa-badge-anchor",
   host: { class: BADGE_ANCHOR_CLASS },
   template: `
     <ng-content />
@@ -51,11 +51,11 @@ export class AxeBadge {
       indicator().text
     }}</span>
     @if (label() && indicator().visible) {
-      <span class="axe-badge-anchor__sr">{{ label() }}</span>
+      <span class="nexa-badge-anchor__sr">{{ label() }}</span>
     }
   `,
 })
-export class AxeBadgeAnchor {
+export class NexaBadgeAnchor {
   /** The count (numbers are capped at `max`) or a short text. Ignored for `dot`. */
   readonly content = input<number | string | null>();
   readonly label = input<string>();

@@ -1,12 +1,12 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
-import { AxeCalendar, AxeCalendarDay } from "./calendar";
+import { NexaCalendar, NexaCalendarDay } from "./calendar";
 
 @Component({
-  imports: [AxeCalendar],
+  imports: [NexaCalendar],
   template: `
-    <axe-calendar
+    <nexa-calendar
       today="2026-12-22"
       [isDateDisabled]="isDisabled"
       [(value)]="value"
@@ -23,17 +23,17 @@ class SingleHost {
 }
 
 @Component({
-  imports: [AxeCalendar, ReactiveFormsModule],
-  template: `<axe-calendar mode="range" numberOfMonths="2" today="2026-12-22" [formControl]="control" />`,
+  imports: [NexaCalendar, ReactiveFormsModule],
+  template: `<nexa-calendar mode="range" numberOfMonths="2" today="2026-12-22" [formControl]="control" />`,
 })
 class RangeHost {
   readonly control = new FormControl<{ start: string; end: string } | null>(null);
 }
 
 @Component({
-  imports: [AxeCalendar, AxeCalendarDay],
+  imports: [NexaCalendar, NexaCalendarDay],
   template: `
-    <axe-calendar
+    <nexa-calendar
       mode="multiple"
       locale="nl-NL"
       showWeekNumbers
@@ -41,10 +41,10 @@ class RangeHost {
       [labels]="{ calendar: 'Kalender' }"
       [(value)]="value"
     >
-      <ng-template axeCalendarDay let-day
+      <ng-template nexaCalendarDay let-day
         ><b>{{ day.text }}!</b></ng-template
       >
-    </axe-calendar>
+    </nexa-calendar>
   `,
 })
 class MultipleHost {
@@ -71,12 +71,12 @@ async function setup<T>(type: new () => T) {
   return { fixture, host: fixture.componentInstance, element, button, fire, click, press, focused };
 }
 
-describe("AxeCalendar", () => {
+describe("NexaCalendar", () => {
   afterEach(() => TestBed.resetTestingModule());
 
   it("chooses a day, with mouse and keyboard", async () => {
     const { host, element, button, click, press, focused } = await setup(SingleHost);
-    expect(element.querySelector("axe-calendar")!.getAttribute("aria-label")).toBe("Calendar");
+    expect(element.querySelector("nexa-calendar")!.getAttribute("aria-label")).toBe("Calendar");
     expect(button("December 22,").getAttribute("aria-current")).toBe("date");
     await click("December 24,");
     await click("December 24,");
@@ -103,10 +103,10 @@ describe("AxeCalendar", () => {
     await click("2025");
     await click("March 2025");
     await click("Next month");
-    expect(element.querySelector(".axe-calendar__title")!.textContent!.trim()).toBe("April 2025");
+    expect(element.querySelector(".nexa-calendar__title")!.textContent!.trim()).toBe("April 2025");
     host.value.set("2024-02-29");
     await fixture.whenStable();
-    expect(element.querySelector(".axe-calendar__title")!.textContent!.trim()).toBe("February 2024");
+    expect(element.querySelector(".nexa-calendar__title")!.textContent!.trim()).toBe("February 2024");
   });
 
   it("chooses a period, in a form", async () => {
@@ -130,7 +130,7 @@ describe("AxeCalendar", () => {
 
   it("chooses several days, translated, with your own drawing", async () => {
     const { host, element, button, click } = await setup(MultipleHost);
-    expect(element.querySelector("axe-calendar")!.getAttribute("aria-label")).toBe("Kalender");
+    expect(element.querySelector("nexa-calendar")!.getAttribute("aria-label")).toBe("Kalender");
     expect(element.querySelectorAll("th[scope=col]")[1]!.getAttribute("aria-label")).toBe("maandag");
     expect(button("dinsdag 22 december 2026").textContent!.trim()).toBe("22!");
     await click("dinsdag 22 december 2026");

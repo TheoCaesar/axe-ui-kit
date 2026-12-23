@@ -49,23 +49,23 @@ import {
   type CalendarSize,
   type CalendarState,
   type ISODate,
-} from "@axe-ui/core";
-import { AxeFormControl } from "../utils/form-control";
+} from "@nexa-ui/core";
+import { NexaFormControl } from "../utils/form-control";
 import { optionalNumber } from "../utils/floating";
 
 /**
- * Draws the inside of a day your own way, in <axe-calendar> or <axe-date-picker>:
- * `<ng-template axeCalendarDay let-day>{{ day.text }} <small>€40</small></ng-template>`
+ * Draws the inside of a day your own way, in <nexa-calendar> or <nexa-date-picker>:
+ * `<ng-template nexaCalendarDay let-day>{{ day.text }} <small>€40</small></ng-template>`
  */
-@Directive({ selector: "ng-template[axeCalendarDay]" })
-export class AxeCalendarDay {
+@Directive({ selector: "ng-template[nexaCalendarDay]" })
+export class NexaCalendarDay {
   /** @internal */
   readonly template = inject<TemplateRef<unknown>>(TemplateRef);
 }
 
 /** The inputs that Calendar and DatePicker share. */
 @Directive()
-export abstract class AxeCalendarInputs extends AxeFormControl {
+export abstract class NexaCalendarInputs extends NexaFormControl {
   /** Choose one date, several, or a period. Decides the shape of `value`. */
   readonly mode = input<CalendarMode>("single");
   /** First and last date that can be chosen. */
@@ -138,13 +138,13 @@ export abstract class AxeCalendarInputs extends AxeFormControl {
 
 /**
  * Pick a day, several days or a period from a calendar that is always visible.
- * Dates are strings such as "2026-12-22". For a text field use <axe-date-picker>.
+ * Dates are strings such as "2026-12-22". For a text field use <nexa-date-picker>.
  *
- *   <axe-calendar [(value)]="day" />
- *   <axe-calendar mode="range" numberOfMonths="2" [(value)]="stay" />      stay = { start, end }
+ *   <nexa-calendar [(value)]="day" />
+ *   <nexa-calendar mode="range" numberOfMonths="2" [(value)]="stay" />      stay = { start, end }
  */
 @Component({
-  selector: "axe-calendar",
+  selector: "nexa-calendar",
   imports: [NgTemplateOutlet],
   host: {
     role: "group",
@@ -153,10 +153,10 @@ export abstract class AxeCalendarInputs extends AxeFormControl {
     "(focusout)": "onFocusOut($event)",
   },
   template: `
-    <div class="axe-calendar__header">
+    <div class="nexa-calendar__header">
       <button
         type="button"
-        class="axe-calendar__nav"
+        class="nexa-calendar__nav"
         [attr.aria-label]="navLabels().previous"
         [attr.aria-disabled]="canGoBack() ? null : 'true'"
         (click)="navigate(-1)"
@@ -165,14 +165,14 @@ export abstract class AxeCalendarInputs extends AxeFormControl {
           <path [attr.d]="previousPath" />
         </svg>
       </button>
-      <div class="axe-calendar__titles" aria-live="polite">
+      <div class="nexa-calendar__titles" aria-live="polite">
         @for (title of titles(); track $index) {
           @if (title.action === null) {
-            <span class="axe-calendar__title" [id]="titleId($index)">{{ title.text }}</span>
+            <span class="nexa-calendar__title" [id]="titleId($index)">{{ title.text }}</span>
           } @else {
             <button
               type="button"
-              class="axe-calendar__title"
+              class="nexa-calendar__title"
               [id]="titleId($index)"
               [attr.aria-label]="title.text + ', ' + title.action"
               [disabled]="options().disabled"
@@ -185,7 +185,7 @@ export abstract class AxeCalendarInputs extends AxeFormControl {
       </div>
       <button
         type="button"
-        class="axe-calendar__nav"
+        class="nexa-calendar__nav"
         [attr.aria-label]="navLabels().next"
         [attr.aria-disabled]="canGoForward() ? null : 'true'"
         (click)="navigate(1)"
@@ -196,10 +196,10 @@ export abstract class AxeCalendarInputs extends AxeFormControl {
       </button>
     </div>
     @if (state().view === "days") {
-      <div class="axe-calendar__months" (keydown)="onKeyDown($event)" (pointerleave)="hover(null)">
+      <div class="nexa-calendar__months" (keydown)="onKeyDown($event)" (pointerleave)="hover(null)">
         @for (month of months(); track month.month) {
           <table
-            class="axe-calendar__grid"
+            class="nexa-calendar__grid"
             role="grid"
             [attr.aria-labelledby]="titleId($index)"
             [attr.aria-multiselectable]="mode() === 'single' ? null : 'true'"
@@ -208,10 +208,10 @@ export abstract class AxeCalendarInputs extends AxeFormControl {
             <thead>
               <tr>
                 @if (showWeekNumbers()) {
-                  <th scope="col" class="axe-calendar__weekday">{{ texts().week }}</th>
+                  <th scope="col" class="nexa-calendar__weekday">{{ texts().week }}</th>
                 }
                 @for (day of weekdays(); track day.long) {
-                  <th scope="col" class="axe-calendar__weekday" [attr.aria-label]="day.long">
+                  <th scope="col" class="nexa-calendar__weekday" [attr.aria-label]="day.long">
                     {{ day.short }}
                   </th>
                 }
@@ -221,13 +221,13 @@ export abstract class AxeCalendarInputs extends AxeFormControl {
               @for (week of month.weeks; track week.key) {
                 <tr>
                   @if (showWeekNumbers()) {
-                    <th scope="row" class="axe-calendar__week-number" [attr.aria-label]="week.label">
+                    <th scope="row" class="nexa-calendar__week-number" [attr.aria-label]="week.label">
                       {{ week.number }}
                     </th>
                   }
                   @for (item of week.days; track item.day.date) {
                     <td
-                      class="axe-calendar__cell"
+                      class="nexa-calendar__cell"
                       [attr.role]="item.cell.role"
                       [attr.aria-selected]="item.cell['aria-selected'] ?? null"
                       [attr.data-in-range]="item.cell['data-in-range'] ?? null"
@@ -238,7 +238,7 @@ export abstract class AxeCalendarInputs extends AxeFormControl {
                       @if (!item.day.hidden) {
                         <button
                           type="button"
-                          class="axe-calendar__day"
+                          class="nexa-calendar__day"
                           [attr.tabindex]="item.button.tabIndex"
                           [attr.aria-label]="item.button['aria-label']"
                           [attr.aria-disabled]="item.button['aria-disabled'] ?? null"
@@ -269,22 +269,22 @@ export abstract class AxeCalendarInputs extends AxeFormControl {
       </div>
     } @else {
       <div
-        class="axe-calendar__periods"
+        class="nexa-calendar__periods"
         role="grid"
         [attr.aria-labelledby]="titleId(0)"
         (keydown)="onKeyDown($event)"
       >
         @for (row of periods(); track row[0]!.period.date) {
-          <div class="axe-calendar__period-row" role="row">
+          <div class="nexa-calendar__period-row" role="row">
             @for (item of row; track item.period.date) {
               <div
-                class="axe-calendar__period-cell"
+                class="nexa-calendar__period-cell"
                 role="gridcell"
                 [attr.aria-selected]="item.period.selected"
               >
                 <button
                   type="button"
-                  class="axe-calendar__period"
+                  class="nexa-calendar__period"
                   [attr.tabindex]="item.button.tabIndex"
                   [attr.aria-label]="item.button['aria-label']"
                   [attr.aria-disabled]="item.button['aria-disabled'] ?? null"
@@ -301,10 +301,10 @@ export abstract class AxeCalendarInputs extends AxeFormControl {
       </div>
     }
     @if (showToday()) {
-      <div class="axe-calendar__footer">
+      <div class="nexa-calendar__footer">
         <button
           type="button"
-          class="axe-calendar__today"
+          class="nexa-calendar__today"
           [disabled]="options().disabled"
           (click)="chooseToday()"
         >
@@ -314,24 +314,24 @@ export abstract class AxeCalendarInputs extends AxeFormControl {
     }
   `,
 })
-export class AxeCalendar extends AxeCalendarInputs {
+export class NexaCalendar extends NexaCalendarInputs {
   readonly size = input<CalendarSize>();
   /** Replace texts, e.g. to translate them. Names of days and months come from `locale`. */
   readonly labels = input<Partial<CalendarLabels>>();
   readonly ariaLabel = input<string>();
   /** Give the focused day focus when the popover or dialog around the calendar opens. */
   readonly focusOnOpen = input(false, { transform: booleanAttribute });
-  /** Another way to pass the template of `axeCalendarDay`. */
+  /** Another way to pass the template of `nexaCalendarDay`. */
   readonly dayTemplate = input<TemplateRef<unknown>>();
   /** The choice is complete, also when it is the same as before. */
   readonly completed = output<void>();
 
   protected readonly previousPath = CALENDAR_PREVIOUS_ICON_PATH;
   protected readonly nextPath = CALENDAR_NEXT_ICON_PATH;
-  private readonly baseId = createId("axe-calendar");
+  private readonly baseId = createId("nexa-calendar");
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly injector = inject(Injector);
-  private readonly projectedDay = contentChild(AxeCalendarDay);
+  private readonly projectedDay = contentChild(NexaCalendarDay);
   /** The last choice made in here, to tell it from a new value from outside. */
   private ownKey: string | null = null;
 

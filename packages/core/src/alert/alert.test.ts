@@ -10,9 +10,9 @@ import {
 
 describe("getAlertClassName", () => {
   it("builds BEM classes", () => {
-    expect(getAlertClassName()).toBe("axe-alert axe-alert--info axe-alert--subtle");
+    expect(getAlertClassName()).toBe("nexa-alert nexa-alert--info nexa-alert--subtle");
     expect(getAlertClassName({ status: "danger", variant: "accent", closable: true })).toBe(
-      "axe-alert axe-alert--danger axe-alert--accent axe-alert--closable",
+      "nexa-alert nexa-alert--danger nexa-alert--accent nexa-alert--closable",
     );
   });
 });

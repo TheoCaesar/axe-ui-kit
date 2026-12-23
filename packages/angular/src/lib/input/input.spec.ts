@@ -1,12 +1,12 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { FormControl, ReactiveFormsModule, Validators } from "@angular/forms";
-import { AxeInput } from "./input";
+import { NexaInput } from "./input";
 
 @Component({
-  imports: [AxeInput],
+  imports: [NexaInput],
   template: `
-    <axe-input
+    <nexa-input
       label="Name"
       helperText="Your full name"
       errorText="Required"
@@ -15,8 +15,8 @@ import { AxeInput } from "./input";
       [(value)]="value"
       (cleared)="clears = clears + 1"
     >
-      <span axePrefix>@</span>
-    </axe-input>
+      <span nexaPrefix>@</span>
+    </nexa-input>
   `,
 })
 class PlainHost {
@@ -26,8 +26,8 @@ class PlainHost {
 }
 
 @Component({
-  imports: [AxeInput, ReactiveFormsModule],
-  template: `<axe-input label="Email" errorText="Email is required" [formControl]="control" />`,
+  imports: [NexaInput, ReactiveFormsModule],
+  template: `<nexa-input label="Email" errorText="Email is required" [formControl]="control" />`,
 })
 class FormHost {
   readonly control = new FormControl("", { nonNullable: true, validators: [Validators.required] });
@@ -44,7 +44,7 @@ function type(input: HTMLInputElement, text: string) {
   input.dispatchEvent(new Event("input"));
 }
 
-describe("AxeInput", () => {
+describe("NexaInput", () => {
   it("links label and helper text and applies core classes", () => {
     const fixture = TestBed.createComponent(PlainHost);
     fixture.detectChanges();
@@ -52,13 +52,13 @@ describe("AxeInput", () => {
     const input = query<HTMLInputElement>(root, "input");
     const label = query<HTMLLabelElement>(root, "label");
     expect(label.htmlFor).toBe(input.id);
-    expect(input.getAttribute("aria-describedby")).toBe(query(root, ".axe-input__helper").id);
-    expect([...query(root, "axe-input").classList].sort()).toEqual([
-      "axe-input",
-      "axe-input--md",
-      "axe-input--outline",
+    expect(input.getAttribute("aria-describedby")).toBe(query(root, ".nexa-input__helper").id);
+    expect([...query(root, "nexa-input").classList].sort()).toEqual([
+      "nexa-input",
+      "nexa-input--md",
+      "nexa-input--outline",
     ]);
-    expect(query(root, ".axe-input__prefix").textContent).toBe("@");
+    expect(query(root, ".nexa-input__prefix").textContent).toBe("@");
   });
 
   it("supports [(value)] and the clear button", () => {
@@ -71,11 +71,11 @@ describe("AxeInput", () => {
     type(input, "Grace");
     expect(fixture.componentInstance.value()).toBe("Grace");
 
-    query<HTMLButtonElement>(root, ".axe-input__clear").click();
+    query<HTMLButtonElement>(root, ".nexa-input__clear").click();
     fixture.detectChanges();
     expect(fixture.componentInstance.value()).toBe("");
     expect(fixture.componentInstance.clears).toBe(1);
-    expect(root.querySelector(".axe-input__clear")).toBeNull();
+    expect(root.querySelector(".nexa-input__clear")).toBeNull();
   });
 
   it("shows the error text when invalid", () => {
@@ -85,8 +85,8 @@ describe("AxeInput", () => {
     const root: HTMLElement = fixture.nativeElement;
     const input = query<HTMLInputElement>(root, "input");
     expect(input.getAttribute("aria-invalid")).toBe("true");
-    expect(input.getAttribute("aria-describedby")).toBe(query(root, ".axe-input__error").id);
-    expect(root.querySelector(".axe-input__helper")).toBeNull();
+    expect(input.getAttribute("aria-describedby")).toBe(query(root, ".nexa-input__error").id);
+    expect(root.querySelector(".nexa-input__helper")).toBeNull();
   });
 
   it("clears on Escape", () => {
@@ -117,7 +117,7 @@ describe("AxeInput", () => {
       fixture.detectChanges();
       const root: HTMLElement = fixture.nativeElement;
       const input = query<HTMLInputElement>(root, "input");
-      expect(root.querySelector(".axe-input__required")).not.toBeNull();
+      expect(root.querySelector(".nexa-input__required")).not.toBeNull();
       expect(input.required).toBe(true);
       expect(input.getAttribute("aria-invalid")).toBeNull();
 
@@ -125,7 +125,7 @@ describe("AxeInput", () => {
       fixture.detectChanges();
       expect(fixture.componentInstance.control.touched).toBe(true);
       expect(input.getAttribute("aria-invalid")).toBe("true");
-      expect(query(root, ".axe-input__error").textContent).toContain("Email is required");
+      expect(query(root, ".nexa-input__error").textContent).toContain("Email is required");
     });
 
     it("follows the control's disabled state", () => {

@@ -11,7 +11,7 @@ describe("<Checkbox>", () => {
     const box = screen.getByRole<HTMLInputElement>("checkbox", { name: "Accept terms" });
     expect(box.checked).toBe(false);
     expect(box.getAttribute("aria-describedby")).toBe(screen.getByText("You can change this later").id);
-    expect(box.closest(".axe-checkbox")?.getAttribute("data-state")).toBe("unchecked");
+    expect(box.closest(".nexa-checkbox")?.getAttribute("data-state")).toBe("unchecked");
   });
 
   it("toggles uncontrolled", () => {
@@ -21,7 +21,7 @@ describe("<Checkbox>", () => {
     fireEvent.click(box);
     expect(box.checked).toBe(true);
     expect(onCheckedChange).toHaveBeenCalledWith(true);
-    expect(box.closest(".axe-checkbox")?.classList.contains("axe-checkbox--checked")).toBe(true);
+    expect(box.closest(".nexa-checkbox")?.classList.contains("nexa-checkbox--checked")).toBe(true);
   });
 
   it("supports the indeterminate state and turns it into checked on click", () => {

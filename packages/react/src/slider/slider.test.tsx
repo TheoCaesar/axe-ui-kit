@@ -7,8 +7,8 @@ afterEach(cleanup);
 
 /** jsdom has no layout: pretend the rail is 100px wide, so 1px is 1%. */
 function setup(container: HTMLElement) {
-  const control = container.querySelector<HTMLElement>(".axe-slider__control")!;
-  const rail = container.querySelector<HTMLElement>(".axe-slider__rail")!;
+  const control = container.querySelector<HTMLElement>(".nexa-slider__control")!;
+  const rail = container.querySelector<HTMLElement>(".nexa-slider__rail")!;
   rail.getBoundingClientRect = () => ({ left: 0, top: 0, width: 100, height: 100 }) as DOMRect;
   return (type: string, clientX: number, target: Element = control) =>
     act(() => {

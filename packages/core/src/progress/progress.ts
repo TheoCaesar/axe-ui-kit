@@ -10,21 +10,21 @@ import { resolveOptions } from "../utils/resolve";
  *
  * Linear anatomy:
  *
- *   div.axe-progress                       root, size/colour/state classes
- *     div.axe-progress__header             optional: label and value text
- *       span.axe-progress__label
- *       span.axe-progress__value           "40%"
- *     div.axe-progress__track              role="progressbar" + aria-value*
- *       div.axe-progress__buffer           optional (MUI's buffer variant: e.g. video download ahead of playback)
- *       div.axe-progress__bar              the filled part (transform: translateX)
+ *   div.nexa-progress                       root, size/colour/state classes
+ *     div.nexa-progress__header             optional: label and value text
+ *       span.nexa-progress__label
+ *       span.nexa-progress__value           "40%"
+ *     div.nexa-progress__track              role="progressbar" + aria-value*
+ *       div.nexa-progress__buffer           optional (MUI's buffer variant: e.g. video download ahead of playback)
+ *       div.nexa-progress__bar              the filled part (transform: translateX)
  *
  * Circular anatomy:
  *
- *   div.axe-progress-circle                root, role="progressbar" + aria-value*
+ *   div.nexa-progress-circle                root, role="progressbar" + aria-value*
  *     svg
- *       circle.axe-progress-circle__track
- *       circle.axe-progress-circle__bar    stroke-dasharray / stroke-dashoffset
- *     span.axe-progress-circle__value      optional "40%" in the middle
+ *       circle.nexa-progress-circle__track
+ *       circle.nexa-progress-circle__bar    stroke-dasharray / stroke-dashoffset
+ *     span.nexa-progress-circle__value      optional "40%" in the middle
  */
 
 export const PROGRESS_SIZES = ["sm", "md", "lg"] as const;
@@ -70,8 +70,8 @@ export const PROGRESS_DEFAULTS: ResolvedProgressOptions = {
   buffer: null,
 };
 
-export const PROGRESS_CLASS = "axe-progress";
-export const PROGRESS_CIRCLE_CLASS = "axe-progress-circle";
+export const PROGRESS_CLASS = "nexa-progress";
+export const PROGRESS_CIRCLE_CLASS = "nexa-progress-circle";
 
 export function resolveProgressOptions(options: ProgressOptions = {}): ResolvedProgressOptions {
   return resolveOptions(PROGRESS_DEFAULTS, options);

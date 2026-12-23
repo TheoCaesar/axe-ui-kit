@@ -36,26 +36,26 @@ import {
   type ToastPlacement,
   type ToastVariant,
   type Toaster,
-} from "@axe-ui/core";
-import { AxeSpinner } from "../spinner/spinner";
+} from "@nexa-ui/core";
+import { NexaSpinner } from "../spinner/spinner";
 import { optionalNumber } from "../utils/floating";
 
 /** What a toast can show: text, or an `<ng-template>` for rich content. */
-export type AxeToastContent = string | TemplateRef<unknown>;
+export type NexaToastContent = string | TemplateRef<unknown>;
 
 /**
  * Shows toasts from anywhere:
  *
- *   private readonly toast = inject(AxeToast);
+ *   private readonly toast = inject(NexaToast);
  *   this.toast.success("Saved");
  *   this.toast.show({ title: "Archived", action: { label: "Undo", onClick: () => this.undo() } });
  *   this.toast.promise(save(), { loading: "Saving…", success: "Saved", error: "Could not save" });
  *
- * Needs one <axe-toaster /> in the app to draw them.
+ * Needs one <nexa-toaster /> in the app to draw them.
  */
 @Injectable({ providedIn: "root" })
-export class AxeToast implements Toaster<AxeToastContent> {
-  private readonly store = createToaster<AxeToastContent>();
+export class NexaToast implements Toaster<NexaToastContent> {
+  private readonly store = createToaster<NexaToastContent>();
   readonly show = this.store.show;
   readonly info = this.store.info;
   readonly success = this.store.success;
@@ -77,8 +77,8 @@ export class AxeToast implements Toaster<AxeToastContent> {
 /** One toast in the list. Internal. */
 @Component({
   // An <li>, so the list stays a real list.
-  selector: "li[axeToastItem]",
-  imports: [NgTemplateOutlet, AxeSpinner],
+  selector: "li[nexaToastItem]",
+  imports: [NgTemplateOutlet, NexaSpinner],
   host: {
     "[class]": "className()",
     "[attr.data-state]": "toast().state",
@@ -87,7 +87,7 @@ export class AxeToast implements Toaster<AxeToastContent> {
   },
   template: `
     @if (toast().icon !== false) {
-      <span class="axe-toast__icon" aria-hidden="true">
+      <span class="nexa-toast__icon" aria-hidden="true">
         @if (template(toast().icon); as icon) {
           <ng-container [ngTemplateOutlet]="icon" />
         } @else if (iconPath(); as path) {
@@ -102,13 +102,13 @@ export class AxeToast implements Toaster<AxeToastContent> {
             <path [attr.d]="path" />
           </svg>
         } @else {
-          <axe-spinner size="sm" color="current" [label]="null" />
+          <nexa-spinner size="sm" color="current" [label]="null" />
         }
       </span>
     }
-    <div class="axe-toast__content" [attr.role]="role() ?? null">
+    <div class="nexa-toast__content" [attr.role]="role() ?? null">
       @if (toast().title; as title) {
-        <div class="axe-toast__title">
+        <div class="nexa-toast__title">
           @if (template(title); as tpl) {
             <ng-container [ngTemplateOutlet]="tpl" />
           } @else {
@@ -117,7 +117,7 @@ export class AxeToast implements Toaster<AxeToastContent> {
         </div>
       }
       @if (toast().description; as description) {
-        <div class="axe-toast__description">
+        <div class="nexa-toast__description">
           @if (template(description); as tpl) {
             <ng-container [ngTemplateOutlet]="tpl" />
           } @else {
@@ -129,7 +129,7 @@ export class AxeToast implements Toaster<AxeToastContent> {
     @if (toast().action; as action) {
       <button
         type="button"
-        class="axe-toast__action"
+        class="nexa-toast__action"
         [attr.title]="action.altText ?? null"
         (click)="onAction()"
       >
@@ -139,7 +139,7 @@ export class AxeToast implements Toaster<AxeToastContent> {
     @if (toast().closable) {
       <button
         type="button"
-        class="axe-toast__close"
+        class="nexa-toast__close"
         [attr.aria-label]="closeLabel()"
         (click)="dismissed.emit('close')"
       >
@@ -159,7 +159,7 @@ export class AxeToast implements Toaster<AxeToastContent> {
       <!-- A new element for every update, so the bar starts again. -->
       @for (revision of [toast().revision]; track revision) {
         <span
-          class="axe-toast__progress"
+          class="nexa-toast__progress"
           [style.animation-duration.ms]="toast().duration"
           aria-hidden="true"
         ></span>
@@ -167,8 +167,8 @@ export class AxeToast implements Toaster<AxeToastContent> {
     }
   `,
 })
-export class AxeToastItem {
-  readonly toast = input.required<ToastData<AxeToastContent>>({ alias: "axeToastItem" });
+export class NexaToastItem {
+  readonly toast = input.required<ToastData<NexaToastContent>>({ alias: "nexaToastItem" });
   readonly closeLabel = input.required<string>();
   readonly dismissed = output<ToastDismissReason>();
 
@@ -200,7 +200,7 @@ export class AxeToastItem {
     });
   }
 
-  protected template(content: AxeToastContent | false | undefined): TemplateRef<unknown> | null {
+  protected template(content: NexaToastContent | false | undefined): TemplateRef<unknown> | null {
     return content instanceof TemplateRef ? content : null;
   }
 
@@ -216,34 +216,38 @@ export class AxeToastItem {
  * defaults for every toast.
  */
 @Component({
-  selector: "axe-toaster",
-  imports: [AxeToastItem],
+  selector: "nexa-toaster",
+  imports: [NexaToastItem],
   host: { style: "display: contents" },
   template: `
     <section
       #region
-      class="axe-toaster"
+      class="nexa-toaster"
       [attr.aria-label]="attrs()['aria-label']"
       [attr.aria-live]="attrs()['aria-live']"
       [attr.aria-relevant]="attrs()['aria-relevant']"
       [attr.aria-atomic]="attrs()['aria-atomic']"
       [attr.tabindex]="attrs().tabIndex"
-      data-axe-layer-exempt
+      data-nexa-layer-exempt
       [attr.data-paused]="paused() ? '' : null"
     >
       @for (group of groups(); track group.placement) {
         <ol [class]="listClass(group.placement)">
           @for (item of group.toasts; track item.id) {
-            <li [axeToastItem]="item" [closeLabel]="closeLabel()" (dismissed)="dismiss(item.id, $event)"></li>
+            <li
+              [nexaToastItem]="item"
+              [closeLabel]="closeLabel()"
+              (dismissed)="dismiss(item.id, $event)"
+            ></li>
           }
         </ol>
       }
     </section>
   `,
 })
-export class AxeToaster {
-  /** Draw a toaster of your own (`createToaster<AxeToastContent>()`) instead of the AxeToast service. */
-  readonly toaster = input<Toaster<AxeToastContent>>(inject(AxeToast));
+export class NexaToaster {
+  /** Draw a toaster of your own (`createToaster<NexaToastContent>()`) instead of the NexaToast service. */
+  readonly toaster = input<Toaster<NexaToastContent>>(inject(NexaToast));
   readonly placement = input<ToastPlacement>();
   readonly variant = input<ToastVariant>();
   /** Time on screen in ms. */
@@ -256,7 +260,7 @@ export class AxeToaster {
   readonly label = input<string>();
   readonly closeLabel = input("Dismiss");
 
-  private readonly toasts = signal<ReadonlyArray<ToastData<AxeToastContent>>>([]);
+  private readonly toasts = signal<ReadonlyArray<ToastData<NexaToastContent>>>([]);
   protected readonly paused = signal(false);
   protected readonly attrs = computed(() => getToasterAttributes(this.label()));
   protected readonly groups = computed(() => groupToastsByPlacement(this.toasts()));

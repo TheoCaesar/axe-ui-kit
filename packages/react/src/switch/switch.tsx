@@ -8,7 +8,7 @@ import {
   isSwitchLocked,
   showsSwitchError,
   type SwitchOptions,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import {
   useId,
   type ChangeEvent,
@@ -123,19 +123,19 @@ export function Switch({
 
   return (
     <div className={cx(getSwitchClassName(options), className)} data-state={getSwitchDataState(checked)}>
-      <label className="axe-switch__main">
-        <span className="axe-switch__control">
+      <label className="nexa-switch__main">
+        <span className="nexa-switch__control">
           <input
             {...rest}
             {...attrs}
             ref={ref}
-            className="axe-switch__input"
+            className="nexa-switch__input"
             onChange={handleChange}
             onKeyDown={handleKeyDown}
           />
-          <span className="axe-switch__track" aria-hidden="true">
-            <span className="axe-switch__thumb">
-              <svg className="axe-switch__icon axe-switch__icon--on" viewBox="0 0 16 16">
+          <span className="nexa-switch__track" aria-hidden="true">
+            <span className="nexa-switch__thumb">
+              <svg className="nexa-switch__icon nexa-switch__icon--on" viewBox="0 0 16 16">
                 <path
                   d="M3.5 8.5l3 3 6-7"
                   fill="none"
@@ -145,7 +145,7 @@ export function Switch({
                   strokeLinejoin="round"
                 />
               </svg>
-              <svg className="axe-switch__icon axe-switch__icon--off" viewBox="0 0 16 16">
+              <svg className="nexa-switch__icon nexa-switch__icon--off" viewBox="0 0 16 16">
                 <path
                   d="M4.5 4.5l7 7m0-7l-7 7"
                   fill="none"
@@ -154,26 +154,26 @@ export function Switch({
                   strokeLinecap="round"
                 />
               </svg>
-              <span className="axe-switch__spinner" />
+              <span className="nexa-switch__spinner" />
             </span>
           </span>
         </span>
-        <span className="axe-switch__label">
+        <span className="nexa-switch__label">
           {children}
           {required && children != null && (
-            <span className="axe-switch__required" aria-hidden="true">
+            <span className="nexa-switch__required" aria-hidden="true">
               *
             </span>
           )}
         </span>
       </label>
       {showError ? (
-        <p className="axe-switch__error" id={ids.error}>
+        <p className="nexa-switch__error" id={ids.error}>
           {errorText}
         </p>
       ) : (
         helperText != null && (
-          <p className="axe-switch__helper" id={ids.helper}>
+          <p className="nexa-switch__helper" id={ids.helper}>
             {helperText}
           </p>
         )

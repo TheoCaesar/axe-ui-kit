@@ -12,14 +12,14 @@ import { resolveOptions } from "../utils/resolve";
  *
  * Anatomy:
  *
- *   div.axe-switch                         root, modifier classes, data-state
- *     label.axe-switch__main
- *       span.axe-switch__control
- *         input.axe-switch__input          the real checkbox (opacity 0), role="switch"
- *         span.axe-switch__track           what you see
- *           span.axe-switch__thumb         the moving knob; holds the optional icons or spinner
- *       span.axe-switch__label             the text
- *     p.axe-switch__helper | p.axe-switch__error
+ *   div.nexa-switch                         root, modifier classes, data-state
+ *     label.nexa-switch__main
+ *       span.nexa-switch__control
+ *         input.nexa-switch__input          the real checkbox (opacity 0), role="switch"
+ *         span.nexa-switch__track           what you see
+ *           span.nexa-switch__thumb         the moving knob; holds the optional icons or spinner
+ *       span.nexa-switch__label             the text
+ *     p.nexa-switch__helper | p.nexa-switch__error
  */
 
 export const SWITCH_SIZES = ["sm", "md", "lg"] as const;
@@ -62,7 +62,7 @@ export const SWITCH_DEFAULTS: ResolvedSwitchOptions = {
   showIcons: false,
 };
 
-export const SWITCH_CLASS = "axe-switch";
+export const SWITCH_CLASS = "nexa-switch";
 
 export function resolveSwitchOptions(options: SwitchOptions = {}): ResolvedSwitchOptions {
   return resolveOptions(SWITCH_DEFAULTS, options);

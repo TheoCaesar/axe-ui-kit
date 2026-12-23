@@ -1,27 +1,27 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
-import { AXE_DIALOG } from "../dialog/dialog";
-import { AXE_POPOVER } from "./popover";
+import { NEXA_DIALOG } from "../dialog/dialog";
+import { NEXA_POPOVER } from "./popover";
 
 @Component({
-  imports: [AXE_POPOVER, AXE_DIALOG],
+  imports: [NEXA_POPOVER, NEXA_DIALOG],
   template: `
-    <button [axeDialogTrigger]="dlg">Dialog</button>
-    <button [axePopoverTrigger]="pop">Filters</button>
-    <axe-popover #pop [(open)]="open" [modal]="modal()">
-      <h2 axePopoverTitle>Filter orders</h2>
-      <p axePopoverDescription>Narrow it down.</p>
+    <button [nexaDialogTrigger]="dlg">Dialog</button>
+    <button [nexaPopoverTrigger]="pop">Filters</button>
+    <nexa-popover #pop [(open)]="open" [modal]="modal()">
+      <h2 nexaPopoverTitle>Filter orders</h2>
+      <p nexaPopoverDescription>Narrow it down.</p>
       <input aria-label="Customer" />
-      <button axePopoverClose>Apply</button>
-    </axe-popover>
+      <button nexaPopoverClose>Apply</button>
+    </nexa-popover>
     <button>After</button>
-    <button [axePopoverTrigger]="card">Ada</button>
-    <axe-popover #card triggerMode="hover"><button>Follow</button></axe-popover>
-    <axe-dialog #dlg>
-      <h2 axeDialogTitle>Order</h2>
-      <button [axePopoverTrigger]="inner">Help</button>
-      <axe-popover #inner><button>Inside</button></axe-popover>
-    </axe-dialog>
+    <button [nexaPopoverTrigger]="card">Ada</button>
+    <nexa-popover #card triggerMode="hover"><button>Follow</button></nexa-popover>
+    <nexa-dialog #dlg>
+      <h2 nexaDialogTitle>Order</h2>
+      <button [nexaPopoverTrigger]="inner">Help</button>
+      <nexa-popover #inner><button>Inside</button></nexa-popover>
+    </nexa-dialog>
   `,
 })
 class Host {
@@ -31,7 +31,7 @@ class Host {
 
 const button = (name: string) =>
   [...document.querySelectorAll("button")].find((b) => b.textContent?.trim() === name)!;
-const popover = () => document.querySelector<HTMLElement>(".axe-popover");
+const popover = () => document.querySelector<HTMLElement>(".nexa-popover");
 
 async function setup() {
   const fixture = TestBed.createComponent(Host);
@@ -56,7 +56,7 @@ async function setup() {
   return { fixture, click, press, pressOn };
 }
 
-describe("AxePopover", () => {
+describe("NexaPopover", () => {
   it("opens in <body> with ARIA wiring, moves focus in and gives it back", async () => {
     const { fixture, click } = await setup();
     await click("Filters");
@@ -101,7 +101,7 @@ describe("AxePopover", () => {
   it("inside a dialog, Escape and backdrop presses close only the popover", async () => {
     const { click, press, pressOn } = await setup();
     await click("Dialog");
-    const overlay = document.querySelector(".axe-dialog-overlay")!;
+    const overlay = document.querySelector(".nexa-dialog-overlay")!;
     await click("Help");
     expect(popover()!.getAttribute("aria-labelledby")).toBe(button("Help").id);
     expect(document.activeElement).toBe(button("Inside"));

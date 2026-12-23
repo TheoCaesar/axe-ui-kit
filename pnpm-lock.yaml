@@ -26,10 +26,10 @@ importers:
 
   packages/angular:
     dependencies:
-      '@axe-ui/core':
+      '@nexa-ui/core':
         specifier: workspace:^
         version: link:../core
-      '@axe-ui/tokens':
+      '@nexa-ui/tokens':
         specifier: workspace:^
         version: link:../tokens
       tslib:
@@ -69,10 +69,10 @@ importers:
       '@angular/platform-browser':
         specifier: 22.3.3
         version: 22.3.3(@angular/animations@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)))(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))
-      '@axe-ui/eslint-config':
+      '@nexa-ui/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
-      '@axe-ui/typescript-config':
+      '@nexa-ui/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
       '@storybook/angular':
@@ -113,10 +113,10 @@ importers:
         specifier: ^9.3.1
         version: 9.3.1
     devDependencies:
-      '@axe-ui/eslint-config':
+      '@nexa-ui/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
-      '@axe-ui/typescript-config':
+      '@nexa-ui/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
       eslint:
@@ -162,17 +162,17 @@ importers:
 
   packages/react:
     dependencies:
-      '@axe-ui/core':
+      '@nexa-ui/core':
         specifier: workspace:^
         version: link:../core
-      '@axe-ui/tokens':
+      '@nexa-ui/tokens':
         specifier: workspace:^
         version: link:../tokens
     devDependencies:
-      '@axe-ui/eslint-config':
+      '@nexa-ui/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
-      '@axe-ui/typescript-config':
+      '@nexa-ui/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
       '@storybook/react-vite':
@@ -223,10 +223,10 @@ importers:
 
   packages/tokens:
     devDependencies:
-      '@axe-ui/eslint-config':
+      '@nexa-ui/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
-      '@axe-ui/typescript-config':
+      '@nexa-ui/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
       '@types/node':

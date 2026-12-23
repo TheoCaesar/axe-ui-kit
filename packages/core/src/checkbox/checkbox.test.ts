@@ -13,14 +13,14 @@ const ids = getCheckboxIds("c");
 
 describe("getCheckboxClassName", () => {
   it("builds BEM classes from options and state", () => {
-    expect(getCheckboxClassName()).toBe("axe-checkbox axe-checkbox--solid axe-checkbox--md");
+    expect(getCheckboxClassName()).toBe("nexa-checkbox nexa-checkbox--solid nexa-checkbox--md");
     expect(
       getCheckboxClassName({ checked: true, size: "lg", variant: "outline", labelPosition: "start" }),
     ).toBe(
-      "axe-checkbox axe-checkbox--outline axe-checkbox--lg axe-checkbox--label-start axe-checkbox--checked",
+      "nexa-checkbox nexa-checkbox--outline nexa-checkbox--lg nexa-checkbox--label-start nexa-checkbox--checked",
     );
     expect(getCheckboxClassName({ checked: "indeterminate", disabled: true, invalid: true })).toBe(
-      "axe-checkbox axe-checkbox--solid axe-checkbox--md axe-checkbox--indeterminate axe-checkbox--disabled axe-checkbox--invalid",
+      "nexa-checkbox nexa-checkbox--solid nexa-checkbox--md nexa-checkbox--indeterminate nexa-checkbox--disabled nexa-checkbox--invalid",
     );
   });
 });

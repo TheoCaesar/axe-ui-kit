@@ -1,11 +1,11 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { FormControl, ReactiveFormsModule, Validators } from "@angular/forms";
-import { AxeTextarea } from "./textarea";
+import { NexaTextarea } from "./textarea";
 
 @Component({
-  imports: [AxeTextarea],
-  template: `<axe-textarea
+  imports: [NexaTextarea],
+  template: `<nexa-textarea
     label="Bio"
     helperText="Tell us about you"
     [(value)]="value"
@@ -21,8 +21,8 @@ class PlainHost {
 }
 
 @Component({
-  imports: [AxeTextarea, ReactiveFormsModule],
-  template: `<axe-textarea label="Bio" [formControl]="control" errorText="Required" />`,
+  imports: [NexaTextarea, ReactiveFormsModule],
+  template: `<nexa-textarea label="Bio" [formControl]="control" errorText="Required" />`,
 })
 class FormHost {
   readonly control = new FormControl("", { nonNullable: true, validators: [Validators.required] });
@@ -34,7 +34,7 @@ function field(root: HTMLElement): HTMLTextAreaElement {
   return el;
 }
 
-describe("AxeTextarea", () => {
+describe("NexaTextarea", () => {
   it("renders a labelled textarea with helper text and counter", () => {
     const fixture = TestBed.createComponent(PlainHost);
     fixture.detectChanges();
@@ -43,9 +43,9 @@ describe("AxeTextarea", () => {
     expect(root.querySelector("label")?.getAttribute("for")).toBe(textarea.id);
     expect(textarea.rows).toBe(2);
     expect(textarea.value).toBe("Hi");
-    expect(root.querySelector(".axe-textarea__count")?.textContent).toBe("2 / 100");
+    expect(root.querySelector(".nexa-textarea__count")?.textContent).toBe("2 / 100");
     expect(textarea.getAttribute("aria-describedby")).toBe(
-      `${root.querySelector(".axe-textarea__helper")?.id} ${root.querySelector(".axe-textarea__count")?.id}`,
+      `${root.querySelector(".nexa-textarea__helper")?.id} ${root.querySelector(".nexa-textarea__count")?.id}`,
     );
   });
 
@@ -74,7 +74,7 @@ describe("AxeTextarea", () => {
       const root: HTMLElement = fixture.nativeElement;
       const { control } = fixture.componentInstance;
       const textarea = field(root);
-      expect(root.querySelector(".axe-textarea__required")).not.toBeNull();
+      expect(root.querySelector(".nexa-textarea__required")).not.toBeNull();
 
       control.setValue("from the form");
       fixture.detectChanges();
@@ -86,7 +86,7 @@ describe("AxeTextarea", () => {
       fixture.detectChanges();
       expect(control.value).toBe("");
       expect(textarea.getAttribute("aria-invalid")).toBe("true");
-      expect(root.querySelector(".axe-textarea__error")?.textContent).toContain("Required");
+      expect(root.querySelector(".nexa-textarea__error")?.textContent).toContain("Required");
 
       control.disable();
       fixture.detectChanges();

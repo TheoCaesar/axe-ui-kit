@@ -63,6 +63,8 @@ describe("select field", () => {
     expect(getSelectText(["Red", "Green"], 2)).toBe("Red, Green");
     expect(isSelectClearVisible({ clearable: true }, ["a"])).toBe(true);
     expect(isSelectClearVisible({ clearable: true, readOnly: true }, ["a"])).toBe(false);
-    expect(getSelectClassName({ size: "sm" })).toBe("axe-input axe-input--outline axe-input--sm axe-select");
+    expect(getSelectClassName({ size: "sm" })).toBe(
+      "nexa-input nexa-input--outline nexa-input--sm nexa-select",
+    );
   });
 });

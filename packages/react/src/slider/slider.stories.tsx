@@ -1,4 +1,4 @@
-import { SLIDER_BUBBLES, SLIDER_COLORS, SLIDER_SIZES, SLIDER_TRACKS } from "@axe-ui/core";
+import { SLIDER_BUBBLES, SLIDER_COLORS, SLIDER_SIZES, SLIDER_TRACKS } from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { Button } from "../button/button";

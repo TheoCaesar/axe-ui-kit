@@ -17,7 +17,7 @@ import {
   type DataTableLabels,
   type DataTableState,
   type ResolvedDataTableOptions,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 import type { ReactNode } from "react";
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from "../menu/menu";
 import { PathIcon } from "../utils/icon";
@@ -45,17 +45,17 @@ export function DataTableHeader<T>(props: DataTableHeaderProps<T>) {
   const groups = getHeaderGroups(views);
   const filterRow = options.filterDisplay === "row" && views.some((view) => view.column?.filter);
   return (
-    <thead className="axe-data-table__header">
+    <thead className="nexa-data-table__header">
       {groups.length > 0 && (
         <tr>
           {groups.map((group) =>
             group.label === undefined ? (
-              <td key={group.key} className="axe-data-table__head" colSpan={group.span} />
+              <td key={group.key} className="nexa-data-table__head" colSpan={group.span} />
             ) : (
               <th
                 key={group.key}
                 scope="colgroup"
-                className="axe-data-table__head axe-data-table__head-group"
+                className="nexa-data-table__head nexa-data-table__head-group"
                 colSpan={group.span}
               >
                 {group.label}
@@ -81,14 +81,14 @@ export function DataTableHeader<T>(props: DataTableHeaderProps<T>) {
               {view.kind === "select" ? (
                 selectAll
               ) : (
-                <span className="axe-data-table__sr-only">{labels.details}</span>
+                <span className="nexa-data-table__sr-only">{labels.details}</span>
               )}
             </th>
           ),
         )}
       </tr>
       {filterRow && (
-        <tr className="axe-data-table__filter-row">
+        <tr className="nexa-data-table__filter-row">
           {views.map((view) => (
             <td key={view.id} className={getCellClassName(view, "head")} style={toCssStyle(view.style)}>
               {view.column?.filter && (
@@ -125,7 +125,7 @@ function HeaderCell<T>({
   const column = view.column as DataTableColumnDef<T>;
   const can = getColumnAbilities(column, options, tree);
   const sort = getSort(state, column.id);
-  const title = <span className="axe-data-table__title">{column.renderHeader?.() ?? column.header}</span>;
+  const title = <span className="nexa-data-table__title">{column.renderHeader?.() ?? column.header}</span>;
 
   const before = getMoveTarget(views, column.id, -1);
   const after = getMoveTarget(views, column.id, 1);
@@ -192,18 +192,18 @@ function HeaderCell<T>({
       data-pin={view.pin ?? undefined}
       data-reorder={can.reorder ? "" : undefined}
     >
-      <div className="axe-data-table__head-content">
+      <div className="nexa-data-table__head-content">
         {can.sort ? (
           <button
             type="button"
-            className="axe-data-table__sort"
+            className="nexa-data-table__sort"
             data-sorted={sort ? "" : undefined}
             onClick={(event) => change((old) => toggleSort(old, column, event.shiftKey && options.multiSort))}
           >
             {title}
             <PathIcon d={DATA_TABLE_ICON_PATHS[sort ?? "unsorted"]} />
             {sort && state.sort.length > 1 && (
-              <span className="axe-data-table__sort-order">
+              <span className="nexa-data-table__sort-order">
                 {" "}
                 {state.sort.findIndex((one) => one.id === column.id) + 1}
               </span>
@@ -227,7 +227,7 @@ function HeaderCell<T>({
             <MenuTrigger asChild>
               <button
                 type="button"
-                className="axe-data-table__icon-button"
+                className="nexa-data-table__icon-button"
                 aria-label={labels.columnMenu(column.header)}
                 data-no-drag=""
               >
@@ -247,7 +247,7 @@ function HeaderCell<T>({
       </div>
       {can.resize && (
         <span
-          className="axe-data-table__resize"
+          className="nexa-data-table__resize"
           role="separator"
           aria-orientation="vertical"
           aria-label={labels.resize(column.header)}

@@ -1,4 +1,4 @@
-import { DRAWER_PLACEMENTS, DRAWER_SIZES } from "@axe-ui/core";
+import { DRAWER_PLACEMENTS, DRAWER_SIZES } from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Input } from "../input/input";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "../menu/menu";

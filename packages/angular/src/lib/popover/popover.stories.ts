@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from "@analogjs/storybook-angular";
-import { FLOATING_PLACEMENTS, POPOVER_SIZES, type FloatingPlacement, type PopoverSize } from "@axe-ui/core";
-import { AxeAvatar } from "../avatar/avatar";
-import { AxeButton } from "../button/button";
-import { AxeCheckbox } from "../checkbox/checkbox";
-import { AXE_DIALOG } from "../dialog/dialog";
-import { AxeInput } from "../input/input";
-import { AXE_POPOVER } from "./popover";
+import { FLOATING_PLACEMENTS, POPOVER_SIZES, type FloatingPlacement, type PopoverSize } from "@nexa-ui/core";
+import { NexaAvatar } from "../avatar/avatar";
+import { NexaButton } from "../button/button";
+import { NexaCheckbox } from "../checkbox/checkbox";
+import { NEXA_DIALOG } from "../dialog/dialog";
+import { NexaInput } from "../input/input";
+import { NEXA_POPOVER } from "./popover";
 
 type Args = {
   placement: FloatingPlacement;
@@ -17,7 +17,7 @@ type Args = {
   closeOnOutsidePress: boolean;
   showCloseButton: boolean;
 };
-const imports = [AXE_POPOVER, AXE_DIALOG, AxeButton, AxeInput, AxeCheckbox, AxeAvatar];
+const imports = [NEXA_POPOVER, NEXA_DIALOG, NexaButton, NexaInput, NexaCheckbox, NexaAvatar];
 
 const meta: Meta<Args> = {
   title: "Components/Popover",
@@ -39,18 +39,18 @@ const meta: Meta<Args> = {
     props: args,
     moduleMetadata: { imports },
     template: `
-      <button axeButton [axePopoverTrigger]="pop">Filters</button>
-      <axe-popover #pop [placement]="placement" [size]="size" [arrow]="arrow" [modal]="modal"
+      <button nexaButton [nexaPopoverTrigger]="pop">Filters</button>
+      <nexa-popover #pop [placement]="placement" [size]="size" [arrow]="arrow" [modal]="modal"
         [matchTriggerWidth]="matchTriggerWidth" [closeOnEscape]="closeOnEscape"
         [closeOnOutsidePress]="closeOnOutsidePress" [showCloseButton]="showCloseButton">
-        <h2 axePopoverTitle>Filters</h2>
-        <p axePopoverDescription>Narrow down the list of orders.</p>
-        <div axePopoverBody style="display: grid; gap: 12px">
-          <axe-input label="Customer" size="sm" fullWidth />
-          <axe-checkbox>Only open orders</axe-checkbox>
-          <button axeButton size="sm" axePopoverClose>Apply</button>
+        <h2 nexaPopoverTitle>Filters</h2>
+        <p nexaPopoverDescription>Narrow down the list of orders.</p>
+        <div nexaPopoverBody style="display: grid; gap: 12px">
+          <nexa-input label="Customer" size="sm" fullWidth />
+          <nexa-checkbox>Only open orders</nexa-checkbox>
+          <button nexaButton size="sm" nexaPopoverClose>Apply</button>
         </div>
-      </axe-popover>`,
+      </nexa-popover>`,
   }),
 };
 
@@ -68,17 +68,17 @@ export const HoverCard: Story = {
   render: () => ({
     moduleMetadata: { imports },
     template: `
-      <a href="#ada" [axePopoverTrigger]="card">&#64;ada</a>
-      <axe-popover #card triggerMode="hover" arrow>
+      <a href="#ada" [nexaPopoverTrigger]="card">&#64;ada</a>
+      <nexa-popover #card triggerMode="hover" arrow>
         <div style="display: flex; gap: 12px">
-          <axe-avatar name="Ada Lovelace" />
+          <nexa-avatar name="Ada Lovelace" />
           <div>
-            <h2 axePopoverTitle>Ada Lovelace</h2>
-            <p axePopoverDescription>Wrote the first program, in 1843.</p>
+            <h2 nexaPopoverTitle>Ada Lovelace</h2>
+            <p nexaPopoverDescription>Wrote the first program, in 1843.</p>
           </div>
         </div>
-        <div axePopoverBody><button axeButton size="sm">Follow</button></div>
-      </axe-popover>`,
+        <div nexaPopoverBody><button nexaButton size="sm">Follow</button></div>
+      </nexa-popover>`,
   }),
 };
 
@@ -88,12 +88,12 @@ export const CustomAnchor: Story = {
     moduleMetadata: { imports },
     template: `
       <div #field style="display: flex; gap: 8px; align-items: end">
-        <axe-input label="Colour" value="#4f46e5" />
-        <button axeButton variant="secondary" [axePopoverTrigger]="pop">Pick</button>
+        <nexa-input label="Colour" value="#4f46e5" />
+        <button nexaButton variant="secondary" [nexaPopoverTrigger]="pop">Pick</button>
       </div>
-      <axe-popover #pop [anchor]="field" placement="bottom-start" matchTriggerWidth size="auto">
+      <nexa-popover #pop [anchor]="field" placement="bottom-start" matchTriggerWidth size="auto">
         As wide as the field and the button together.
-      </axe-popover>`,
+      </nexa-popover>`,
   }),
 };
 
@@ -102,18 +102,18 @@ export const InsideDialog: Story = {
   render: () => ({
     moduleMetadata: { imports },
     template: `
-      <button axeButton [axeDialogTrigger]="dlg">Edit order</button>
-      <axe-dialog #dlg>
-        <h2 axeDialogTitle>Edit order</h2>
-        <div axeDialogBody>
-          <button axeButton variant="secondary" [axePopoverTrigger]="help">What is this?</button>
-          <axe-popover #help placement="right-start" size="sm" arrow>
+      <button nexaButton [nexaDialogTrigger]="dlg">Edit order</button>
+      <nexa-dialog #dlg>
+        <h2 nexaDialogTitle>Edit order</h2>
+        <div nexaDialogBody>
+          <button nexaButton variant="secondary" [nexaPopoverTrigger]="help">What is this?</button>
+          <nexa-popover #help placement="right-start" size="sm" arrow>
             Orders can be changed until they are shipped.
-            <button axeButton variant="secondary" size="sm" axePopoverClose>Got it</button>
-          </axe-popover>
+            <button nexaButton variant="secondary" size="sm" nexaPopoverClose>Got it</button>
+          </nexa-popover>
         </div>
-        <div axeDialogFooter><button axeButton variant="secondary" axeDialogClose>Close</button></div>
-      </axe-dialog>`,
+        <div nexaDialogFooter><button nexaButton variant="secondary" nexaDialogClose>Close</button></div>
+      </nexa-dialog>`,
   }),
 };
 
@@ -123,7 +123,7 @@ export const TwoWayBinding: Story = {
     moduleMetadata: { imports },
     template: `
       <p>open: {{ open }}</p>
-      <button axeButton [axePopoverTrigger]="pop">Toggle</button>
-      <axe-popover #pop size="sm" [(open)]="open">The parent owns the open state.</axe-popover>`,
+      <button nexaButton [nexaPopoverTrigger]="pop">Toggle</button>
+      <nexa-popover #pop size="sm" [(open)]="open">The parent owns the open state.</nexa-popover>`,
   }),
 };

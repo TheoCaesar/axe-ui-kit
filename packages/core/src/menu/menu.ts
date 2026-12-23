@@ -13,15 +13,15 @@ import { delay } from "../utils/timer";
  * Anatomy:
  *
  *   button                              the trigger, aria-haspopup="menu", aria-expanded
- *   div.axe-menu                        role="menu", in <body>, placed by positionFloating
- *     div.axe-menu__group               role="group" with an optional .axe-menu__group-label
- *     button.axe-menu__item             role="menuitem" / "menuitemcheckbox" / "menuitemradio"
- *       span.axe-menu__item-indicator   ✓ or • of checkbox and radio items
- *       span.axe-menu__item-icon        optional icon
- *       span.axe-menu__item-label       the text
- *       span.axe-menu__item-shortcut    optional hint such as "Ctrl+C"
- *       span.axe-menu__item-chevron     on items that open a submenu
- *     div.axe-menu__separator           role="separator"
+ *   div.nexa-menu                        role="menu", in <body>, placed by positionFloating
+ *     div.nexa-menu__group               role="group" with an optional .nexa-menu__group-label
+ *     button.nexa-menu__item             role="menuitem" / "menuitemcheckbox" / "menuitemradio"
+ *       span.nexa-menu__item-indicator   ✓ or • of checkbox and radio items
+ *       span.nexa-menu__item-icon        optional icon
+ *       span.nexa-menu__item-label       the text
+ *       span.nexa-menu__item-shortcut    optional hint such as "Ctrl+C"
+ *       span.nexa-menu__item-chevron     on items that open a submenu
+ *     div.nexa-menu__separator           role="separator"
  *
  * Keyboard: Up/Down move (and wrap), Home/End jump, typing jumps to the item
  * that starts with those letters, Enter/Space activate, Right/Left open and
@@ -51,7 +51,7 @@ export interface MenuOptions {
 
 export const MENU_DEFAULTS: Required<MenuOptions> = { size: "md", loop: true, matchTriggerWidth: false };
 
-export const MENU_CLASS = "axe-menu";
+export const MENU_CLASS = "nexa-menu";
 /** Wait before a submenu opens on hover, in ms. */
 export const SUBMENU_OPEN_DELAY = 120;
 /** How long the pointer may rest on another item on its way into an open submenu, in ms. */

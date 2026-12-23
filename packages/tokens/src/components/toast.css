@@ -1,64 +1,64 @@
 /*
- * Toast styles. Class names come from @axe-ui/core (getToasterListClassName,
+ * Toast styles. Class names come from @nexa-ui/core (getToasterListClassName,
  * getToastClassName). Colours work like the alert's: each status sets private
  * variables and each variant picks from them.
  */
 
-.axe-toaster,
-.axe-toaster *,
-.axe-toaster *::before,
-.axe-toaster *::after {
+.nexa-toaster,
+.nexa-toaster *,
+.nexa-toaster *::before,
+.nexa-toaster *::after {
   box-sizing: border-box;
 }
 
-.axe-toaster__list {
+.nexa-toaster__list {
   position: fixed;
-  z-index: var(--axe-z-toast);
+  z-index: var(--nexa-z-toast);
   display: flex;
   flex-direction: column;
-  gap: var(--axe-space-3);
+  gap: var(--nexa-space-3);
   width: min(24rem, 100vw);
   margin: 0;
-  padding: var(--axe-space-4);
+  padding: var(--nexa-space-4);
   list-style: none;
   /* Only the toasts take clicks, not the gaps between them. */
   pointer-events: none;
 }
-.axe-toaster__list:focus,
-.axe-toaster:focus {
+.nexa-toaster__list:focus,
+.nexa-toaster:focus {
   outline: none;
 }
 
 /* Corners. The newest toast is always nearest to the edge of the screen. */
-.axe-toaster__list[class*="--top"] {
+.nexa-toaster__list[class*="--top"] {
   top: 0;
   flex-direction: column-reverse;
   justify-content: flex-end;
 }
-.axe-toaster__list[class*="--bottom"] {
+.nexa-toaster__list[class*="--bottom"] {
   bottom: 0;
 }
-.axe-toaster__list[class*="-start"] {
+.nexa-toaster__list[class*="-start"] {
   inset-inline-start: 0;
 }
-.axe-toaster__list[class*="-end"] {
+.nexa-toaster__list[class*="-end"] {
   inset-inline-end: 0;
 }
-.axe-toaster__list[class*="-center"] {
+.nexa-toaster__list[class*="-center"] {
   left: 50%;
   translate: -50% 0;
 }
 
-.axe-toast {
-  --_accent: var(--axe-color-info);
-  --_solid-fg: var(--axe-color-info-contrast);
-  --_subtle-bg: var(--axe-color-info-subtle);
-  --_subtle-fg: var(--axe-color-info-text);
-  --_bg: var(--axe-color-surface-raised);
-  --_fg: var(--axe-color-text);
-  --_muted: var(--axe-color-text-muted);
+.nexa-toast {
+  --_accent: var(--nexa-color-info);
+  --_solid-fg: var(--nexa-color-info-contrast);
+  --_subtle-bg: var(--nexa-color-info-subtle);
+  --_subtle-fg: var(--nexa-color-info-text);
+  --_bg: var(--nexa-color-surface-raised);
+  --_fg: var(--nexa-color-text);
+  --_muted: var(--nexa-color-text-muted);
   --_icon: var(--_accent);
-  --_border: var(--axe-color-border);
+  --_border: var(--nexa-color-border);
   /* Where the toast comes from and leaves to. */
   --_from: 0 1rem;
   --_swipe-x: 0px;
@@ -67,54 +67,54 @@
   position: relative;
   display: flex;
   align-items: flex-start;
-  gap: var(--axe-space-3);
-  padding: var(--axe-space-3) var(--axe-space-4);
+  gap: var(--nexa-space-3);
+  padding: var(--nexa-space-3) var(--nexa-space-4);
   border: 1px solid var(--_border);
-  border-radius: var(--axe-radius-md);
+  border-radius: var(--nexa-radius-md);
   overflow: hidden;
   background: var(--_bg);
   color: var(--_fg);
-  box-shadow: var(--axe-shadow-md);
-  font-family: var(--axe-font-family);
-  font-size: var(--axe-font-size-sm);
+  box-shadow: var(--nexa-shadow-md);
+  font-family: var(--nexa-font-family);
+  font-size: var(--nexa-font-size-sm);
   line-height: 1.5;
   pointer-events: auto;
   transform: translate(var(--_swipe-x), var(--_swipe-y));
-  transition: transform var(--axe-motion-duration-normal) var(--axe-motion-easing);
-  animation: axe-toast-in var(--axe-motion-duration-normal) var(--axe-motion-easing);
+  transition: transform var(--nexa-motion-duration-normal) var(--nexa-motion-easing);
+  animation: nexa-toast-in var(--nexa-motion-duration-normal) var(--nexa-motion-easing);
 }
-[class*="--top"] > .axe-toast {
+[class*="--top"] > .nexa-toast {
   --_from: 0 -1rem;
 }
 
-.axe-toast[data-swiping] {
+.nexa-toast[data-swiping] {
   transition: none;
   user-select: none;
 }
-.axe-toast[data-swipe-direction="right"] {
-  --_swipe-x: var(--axe-swipe, 0px);
+.nexa-toast[data-swipe-direction="right"] {
+  --_swipe-x: var(--nexa-swipe, 0px);
   touch-action: pan-y;
 }
-.axe-toast[data-swipe-direction="left"] {
-  --_swipe-x: calc(var(--axe-swipe, 0px) * -1);
+.nexa-toast[data-swipe-direction="left"] {
+  --_swipe-x: calc(var(--nexa-swipe, 0px) * -1);
   touch-action: pan-y;
 }
-.axe-toast[data-swipe-direction="down"] {
-  --_swipe-y: var(--axe-swipe, 0px);
+.nexa-toast[data-swipe-direction="down"] {
+  --_swipe-y: var(--nexa-swipe, 0px);
   touch-action: pan-x;
 }
-.axe-toast[data-swipe-direction="up"] {
-  --_swipe-y: calc(var(--axe-swipe, 0px) * -1);
+.nexa-toast[data-swipe-direction="up"] {
+  --_swipe-y: calc(var(--nexa-swipe, 0px) * -1);
   touch-action: pan-x;
 }
 
 /* 200ms = TOAST_EXIT_DURATION in core, which then removes the element. */
-.axe-toast[data-state="closing"] {
+.nexa-toast[data-state="closing"] {
   pointer-events: none;
-  animation: axe-toast-out 200ms var(--axe-motion-easing) forwards;
+  animation: nexa-toast-out 200ms var(--nexa-motion-easing) forwards;
 }
 
-.axe-toast__icon {
+.nexa-toast__icon {
   display: inline-flex;
   flex-shrink: 0;
   width: 1.25rem;
@@ -122,43 +122,43 @@
   margin-block-start: 0.0625rem;
   color: var(--_icon);
 }
-.axe-toast__icon > svg {
+.nexa-toast__icon > svg {
   width: 100%;
   height: 100%;
 }
-.axe-toast__icon > .axe-spinner {
+.nexa-toast__icon > .nexa-spinner {
   margin: auto;
 }
 
-.axe-toast__content {
+.nexa-toast__content {
   flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.axe-toast__title {
-  font-weight: var(--axe-font-weight-medium);
+.nexa-toast__title {
+  font-weight: var(--nexa-font-weight-medium);
 }
-.axe-toast__description {
+.nexa-toast__description {
   color: var(--_muted);
 }
 
-.axe-toast__action,
-.axe-toast__close {
+.nexa-toast__action,
+.nexa-toast__close {
   flex-shrink: 0;
   border: 0;
-  border-radius: var(--axe-radius-sm);
+  border-radius: var(--nexa-radius-sm);
   background: transparent;
   color: inherit;
   font: inherit;
   cursor: pointer;
 }
-.axe-toast__action {
+.nexa-toast__action {
   margin-block: -0.125rem;
-  padding: 0.125rem var(--axe-space-2);
+  padding: 0.125rem var(--nexa-space-2);
   border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
-  font-weight: var(--axe-font-weight-medium);
+  font-weight: var(--nexa-font-weight-medium);
 }
-.axe-toast__close {
+.nexa-toast__close {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -168,74 +168,74 @@
   padding: 0;
   opacity: 0.7;
 }
-.axe-toast__close > svg {
+.nexa-toast__close > svg {
   width: 1rem;
   height: 1rem;
 }
-.axe-toast__action:hover,
-.axe-toast__close:hover {
+.nexa-toast__action:hover,
+.nexa-toast__close:hover {
   background: color-mix(in srgb, currentColor 12%, transparent);
   opacity: 1;
 }
-.axe-toast__action:focus-visible,
-.axe-toast__close:focus-visible {
-  outline: 2px solid var(--axe-color-focus);
+.nexa-toast__action:focus-visible,
+.nexa-toast__close:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
   outline-offset: 1px;
   opacity: 1;
 }
 
-.axe-toast__progress {
+.nexa-toast__progress {
   position: absolute;
   inset-inline: 0;
   bottom: 0;
   height: 3px;
   background: var(--_icon);
   transform-origin: left;
-  animation: axe-toast-progress linear forwards;
+  animation: nexa-toast-progress linear forwards;
 }
-[dir="rtl"] .axe-toast__progress {
+[dir="rtl"] .nexa-toast__progress {
   transform-origin: right;
 }
-.axe-toaster[data-paused] .axe-toast__progress {
+.nexa-toaster[data-paused] .nexa-toast__progress {
   animation-play-state: paused;
 }
 
 /* Statuses */
-.axe-toast--success {
-  --_accent: var(--axe-color-success);
-  --_solid-fg: var(--axe-color-success-contrast);
-  --_subtle-bg: var(--axe-color-success-subtle);
-  --_subtle-fg: var(--axe-color-success-text);
+.nexa-toast--success {
+  --_accent: var(--nexa-color-success);
+  --_solid-fg: var(--nexa-color-success-contrast);
+  --_subtle-bg: var(--nexa-color-success-subtle);
+  --_subtle-fg: var(--nexa-color-success-text);
 }
-.axe-toast--warning {
-  --_accent: var(--axe-color-warning);
-  --_solid-fg: var(--axe-color-warning-contrast);
-  --_subtle-bg: var(--axe-color-warning-subtle);
-  --_subtle-fg: var(--axe-color-warning-text);
+.nexa-toast--warning {
+  --_accent: var(--nexa-color-warning);
+  --_solid-fg: var(--nexa-color-warning-contrast);
+  --_subtle-bg: var(--nexa-color-warning-subtle);
+  --_subtle-fg: var(--nexa-color-warning-text);
 }
-.axe-toast--danger {
-  --_accent: var(--axe-color-danger);
-  --_solid-fg: var(--axe-color-danger-contrast);
-  --_subtle-bg: var(--axe-color-danger-subtle);
-  --_subtle-fg: var(--axe-color-danger-text);
+.nexa-toast--danger {
+  --_accent: var(--nexa-color-danger);
+  --_solid-fg: var(--nexa-color-danger-contrast);
+  --_subtle-bg: var(--nexa-color-danger-subtle);
+  --_subtle-fg: var(--nexa-color-danger-text);
 }
-.axe-toast--neutral,
-.axe-toast--loading {
-  --_accent: var(--axe-color-text-muted);
-  --_solid-fg: var(--axe-color-surface);
-  --_subtle-bg: var(--axe-color-surface-muted);
-  --_subtle-fg: var(--axe-color-text);
+.nexa-toast--neutral,
+.nexa-toast--loading {
+  --_accent: var(--nexa-color-text-muted);
+  --_solid-fg: var(--nexa-color-surface);
+  --_subtle-bg: var(--nexa-color-surface-muted);
+  --_subtle-fg: var(--nexa-color-text);
 }
 
 /* Variants */
-.axe-toast--subtle {
+.nexa-toast--subtle {
   /* The dark theme's subtle colours are see-through, so put them on a solid surface. */
-  --_bg: linear-gradient(var(--_subtle-bg), var(--_subtle-bg)) var(--axe-color-surface-raised);
+  --_bg: linear-gradient(var(--_subtle-bg), var(--_subtle-bg)) var(--nexa-color-surface-raised);
   --_fg: var(--_subtle-fg);
   --_muted: var(--_subtle-fg);
   --_border: transparent;
 }
-.axe-toast--solid {
+.nexa-toast--solid {
   --_bg: var(--_accent);
   --_fg: var(--_solid-fg);
   --_muted: var(--_solid-fg);
@@ -243,19 +243,19 @@
   --_border: transparent;
 }
 
-@keyframes axe-toast-in {
+@keyframes nexa-toast-in {
   from {
     opacity: 0;
     translate: var(--_from);
   }
 }
-@keyframes axe-toast-out {
+@keyframes nexa-toast-out {
   to {
     opacity: 0;
     translate: var(--_from);
   }
 }
-@keyframes axe-toast-progress {
+@keyframes nexa-toast-progress {
   from {
     transform: scaleX(1);
   }
@@ -265,8 +265,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .axe-toast,
-  .axe-toast[data-state="closing"] {
+  .nexa-toast,
+  .nexa-toast[data-state="closing"] {
     animation: none;
     transition: none;
   }

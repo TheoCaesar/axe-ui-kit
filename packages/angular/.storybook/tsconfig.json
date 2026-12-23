@@ -3,7 +3,7 @@
   "compilerOptions": {
     "types": ["node"]
   },
-  // Storybook reads @axe-ui/core from its source (see main.ts). The Angular Vite
+  // Storybook reads @nexa-ui/core from its source (see main.ts). The Angular Vite
   // plugin only compiles files that are part of this program, so core's source
   // has to be listed here too, or its TypeScript reaches the browser untranspiled.
   "include": ["../src/**/*.ts", "./*.ts", "../../core/src/**/*.ts"],

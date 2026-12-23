@@ -8,8 +8,8 @@ import { resolveOptions } from "../utils/resolve";
  * Anatomy:
  *
  *   button                       your element, aria-describedby → the tooltip while it is open
- *   div.axe-tooltip              role="tooltip", in <body>, placed by positionFloating
- *     span.axe-floating-arrow    optional arrow
+ *   div.nexa-tooltip              role="tooltip", in <body>, placed by positionFloating
+ *     span.nexa-floating-arrow    optional arrow
  *
  * Opens after a short delay on hover, at once on keyboard focus, and after a
  * long press on touch screens (createHoverIntent). Escape or a click on the
@@ -56,9 +56,9 @@ export const TOOLTIP_DEFAULTS: ResolvedTooltipOptions = {
   disabled: false,
 };
 
-export const TOOLTIP_CLASS = "axe-tooltip";
+export const TOOLTIP_CLASS = "nexa-tooltip";
 /** The arrow of tooltips and popovers. */
-export const FLOATING_ARROW_CLASS = "axe-floating-arrow";
+export const FLOATING_ARROW_CLASS = "nexa-floating-arrow";
 
 export function resolveTooltipOptions(options: TooltipOptions = {}): ResolvedTooltipOptions {
   return resolveOptions(TOOLTIP_DEFAULTS, options);

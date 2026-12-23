@@ -1,19 +1,20 @@
 {
   "name": "axe-ui-kit",
   "private": true,
-  "description": "Monorepo for the @axe-ui component library (headless core + tokens + React and Angular wrappers).",
+  "description": "Monorepo for the @nexa-ui component library (headless core + tokens + React and Angular wrappers).",
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
     "lint": "turbo run lint",
     "test": "turbo run test",
     "check-types": "turbo run check-types",
-    "storybook:react": "turbo run storybook --filter=@axe-ui/react",
-    "storybook:angular": "turbo run storybook --filter=@axe-ui/angular",
+    "storybook:react": "turbo run storybook --filter=@nexa-ui/react",
+    "storybook:angular": "turbo run storybook --filter=@nexa-ui/angular",
     "format": "prettier --write \"**/*.{ts,tsx,js,mjs,json,md,css,html}\"",
     "changeset": "changeset",
+    "check-pack": "pnpm --filter \"./packages/*\" -r publish --dry-run --no-git-checks",
     "version-packages": "changeset version",
-    "release": "turbo run build lint test check-types && changeset publish"
+    "release": "turbo run build lint test check-types --concurrency=3 && changeset publish"
   },
   "devDependencies": {
     "@changesets/cli": "3.2.0",

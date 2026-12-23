@@ -1,108 +1,108 @@
 /*
- * Progress styles, linear (.axe-progress) and circular (.axe-progress-circle).
- * Class names come from @axe-ui/core (getProgressClassName, getCircularProgressClassName).
+ * Progress styles, linear (.nexa-progress) and circular (.nexa-progress-circle).
+ * Class names come from @nexa-ui/core (getProgressClassName, getCircularProgressClassName).
  */
 
-.axe-progress,
-.axe-progress *,
-.axe-progress-circle,
-.axe-progress-circle * {
+.nexa-progress,
+.nexa-progress *,
+.nexa-progress-circle,
+.nexa-progress-circle * {
   box-sizing: border-box;
 }
 
 /* ---------- Colours, shared ---------- */
 
-.axe-progress,
-.axe-progress-circle {
-  --_color: var(--axe-color-primary);
-  --_track: var(--axe-color-surface-muted);
+.nexa-progress,
+.nexa-progress-circle {
+  --_color: var(--nexa-color-primary);
+  --_track: var(--nexa-color-surface-muted);
 }
-.axe-progress--neutral,
-.axe-progress-circle--neutral {
-  --_color: var(--axe-color-text-muted);
+.nexa-progress--neutral,
+.nexa-progress-circle--neutral {
+  --_color: var(--nexa-color-text-muted);
 }
-.axe-progress--success,
-.axe-progress-circle--success {
-  --_color: var(--axe-color-success);
+.nexa-progress--success,
+.nexa-progress-circle--success {
+  --_color: var(--nexa-color-success);
 }
-.axe-progress--warning,
-.axe-progress-circle--warning {
-  --_color: var(--axe-color-warning);
+.nexa-progress--warning,
+.nexa-progress-circle--warning {
+  --_color: var(--nexa-color-warning);
 }
-.axe-progress--danger,
-.axe-progress-circle--danger {
-  --_color: var(--axe-color-danger);
+.nexa-progress--danger,
+.nexa-progress-circle--danger {
+  --_color: var(--nexa-color-danger);
 }
-.axe-progress--info,
-.axe-progress-circle--info {
-  --_color: var(--axe-color-info);
+.nexa-progress--info,
+.nexa-progress-circle--info {
+  --_color: var(--nexa-color-info);
 }
 
 /* ---------- Linear ---------- */
 
-.axe-progress {
+.nexa-progress {
   --_height: 0.5rem;
 
   display: flex;
   flex-direction: column;
-  gap: var(--axe-space-1);
+  gap: var(--nexa-space-1);
   width: 100%;
-  font-family: var(--axe-font-family);
-  font-size: var(--axe-font-size-sm);
-  color: var(--axe-color-text);
+  font-family: var(--nexa-font-family);
+  font-size: var(--nexa-font-size-sm);
+  color: var(--nexa-color-text);
 }
 
-.axe-progress__header {
+.nexa-progress__header {
   display: flex;
   justify-content: space-between;
-  gap: var(--axe-space-2);
+  gap: var(--nexa-space-2);
 }
-.axe-progress__label {
-  font-weight: var(--axe-font-weight-medium);
+.nexa-progress__label {
+  font-weight: var(--nexa-font-weight-medium);
 }
-.axe-progress__value {
+.nexa-progress__value {
   margin-inline-start: auto;
-  color: var(--axe-color-text-muted);
+  color: var(--nexa-color-text-muted);
   font-variant-numeric: tabular-nums;
 }
 
-.axe-progress__track {
+.nexa-progress__track {
   position: relative;
   height: var(--_height);
   overflow: hidden;
-  border-radius: var(--axe-radius-full);
+  border-radius: var(--nexa-radius-full);
   background: var(--_track);
 }
 
-.axe-progress__bar,
-.axe-progress__buffer {
+.nexa-progress__bar,
+.nexa-progress__buffer {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  transition: transform var(--axe-motion-duration-normal) var(--axe-motion-easing);
+  transition: transform var(--nexa-motion-duration-normal) var(--nexa-motion-easing);
 }
-.axe-progress__bar {
+.nexa-progress__bar {
   background-color: var(--_color);
 }
-.axe-progress__buffer {
+.nexa-progress__buffer {
   background: color-mix(in srgb, var(--_color) 30%, transparent);
 }
 /* The bar slides in from the start edge, so it fills from the right in RTL. */
-[dir="rtl"] .axe-progress__bar,
-[dir="rtl"] .axe-progress__buffer {
+[dir="rtl"] .nexa-progress__bar,
+[dir="rtl"] .nexa-progress__buffer {
   scale: -1 1;
 }
 
 /* Sizes (bar thickness) */
-.axe-progress--sm {
+.nexa-progress--sm {
   --_height: 0.25rem;
 }
-.axe-progress--lg {
+.nexa-progress--lg {
   --_height: 0.875rem;
 }
 
 /* Stripes */
-.axe-progress--striped .axe-progress__bar {
+.nexa-progress--striped .nexa-progress__bar {
   background-image: linear-gradient(
     45deg,
     rgb(255 255 255 / 0.2) 25%,
@@ -115,19 +115,19 @@
   );
   background-size: 1rem 1rem;
 }
-.axe-progress--animated .axe-progress__bar {
-  animation: axe-progress-stripes 1s linear infinite;
+.nexa-progress--animated .nexa-progress__bar {
+  animation: nexa-progress-stripes 1s linear infinite;
 }
 
 /* Indeterminate: a bar a third as wide slides across. The inline transform is overridden. */
-.axe-progress--indeterminate .axe-progress__bar {
+.nexa-progress--indeterminate .nexa-progress__bar {
   inset-inline-end: auto;
   width: 40%;
   transform: none;
-  animation: axe-progress-slide 1.4s var(--axe-motion-easing) infinite;
+  animation: nexa-progress-slide 1.4s var(--nexa-motion-easing) infinite;
 }
 
-@keyframes axe-progress-slide {
+@keyframes nexa-progress-slide {
   from {
     translate: -100% 0;
   }
@@ -136,7 +136,7 @@
   }
 }
 
-@keyframes axe-progress-stripes {
+@keyframes nexa-progress-stripes {
   from {
     background-position: 1rem 0;
   }
@@ -147,7 +147,7 @@
 
 /* ---------- Circular ---------- */
 
-.axe-progress-circle {
+.nexa-progress-circle {
   --_size: 2.5rem;
 
   position: relative;
@@ -157,56 +157,56 @@
   justify-content: center;
   width: var(--_size);
   height: var(--_size);
-  font-family: var(--axe-font-family);
-  color: var(--axe-color-text);
+  font-family: var(--nexa-font-family);
+  color: var(--nexa-color-text);
   vertical-align: middle;
 }
 
-.axe-progress-circle > svg {
+.nexa-progress-circle > svg {
   width: 100%;
   height: 100%;
   /* Start drawing at 12 o'clock instead of 3 o'clock. */
   rotate: -90deg;
 }
 
-.axe-progress-circle__track {
+.nexa-progress-circle__track {
   fill: none;
   stroke: var(--_track);
 }
 
-.axe-progress-circle__bar {
+.nexa-progress-circle__bar {
   fill: none;
   stroke: var(--_color);
   stroke-linecap: round;
-  transition: stroke-dashoffset var(--axe-motion-duration-normal) var(--axe-motion-easing);
+  transition: stroke-dashoffset var(--nexa-motion-duration-normal) var(--nexa-motion-easing);
 }
 
-.axe-progress-circle__value {
+.nexa-progress-circle__value {
   position: absolute;
   font-size: calc(var(--_size) * 0.26);
-  font-weight: var(--axe-font-weight-semibold);
+  font-weight: var(--nexa-font-weight-semibold);
   font-variant-numeric: tabular-nums;
 }
 
 /* Sizes */
-.axe-progress-circle--sm {
+.nexa-progress-circle--sm {
   --_size: 1.75rem;
 }
-.axe-progress-circle--lg {
+.nexa-progress-circle--lg {
   --_size: 4rem;
 }
 
 /* Indeterminate: the whole ring turns while the arc grows and shrinks (the Material look). */
-.axe-progress-circle--indeterminate > svg {
-  animation: axe-spin 1.4s linear infinite;
+.nexa-progress-circle--indeterminate > svg {
+  animation: nexa-spin 1.4s linear infinite;
 }
-.axe-progress-circle--indeterminate .axe-progress-circle__bar {
+.nexa-progress-circle--indeterminate .nexa-progress-circle__bar {
   stroke-dasharray: 80px 200px;
   stroke-dashoffset: 0;
-  animation: axe-progress-dash 1.4s ease-in-out infinite;
+  animation: nexa-progress-dash 1.4s ease-in-out infinite;
 }
 
-@keyframes axe-progress-dash {
+@keyframes nexa-progress-dash {
   0% {
     stroke-dasharray: 1px 200px;
     stroke-dashoffset: 0;
@@ -222,24 +222,24 @@
 }
 
 /* Also defined by other components; repeated so this file works on its own. */
-@keyframes axe-spin {
+@keyframes nexa-spin {
   to {
     transform: rotate(360deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .axe-progress__bar,
-  .axe-progress__buffer,
-  .axe-progress-circle__bar {
+  .nexa-progress__bar,
+  .nexa-progress__buffer,
+  .nexa-progress-circle__bar {
     transition: none;
   }
-  .axe-progress--animated .axe-progress__bar {
+  .nexa-progress--animated .nexa-progress__bar {
     animation: none;
   }
-  .axe-progress--indeterminate .axe-progress__bar,
-  .axe-progress-circle--indeterminate > svg,
-  .axe-progress-circle--indeterminate .axe-progress-circle__bar {
+  .nexa-progress--indeterminate .nexa-progress__bar,
+  .nexa-progress-circle--indeterminate > svg,
+  .nexa-progress-circle--indeterminate .nexa-progress-circle__bar {
     animation-duration: 3s;
   }
 }

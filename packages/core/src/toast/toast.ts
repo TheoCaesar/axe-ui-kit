@@ -13,14 +13,14 @@ import { delay } from "../utils/timer";
  * small store, the "toaster". Code calls `toaster.success("Saved")`; one
  * component near the app's root subscribes to the store and draws the list.
  *
- *   section.axe-toaster                        labelled "Notifications", a polite live region
- *     ol.axe-toaster__list--bottom-end         one per used placement
- *       li.axe-toast                           data-state="open" | "closing"
- *         span.axe-toast__icon
- *         div.axe-toast__content               title and description; role="alert" for errors
- *         button.axe-toast__action             optional, e.g. "Undo"
- *         button.axe-toast__close              ×
- *         span.axe-toast__progress             optional bar with the time left
+ *   section.nexa-toaster                        labelled "Notifications", a polite live region
+ *     ol.nexa-toaster__list--bottom-end         one per used placement
+ *       li.nexa-toast                           data-state="open" | "closing"
+ *         span.nexa-toast__icon
+ *         div.nexa-toast__content               title and description; role="alert" for errors
+ *         button.nexa-toast__action             optional, e.g. "Undo"
+ *         button.nexa-toast__close              ×
+ *         span.nexa-toast__progress             optional bar with the time left
  *
  * Timers stop while the pointer or focus is on the toasts and while the
  * browser tab is hidden, so nobody misses a message (WCAG 2.2.1).
@@ -202,7 +202,7 @@ export function createToaster<C = string>(initial: ToasterOptions = {}): Toaster
   };
 
   const show = (options: ToastOptions<C>): string => {
-    const id = options.id ?? `axe-toast-${++counter}`;
+    const id = options.id ?? `nexa-toast-${++counter}`;
     if (find(id)?.state === "open") {
       update(id, options);
       return id;
@@ -360,8 +360,8 @@ export function groupToastsByPlacement<C>(
   })).filter((group) => group.toasts.length > 0);
 }
 
-export const TOASTER_CLASS = "axe-toaster";
-export const TOAST_CLASS = "axe-toast";
+export const TOASTER_CLASS = "nexa-toaster";
+export const TOAST_CLASS = "nexa-toast";
 
 export function getToasterListClassName(placement: ToastPlacement): string {
   return cx(`${TOASTER_CLASS}__list`, `${TOASTER_CLASS}__list--${placement}`);

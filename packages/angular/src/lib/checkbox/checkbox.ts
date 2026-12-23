@@ -25,32 +25,32 @@ import {
   type CheckboxSize,
   type CheckboxVariant,
   type CheckedState,
-} from "@axe-ui/core";
+} from "@nexa-ui/core";
 
 /**
  * Checkbox with label (the projected content), helper/error text and an
  * indeterminate state.
  *
- *   <axe-checkbox [(checked)]="agree">I agree</axe-checkbox>
- *   <axe-checkbox [formControl]="agreeCtrl">I agree</axe-checkbox>
- *   <axe-checkbox [checked]="'indeterminate'">Select all</axe-checkbox>
+ *   <nexa-checkbox [(checked)]="agree">I agree</nexa-checkbox>
+ *   <nexa-checkbox [formControl]="agreeCtrl">I agree</nexa-checkbox>
+ *   <nexa-checkbox [checked]="'indeterminate'">Select all</nexa-checkbox>
  *
  * With forms, the value is `true`/`false` (a written `"indeterminate"` shows
  * the mixed state), and the box turns red once the control is invalid and
  * touched, for example with Validators.requiredTrue.
  */
 @Component({
-  selector: "axe-checkbox",
+  selector: "nexa-checkbox",
   host: {
     "[class]": "className()",
     "[attr.data-state]": "dataState()",
   },
   template: `
-    <label class="axe-checkbox__main">
-      <span class="axe-checkbox__control">
+    <label class="nexa-checkbox__main">
+      <span class="nexa-checkbox__control">
         <input
           #native
-          class="axe-checkbox__input"
+          class="nexa-checkbox__input"
           type="checkbox"
           [id]="attrs().id"
           [checked]="attrs().checked"
@@ -68,8 +68,8 @@ import {
           (change)="onToggle()"
           (blur)="onTouched()"
         />
-        <span class="axe-checkbox__box" aria-hidden="true">
-          <svg class="axe-checkbox__icon axe-checkbox__icon--check" viewBox="0 0 16 16">
+        <span class="nexa-checkbox__box" aria-hidden="true">
+          <svg class="nexa-checkbox__icon nexa-checkbox__icon--check" viewBox="0 0 16 16">
             <path
               d="M3.5 8.5l3 3 6-7"
               fill="none"
@@ -79,26 +79,26 @@ import {
               stroke-linejoin="round"
             />
           </svg>
-          <svg class="axe-checkbox__icon axe-checkbox__icon--dash" viewBox="0 0 16 16">
+          <svg class="nexa-checkbox__icon nexa-checkbox__icon--dash" viewBox="0 0 16 16">
             <path d="M4 8h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
           </svg>
         </span>
       </span>
-      <span class="axe-checkbox__label"
+      <span class="nexa-checkbox__label"
         ><ng-content />
         @if (isRequired()) {
-          <span class="axe-checkbox__required" aria-hidden="true">*</span>
+          <span class="nexa-checkbox__required" aria-hidden="true">*</span>
         }
       </span>
     </label>
     @if (showError()) {
-      <p class="axe-checkbox__error" [id]="ids.error">{{ errorText() }}</p>
+      <p class="nexa-checkbox__error" [id]="ids.error">{{ errorText() }}</p>
     } @else if (helperText()) {
-      <p class="axe-checkbox__helper" [id]="ids.helper">{{ helperText() }}</p>
+      <p class="nexa-checkbox__helper" [id]="ids.helper">{{ helperText() }}</p>
     }
   `,
 })
-export class AxeCheckbox implements ControlValueAccessor, DoCheck {
+export class NexaCheckbox implements ControlValueAccessor, DoCheck {
   readonly variant = input<CheckboxVariant>();
   readonly size = input<CheckboxSize>();
   readonly labelPosition = input<CheckboxLabelPosition>();
@@ -121,7 +121,7 @@ export class AxeCheckbox implements ControlValueAccessor, DoCheck {
   /** `true`, `false` or `"indeterminate"`. Supports `[(checked)]`. */
   readonly checked = model<CheckedState>(false);
 
-  protected readonly ids = getCheckboxIds(createId("axe-checkbox"));
+  protected readonly ids = getCheckboxIds(createId("nexa-checkbox"));
 
   private readonly formDisabled = signal(false);
   private readonly controlInvalid = signal(false);
