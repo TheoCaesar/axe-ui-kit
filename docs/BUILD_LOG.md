@@ -2601,6 +2601,10 @@ their `src/` folder. So there is no moment without a finished build, and you see
 (`pnpm docs:build`) still uses `dist/`, just like the people who install the kit. Angular needs its own compiler, so its examples
 still come from `dist/`.
 
+**Good to know:** a brand new page (`.mdx`) in the docs gives an error until the docs server starts again. That is how Astro
+works, also without our plugin. Stop `pnpm docs:dev` with Ctrl+C and start it again. The table "All options" is also made at the
+start.
+
 **Button group** joins buttons that belong together:
 
 | React | Angular |

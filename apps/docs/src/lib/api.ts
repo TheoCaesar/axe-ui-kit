@@ -72,6 +72,13 @@ const complete = (table: ApiTable): ApiTable => ({
 /** The table of one component or type. Fails the build when the name isn't in the kit, which catches typos. */
 export function getApi(kind: keyof Api, name: string): ApiTable {
   const table = api[kind][name];
+  // While you develop, a new component can be here before the kit is built with it. Don't lose the whole page for that.
+  // eslint-disable-next-line turbo/no-undeclared-env-vars -- Vite fills this in, it isn't a real environment variable
+  if (!table && import.meta.env.DEV)
+    return {
+      description: "This table is made when the docs start. Run `pnpm docs:dev` again to see it.",
+      entries: [],
+    };
   if (!table) throw new Error(`"${name}" is not an export of the kit (${kind}).`);
   return complete(table);
 }
