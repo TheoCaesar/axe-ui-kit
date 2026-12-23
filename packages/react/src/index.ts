@@ -175,3 +175,5 @@ export { ColorPicker } from "./color-picker/color-picker";
 export type { ColorPickerProps } from "./color-picker/color-picker";
 export { Breadcrumb } from "./breadcrumb/breadcrumb";
 export type { BreadcrumbProps } from "./breadcrumb/breadcrumb";
+export { Toggle, ToggleGroup, ToggleGroupItem } from "./toggle-group/toggle-group";
+export type { ToggleGroupItemProps, ToggleGroupProps, ToggleProps } from "./toggle-group/toggle-group";

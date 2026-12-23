@@ -1,0 +1,176 @@
+/*
+ * Toggle and ToggleGroup styles. Class names come from @nexa-ui/core
+ * (getToggleClassName, getToggleGroupClassName).
+ */
+
+.nexa-toggle,
+.nexa-toggle-group {
+  box-sizing: border-box;
+}
+
+.nexa-toggle {
+  --_height: 2.5rem;
+  --_px: var(--nexa-space-3);
+  --_on-bg: color-mix(in srgb, var(--nexa-color-text) 12%, transparent);
+  --_on-fg: var(--nexa-color-text);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nexa-space-2);
+  min-width: var(--_height);
+  min-height: var(--_height);
+  margin: 0;
+  padding: var(--nexa-space-1) var(--_px);
+  border: 1px solid transparent;
+  border-radius: var(--nexa-radius-md);
+  background: transparent;
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+  font-size: var(--nexa-font-size-sm);
+  font-weight: var(--nexa-font-weight-medium);
+  line-height: 1.25;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--nexa-motion-duration-fast) var(--nexa-motion-easing),
+    color var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
+}
+.nexa-toggle--sm {
+  --_height: 2rem;
+  --_px: var(--nexa-space-2);
+
+  font-size: var(--nexa-font-size-xs);
+}
+.nexa-toggle--lg {
+  --_height: 3rem;
+  --_px: var(--nexa-space-4);
+
+  font-size: var(--nexa-font-size-md);
+}
+.nexa-toggle--primary {
+  --_on-bg: var(--nexa-color-primary-subtle);
+  --_on-fg: var(--nexa-color-primary-text);
+}
+.nexa-toggle--outline {
+  border-color: var(--nexa-color-border);
+}
+.nexa-toggle > svg:not([width]) {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.nexa-toggle--sm > svg:not([width]) {
+  width: 1rem;
+  height: 1rem;
+}
+
+.nexa-toggle:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--nexa-color-text) 6%, transparent);
+}
+.nexa-toggle[data-state="on"],
+.nexa-toggle[data-state="on"]:hover:not(:disabled) {
+  background: var(--_on-bg);
+  color: var(--_on-fg);
+}
+.nexa-toggle:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 2px;
+}
+.nexa-toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Groups */
+.nexa-toggle-group {
+  display: inline-flex;
+  max-width: 100%;
+}
+.nexa-toggle-group--vertical {
+  flex-direction: column;
+}
+.nexa-toggle-group--ghost {
+  gap: var(--nexa-space-1);
+}
+.nexa-toggle-group--full-width {
+  display: flex;
+  width: 100%;
+}
+.nexa-toggle-group--full-width > .nexa-toggle {
+  flex: 1 1 0;
+  min-width: 0;
+}
+/* Long words may break before they push the group out of the page. */
+.nexa-toggle-group > .nexa-toggle {
+  overflow-wrap: anywhere;
+}
+
+/* Joined buttons share their border. */
+.nexa-toggle-group--outline > .nexa-toggle {
+  border-color: var(--nexa-color-border);
+  border-radius: 0;
+}
+.nexa-toggle-group--outline > .nexa-toggle:focus-visible {
+  z-index: 1;
+  outline-offset: -2px;
+}
+.nexa-toggle-group--outline.nexa-toggle-group--horizontal > .nexa-toggle:not(:first-child) {
+  margin-inline-start: -1px;
+}
+.nexa-toggle-group--outline.nexa-toggle-group--horizontal > .nexa-toggle:first-child {
+  border-start-start-radius: var(--nexa-radius-md);
+  border-end-start-radius: var(--nexa-radius-md);
+}
+.nexa-toggle-group--outline.nexa-toggle-group--horizontal > .nexa-toggle:last-child {
+  border-start-end-radius: var(--nexa-radius-md);
+  border-end-end-radius: var(--nexa-radius-md);
+}
+.nexa-toggle-group--outline.nexa-toggle-group--vertical > .nexa-toggle:not(:first-child) {
+  margin-top: -1px;
+}
+.nexa-toggle-group--outline.nexa-toggle-group--vertical > .nexa-toggle:first-child {
+  border-start-start-radius: var(--nexa-radius-md);
+  border-start-end-radius: var(--nexa-radius-md);
+}
+.nexa-toggle-group--outline.nexa-toggle-group--vertical > .nexa-toggle:last-child {
+  border-end-start-radius: var(--nexa-radius-md);
+  border-end-end-radius: var(--nexa-radius-md);
+}
+
+/* A sunken track; the button that is on lies on top of it. */
+.nexa-toggle-group--segmented {
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--nexa-radius-md);
+  background: color-mix(in srgb, var(--nexa-color-text) 9%, var(--nexa-color-surface));
+}
+.nexa-toggle-group--segmented > .nexa-toggle {
+  min-height: calc(var(--_height) - 6px);
+  border-radius: calc(var(--nexa-radius-md) - 2px);
+}
+.nexa-toggle-group--segmented > .nexa-toggle--neutral[data-state="on"],
+.nexa-toggle-group--segmented > .nexa-toggle--neutral[data-state="on"]:hover:not(:disabled) {
+  background: var(--nexa-color-surface);
+  box-shadow: var(--nexa-shadow-sm);
+}
+.nexa-toggle-group--segmented > .nexa-toggle--primary[data-state="on"],
+.nexa-toggle-group--segmented > .nexa-toggle--primary[data-state="on"]:hover:not(:disabled) {
+  background: var(--nexa-color-primary);
+  color: var(--nexa-color-primary-contrast);
+}
+
+/* Windows high contrast mode drops backgrounds. */
+@media (forced-colors: active) {
+  .nexa-toggle[data-state="on"] {
+    border-color: Highlight;
+    outline: 1px solid Highlight;
+    outline-offset: -3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexa-toggle {
+    transition: none;
+  }
+}

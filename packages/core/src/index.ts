@@ -59,6 +59,7 @@ export * from "./textarea/textarea";
 export * from "./time-picker/time-picker";
 export * from "./timeline/timeline";
 export * from "./toast/toast";
+export * from "./toggle-group/toggle-group";
 export * from "./tooltip/tooltip";
 export { cx } from "./utils/cx";
 export {
@@ -82,4 +83,11 @@ export { Keys } from "./utils/keys";
 export * from "./utils/layer";
 export { resolveOptions } from "./utils/resolve";
 export { getScrollLockCount, lockScroll, type ScrollLockTarget } from "./utils/scroll-lock";
+export {
+  getRovingMove,
+  attachRovingFocus,
+  type RovingContainer,
+  type RovingFocusOptions,
+  type RovingItem,
+} from "./utils/roving-focus";
 export * from "./utils/swipe";

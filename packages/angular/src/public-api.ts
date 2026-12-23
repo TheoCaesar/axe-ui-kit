@@ -142,3 +142,9 @@ export {
   NexaBreadcrumbSeparator,
   type BreadcrumbItemClick,
 } from "./lib/breadcrumb/breadcrumb";
+export {
+  NEXA_TOGGLE_GROUP,
+  NexaToggle,
+  NexaToggleGroup,
+  NexaToggleItem,
+} from "./lib/toggle-group/toggle-group";
