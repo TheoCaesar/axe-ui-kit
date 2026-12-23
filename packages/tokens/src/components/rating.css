@@ -95,7 +95,7 @@
   color: var(--_color);
   clip-path: inset(0 calc(100% - var(--nexa-rating-fill, 0%)) 0 0);
 }
-:dir(rtl) .nexa-rating__icon--filled {
+[dir="rtl"] .nexa-rating__icon--filled {
   clip-path: inset(0 0 0 calc(100% - var(--nexa-rating-fill, 0%)));
 }
 
