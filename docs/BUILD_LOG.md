@@ -2702,8 +2702,8 @@ pnpm turbo run build test lint check-types build-storybook --concurrency=2
 **Why:** you asked to move an event to another day by dragging. Between the hours of the week and day views, it now also goes to
 another time, in steps of 15 minutes.
 
-| React | Angular |
-| --- | --- |
+| React                            | Angular                                           |
+| -------------------------------- | ------------------------------------------------- |
 | `onEventMove={({ event }) => …}` | `movable` with `(eventMove)="move($event.event)"` |
 
 `event` has its new `start` and `end`. Your app puts it in `events`, in place of the old one. `locked: true` keeps an event where it
@@ -2729,4 +2729,33 @@ the keyboard, touch on a 360 px wide screen (made by the browser, not a real pho
 
 ```powershell
 pnpm turbo run build test lint check-types build-storybook --concurrency=2
+```
+
+## Step 74. Getting 0.2.0 ready
+
+**What:** everything since 0.1.0 is checked and ready to release: 26 new components, and additions to DataTable, Pagination, Tabs and
+DatePicker. This is the first release that GitHub publishes. The steps are in [PUBLISHING.md](PUBLISHING.md).
+
+**Does it break apps on 0.1.0?** Three ways to look:
+
+- **Names:** every export, CSS class and CSS variable of the packages on npm is still there.
+- **Old tests on new code:** the tests of 0.1.0 still pass, and its examples still fit the types. One test of the table's inner code
+  needed its new version, because it uses made-up elements that don't know the new selectors.
+- **An old app:** a React and an Angular app made with 0.1.0 still build and work after the update.
+
+One thing looks different, and it is in the release notes: a DataTable with `virtual` but without `maxHeight` used to draw every row.
+Now its rows scroll.
+
+**Why 0.2.0 and not 1.0.0:** a minor version means "new things". Under 1.0.0 it may also change a little how things work.
+
+**The speed test** of the DataTable allowed 2 seconds, and once took 2.1 while everything ran at the same time. Alone it takes 0.07.
+A slow computer should not stop a release, so the limit is now 10 seconds. It still catches work that grows much too fast.
+
+**Check:** the pipeline, the release done in a copy of the repo up to the upload, and new React and Angular apps with the
+packed files, showing every example of the docs site in a real browser without errors.
+
+```powershell
+pnpm turbo run build test lint check-types build-storybook --concurrency=3
+git add docs/BUILD_LOG.md
+git commit -m "Build log: getting 0.2.0 ready" -- docs/BUILD_LOG.md
 ```
