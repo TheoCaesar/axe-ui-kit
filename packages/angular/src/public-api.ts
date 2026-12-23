@@ -125,3 +125,4 @@ export {
   NexaEmptyStateIcon,
 } from "./lib/empty-state/empty-state";
 export { NEXA_STAT, NexaStat, NexaStatChart, NexaStatGroup, NexaStatIcon } from "./lib/stat/stat";
+export { NEXA_TIMELINE, NexaTimeline, NexaTimelineIcon, NexaTimelineItem } from "./lib/timeline/timeline";

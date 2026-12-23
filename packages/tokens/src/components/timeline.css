@@ -1,0 +1,274 @@
+/*
+ * Timeline styles. Class names come from @nexa-ui/core (getTimelineClassName,
+ * getTimelineItemClassName).
+ */
+
+.nexa-timeline,
+.nexa-timeline * {
+  box-sizing: border-box;
+}
+
+.nexa-timeline {
+  --_font-size: var(--nexa-font-size-sm);
+  /* The first line of text; dots are centred on it. */
+  --_line-height: 1.25rem;
+  --_dot: 0.75rem;
+  --_icon: 1.75rem;
+  --_gap: var(--nexa-space-3);
+  --_space: var(--nexa-space-6);
+  --_rail: var(--_dot);
+
+  margin: 0;
+  padding: 0;
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+  font-size: var(--_font-size);
+  line-height: var(--_line-height);
+  list-style: none;
+}
+/* With an icon anywhere, all dots stay on the same line. */
+.nexa-timeline:has(> .nexa-timeline__item--icon) {
+  --_rail: var(--_icon);
+}
+
+/* Sizes */
+.nexa-timeline--sm {
+  --_font-size: var(--nexa-font-size-xs);
+  --_line-height: 1.125rem;
+  --_dot: 0.625rem;
+  --_icon: 1.375rem;
+  --_gap: var(--nexa-space-2);
+  --_space: var(--nexa-space-4);
+}
+.nexa-timeline--lg {
+  --_font-size: var(--nexa-font-size-md);
+  --_line-height: 1.5rem;
+  --_dot: 1rem;
+  --_icon: 2.25rem;
+  --_gap: var(--nexa-space-4);
+  --_space: calc(var(--nexa-space-4) * 2);
+}
+
+.nexa-timeline__item {
+  --_accent: var(--nexa-color-primary);
+  --_on-accent: var(--nexa-color-primary-contrast);
+  --_soft: var(--nexa-color-primary-subtle);
+  --_on-soft: var(--nexa-color-primary-text);
+  --_size: var(--_dot);
+
+  display: grid;
+  column-gap: var(--_gap);
+  min-width: 0;
+}
+.nexa-timeline__item--icon {
+  --_size: var(--_icon);
+}
+
+/* The line and the dot */
+.nexa-timeline__rail {
+  grid-area: rail;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--_rail);
+}
+.nexa-timeline__dot {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--_size);
+  height: var(--_size);
+  border: 2px solid var(--_accent);
+  border-radius: var(--nexa-radius-full);
+  background: var(--_accent);
+  color: var(--_on-accent);
+}
+.nexa-timeline__dot > svg:not([width]) {
+  width: 62%;
+  height: 62%;
+}
+.nexa-timeline__spinner {
+  width: 58%;
+  height: 58%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: var(--nexa-radius-full);
+  animation: nexa-timeline-spin 0.7s linear infinite;
+}
+.nexa-timeline__line {
+  flex: 1;
+  border: 0 solid var(--nexa-color-border);
+}
+.nexa-timeline__item--line-dashed > .nexa-timeline__rail > .nexa-timeline__line {
+  border-style: dashed;
+}
+.nexa-timeline__item--line-none > .nexa-timeline__rail > .nexa-timeline__line,
+.nexa-timeline__item:last-child > .nexa-timeline__rail > .nexa-timeline__line {
+  visibility: hidden;
+}
+
+/* The text */
+.nexa-timeline__content {
+  grid-area: content;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.nexa-timeline__opposite {
+  grid-area: opposite;
+  min-width: 0;
+}
+.nexa-timeline__time {
+  color: var(--nexa-color-text-muted);
+  font-size: 0.925em;
+  font-variant-numeric: tabular-nums;
+}
+.nexa-timeline__content > .nexa-timeline__time {
+  display: block;
+}
+.nexa-timeline__title {
+  font-weight: var(--nexa-font-weight-semibold);
+}
+.nexa-timeline__body {
+  color: color-mix(in srgb, var(--nexa-color-text-muted) 80%, var(--nexa-color-text));
+}
+.nexa-timeline__body:empty {
+  display: none;
+}
+
+/* ---------- Vertical ---------- */
+
+.nexa-timeline--vertical .nexa-timeline__dot {
+  margin-top: max(0px, calc((var(--_line-height) - var(--_size)) / 2));
+}
+.nexa-timeline--vertical :is(.nexa-timeline__content, .nexa-timeline__opposite) {
+  padding-top: max(0px, calc((var(--_size) - var(--_line-height)) / 2));
+}
+.nexa-timeline--vertical > .nexa-timeline__item:not(:last-child) > .nexa-timeline__content {
+  padding-bottom: var(--_space);
+}
+.nexa-timeline--vertical .nexa-timeline__line {
+  width: 0;
+  min-height: var(--nexa-space-3);
+  margin-block: var(--nexa-space-1);
+  border-inline-start-width: 2px;
+}
+
+.nexa-timeline--start > .nexa-timeline__item {
+  grid-template: "rail content" / auto minmax(0, 1fr);
+}
+.nexa-timeline--end > .nexa-timeline__item {
+  grid-template: "content rail" / minmax(0, 1fr) auto;
+}
+/* --nexa-timeline-time-width: how wide the column with the times is. */
+.nexa-timeline--start.nexa-timeline--time-opposite > .nexa-timeline__item {
+  grid-template: "opposite rail content" / var(--nexa-timeline-time-width, 6rem) auto minmax(0, 1fr);
+}
+.nexa-timeline--end.nexa-timeline--time-opposite > .nexa-timeline__item {
+  grid-template: "content rail opposite" / minmax(0, 1fr) auto var(--nexa-timeline-time-width, 6rem);
+}
+.nexa-timeline--alternate > .nexa-timeline__item {
+  grid-template: "opposite rail content" / minmax(0, 1fr) auto minmax(0, 1fr);
+}
+.nexa-timeline--alternate > .nexa-timeline__item:nth-child(even) {
+  grid-template-areas: "content rail opposite";
+}
+.nexa-timeline--end .nexa-timeline__content,
+.nexa-timeline--start .nexa-timeline__opposite,
+.nexa-timeline--alternate > .nexa-timeline__item:nth-child(odd) > .nexa-timeline__opposite,
+.nexa-timeline--alternate > .nexa-timeline__item:nth-child(even) > .nexa-timeline__content {
+  text-align: end;
+}
+
+/* ---------- Horizontal ---------- */
+
+/* All events share three rows (time, line, text), so the line is straight however long the texts are. */
+.nexa-timeline--horizontal {
+  display: grid;
+  grid-auto-flow: column;
+  /* --nexa-timeline-item-width: from here on it scrolls. */
+  grid-auto-columns: minmax(var(--nexa-timeline-item-width, 9rem), 1fr);
+  grid-template-rows: auto auto 1fr;
+  overflow-x: auto;
+}
+.nexa-timeline--horizontal > .nexa-timeline__item {
+  grid-row: 1 / span 3;
+  grid-template-areas: "opposite" "rail" "content";
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: subgrid;
+}
+.nexa-timeline--horizontal .nexa-timeline__rail {
+  flex-direction: row;
+  width: auto;
+  min-height: var(--_rail);
+  margin-block: var(--nexa-space-2);
+}
+.nexa-timeline--horizontal .nexa-timeline__line {
+  height: 0;
+  margin-inline: var(--nexa-space-1);
+  border-top-width: 2px;
+}
+.nexa-timeline--horizontal :is(.nexa-timeline__content, .nexa-timeline__opposite) {
+  padding-inline-end: var(--_gap);
+}
+.nexa-timeline--horizontal .nexa-timeline__opposite {
+  align-self: end;
+}
+
+/* Variants of the dot */
+.nexa-timeline--outline .nexa-timeline__dot {
+  background: var(--nexa-color-surface);
+  color: var(--_on-soft);
+}
+.nexa-timeline--subtle .nexa-timeline__dot {
+  border-color: var(--_soft);
+  background: var(--_soft);
+  color: var(--_on-soft);
+}
+/* A soft dot without an icon would hardly be seen. */
+.nexa-timeline--subtle .nexa-timeline__item:not(.nexa-timeline__item--icon) .nexa-timeline__dot {
+  background: var(--_accent);
+}
+
+/* Colours */
+.nexa-timeline__item--neutral {
+  --_accent: var(--nexa-color-text-muted);
+  --_on-accent: var(--nexa-color-surface);
+  --_soft: var(--nexa-color-surface-muted);
+  --_on-soft: var(--nexa-color-text);
+}
+.nexa-timeline__item--success {
+  --_accent: var(--nexa-color-success);
+  --_on-accent: var(--nexa-color-success-contrast);
+  --_soft: var(--nexa-color-success-subtle);
+  --_on-soft: var(--nexa-color-success-text);
+}
+.nexa-timeline__item--warning {
+  --_accent: var(--nexa-color-warning);
+  --_on-accent: var(--nexa-color-warning-contrast);
+  --_soft: var(--nexa-color-warning-subtle);
+  --_on-soft: var(--nexa-color-warning-text);
+}
+.nexa-timeline__item--danger {
+  --_accent: var(--nexa-color-danger);
+  --_on-accent: var(--nexa-color-danger-contrast);
+  --_soft: var(--nexa-color-danger-subtle);
+  --_on-soft: var(--nexa-color-danger-text);
+}
+.nexa-timeline__item--info {
+  --_accent: var(--nexa-color-info);
+  --_on-accent: var(--nexa-color-info-contrast);
+  --_soft: var(--nexa-color-info-subtle);
+  --_on-soft: var(--nexa-color-info-text);
+}
+
+@keyframes nexa-timeline-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nexa-timeline__spinner {
+    animation-duration: 2s;
+  }
+}

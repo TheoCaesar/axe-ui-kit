@@ -151,3 +151,5 @@ export { EmptyState } from "./empty-state/empty-state";
 export type { EmptyStateProps } from "./empty-state/empty-state";
 export { Stat, StatGroup } from "./stat/stat";
 export type { StatGroupProps, StatProps } from "./stat/stat";
+export { Timeline, TimelineItem } from "./timeline/timeline";
+export type { TimelineItemProps, TimelineProps } from "./timeline/timeline";

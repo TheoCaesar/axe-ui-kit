@@ -46,6 +46,7 @@ export * from "./stepper/stepper";
 export * from "./switch/switch";
 export * from "./tabs/tabs";
 export * from "./textarea/textarea";
+export * from "./timeline/timeline";
 export * from "./toast/toast";
 export * from "./tooltip/tooltip";
 export { cx } from "./utils/cx";
