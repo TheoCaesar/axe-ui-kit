@@ -1,0 +1,436 @@
+/*
+ * Sidebar styles. Class names come from @nexa-ui/core (getSidebarLayerClassName).
+ *
+ * To change from outside:
+ *   --nexa-sidebar-width       width when open (16rem)
+ *   --nexa-sidebar-rail-width  width of the strip of icons (3.5rem)
+ *   --nexa-sidebar-top         room for a bar that stays at the top of the page (0px)
+ */
+
+.nexa-sidebar-layout,
+.nexa-sidebar-layout *,
+.nexa-sidebar-layout *::before,
+.nexa-sidebar-layout *::after {
+  box-sizing: border-box;
+}
+
+.nexa-sidebar-layout {
+  position: relative;
+  /* Keeps the z-index of the sidebar inside. */
+  isolation: isolate;
+  display: flex;
+  width: 100%;
+  min-height: calc(100dvh - var(--nexa-sidebar-top, 0px));
+  background: var(--nexa-color-surface);
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+}
+
+.nexa-sidebar-layer {
+  --_width: var(--nexa-sidebar-width, 16rem);
+  --_rail: var(--nexa-sidebar-rail-width, 3.5rem);
+  --_row: 2.25rem;
+  --_bg: var(--nexa-color-surface);
+  --_gap: 0px;
+
+  z-index: 1;
+  display: block;
+  flex-shrink: 0;
+  width: var(--_width);
+  font-size: var(--nexa-font-size-sm);
+  line-height: 1.4;
+  transition: width var(--nexa-motion-duration-normal) var(--nexa-motion-easing);
+}
+.nexa-sidebar-layer--sm {
+  --_row: 2rem;
+}
+.nexa-sidebar-layer--lg {
+  --_row: 2.75rem;
+
+  font-size: var(--nexa-font-size-md);
+}
+.nexa-sidebar-layer--end {
+  order: 1;
+}
+
+.nexa-sidebar {
+  position: sticky;
+  top: calc(var(--nexa-sidebar-top, 0px) + var(--_gap));
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: calc(100dvh - var(--nexa-sidebar-top, 0px) - 2 * var(--_gap));
+  /* In a layout of its own height, no higher than that. */
+  max-height: calc(100% - 2 * var(--_gap));
+  overflow: hidden;
+  background: var(--_bg);
+  color: var(--nexa-color-text);
+}
+.nexa-sidebar:focus {
+  outline: none;
+}
+
+/* Looks */
+.nexa-sidebar-layer--start > .nexa-sidebar {
+  border-inline-end: 1px solid var(--nexa-color-border);
+}
+.nexa-sidebar-layer--end > .nexa-sidebar {
+  border-inline-start: 1px solid var(--nexa-color-border);
+}
+.nexa-sidebar-layer--muted,
+.nexa-sidebar-layer--inset {
+  --_bg: color-mix(in srgb, var(--nexa-color-surface-muted) 70%, var(--nexa-color-surface));
+}
+.nexa-sidebar-layer--inset > .nexa-sidebar {
+  border: 0;
+}
+.nexa-sidebar-layout:has(> .nexa-sidebar-layer--inset) {
+  background: color-mix(in srgb, var(--nexa-color-surface-muted) 70%, var(--nexa-color-surface));
+}
+.nexa-sidebar-layer--inset:not(.nexa-sidebar-layer--over) ~ .nexa-sidebar-main {
+  margin: var(--nexa-space-2);
+  border: 1px solid var(--nexa-color-border);
+  border-radius: var(--nexa-radius-lg);
+  background: var(--nexa-color-surface);
+}
+.nexa-sidebar-layer--floating:not(.nexa-sidebar-layer--over) {
+  --_gap: var(--nexa-space-2);
+
+  padding: var(--_gap);
+}
+.nexa-sidebar-layer--floating:not(.nexa-sidebar-layer--over) > .nexa-sidebar {
+  max-height: 100%;
+  border: 1px solid var(--nexa-color-border);
+  border-radius: var(--nexa-radius-lg);
+  box-shadow: var(--nexa-shadow-sm);
+}
+
+.nexa-sidebar-main {
+  display: block;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Parts */
+.nexa-sidebar__header,
+.nexa-sidebar__footer {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: var(--nexa-space-1);
+  padding: var(--nexa-space-2);
+}
+.nexa-sidebar__footer {
+  margin-top: auto;
+}
+.nexa-sidebar__content {
+  display: block;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: var(--nexa-space-2);
+}
+.nexa-sidebar__group {
+  display: block;
+}
+.nexa-sidebar__group + .nexa-sidebar__group {
+  margin-top: var(--nexa-space-4);
+}
+.nexa-sidebar__group-label {
+  display: flex;
+  align-items: center;
+  gap: var(--nexa-space-2);
+  width: 100%;
+  min-height: 2rem;
+  margin: 0;
+  padding: 0 var(--nexa-space-2);
+  border: 0;
+  border-radius: var(--nexa-radius-md);
+  background: none;
+  color: var(--nexa-color-text-muted);
+  font: inherit;
+  font-size: var(--nexa-font-size-xs);
+  font-weight: var(--nexa-font-weight-semibold);
+  text-align: start;
+  white-space: nowrap;
+}
+.nexa-sidebar-layer:is(.nexa-sidebar-layer--muted, .nexa-sidebar-layer--inset) .nexa-sidebar__group-label {
+  color: color-mix(in srgb, var(--nexa-color-text-muted) 80%, var(--nexa-color-text));
+}
+button.nexa-sidebar__group-label {
+  cursor: pointer;
+}
+button.nexa-sidebar__group-label:hover {
+  color: var(--nexa-color-text);
+}
+.nexa-sidebar__group-text {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nexa-sidebar__list,
+.nexa-sidebar__sub {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nexa-sidebar :is(.nexa-sidebar__list, .nexa-sidebar__sub)[hidden] {
+  display: none;
+}
+.nexa-sidebar__list :is(li, .nexa-sidebar__submenu) {
+  position: relative;
+  display: block;
+  margin: 0;
+}
+
+/* Rows */
+.nexa-sidebar__button {
+  display: flex;
+  align-items: center;
+  gap: var(--nexa-space-3);
+  width: 100%;
+  min-height: var(--_row);
+  margin: 0;
+  /* Puts the icon in the middle of the strip of icons. */
+  padding: var(--nexa-space-1) calc((var(--_rail) - 2 * var(--nexa-space-2) - 1.25rem) / 2);
+  border: 0;
+  border-radius: var(--nexa-radius-md);
+  background: none;
+  color: var(--nexa-color-text);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.nexa-sidebar__button:hover {
+  background: color-mix(in srgb, var(--nexa-color-text) 7%, transparent);
+}
+.nexa-sidebar__button--active,
+.nexa-sidebar__button--active:hover {
+  background: var(--nexa-color-primary-subtle);
+  color: var(--nexa-color-primary-text);
+  font-weight: var(--nexa-font-weight-medium);
+}
+.nexa-sidebar__button[aria-disabled="true"],
+.nexa-sidebar__button:disabled {
+  opacity: 0.55;
+  background: none;
+  cursor: not-allowed;
+}
+.nexa-sidebar :is(.nexa-sidebar__button, .nexa-sidebar__group-label):focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: -2px;
+}
+.nexa-sidebar__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+}
+.nexa-sidebar__icon:empty {
+  display: none;
+}
+.nexa-sidebar__icon > svg:not([width]) {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.nexa-sidebar__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nexa-sidebar__badge {
+  flex-shrink: 0;
+  color: inherit;
+  font-size: var(--nexa-font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+.nexa-sidebar__chevron {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+}
+.nexa-sidebar__chevron > svg {
+  width: 100%;
+  height: 100%;
+  transition: transform var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
+}
+[dir="rtl"] .nexa-sidebar__chevron > svg {
+  transform: rotate(180deg);
+}
+.nexa-sidebar [aria-expanded="true"] > .nexa-sidebar__chevron > svg {
+  transform: rotate(90deg);
+}
+
+/* Rows inside a row, along a line below the icon */
+.nexa-sidebar__sub {
+  margin-block: 2px;
+  margin-inline-start: calc((var(--_rail) - 2 * var(--nexa-space-2)) / 2);
+  padding-inline-start: var(--nexa-space-2);
+  border-inline-start: 1px solid var(--nexa-color-border);
+}
+.nexa-sidebar__sub .nexa-sidebar__button {
+  padding-inline: var(--nexa-space-2);
+}
+
+/* A strip of icons */
+.nexa-sidebar-layer--icons {
+  width: var(--_rail);
+}
+.nexa-sidebar-layer--icons.nexa-sidebar-layer--floating {
+  width: calc(var(--_rail) + 2 * var(--_gap));
+}
+.nexa-sidebar-layer--icons
+  :is(.nexa-sidebar__label, .nexa-sidebar__badge, .nexa-sidebar__group-text, .nexa-sidebar__hide) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.nexa-sidebar-layer--icons :is(.nexa-sidebar__chevron, .nexa-sidebar__sub) {
+  display: none;
+}
+.nexa-sidebar-layer--icons .nexa-sidebar__content {
+  scrollbar-width: none;
+}
+/* The heading becomes a line. */
+.nexa-sidebar-layer--icons .nexa-sidebar__group-label {
+  display: none;
+}
+.nexa-sidebar-layer--icons .nexa-sidebar__group + .nexa-sidebar__group {
+  margin-top: var(--nexa-space-2);
+  padding-top: var(--nexa-space-2);
+  border-top: 1px solid var(--nexa-color-border);
+}
+/* The text of a row, next to it. attachSidebarTips tells where. */
+.nexa-sidebar-layer--icons .nexa-sidebar__button[data-tip] > .nexa-sidebar__label {
+  position: fixed;
+  z-index: var(--nexa-z-tooltip);
+  top: var(--_tip-top);
+  left: calc(var(--_tip-right) + 0.75rem);
+  width: max-content;
+  max-width: 16rem;
+  height: auto;
+  padding: var(--nexa-space-1) var(--nexa-space-2);
+  border-radius: var(--nexa-radius-sm);
+  background: var(--nexa-color-text);
+  color: var(--nexa-color-surface);
+  clip-path: none;
+  font-size: var(--nexa-font-size-xs);
+  font-weight: var(--nexa-font-weight-medium);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+.nexa-sidebar-layer--icons:is(
+    .nexa-sidebar-layer--end:not([dir="rtl"] *),
+    [dir="rtl"] .nexa-sidebar-layer--start
+  )
+  .nexa-sidebar__button[data-tip]
+  > .nexa-sidebar__label {
+  left: calc(var(--_tip-left) - 0.75rem);
+  transform: translate(-100%, -50%);
+}
+
+/* Away completely. Hidden after the animation, so Tab can't reach it. */
+.nexa-sidebar-layer--hidden {
+  width: 0;
+  padding: 0;
+  overflow: hidden;
+  visibility: hidden;
+  transition:
+    width var(--nexa-motion-duration-normal) var(--nexa-motion-easing),
+    visibility 0s var(--nexa-motion-duration-normal);
+}
+.nexa-sidebar-layer--hidden > .nexa-sidebar {
+  width: var(--_width);
+}
+
+/* Narrow layout: over the content */
+.nexa-sidebar-layer--over {
+  position: absolute;
+  inset: 0;
+  z-index: calc(var(--nexa-z-overlay) - 50);
+  width: auto;
+  background: transparent;
+  visibility: hidden;
+  overflow: clip;
+  transition:
+    background-color var(--nexa-motion-duration-normal) var(--nexa-motion-easing),
+    visibility 0s var(--nexa-motion-duration-normal);
+}
+.nexa-sidebar-layer--over.nexa-sidebar-layer--open {
+  background: var(--nexa-color-overlay);
+  visibility: visible;
+  transition: background-color var(--nexa-motion-duration-normal) var(--nexa-motion-easing);
+}
+.nexa-sidebar-layer--over > .nexa-sidebar {
+  --_away: -100%;
+
+  width: min(18rem, 85%);
+  box-shadow: var(--nexa-shadow-lg);
+  transform: translateX(var(--_away));
+  transition: transform var(--nexa-motion-duration-normal) var(--nexa-motion-easing);
+}
+.nexa-sidebar-layer--over.nexa-sidebar-layer--end > .nexa-sidebar {
+  margin-inline-start: auto;
+}
+.nexa-sidebar-layer--over:is(
+    .nexa-sidebar-layer--end:not([dir="rtl"] *),
+    [dir="rtl"] .nexa-sidebar-layer--start
+  )
+  > .nexa-sidebar {
+  --_away: 100%;
+}
+.nexa-sidebar-layer--over.nexa-sidebar-layer--open > .nexa-sidebar {
+  transform: none;
+}
+
+/* The button that opens and closes it. It can stand anywhere in the layout. */
+.nexa-sidebar-trigger {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--nexa-radius-md);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.nexa-sidebar-trigger:hover {
+  background: color-mix(in srgb, var(--nexa-color-text) 7%, transparent);
+}
+.nexa-sidebar-trigger:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 2px;
+}
+.nexa-sidebar-trigger > svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+[dir="rtl"] .nexa-sidebar-trigger > svg {
+  transform: scaleX(-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexa-sidebar-layer,
+  .nexa-sidebar-layer > .nexa-sidebar,
+  .nexa-sidebar__chevron > svg {
+    transition: none;
+  }
+}

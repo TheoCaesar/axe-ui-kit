@@ -185,3 +185,24 @@ export type {
   NavbarNavProps,
   NavbarProps,
 } from "./navbar/navbar";
+export {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarHeader,
+  SidebarItem,
+  SidebarLayout,
+  SidebarMain,
+  SidebarSubmenu,
+  SidebarTrigger,
+  useSidebar,
+} from "./sidebar/sidebar";
+export type {
+  SidebarGroupProps,
+  SidebarItemProps,
+  SidebarLayoutProps,
+  SidebarProps,
+  SidebarSubmenuProps,
+  SidebarTriggerProps,
+} from "./sidebar/sidebar";

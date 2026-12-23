@@ -156,3 +156,18 @@ export {
   NexaNavbarLink,
   NexaNavbarNav,
 } from "./lib/navbar/navbar";
+export {
+  NEXA_SIDEBAR,
+  NexaSidebar,
+  NexaSidebarBadge,
+  NexaSidebarContent,
+  NexaSidebarFooter,
+  NexaSidebarGroup,
+  NexaSidebarHeader,
+  NexaSidebarIcon,
+  NexaSidebarItem,
+  NexaSidebarLayout,
+  NexaSidebarMain,
+  NexaSidebarSubmenu,
+  NexaSidebarTrigger,
+} from "./lib/sidebar/sidebar";

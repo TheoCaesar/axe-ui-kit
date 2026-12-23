@@ -48,6 +48,7 @@ export * from "./progress/progress";
 export * from "./radio/radio";
 export * from "./rating/rating";
 export * from "./select/select";
+export * from "./sidebar/sidebar";
 export * from "./skeleton/skeleton";
 export * from "./slider/slider";
 export * from "./spinner/spinner";
@@ -91,4 +92,5 @@ export {
   type RovingFocusOptions,
   type RovingItem,
 } from "./utils/roving-focus";
+export * from "./utils/shortcut";
 export * from "./utils/swipe";
