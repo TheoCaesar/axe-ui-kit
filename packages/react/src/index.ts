@@ -155,3 +155,5 @@ export { Timeline, TimelineItem } from "./timeline/timeline";
 export type { TimelineItemProps, TimelineProps } from "./timeline/timeline";
 export { FormField } from "./form-field/form-field";
 export type { FormFieldControlProps, FormFieldProps } from "./form-field/form-field";
+export { NumberInput } from "./number-input/number-input";
+export type { NumberInputProps } from "./number-input/number-input";

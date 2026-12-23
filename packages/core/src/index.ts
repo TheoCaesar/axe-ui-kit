@@ -34,6 +34,7 @@ export * from "./input/password";
 export * from "./list/list";
 export * from "./listbox/listbox";
 export * from "./menu/menu";
+export * from "./number-input/number-input";
 export * from "./pagination/pagination";
 export * from "./popover/popover";
 export * from "./progress/progress";

@@ -1,0 +1,80 @@
+/*
+ * NumberInput styles. The field is styled by input.css; only the step buttons
+ * and the differences are here.
+ */
+
+.nexa-number-input .nexa-input__native {
+  font-variant-numeric: tabular-nums;
+}
+.nexa-number-input .nexa-input__control {
+  overflow: hidden;
+}
+
+.nexa-number-input__step {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--nexa-color-text-muted);
+  font: inherit;
+  cursor: pointer;
+  /* A double tap is two steps, not zooming in. */
+  touch-action: manipulation;
+  user-select: none;
+}
+.nexa-number-input__step > svg {
+  width: 1em;
+  height: 1em;
+}
+.nexa-number-input__step:hover:not(:disabled) {
+  background: var(--nexa-color-secondary);
+  color: var(--nexa-color-secondary-contrast);
+}
+.nexa-number-input__step:active:not(:disabled) {
+  background: var(--nexa-color-secondary-hover);
+}
+.nexa-number-input__step:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Two small buttons on top of each other, against the edge of the box. */
+.nexa-number-input__steps {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-self: stretch;
+  width: 1.75rem;
+  margin-inline-end: calc(var(--_px) * -1);
+  border-inline-start: 1px solid var(--_border);
+}
+.nexa-number-input__steps .nexa-number-input__step {
+  flex: 1;
+  font-size: 0.8em;
+}
+.nexa-number-input__steps .nexa-number-input__step + .nexa-number-input__step {
+  border-block-start: 1px solid var(--_border);
+}
+
+/* A button on each side. */
+.nexa-number-input--sides .nexa-input__native {
+  text-align: center;
+}
+.nexa-number-input--sides .nexa-number-input__step {
+  align-self: stretch;
+  width: var(--_height);
+}
+.nexa-number-input--sides .nexa-number-input__step--decrease {
+  margin-inline-start: calc(var(--_px) * -1);
+  border-inline-end: 1px solid var(--_border);
+}
+.nexa-number-input--sides .nexa-number-input__step--increase {
+  margin-inline-end: calc(var(--_px) * -1);
+  border-inline-start: 1px solid var(--_border);
+}
+.nexa-number-input.nexa-input--underline .nexa-number-input__step {
+  margin-inline: 0;
+}
