@@ -1,0 +1,106 @@
+/*
+ * Divider styles. Class names come from @nexa-ui/core (getDividerClassName).
+ * The lines are borders, because only borders can be dashed or dotted.
+ */
+
+.nexa-divider {
+  --_width: 1px;
+  --_style: solid;
+  --_space: 0;
+
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  margin: var(--_space) 0;
+  color: var(--nexa-color-text-muted);
+  font-family: var(--nexa-font-family);
+  font-size: var(--nexa-font-size-sm);
+  line-height: 1.4;
+}
+.nexa-divider::before,
+.nexa-divider--labelled::after {
+  content: "";
+  flex: 1;
+  min-width: 0;
+  border: 0 var(--_style) var(--nexa-color-border);
+  border-top-width: var(--_width);
+}
+
+.nexa-divider__label {
+  flex-shrink: 0;
+  max-width: 80%;
+  padding-inline: var(--nexa-space-3);
+}
+.nexa-divider__label > svg {
+  display: block;
+  width: 1.25em;
+  height: 1.25em;
+}
+
+/* Label near an end: a short line on that side. */
+.nexa-divider--label-start::before,
+.nexa-divider--label-end::after {
+  flex: 0 0 var(--nexa-space-4);
+}
+
+/* Vertical, for between things in a row */
+.nexa-divider--vertical {
+  flex-direction: column;
+  min-height: 1em;
+  margin: 0 var(--_space);
+}
+.nexa-divider--vertical::before,
+.nexa-divider--vertical.nexa-divider--labelled::after {
+  min-height: 0;
+  border-width: 0;
+  border-inline-start-width: var(--_width);
+}
+.nexa-divider--vertical .nexa-divider__label {
+  max-width: none;
+  padding: var(--nexa-space-1) 0;
+}
+
+/* Look */
+.nexa-divider--dashed {
+  --_style: dashed;
+}
+.nexa-divider--dotted {
+  --_style: dotted;
+}
+.nexa-divider--md {
+  --_width: 2px;
+}
+.nexa-divider--lg {
+  --_width: 4px;
+}
+
+/* Space around it */
+.nexa-divider--spacing-sm {
+  --_space: var(--nexa-space-2);
+}
+.nexa-divider--spacing-md {
+  --_space: var(--nexa-space-4);
+}
+.nexa-divider--spacing-lg {
+  --_space: var(--nexa-space-6);
+}
+
+/* Away from the edges */
+.nexa-divider--inset-start,
+.nexa-divider--inset-both {
+  padding-inline-start: var(--nexa-space-4);
+}
+.nexa-divider--inset-end,
+.nexa-divider--inset-both {
+  padding-inline-end: var(--nexa-space-4);
+}
+.nexa-divider--vertical:is(.nexa-divider--inset-start, .nexa-divider--inset-end, .nexa-divider--inset-both) {
+  padding-inline: 0;
+}
+.nexa-divider--vertical:is(.nexa-divider--inset-start, .nexa-divider--inset-both) {
+  padding-block-start: var(--nexa-space-2);
+}
+.nexa-divider--vertical:is(.nexa-divider--inset-end, .nexa-divider--inset-both) {
+  padding-block-end: var(--nexa-space-2);
+}

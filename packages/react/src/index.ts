@@ -141,3 +141,5 @@ export type {
   CardProps,
   CardTitleProps,
 } from "./card/card";
+export { Divider } from "./divider/divider";
+export type { DividerProps } from "./divider/divider";

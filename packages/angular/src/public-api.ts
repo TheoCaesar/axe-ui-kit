@@ -107,3 +107,4 @@ export {
   NexaCardStart,
   NexaCardTitle,
 } from "./lib/card/card";
+export { NexaDivider, NexaDividerLabel } from "./lib/divider/divider";
