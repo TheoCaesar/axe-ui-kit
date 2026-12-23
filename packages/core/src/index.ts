@@ -48,6 +48,7 @@ export * from "./stat/stat";
 export * from "./stepper/stepper";
 export * from "./switch/switch";
 export * from "./tabs/tabs";
+export * from "./tags-input/tags-input";
 export * from "./textarea/textarea";
 export * from "./timeline/timeline";
 export * from "./toast/toast";

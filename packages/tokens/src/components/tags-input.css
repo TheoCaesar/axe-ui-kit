@@ -1,0 +1,106 @@
+/*
+ * TagsInput styles. The field is styled by input.css; the tags are here.
+ */
+
+.nexa-tags-input .nexa-input__control {
+  cursor: text;
+}
+.nexa-tags-input__items {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nexa-space-1);
+  min-width: 0;
+  padding-block: var(--nexa-space-1);
+}
+/* The text field takes the rest of the line, or a new line when there is no room. */
+.nexa-tags-input .nexa-input__native {
+  min-width: 5rem;
+  padding-block: 0.125rem;
+}
+
+.nexa-tags-input__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  max-width: 100%;
+  padding-inline: var(--nexa-space-2) var(--nexa-space-1);
+  border-radius: var(--nexa-radius-sm);
+  background: var(--nexa-color-secondary);
+  color: var(--nexa-color-secondary-contrast);
+  font-size: 0.875em;
+  line-height: 1.7;
+  cursor: default;
+}
+.nexa-tags-input__tag:focus-within {
+  background: var(--nexa-color-primary);
+  color: var(--nexa-color-primary-contrast);
+}
+/* Read-only tags have no ×. */
+.nexa-tags-input__tag-label:only-child {
+  padding-inline-end: var(--nexa-space-1);
+}
+.nexa-tags-input__tag-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nexa-tags-input__remove,
+.nexa-tags-input__clear {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--nexa-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.nexa-tags-input__remove {
+  width: 1.5em;
+  height: 1.5em;
+}
+.nexa-tags-input__clear {
+  width: 1.75em;
+  height: 1.75em;
+  color: var(--nexa-color-text-muted);
+}
+.nexa-tags-input__remove > svg,
+.nexa-tags-input__clear > svg {
+  width: 1em;
+  height: 1em;
+}
+.nexa-tags-input__remove:hover:not(:disabled) {
+  background: color-mix(in srgb, currentColor 18%, transparent);
+}
+.nexa-tags-input__clear:hover {
+  background: var(--nexa-color-secondary);
+  color: var(--nexa-color-text);
+}
+/* The whole tag is coloured while its button has focus. */
+.nexa-tags-input__remove:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.nexa-tags-input__clear:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 1px;
+}
+.nexa-tags-input__remove:disabled {
+  cursor: not-allowed;
+}
+
+/* Only for screen readers. */
+.nexa-tags-input__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

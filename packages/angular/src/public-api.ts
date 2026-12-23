@@ -129,3 +129,4 @@ export { NEXA_TIMELINE, NexaTimeline, NexaTimelineIcon, NexaTimelineItem } from 
 export { NEXA_FORM_FIELD, NexaFormField, NexaFormFieldControl } from "./lib/form-field/form-field";
 export { NexaNumberInput } from "./lib/number-input/number-input";
 export { NexaCodeInput } from "./lib/code-input/code-input";
+export { NexaTagsInput } from "./lib/tags-input/tags-input";

@@ -159,3 +159,5 @@ export { NumberInput } from "./number-input/number-input";
 export type { NumberInputProps } from "./number-input/number-input";
 export { CodeInput } from "./code-input/code-input";
 export type { CodeInputProps } from "./code-input/code-input";
+export { TagsInput } from "./tags-input/tags-input";
+export type { TagsInputProps } from "./tags-input/tags-input";
