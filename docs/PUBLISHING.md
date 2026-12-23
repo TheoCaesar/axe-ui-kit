@@ -7,16 +7,16 @@ and every later one. Checked against the npm, pnpm and Changesets docs on 23 Dec
 
 Version 0.1.0 of all four packages went live on 23 December 2026.
 
-| Step                                        | Who    | Status                                             |
-| ------------------------------------------- | ------ | -------------------------------------------------- |
-| 1. Create an npm account                    | You    | Done                                               |
-| 2. Create the free organization `nexa-ui`   | You    | Done                                               |
-| 3. Turn on two-factor sign-in               | You    | Needed for step 8, so check that it's on           |
-| 4. Prepare the packages (names, licence, …) | Claude | Done                                               |
-| 5. Check the packages                       | Claude | Done, see step 58 of the [build log](BUILD_LOG.md) |
-| 6. Push to GitHub and see the checks pass   | You    | Done                                               |
-| 7. Publish version 0.1.0                    | You    | Done                                               |
-| 8. Let GitHub publish later versions        | Both   | The workflow is ready. Your settings: **to do**    |
+| Step                                        | Who    | Status                                                     |
+| ------------------------------------------- | ------ | ---------------------------------------------------------- |
+| 1. Create an npm account                    | You    | Done                                                       |
+| 2. Create the free organization `nexa-ui`   | You    | Done                                                       |
+| 3. Turn on two-factor sign-in               | You    | Needed for step 8, so check that it's on                   |
+| 4. Prepare the packages (names, licence, …) | Claude | Done                                                       |
+| 5. Check the packages                       | Claude | Done, see step 58 of the [build log](BUILD_LOG.md)         |
+| 6. Push to GitHub and see the checks pass   | You    | Done                                                       |
+| 7. Publish version 0.1.0                    | You    | Done                                                       |
+| 8. Let GitHub publish later versions        | Both   | Step 8a: done. Step 8b: **to do**, at the release of 0.2.0 |
 
 **Releasing a new version?** Go to [Releasing later versions](#releasing-later-versions). Steps 1 to 7 explain how the first
 release was made.
@@ -240,6 +240,11 @@ If you ever rename the GitHub repo or `release.yml`, change it on npm too, and t
 
 ## Releasing later versions
 
+There are two branches. `dev` is where the work happens, and pushing it releases nothing. `main` is what the world sees: a push
+to it updates the docs site and starts a release.
+
+**While you work, on `dev`:**
+
 1. **Change the code**, then write down what changed. It asks which packages, and patch, minor or major:
 
    ```powershell
@@ -253,17 +258,32 @@ If you ever rename the GitHub repo or `release.yml`, change it on npm too, and t
    git push
    ```
 
-3. **GitHub runs all the checks**, then opens a pull request called **Version Packages**. It raises the versions and writes
-   the changelogs. Push more changes and it updates itself, so you can collect several in one release.
-4. **Read it** when you want to release. If it shows **Approve workflows to run**, click that to run the checks on it too.
-   Does it raise a package that never had an automatic release? Then do step 8b for that package now.
-5. **Merge it.** That is your approval: GitHub runs the checks once more and publishes to npm. It also adds the version tags
-   and a page per version under [Releases](https://github.com/TheoCaesar/axe-ui-kit/releases).
-6. **Get the new versions on your laptop**, so your next change starts from them:
+**When you want to release:**
+
+3. **Wait for the green tick** of your last push on the [Actions page](https://github.com/TheoCaesar/axe-ui-kit/actions).
+4. **Bring `dev` to `main`.** This sends your `dev` to the `main` on GitHub, without switching branches on your laptop. If
+   `main` has something that `dev` doesn't, GitHub refuses and nothing changes. Then do step 7 first.
 
    ```powershell
-   git pull
+   git push origin dev:main
    ```
+
+   GitHub runs all the checks, then opens a pull request called **Version Packages**. It raises the versions and writes the
+   changelogs. Nothing is on npm yet. Bring more changes to `main` and it updates itself.
+
+5. **Read it**, on the [pull requests page](https://github.com/TheoCaesar/axe-ui-kit/pulls). If it shows **Approve workflows to
+   run**, click that to run the checks on it too. Does it raise a package that never had an automatic release? Then do step 8b
+   for that package now.
+6. **Merge it.** That is your approval: GitHub runs the checks once more and publishes to npm. It also adds the version tags
+   and a page per version under [Releases](https://github.com/TheoCaesar/axe-ui-kit/releases).
+7. **Get the new versions on your laptop**, on `dev`, so your next change starts from them:
+
+   ```powershell
+   git pull --no-rebase origin main
+   ```
+
+Do steps 4 to 6 on the same day: the docs site shows the new components right after step 4, but people can only install them
+after step 6.
 
 Follow it on the [Actions page](https://github.com/TheoCaesar/axe-ui-kit/actions), under "Release".
 

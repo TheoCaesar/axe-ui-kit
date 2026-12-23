@@ -72,7 +72,7 @@ one line for the changelog. Commit the generated `.changeset/*.md` file with you
 
 ## Releasing to npm
 
-1. Push to `main` with a changeset. GitHub runs the checks and opens the pull request "Version Packages", which raises
+1. Bring `dev` to `main` (`git push origin dev:main`), with changesets. GitHub runs the checks and opens the pull request "Version Packages", which raises
    the versions and writes the changelogs.
 2. Merge that pull request. GitHub runs the checks again and publishes to npm (`.github/workflows/release.yml`).
 

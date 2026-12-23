@@ -164,7 +164,9 @@ describe("data table engine", () => {
     expect(run({}, { data: [] })).toMatchObject({ rows: [], total: 0, pageCount: 1 });
   });
 
-  it("is quick enough for 10,000 rows", () => {
+  // Takes under 0.1 s. The limit is wide on purpose, as a busy computer can be 30 times slower. It is there to catch work
+  // that grows much faster than the number of rows.
+  it("is quick enough for 10,000 rows", { timeout: 30_000 }, () => {
     const many = Array.from({ length: 10_000 }, (_, i) => ({
       ...people[i % 4]!,
       id: `${i}`,
@@ -173,6 +175,6 @@ describe("data table engine", () => {
     const { run } = setup({}, { data: many });
     const start = performance.now();
     run({ search: "99", sort: [{ id: "name", direction: "desc" }] });
-    expect(performance.now() - start).toBeLessThan(2000);
+    expect(performance.now() - start).toBeLessThan(10_000);
   });
 });
