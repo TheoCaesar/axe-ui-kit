@@ -161,3 +161,5 @@ export { CodeInput } from "./code-input/code-input";
 export type { CodeInputProps } from "./code-input/code-input";
 export { TagsInput } from "./tags-input/tags-input";
 export type { TagsInputProps } from "./tags-input/tags-input";
+export { FileUpload } from "./file-upload/file-upload";
+export type { FileUploadProps } from "./file-upload/file-upload";

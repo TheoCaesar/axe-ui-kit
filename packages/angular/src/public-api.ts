@@ -130,3 +130,4 @@ export { NEXA_FORM_FIELD, NexaFormField, NexaFormFieldControl } from "./lib/form
 export { NexaNumberInput } from "./lib/number-input/number-input";
 export { NexaCodeInput } from "./lib/code-input/code-input";
 export { NexaTagsInput } from "./lib/tags-input/tags-input";
+export { NexaFileUpload } from "./lib/file-upload/file-upload";

@@ -1,0 +1,276 @@
+/*
+ * FileUpload styles. Class names come from @nexa-ui/core (getFileUploadClassName).
+ * The native file field covers the whole zone and is invisible.
+ */
+
+.nexa-file-upload,
+.nexa-file-upload *,
+.nexa-file-upload *::before,
+.nexa-file-upload *::after {
+  box-sizing: border-box;
+}
+
+.nexa-file-upload {
+  --_border: var(--nexa-color-border);
+  --_accent: var(--nexa-color-primary);
+  --_py: var(--nexa-space-6);
+  --_font-size: var(--nexa-font-size-md);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexa-space-1);
+  /* Not a fixed width: that would push a narrow page wider. */
+  width: 100%;
+  max-width: 26rem;
+  font-family: var(--nexa-font-family);
+  color: var(--nexa-color-text);
+}
+.nexa-file-upload--full-width {
+  max-width: none;
+}
+.nexa-file-upload--sm {
+  --_py: var(--nexa-space-4);
+  --_font-size: var(--nexa-font-size-sm);
+}
+.nexa-file-upload--lg {
+  --_py: 2.5rem;
+  --_font-size: var(--nexa-font-size-lg);
+}
+
+.nexa-file-upload__zone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--nexa-space-1);
+  padding: var(--_py) var(--nexa-space-4);
+  border: 1.5px dashed var(--nexa-color-border-hover);
+  border-radius: var(--nexa-radius-lg);
+  background: var(--nexa-color-surface);
+  font-size: var(--_font-size);
+  text-align: center;
+  transition:
+    border-color var(--nexa-motion-duration-fast) var(--nexa-motion-easing),
+    background-color var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
+}
+.nexa-file-upload__zone:hover,
+.nexa-file-upload__zone[data-dragging] {
+  border-color: var(--_accent);
+}
+.nexa-file-upload__zone[data-dragging] {
+  border-style: solid;
+  background: var(--nexa-color-primary-subtle);
+}
+.nexa-file-upload__zone:focus-within:has(:focus-visible) {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 2px;
+}
+.nexa-file-upload__native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+/* The browser's own button inside has its own cursor. */
+.nexa-file-upload__native::file-selector-button {
+  cursor: pointer;
+}
+
+.nexa-file-upload__icon {
+  display: inline-flex;
+  color: var(--nexa-color-text-muted);
+}
+.nexa-file-upload__icon > svg {
+  width: 1.75em;
+  height: 1.75em;
+}
+.nexa-file-upload__zone[data-dragging] .nexa-file-upload__icon {
+  color: var(--nexa-color-primary-text);
+}
+.nexa-file-upload__browse {
+  color: var(--nexa-color-primary-text);
+  font-weight: var(--nexa-font-weight-medium);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.nexa-file-upload__hint {
+  color: var(--nexa-color-text-muted);
+  font-size: var(--nexa-font-size-sm);
+}
+
+/* Only a button */
+.nexa-file-upload--button .nexa-file-upload__zone {
+  flex-direction: row;
+  align-self: flex-start;
+  gap: var(--nexa-space-2);
+  padding: var(--nexa-space-2) var(--nexa-space-4);
+  border: 1px solid var(--_border);
+  border-radius: var(--nexa-radius-md);
+  font-weight: var(--nexa-font-weight-medium);
+}
+.nexa-file-upload--button .nexa-file-upload__zone:hover {
+  border-color: var(--nexa-color-border-hover);
+  background: var(--nexa-color-surface-muted);
+}
+.nexa-file-upload--button .nexa-file-upload__icon > svg {
+  width: 1.125em;
+  height: 1.125em;
+}
+
+/* The chosen files */
+.nexa-file-upload__list {
+  /* Long names are cut off; they never make the field wider. */
+  contain: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexa-space-2);
+  margin: var(--nexa-space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.nexa-file-upload__file {
+  display: flex;
+  align-items: center;
+  gap: var(--nexa-space-3);
+  padding: var(--nexa-space-2) var(--nexa-space-3);
+  border: 1px solid var(--nexa-color-border);
+  border-radius: var(--nexa-radius-md);
+  background: var(--nexa-color-surface);
+  font-size: var(--nexa-font-size-sm);
+}
+.nexa-file-upload__file[data-status="error"] {
+  border-color: var(--nexa-color-danger);
+}
+.nexa-file-upload__preview {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--nexa-radius-sm);
+  background: var(--nexa-color-surface-muted);
+  color: var(--nexa-color-text-muted);
+  object-fit: cover;
+}
+.nexa-file-upload__preview > svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.nexa-file-upload__details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+.nexa-file-upload__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nexa-file-upload__meta {
+  color: var(--nexa-color-text-muted);
+  font-size: var(--nexa-font-size-xs);
+}
+.nexa-file-upload__file[data-status="error"] .nexa-file-upload__meta {
+  color: var(--nexa-color-danger);
+}
+.nexa-file-upload__file[data-status="done"] .nexa-file-upload__meta {
+  color: var(--nexa-color-success-text);
+}
+.nexa-file-upload__progress {
+  width: 100%;
+  height: 0.25rem;
+  margin-block-start: 0.125rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--nexa-radius-full);
+  background: var(--nexa-color-secondary);
+  accent-color: var(--nexa-color-primary);
+  appearance: none;
+}
+.nexa-file-upload__progress::-webkit-progress-bar {
+  background: transparent;
+}
+.nexa-file-upload__progress::-webkit-progress-value {
+  border-radius: var(--nexa-radius-full);
+  background: var(--nexa-color-primary);
+  transition: width var(--nexa-motion-duration-normal) var(--nexa-motion-easing);
+}
+.nexa-file-upload__progress::-moz-progress-bar {
+  background: var(--nexa-color-primary);
+}
+.nexa-file-upload__progress:indeterminate {
+  background: linear-gradient(
+      90deg,
+      transparent,
+      var(--nexa-color-primary) 40%,
+      var(--nexa-color-primary) 60%,
+      transparent
+    )
+    0 0 / 50% 100% no-repeat var(--nexa-color-secondary);
+  animation: nexa-file-progress 1.2s linear infinite;
+}
+.nexa-file-upload__remove {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--nexa-radius-sm);
+  background: transparent;
+  color: var(--nexa-color-text-muted);
+  cursor: pointer;
+}
+.nexa-file-upload__remove > svg {
+  width: 1rem;
+  height: 1rem;
+}
+.nexa-file-upload__remove:hover:not(:disabled) {
+  background: var(--nexa-color-secondary);
+  color: var(--nexa-color-text);
+}
+.nexa-file-upload__remove:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 1px;
+}
+
+/* States */
+.nexa-file-upload--invalid .nexa-file-upload__zone {
+  border-color: var(--nexa-color-danger);
+}
+.nexa-file-upload--disabled {
+  opacity: 0.55;
+}
+.nexa-file-upload--disabled .nexa-file-upload__native,
+.nexa-file-upload--disabled .nexa-file-upload__native::file-selector-button,
+.nexa-file-upload--disabled .nexa-file-upload__remove {
+  cursor: not-allowed;
+}
+.nexa-file-upload--disabled .nexa-file-upload__zone:hover {
+  border-color: var(--nexa-color-border-hover);
+}
+
+@keyframes nexa-file-progress {
+  from {
+    background-position: -100% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nexa-file-upload__zone,
+  .nexa-file-upload__progress::-webkit-progress-value {
+    transition: none;
+  }
+  .nexa-file-upload__progress:indeterminate {
+    animation-duration: 4s;
+  }
+}
