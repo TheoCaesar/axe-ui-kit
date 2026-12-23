@@ -1,0 +1,54 @@
+---
+title: Kanban
+description: Columns with cards that you drag from one to the other.
+group: Display
+react: [Kanban]
+angular: [NEXA_KANBAN]
+angularApi: [NexaKanban, NexaKanbanCard, NexaKanbanActions]
+types: [KanbanColumnInput, KanbanCardInput, KanbanLabelInput]
+keywords: [board, drag and drop, dnd, sortable, trello, tasks, cards]
+wide: true
+---
+
+## Examples
+
+Drag with the mouse, or hold a card for a moment with your finger. Near an edge, the board scrolls. <kbd>Escape</kbd> puts the
+card back.
+
+You own the columns. After a drop you get all of them back as they are now, and the board only shows what you give it.
+
+### Adding and opening cards
+
+<span class="for-react">`onMove`</span><span class="for-angular">`itemMove`</span> tells only what moved, which is handy to save it on a server.
+
+<Example name="kanban/add-and-open" wide />
+
+### Limits and rules
+
+`limit` shows how many cards a column should have at most. With `enforceLimits` a full column refuses more. Write your own
+rule with `canDrop`.
+
+<Example name="kanban/rules" wide />
+
+### Your own cards
+
+<Example name="kanban/own-cards" wide />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Goes to the cards |
+| Arrow keys | Go from card to card |
+| <kbd>Space</kbd> | Picks up a card, and drops it |
+| Arrow keys, with a card picked up | Move it in its column or to another |
+| <kbd>Escape</kbd> | Puts it back |
+| <kbd>Enter</kbd> | Opens the card, or picks it up when there is nothing to open |
+
+With `reorderColumns`, the dots before a title work the same way for the column.
+
+## Accessibility
+
+- Give the board a name with <span class="for-react">`aria-label`</span><span class="for-angular">`ariaLabel`</span>.
+- Everything you can do with the mouse also works with the keyboard. Screen readers hear where a card is, such as "position 2 of
+  3 in Doing". Translate those sentences with `labels`.

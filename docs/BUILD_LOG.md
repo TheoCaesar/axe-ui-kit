@@ -2421,3 +2421,57 @@ There is again one commit per component, one for the docs, and one for the Ratin
 ```powershell
 git push -u origin dev
 ```
+
+## Step 65. Tree view, Carousel and Kanban board
+
+**What:** TreeView, Carousel and Kanban, for React and Angular, each with stories, tests and a docs page. This is batch 4 of 4, on
+the branch `dev`. With these, all 24 components of the plan are there.
+
+| Component | React                                        | Angular                                                        |
+| --------- | -------------------------------------------- | -------------------------------------------------------------- |
+| TreeView  | `<TreeView items={…} onItemPress={…} />`     | `<nexa-tree-view [items]="…" (itemPress)="…" />`               |
+| Carousel  | `<Carousel aria-label="…"><CarouselSlide>…`  | `<section nexaCarousel ariaLabel="…"><div nexaCarouselSlide>…` |
+| Kanban    | `<Kanban columns={…} onColumnsChange={…} />` | `<nexa-kanban [(columns)]="…" />`                              |
+
+**How and why:**
+
+- **TreeView turns the tree into a flat list first.** `getTreeNodes` in core gives only the rows you can see, from top to bottom,
+  each with its level. Then "next row" is just the next one in the list. Screen readers get the level from `aria-level`.
+- **A row with checkboxes inside has no state of its own.** It looks at the rows inside: all ticked, none, or some
+  (`getTreeCheckState`). So the two can never disagree.
+- **Carousel lets the browser scroll.** The slides are in a box that really scrolls, and CSS (`scroll-snap-type`) makes it stop at
+  a slide. So a finger and a trackpad work without any code. JavaScript only adds the arrows, the dots and dragging with a
+  mouse.
+- **A Carousel that moves by itself needs a pause button.** That is a rule of WCAG, the guidelines for accessible websites. It also
+  waits under the mouse, and doesn't start for people who asked for less movement.
+- **Kanban doesn't use the drag and drop of the browser.** That doesn't work with a finger. `attachKanban` uses pointer events,
+  which are the same for a mouse, a pen and a finger. A finger has to rest a moment first, because moving at once means
+  scrolling.
+- **While you drag, Kanban shows a "draft".** `getKanbanDraft` makes the columns as they would be after dropping. Your own data
+  only changes when you let go, so Escape has nothing to undo. The keyboard uses the same draft.
+
+**Found in a real browser, not by the tests:**
+
+- A Carousel inside something hidden, such as a closed tab, has no width. It thought there was one slide, and forgot where it
+  should start. Now it waits until it shows. There is a test for it.
+
+**Also changed:** React tests may take 20 seconds, like the Angular ones (`packages/react/vitest.config.ts`).
+
+**Check:** 893 tests, lint, types and all builds. In a real browser, in React and Angular: every story in light and dark, on a
+320 px wide screen and from right to left. Dragging was tried with a mouse, with simulated touch and with the keyboard, not yet on a real phone.
+
+```powershell
+pnpm turbo run build test lint check-types build-storybook --concurrency=3
+```
+
+Look at them yourself:
+
+```powershell
+pnpm docs:dev
+```
+
+There is one commit per component and one for the docs. You do the push yourself:
+
+```powershell
+git push -u origin dev
+```

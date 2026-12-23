@@ -1,0 +1,51 @@
+---
+title: Carousel
+description: A strip of slides that people scroll through.
+group: Display
+react: [Carousel, CarouselSlide]
+angular: [NEXA_CAROUSEL]
+angularApi: [NexaCarousel, NexaCarouselSlide, NexaCarouselDot]
+keywords: [slider, slideshow, gallery, swiper, banner]
+wide: true
+---
+
+## Examples
+
+A slide can hold anything: a picture, a card or text. People can use the arrows, the dots, a finger, a trackpad, the
+keyboard, or drag with the mouse.
+
+### Several slides in view
+
+With 2.3 slides in view, the next one sticks out, so people see that there is more. <span class="for-react">`step="view"`</span><span class="for-angular">`stepBy="view"`</span> makes
+the arrows go further.
+
+<Example name="carousel/several" wide />
+
+### Moving by itself
+
+It waits under the mouse, while something in it has keyboard focus, and in a tab you don't look at. The button in the corner
+stops it.
+
+<Example name="carousel/autoplay" wide />
+
+### Your own dots and buttons
+
+<Example name="carousel/controlled" wide />
+
+### Up and down
+
+<Example name="carousel/vertical" wide />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>←</kbd> <kbd>→</kbd> | Previous or next slide, when the slides have focus |
+| <kbd>↑</kbd> <kbd>↓</kbd> | The same for a vertical one |
+| <kbd>Home</kbd> <kbd>End</kbd> | First or last slide |
+
+## Accessibility
+
+- Give it a name with <span class="for-react">`aria-label`</span><span class="for-angular">`ariaLabel`</span>, and pictures an `alt`.
+- It doesn't start by itself for people who asked their computer for less movement.
+- Many people never see the second slide. Don't put anything important only there.

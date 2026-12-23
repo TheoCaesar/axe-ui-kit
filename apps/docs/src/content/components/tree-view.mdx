@@ -1,0 +1,54 @@
+---
+title: TreeView
+description: Rows inside rows, such as folders and files.
+group: Display
+react: [TreeView]
+angular: [NEXA_TREE_VIEW]
+angularApi: [NexaTreeView, NexaTreeItem]
+types: [TreeItemInput]
+keywords: [tree, folders, files, hierarchy, nested list, explorer]
+---
+
+## Examples
+
+You give it a list of rows, and every row can have `children`. The `value` of a row must be unique in the whole tree.
+
+### Checkboxes
+
+Ticking a row also ticks everything inside it. A row with only some ticked shows a line. Turn that off with
+`cascade`.
+
+<Example name="tree-view/checkboxes" wide />
+
+### Search
+
+`query` keeps the rows that match and opens the rows around them.
+
+<Example name="tree-view/search" wide />
+
+### Rows from a server
+
+Give a row `lazy`, and `loadChildren` fetches what is inside, the first time it opens. If that fails, the row closes and says
+so, and opening it tries again.
+
+<Example name="tree-view/server" wide />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>↑</kbd> <kbd>↓</kbd> | Previous or next row |
+| <kbd>→</kbd> | Opens a row, or goes to the first row inside |
+| <kbd>←</kbd> | Closes a row, or goes to the row around it |
+| <kbd>Home</kbd> <kbd>End</kbd> | First or last row |
+| <kbd>Enter</kbd> | The same as a click |
+| <kbd>Space</kbd> | Ticks or selects |
+| Letters | Goes to the next row that starts with them |
+| <kbd>*</kbd> | Opens all rows on this level |
+| <kbd>Shift</kbd> + <kbd>↑</kbd> <kbd>↓</kbd>, <kbd>Ctrl</kbd> + <kbd>A</kbd> | Selects more, with `selection="multiple"` |
+
+## Accessibility
+
+- Give it a name with <span class="for-react">`aria-label`</span><span class="for-angular">`ariaLabel`</span>.
+- The whole tree is one stop for the Tab key.
+- Don't use it for the menu of a website. A [Sidebar](/components/sidebar/) has links, and works better for that.

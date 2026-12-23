@@ -25,6 +25,7 @@ import {
   FileUpload,
   FormField,
   Input,
+  Kanban,
   List,
   ListItem,
   Navbar,
@@ -62,6 +63,7 @@ import {
   TimePicker,
   ToggleGroup,
   ToggleGroupItem,
+  TreeView,
 } from "@nexa-ui/react";
 import type { CSSProperties, ReactNode } from "react";
 
@@ -401,5 +403,68 @@ export const previews: Record<string, () => ReactNode> = {
       </span>
       <span style={{ padding: "2px 6px" }}>Invite people</span>
     </Panel>
+  ),
+  "tree-view": () => (
+    <TreeView
+      aria-label="Files"
+      size="sm"
+      guides
+      style={{ width: "10rem" }}
+      defaultExpanded={["src"]}
+      items={[
+        {
+          value: "src",
+          label: "src",
+          children: [
+            { value: "app", label: "App.tsx" },
+            { value: "main", label: "main.tsx" },
+          ],
+        },
+        { value: "docs", label: "docs", children: [{ value: "guide", label: "Guide" }] },
+      ]}
+    />
+  ),
+  carousel: () => (
+    <div style={{ display: "grid", gap: 10, justifyItems: "center" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+        <span>‹</span>
+        <div
+          style={{
+            width: "9rem",
+            height: "4.5rem",
+            borderRadius: 8,
+            background: "var(--nexa-color-primary-subtle)",
+          }}
+        />
+        <span>›</span>
+      </div>
+      <div style={{ display: "flex", gap: 6 }}>
+        {["primary", "border-hover", "border-hover"].map((color, i) => (
+          <span
+            key={i}
+            style={{ width: 7, height: 7, borderRadius: 7, background: `var(--nexa-color-${color})` }}
+          />
+        ))}
+      </div>
+    </div>
+  ),
+  kanban: () => (
+    <Kanban
+      aria-label="Tasks"
+      size="sm"
+      columnWidth="6.5rem"
+      style={{ width: "14.5rem", overflow: "hidden" }}
+      defaultColumns={[
+        {
+          value: "todo",
+          title: "To do",
+          cards: [
+            { value: "a", title: "Login" },
+            { value: "b", title: "Emails" },
+          ],
+        },
+        { value: "done", title: "Done", cards: [{ value: "c", title: "Logo" }] },
+      ]}
+    />
   ),
 };
