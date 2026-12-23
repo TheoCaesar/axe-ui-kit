@@ -3,9 +3,11 @@ import {
   cx,
   getButtonAttributes,
   getButtonClassName,
+  getGroupedButtonOptions,
   type ButtonOptions,
 } from "@nexa-ui/core";
-import type { ButtonHTMLAttributes, MouseEvent, Ref } from "react";
+import { use, type ButtonHTMLAttributes, type MouseEvent, type Ref } from "react";
+import { ButtonGroupContext } from "../button-group/context";
 
 export interface ButtonProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type" | "disabled" | "color">, ButtonOptions {
@@ -32,7 +34,10 @@ export function Button({
   ref,
   ...rest
 }: ButtonProps) {
-  const options: ButtonOptions = { variant, color, iconOnly, size, type, disabled, loading, fullWidth };
+  const options = getGroupedButtonOptions(
+    { variant, color, iconOnly, size, type, disabled, loading, fullWidth },
+    use(ButtonGroupContext),
+  );
   const handleClick = createButtonClickHandler<MouseEvent<HTMLButtonElement>>(() => options, onClick);
 
   return (

@@ -6,6 +6,8 @@ export { Badge, BadgeAnchor } from "./badge/badge";
 export type { BadgeAnchorProps, BadgeProps } from "./badge/badge";
 export { Button } from "./button/button";
 export type { ButtonProps } from "./button/button";
+export { ButtonGroup, ButtonGroupText } from "./button-group/button-group";
+export type { ButtonGroupProps, ButtonGroupTextProps } from "./button-group/button-group";
 export { Checkbox } from "./checkbox/checkbox";
 export type { CheckboxProps } from "./checkbox/checkbox";
 export { Input } from "./input/input";

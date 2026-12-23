@@ -5,6 +5,7 @@ export { NEXA_ALERT, NexaAlert, NexaAlertAction, NexaAlertIcon } from "./lib/ale
 export { NEXA_AVATAR, NexaAvatar, NexaAvatarFallback, NexaAvatarGroup } from "./lib/avatar/avatar";
 export { NexaBadge, NexaBadgeAnchor } from "./lib/badge/badge";
 export { NexaButton } from "./lib/button/button";
+export { NEXA_BUTTON_GROUP, NexaButtonGroup, NexaButtonGroupText } from "./lib/button-group/button-group";
 export { NexaCheckbox } from "./lib/checkbox/checkbox";
 export { NexaInput } from "./lib/input/input";
 export { NexaPasswordInput, passwordRulesValidator } from "./lib/input/password-input";

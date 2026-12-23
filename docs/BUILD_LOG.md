@@ -2590,3 +2590,32 @@ pnpm turbo run build test lint check-types build-storybook --concurrency=2
 
 Look at it: in Storybook, DataTable has "Scroll Body", "Scroll In Parent", "Pagination Place" and "Menus And Popovers", and
 Pagination has "Split" and "Alignment".
+
+## Step 69. Docs that keep working during a build, and Button group
+
+**Why:** the components page of the docs crashed with "Element type is invalid … got: undefined". It already showed the event
+calendar, while `packages/react/dist` was still the build from before it.
+
+**How:** a small Vite plugin in `apps/docs/astro.config.ts`. While you develop, `@nexa-ui/react` and `@nexa-ui/core` now point to
+their `src/` folder. So there is no moment without a finished build, and you see a change in the kit at once. The real website
+(`pnpm docs:build`) still uses `dist/`, just like the people who install the kit. Angular needs its own compiler, so its examples
+still come from `dist/`.
+
+**Button group** joins buttons that belong together:
+
+| React | Angular |
+| --- | --- |
+| `<ButtonGroup variant="secondary"><Button>…` | `<nexa-button-group variant="secondary"><button nexaButton>…` |
+
+- **The group gives its look to the buttons**, so you write `variant`, `color`, `size` and `disabled` once. In React that goes
+  through a context, in Angular the button asks for the group around it with `inject`. In core, `getGroupedButtonOptions` decides:
+  the button's own choice first, then the group's.
+- **It is not a ToggleGroup.** These buttons do something, they don't stay pressed. So each one is its own Tab stop.
+- **A split button** is a group with a button and a menu.
+
+**Check:** 925 tests, lint, types and all builds, in a clean copy of the repository. In a real browser, in React and Angular: every
+story, on a 300 px wide screen, from right to left and in the dark theme.
+
+```powershell
+pnpm turbo run build test lint check-types build-storybook --concurrency=3
+```

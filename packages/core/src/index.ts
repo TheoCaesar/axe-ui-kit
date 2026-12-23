@@ -4,6 +4,7 @@ export * from "./avatar/avatar";
 export * from "./badge/badge";
 export * from "./breadcrumb/breadcrumb";
 export * from "./button/button";
+export * from "./button-group/button-group";
 export * from "./calendar/calendar";
 export * from "./calendar/dates";
 export * from "./card/card";

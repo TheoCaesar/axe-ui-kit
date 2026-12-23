@@ -2,6 +2,7 @@ import { DestroyRef, ElementRef, Component, booleanAttribute, computed, inject, 
 import {
   getButtonAttributes,
   getButtonClassName,
+  getGroupedButtonOptions,
   isButtonInert,
   type ButtonColor,
   type ButtonOptions,
@@ -9,6 +10,7 @@ import {
   type ButtonType,
   type ButtonVariant,
 } from "@nexa-ui/core";
+import { NexaButtonGroup } from "../button-group/button-group";
 
 /**
  * Angular wrapper around the headless button in @nexa-ui/core.
@@ -45,8 +47,11 @@ export class NexaButton {
   readonly loading = input(false, { transform: booleanAttribute });
   readonly fullWidth = input(false, { transform: booleanAttribute });
 
-  /** Inputs gathered into the shape the core understands. */
-  protected readonly options = computed<ButtonOptions>(() => ({
+  private readonly group = inject(NexaButtonGroup, { optional: true });
+
+  /** Inputs gathered into the shape the core understands, with those of the group around it. */
+  protected readonly options = computed(() => getGroupedButtonOptions(this.own(), this.group?.options()));
+  private readonly own = computed<ButtonOptions>(() => ({
     variant: this.variant(),
     color: this.color(),
     iconOnly: this.iconOnly(),

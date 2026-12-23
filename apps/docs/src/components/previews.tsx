@@ -8,6 +8,7 @@ import {
   Badge,
   Breadcrumb,
   Button,
+  ButtonGroup,
   Calendar,
   Card,
   CardDescription,
@@ -350,6 +351,13 @@ export const previews: Record<string, () => ReactNode> = {
   ),
   breadcrumb: () => (
     <Breadcrumb size="sm" items={[{ label: "Home" }, { label: "Shoes" }, { label: "Runner" }]} />
+  ),
+  "button-group": () => (
+    <ButtonGroup aria-label="Document" variant="ghost" size="sm">
+      <Button>Edit</Button>
+      <Button>Copy</Button>
+      <Button>Share</Button>
+    </ButtonGroup>
   ),
   "toggle-group": () => (
     <ToggleGroup aria-label="Period" variant="segmented" size="sm" defaultValue={["week"]}>

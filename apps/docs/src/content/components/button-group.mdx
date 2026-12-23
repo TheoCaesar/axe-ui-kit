@@ -1,0 +1,34 @@
+---
+title: ButtonGroup
+description: Buttons that belong together, joined into one.
+group: Inputs
+react: [ButtonGroup, ButtonGroupText]
+angular: [NEXA_BUTTON_GROUP, NexaButton]
+angularApi: [NexaButtonGroup, NexaButtonGroupText]
+keywords: [split button, toolbar, button bar, joined buttons]
+---
+
+## Examples
+
+`variant`, `color`, `size` and `disabled` on the group count for every [Button](../button/) in it. A button can still choose its
+own look.
+
+Do the buttons stay pressed, to choose something? Then use a [ToggleGroup](../toggle-group/).
+
+### Split button
+
+The main action, with a [Menu](../menu/) for the others.
+
+<Example name="button-group/split-button" />
+
+### With a text
+
+<Example name="button-group/with-text" />
+
+## Keyboard
+
+Every button is its own stop for <kbd>Tab</kbd>. <kbd>Space</kbd> or <kbd>Enter</kbd> presses it.
+
+## Accessibility
+
+- Give the group an `aria-label` that says what the buttons are for, and every button with only an icon too.
