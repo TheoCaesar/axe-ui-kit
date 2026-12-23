@@ -28,6 +28,7 @@ export * from "./dialog/dialog";
 export * from "./divider/divider";
 export * from "./drawer/drawer";
 export * from "./empty-state/empty-state";
+export * from "./form-field/form-field";
 export * from "./input/input";
 export * from "./input/password";
 export * from "./list/list";

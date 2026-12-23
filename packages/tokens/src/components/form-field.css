@@ -1,0 +1,153 @@
+/*
+ * FormField styles. Class names come from @nexa-ui/core (getFormFieldClassName).
+ * A bare <input>, <select> or <textarea> inside also gets the look of the kit.
+ */
+
+.nexa-form-field,
+.nexa-form-field *,
+.nexa-form-field *::before,
+.nexa-form-field *::after {
+  box-sizing: border-box;
+}
+
+.nexa-form-field {
+  --_height: 2.5rem;
+  --_px: var(--nexa-space-3);
+  --_font-size: var(--nexa-font-size-md);
+  --_border: var(--nexa-color-border);
+  --_border-hover: var(--nexa-color-border-hover);
+  --_accent: var(--nexa-color-primary);
+
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--nexa-space-1);
+  min-width: min(12rem, 100%);
+  font-family: var(--nexa-font-family);
+  color: var(--nexa-color-text);
+}
+.nexa-form-field--full-width {
+  display: flex;
+  width: 100%;
+}
+.nexa-form-field--sm {
+  --_height: 2rem;
+  --_px: var(--nexa-space-2);
+  --_font-size: var(--nexa-font-size-sm);
+}
+.nexa-form-field--lg {
+  --_height: 3rem;
+  --_px: var(--nexa-space-4);
+  --_font-size: var(--nexa-font-size-lg);
+}
+
+.nexa-form-field__label {
+  font-size: var(--nexa-font-size-sm);
+  font-weight: var(--nexa-font-weight-medium);
+}
+.nexa-form-field__required {
+  margin-inline-start: 0.125rem;
+  color: var(--nexa-color-danger);
+}
+.nexa-form-field__optional {
+  color: var(--nexa-color-text-muted);
+  font-weight: 400;
+}
+.nexa-form-field--hide-label .nexa-form-field__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.nexa-form-field__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexa-space-1);
+  min-width: 0;
+}
+.nexa-form-field__control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nexa-space-2);
+}
+.nexa-form-field__control > * {
+  min-width: 0;
+}
+.nexa-form-field--full-width .nexa-form-field__control > :only-child {
+  flex: 1;
+}
+
+.nexa-form-field__helper,
+.nexa-form-field__error {
+  margin: 0;
+  font-size: var(--nexa-font-size-xs);
+  color: var(--nexa-color-text-muted);
+}
+.nexa-form-field__error {
+  color: var(--nexa-color-danger);
+}
+
+/*
+ * Plain HTML controls: those without classes of their own. Angular forms add classes such as "ng-invalid", which
+ * don't count. :where() has no weight, so your own CSS always wins.
+ */
+:where(.nexa-form-field__control)
+  > :where(
+    input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"]),
+    select,
+    textarea
+  ):where(:not([class]), [class^="ng-"]) {
+  flex: 1;
+  min-height: var(--_height);
+  padding: var(--nexa-space-2) var(--_px);
+  border: 1px solid var(--_border);
+  border-radius: var(--nexa-radius-md);
+  background: var(--nexa-color-surface);
+  color: inherit;
+  font: inherit;
+  font-size: var(--_font-size);
+}
+:where(.nexa-form-field__control)
+  > :where(input, select, textarea):where(:not([class]), [class^="ng-"]):hover:enabled {
+  border-color: var(--_border-hover);
+}
+:where(.nexa-form-field__control)
+  > :where(input, select, textarea):where(:not([class]), [class^="ng-"]):focus-visible {
+  border-color: var(--_accent);
+  outline: 1px solid var(--_accent);
+  outline-offset: 0;
+}
+:where(.nexa-form-field__control) > :where(input):where(:not([class]), [class^="ng-"]) {
+  accent-color: var(--nexa-color-primary);
+}
+
+/* States */
+.nexa-form-field--invalid {
+  --_border: var(--nexa-color-danger);
+  --_border-hover: var(--nexa-color-danger);
+  --_accent: var(--nexa-color-danger);
+}
+.nexa-form-field--disabled .nexa-form-field__label,
+.nexa-form-field--disabled .nexa-form-field__helper,
+.nexa-form-field--disabled .nexa-form-field__control > :where(:not([class]), [class^="ng-"]) {
+  opacity: 0.55;
+}
+
+/* Label next to the control */
+@media (min-width: 30rem) {
+  .nexa-form-field--horizontal {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--nexa-space-4);
+  }
+  .nexa-form-field--horizontal .nexa-form-field__label {
+    flex: 0 0 var(--nexa-form-field-label-width, 8rem);
+    padding-block-start: calc((var(--_height) - 1.25rem) / 2);
+  }
+  .nexa-form-field--horizontal .nexa-form-field__main {
+    flex: 1;
+  }
+}
