@@ -47,7 +47,15 @@ import {
  */
 
 export const EVENT_CALENDAR_VIEWS = ["month", "week", "day", "agenda"] as const;
-export const EVENT_CALENDAR_COLORS = ["primary", "neutral", "success", "warning", "danger", "info"] as const;
+export const EVENT_CALENDAR_COLORS = [
+  "primary",
+  "accent",
+  "neutral",
+  "success",
+  "warning",
+  "danger",
+  "info",
+] as const;
 
 export type EventCalendarView = (typeof EVENT_CALENDAR_VIEWS)[number];
 export type EventCalendarColor = (typeof EVENT_CALENDAR_COLORS)[number];

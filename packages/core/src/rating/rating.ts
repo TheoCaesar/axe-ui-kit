@@ -22,7 +22,7 @@ import { resolveOptions } from "../utils/resolve";
  * Native radios give the arrow keys, forms and screen readers for free.
  */
 
-export const RATING_COLORS = ["warning", "primary", "danger", "success", "neutral"] as const;
+export const RATING_COLORS = ["warning", "primary", "accent", "danger", "success", "neutral"] as const;
 export type RatingColor = (typeof RATING_COLORS)[number];
 
 export interface RatingOptions {

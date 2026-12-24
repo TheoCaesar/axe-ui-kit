@@ -19,7 +19,7 @@ import { attachRovingFocus, type RovingContainer } from "../utils/roving-focus";
 
 export const TOGGLE_SIZES = ["sm", "md", "lg"] as const;
 export const TOGGLE_GROUP_VARIANTS = ["outline", "segmented", "ghost"] as const;
-export const TOGGLE_COLORS = ["neutral", "primary"] as const;
+export const TOGGLE_COLORS = ["neutral", "primary", "accent"] as const;
 export const TOGGLE_GROUP_SELECTIONS = ["single", "multiple"] as const;
 export const TOGGLE_GROUP_ORIENTATIONS = ["horizontal", "vertical"] as const;
 

@@ -1,0 +1,29 @@
+---
+title: Theme builder
+description: Pick your brand colours, see them on real components, and copy the theme.
+order: 4.5
+keywords: [colors, colours, brand, palette, generator, accent, secondary color, contrast, finance, dark mode, preset]
+---
+
+You choose one or two brand colours. The builder makes the shades for pointing, soft backgrounds and text, for the light and the
+dark theme. The result works for React and Angular.
+
+<ThemeBuilder />
+
+## Use it
+
+1. Copy the CSS into a file, such as `theme.css`.
+2. Load that file **after** the styles of nexa-ui. [Theming](../theming/#make-your-own-theme) shows where.
+
+Or let your app make the theme with the code under **TypeScript**. That is handy when every customer has their own colours.
+[More about that](../theming/#make-a-theme-in-code).
+
+## Good to know
+
+- **Your light theme uses your colours exactly as they are.** The dark theme gets lighter versions, because a dark blue is hard to
+  see on a dark page.
+- **Text on your colours is always readable.** The builder takes white or a very dark colour, whichever has enough contrast.
+- **Very light colours**, such as yellow, are fine for buttons but hard to see as a thin line on a white page. The builder tells you,
+  and "Fix it" makes the colour darker.
+- **Use the second colour sparingly.** It works best for what should stand out next to your main colour. Two colours that both shout
+  make it harder to see what matters.

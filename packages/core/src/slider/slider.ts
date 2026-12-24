@@ -26,7 +26,7 @@ import { resolveOptions } from "../utils/resolve";
  */
 
 export const SLIDER_SIZES = ["sm", "md", "lg"] as const;
-export const SLIDER_COLORS = ["primary", "neutral", "success", "warning", "danger"] as const;
+export const SLIDER_COLORS = ["primary", "accent", "neutral", "success", "warning", "danger"] as const;
 export const SLIDER_TRACKS = ["normal", "inverted", "none"] as const;
 export const SLIDER_BUBBLES = ["auto", "always", "off"] as const;
 

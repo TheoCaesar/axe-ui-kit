@@ -27,7 +27,7 @@ import { resolveOptions } from "../utils/resolve";
  */
 
 export const CHIP_VARIANTS = ["subtle", "solid", "outline"] as const;
-export const CHIP_COLORS = ["neutral", "primary", "success", "warning", "danger", "info"] as const;
+export const CHIP_COLORS = ["neutral", "primary", "accent", "success", "warning", "danger", "info"] as const;
 export const CHIP_SIZES = ["sm", "md", "lg"] as const;
 export const CHIP_SHAPES = ["pill", "rounded"] as const;
 export const CHIP_GROUP_SELECTIONS = ["none", "single", "multiple"] as const;

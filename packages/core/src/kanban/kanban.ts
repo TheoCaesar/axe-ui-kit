@@ -26,7 +26,7 @@ import { resolveOptions } from "../utils/resolve";
 
 export const KANBAN_SIZES = ["sm", "md", "lg"] as const;
 export const KANBAN_VARIANTS = ["filled", "outline", "plain"] as const;
-export const KANBAN_COLORS = ["neutral", "primary", "success", "warning", "danger", "info"] as const;
+export const KANBAN_COLORS = ["neutral", "primary", "accent", "success", "warning", "danger", "info"] as const;
 
 export type KanbanSize = (typeof KANBAN_SIZES)[number];
 /** The look of the columns. */

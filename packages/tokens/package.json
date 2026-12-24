@@ -32,6 +32,7 @@
     "./tokens.css": "./dist/tokens.css",
     "./nexa-ui.css": "./dist/nexa-ui.css",
     "./components/*.css": "./dist/components/*.css",
+    "./themes/*.css": "./dist/themes/*.css",
     "./package.json": "./package.json"
   },
   "main": "./dist/index.js",

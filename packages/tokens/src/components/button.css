@@ -81,6 +81,13 @@
   --_subtle: var(--nexa-color-primary-subtle);
   --_text: var(--nexa-color-primary-text);
 }
+.nexa-button--color-accent {
+  --_color: var(--nexa-color-accent);
+  --_hover: var(--nexa-color-accent-hover);
+  --_contrast: var(--nexa-color-accent-contrast);
+  --_subtle: var(--nexa-color-accent-subtle);
+  --_text: var(--nexa-color-accent-text);
+}
 .nexa-button--color-success {
   --_color: color-mix(in srgb, var(--nexa-color-success), var(--nexa-color-success-text));
   --_contrast: var(--nexa-color-success-contrast);
@@ -107,7 +114,7 @@
 }
 .nexa-button--primary[class*="nexa-button--color-"] {
   --_bg: var(--_color);
-  --_bg-hover: color-mix(in srgb, var(--_color) 85%, var(--nexa-color-text));
+  --_bg-hover: var(--_hover, color-mix(in srgb, var(--_color) 85%, var(--nexa-color-text)));
   --_fg: var(--_contrast);
 }
 .nexa-button--secondary[class*="nexa-button--color-"] {

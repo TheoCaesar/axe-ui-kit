@@ -21,6 +21,10 @@
 .nexa-progress-circle--neutral {
   --_color: var(--nexa-color-text-muted);
 }
+.nexa-progress--accent,
+.nexa-progress-circle--accent {
+  --_color: var(--nexa-color-accent);
+}
 .nexa-progress--success,
 .nexa-progress-circle--success {
   --_color: var(--nexa-color-success);

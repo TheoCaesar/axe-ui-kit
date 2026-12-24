@@ -160,6 +160,10 @@
 }
 
 /* Colours */
+.nexa-switch--accent {
+  --_accent: var(--nexa-color-accent);
+  --_accent-fg: var(--nexa-color-accent-contrast);
+}
 .nexa-switch--success {
   --_accent: var(--nexa-color-success);
   --_accent-fg: var(--nexa-color-success-contrast);

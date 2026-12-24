@@ -31,6 +31,11 @@ describe("getAvatarColor", () => {
     expect(getAvatarColor("")).toBe("neutral");
     expect(getAvatarColor("x", ["info"])).toBe("info");
   });
+
+  it("never changes the colour of a name, also when there are more colours", () => {
+    const names = ["Ada Lovelace", "Alan Turing", "Grace Hopper", "Linus Torvalds"];
+    expect(names.map((name) => getAvatarColor(name))).toEqual(["info", "primary", "neutral", "neutral"]);
+  });
 });
 
 describe("getAvatarView", () => {

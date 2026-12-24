@@ -12,6 +12,11 @@ const titles: Record<string, string> = {
   z: "Stacking order",
 };
 const dark: Record<string, Record<string, string>> = darkTokens;
+/** Accent only points at primary. The swatch shows the colour that comes out. */
+function swatch(value: string, theme: Record<string, string>): string {
+  const name = /^var\(--nexa-color-(.+)\)$/.exec(value)?.[1];
+  return (name && theme[name]) || value;
+}
 const groups = Object.entries(tokens).map(([group, values]) => ({
   group,
   title: titles[group] ?? group,
@@ -46,7 +51,7 @@ const groups = Object.entries(tokens).map(([group, values]) => ({
                 {[row.light, ...(hasDark ? [row.dark] : [])].map((value, index) => (
                   <td>
                     {group === "color" && value && (
-                      <i class:list={["swatch", index && "swatch--dark"]} style={`--swatch: ${value}`} />
+                      <i class:list={["swatch", index && "swatch--dark"]} style={`--swatch: ${swatch(value, index ? darkTokens.color : tokens.color)}`} />
                     )}
                     {value ?? "Same"}
                   </td>

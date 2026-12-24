@@ -104,6 +104,11 @@ button.nexa-event-calendar__event:hover {
   --_fg: var(--nexa-color-secondary-contrast);
   --_accent: var(--nexa-color-text-muted);
 }
+.nexa-event-calendar__event--accent {
+  --_bg: var(--nexa-color-accent-subtle);
+  --_fg: var(--nexa-color-accent-text);
+  --_accent: var(--nexa-color-accent);
+}
 .nexa-event-calendar__event--success {
   --_bg: var(--nexa-color-success-subtle);
   --_fg: var(--nexa-color-success-text);

@@ -18,7 +18,7 @@ import { resolveOptions } from "../utils/resolve";
  */
 
 export const BADGE_VARIANTS = ["solid", "subtle", "outline"] as const;
-export const BADGE_COLORS = ["neutral", "primary", "success", "warning", "danger", "info"] as const;
+export const BADGE_COLORS = ["neutral", "primary", "accent", "success", "warning", "danger", "info"] as const;
 export const BADGE_SIZES = ["sm", "md", "lg"] as const;
 export const BADGE_PLACEMENTS = ["top-end", "top-start", "bottom-end", "bottom-start"] as const;
 export const BADGE_OVERLAPS = ["rectangular", "circular"] as const;

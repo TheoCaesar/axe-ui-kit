@@ -28,7 +28,15 @@ import { resolveOptions } from "../utils/resolve";
  */
 
 export const PROGRESS_SIZES = ["sm", "md", "lg"] as const;
-export const PROGRESS_COLORS = ["primary", "neutral", "success", "warning", "danger", "info"] as const;
+export const PROGRESS_COLORS = [
+  "primary",
+  "accent",
+  "neutral",
+  "success",
+  "warning",
+  "danger",
+  "info",
+] as const;
 
 export type ProgressSize = (typeof PROGRESS_SIZES)[number];
 export type ProgressColor = (typeof PROGRESS_COLORS)[number];

@@ -140,6 +140,13 @@
   --_subtle-fg: var(--nexa-color-primary-text);
   --_edge: var(--nexa-color-primary);
 }
+.nexa-chip--accent {
+  --_solid-bg: var(--nexa-color-accent);
+  --_solid-fg: var(--nexa-color-accent-contrast);
+  --_subtle-bg: var(--nexa-color-accent-subtle);
+  --_subtle-fg: var(--nexa-color-accent-text);
+  --_edge: var(--nexa-color-accent);
+}
 .nexa-chip--success {
   --_solid-bg: color-mix(in srgb, var(--nexa-color-success), var(--nexa-color-success-text));
   --_solid-fg: var(--nexa-color-success-contrast);

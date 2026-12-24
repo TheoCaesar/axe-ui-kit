@@ -142,7 +142,7 @@
   align-items: center;
   gap: var(--nexa-space-2);
   width: 100%;
-  min-height: 2rem;
+  min-height: calc(2rem * var(--nexa-space-density, 1));
   margin: 0;
   padding: 0 var(--nexa-space-2);
   border: 0;

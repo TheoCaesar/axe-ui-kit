@@ -11,7 +11,7 @@ import { cx } from "../utils/cx";
 
 export const BUTTON_VARIANTS = ["primary", "secondary", "ghost", "danger"] as const;
 /** Say what an action does: green to approve, red to delete. Works with every variant but "danger". */
-export const BUTTON_COLORS = ["primary", "success", "warning", "danger", "info"] as const;
+export const BUTTON_COLORS = ["primary", "accent", "success", "warning", "danger", "info"] as const;
 export const BUTTON_SIZES = ["sm", "md", "lg"] as const;
 
 export type ButtonVariant = (typeof BUTTON_VARIANTS)[number];

@@ -12,7 +12,7 @@
 }
 
 .nexa-data-table {
-  --_row-height: 3rem;
+  --_row-height: calc(3rem * var(--nexa-space-density, 1));
   --_px: var(--nexa-space-4);
   --_font-size: var(--nexa-font-size-sm);
   --_bg: var(--nexa-color-surface);
@@ -31,11 +31,11 @@
 
 /* Sizes */
 .nexa-data-table--sm {
-  --_row-height: 2.25rem;
+  --_row-height: calc(2.25rem * var(--nexa-space-density, 1));
   --_px: var(--nexa-space-2);
 }
 .nexa-data-table--lg {
-  --_row-height: 4rem;
+  --_row-height: calc(4rem * var(--nexa-space-density, 1));
   --_px: var(--nexa-space-5);
 }
 

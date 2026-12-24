@@ -23,7 +23,7 @@ import { resolveOptions } from "../utils/resolve";
  */
 
 export const SWITCH_SIZES = ["sm", "md", "lg"] as const;
-export const SWITCH_COLORS = ["primary", "success", "danger"] as const;
+export const SWITCH_COLORS = ["primary", "accent", "success", "danger"] as const;
 export const SWITCH_LABEL_POSITIONS = ["end", "start"] as const;
 
 export type SwitchSize = (typeof SWITCH_SIZES)[number];

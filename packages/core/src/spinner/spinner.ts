@@ -15,6 +15,7 @@ import { resolveOptions } from "../utils/resolve";
 export const SPINNER_SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
 export const SPINNER_COLORS = [
   "primary",
+  "accent",
   "current",
   "neutral",
   "success",

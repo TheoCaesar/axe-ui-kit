@@ -11,7 +11,7 @@
 }
 
 .nexa-form-field {
-  --_height: 2.5rem;
+  --_height: calc(2.5rem * var(--nexa-space-density, 1));
   --_px: var(--nexa-space-3);
   --_font-size: var(--nexa-font-size-md);
   --_border: var(--nexa-color-border);
@@ -30,12 +30,12 @@
   width: 100%;
 }
 .nexa-form-field--sm {
-  --_height: 2rem;
+  --_height: calc(2rem * var(--nexa-space-density, 1));
   --_px: var(--nexa-space-2);
   --_font-size: var(--nexa-font-size-sm);
 }
 .nexa-form-field--lg {
-  --_height: 3rem;
+  --_height: calc(3rem * var(--nexa-space-density, 1));
   --_px: var(--nexa-space-4);
   --_font-size: var(--nexa-font-size-lg);
 }

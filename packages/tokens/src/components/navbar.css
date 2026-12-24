@@ -11,7 +11,7 @@
 }
 
 .nexa-navbar {
-  --_height: 3.5rem;
+  --_height: calc(3.5rem * var(--nexa-space-density, 1));
   --_bg: var(--nexa-color-surface);
   --_fg: var(--nexa-color-text);
   --_muted: var(--nexa-color-text-muted);
@@ -36,10 +36,10 @@
     box-shadow var(--nexa-motion-duration-normal) var(--nexa-motion-easing);
 }
 .nexa-navbar--sm {
-  --_height: 3rem;
+  --_height: calc(3rem * var(--nexa-space-density, 1));
 }
 .nexa-navbar--lg {
-  --_height: 4.5rem;
+  --_height: calc(4.5rem * var(--nexa-space-density, 1));
 
   font-size: var(--nexa-font-size-md);
 }

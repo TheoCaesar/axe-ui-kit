@@ -10,6 +10,15 @@ export const tokens = {
     primary: "#4f46e5",
     "primary-hover": "#4338ca",
     "primary-contrast": "#ffffff",
+    /**
+     * A second brand colour. It follows primary until a theme sets it. The dark
+     * theme repeats it, or a dark part of a page would get the light one.
+     */
+    accent: "var(--nexa-color-primary)",
+    "accent-hover": "var(--nexa-color-primary-hover)",
+    "accent-contrast": "var(--nexa-color-primary-contrast)",
+    "accent-subtle": "var(--nexa-color-primary-subtle)",
+    "accent-text": "var(--nexa-color-primary-text)",
     secondary: "#e2e8f0",
     "secondary-hover": "#cbd5e1",
     "secondary-contrast": "#0f172a",
@@ -49,7 +58,16 @@ export const tokens = {
     "text-muted": "#64748b",
     focus: "#6366f1",
   },
-  space: { "1": "0.25rem", "2": "0.5rem", "3": "0.75rem", "4": "1rem", "5": "1.25rem", "6": "1.5rem" },
+  space: {
+    "1": "0.25rem",
+    "2": "0.5rem",
+    "3": "0.75rem",
+    "4": "1rem",
+    "5": "1.25rem",
+    "6": "1.5rem",
+    /** Fields, rows and bars multiply their height by this. */
+    density: "1",
+  },
   radius: { sm: "0.25rem", md: "0.5rem", lg: "0.75rem", full: "9999px" },
   font: {
     family: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
@@ -80,6 +98,11 @@ export const darkTokens = {
     primary: "#818cf8",
     "primary-hover": "#a5b4fc",
     "primary-contrast": "#0f172a",
+    accent: "var(--nexa-color-primary)",
+    "accent-hover": "var(--nexa-color-primary-hover)",
+    "accent-contrast": "var(--nexa-color-primary-contrast)",
+    "accent-subtle": "var(--nexa-color-primary-subtle)",
+    "accent-text": "var(--nexa-color-primary-text)",
     secondary: "#334155",
     "secondary-hover": "#475569",
     "secondary-contrast": "#f1f5f9",

@@ -81,6 +81,9 @@
 .nexa-spinner--neutral {
   --_color: var(--nexa-color-text-muted);
 }
+.nexa-spinner--accent {
+  --_color: var(--nexa-color-accent);
+}
 .nexa-spinner--success {
   --_color: var(--nexa-color-success);
 }

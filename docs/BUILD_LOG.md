@@ -2774,3 +2774,55 @@ npm also confirmed the signatures of what was installed:
 ```powershell
 npm audit signatures
 ```
+
+## Step 76. Theming: a theme from one or two brand colours
+
+**Why:** changing the colours meant choosing ten shades by hand, five for light and five for dark. And you asked what happens when a
+brand has two colours. This is batch 1 of the plan after 0.2.0.
+
+**What:**
+
+- **`createTheme({ primary, accent })`** in `@nexa-ui/tokens` makes every shade, for light and dark. `themeToCss` writes the CSS,
+  `checkContrast` measures it, and `suggestAccents` finds a second colour.
+- **`accent`**, the second brand colour, on 13 components: `color="accent"`. It looks like `primary` until a theme sets it.
+- **Five ready-made themes** as CSS files, such as `@nexa-ui/tokens/themes/finance.css`.
+- **A theme builder** on the docs site, on its own page.
+- **Two buttons in both Storybooks**, for light or dark and for the theme. They work on every story.
+
+**How it works:**
+
+| File in `packages/tokens/src` | What it does                                                       |
+| ----------------------------- | ------------------------------------------------------------------ |
+| `color.ts`                    | Colour maths: reading colours, OKLCH, and the WCAG contrast        |
+| `theme.ts`                    | The recipe for the shades, the CSS, and the contrast checks        |
+| `themes.ts`                   | The ready-made themes: only a few options each                     |
+| `../scripts/build-css.ts`     | Also writes `dist/themes/<name>.css`, from the same recipe         |
+
+- **Shades are made in OKLCH, not in HSL.** In HSL, yellow and blue of "50% light" look nothing alike: yellow is far lighter. In
+  OKLCH, equal numbers look equally light, so one recipe works for all colours. The maths is about 50 lines, so there is no new
+  package to depend on.
+- **Your colour stays exactly as it is in the light theme,** because a brand colour is a promise. The dark theme gets a lighter
+  version of it, or your own with `dark: { primary }`.
+- **Text on a colour is white or almost black,** whichever has a contrast of at least 4.5 to 1. While you point at a button, its
+  colour moves away from the text colour, so the text stays readable then too.
+- **A light brand colour, such as yellow,** is fine for a button, but hard to see as a line on a white page. The checks say so, and
+  `adjust: true` makes it darker. The focus ring is always made easy to see.
+- **`accent` is a variable that points at `primary`,** in the light and in the dark theme. So nothing changes until you set it.
+- **`--nexa-color-secondary` is still the grey** of quiet buttons. Giving it another meaning would change every app.
+- **The colour that an avatar gets from a name** comes from a fixed list without `accent`. Otherwise everybody would get another one.
+- **Compact:** the height of fields, rows and bars is multiplied by `--nexa-space-density`, which is 1 by default.
+
+**Why ready-made themes are separate files:** you load only the one you use, and an app that loads none stays the same.
+
+**Check:** the pipeline. A test makes a theme from about 800 colours and measures every text. Then, in a real browser:
+
+- 165 React stories in light and dark, with the styles of 0.2.0 and with the new ones: every picture is the same, apart from the
+  added `accent` samples.
+- `accent` and the themes in both Storybooks, and the theme builder on a wide and a narrow screen.
+
+When Angular and React were tested at the same time as the builds, 57 test files could not start, because the laptop was too busy. One
+task at a time, everything passed:
+
+```powershell
+pnpm turbo run build test lint check-types build-storybook --concurrency=1
+```

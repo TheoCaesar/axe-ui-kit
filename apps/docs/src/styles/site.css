@@ -772,6 +772,73 @@ a.nexa-button {
 .tokens tbody th {
   white-space: nowrap;
 }
+/* Theme builder */
+.theme-builder {
+  grid-template: "preview controls" auto "contrast contrast" auto "code code" auto / minmax(0, 1fr) 16rem;
+  margin-block: 1rem 2rem;
+}
+.theme-preview {
+  grid-area: preview;
+  min-width: 0;
+  padding: 1.5rem;
+  border-radius: calc(0.75rem - 1px) 0 0 0;
+  background: var(--nexa-color-surface);
+  color: var(--nexa-color-text);
+}
+.theme-preview__content {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 32rem;
+  margin: 0 auto;
+}
+.theme-preview__amount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+.theme-builder .playground__controls {
+  max-height: none;
+}
+.theme-builder__ideas {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: -0.375rem;
+  font-size: 0.8125rem;
+}
+.theme-builder__ideas button {
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 1px solid var(--nexa-color-border-hover);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.theme-builder__ideas button:is(:focus-visible, [aria-pressed="true"]) {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 2px;
+}
+.theme-builder__contrast {
+  grid-area: contrast;
+  min-width: 0;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.theme-builder__contrast details {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+}
+.theme-builder__contrast summary {
+  cursor: pointer;
+}
+.theme-builder__output {
+  margin: 0.5rem 0 0 0.75rem;
+}
+.theme-builder .playground__code pre {
+  max-height: 22rem;
+}
+
 /* The colour on the page of its own theme, as some dark ones are see-through. */
 .swatch {
   display: inline-block;

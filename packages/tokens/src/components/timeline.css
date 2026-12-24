@@ -237,6 +237,12 @@
   --_soft: var(--nexa-color-surface-muted);
   --_on-soft: var(--nexa-color-text);
 }
+.nexa-timeline__item--accent {
+  --_accent: var(--nexa-color-accent);
+  --_on-accent: var(--nexa-color-accent-contrast);
+  --_soft: var(--nexa-color-accent-subtle);
+  --_on-soft: var(--nexa-color-accent-text);
+}
 .nexa-timeline__item--success {
   --_accent: var(--nexa-color-success);
   --_on-accent: var(--nexa-color-success-contrast);

@@ -29,6 +29,9 @@
 .nexa-rating--primary {
   --_color: var(--nexa-color-primary);
 }
+.nexa-rating--accent {
+  --_color: var(--nexa-color-accent);
+}
 .nexa-rating--danger {
   --_color: var(--nexa-color-danger);
 }

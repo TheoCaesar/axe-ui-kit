@@ -10,7 +10,7 @@
 }
 
 .nexa-pagination {
-  --_size: 2.25rem;
+  --_size: calc(2.25rem * var(--nexa-space-density, 1));
   --_font-size: var(--nexa-font-size-sm);
   --_radius: var(--nexa-radius-md);
   --_border: transparent;
@@ -150,11 +150,11 @@
 
 /* Sizes */
 .nexa-pagination--sm {
-  --_size: 1.75rem;
+  --_size: calc(1.75rem * var(--nexa-space-density, 1));
   --_font-size: var(--nexa-font-size-xs);
 }
 .nexa-pagination--lg {
-  --_size: 2.75rem;
+  --_size: calc(2.75rem * var(--nexa-space-density, 1));
   --_font-size: var(--nexa-font-size-md);
 }
 

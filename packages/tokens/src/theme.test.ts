@@ -1,0 +1,138 @@
+import { describe, expect, it } from "vitest";
+import { contrastRatio, flatten, fromOklch, parseColor, toOklch } from "./color";
+import { checkContrast, createTheme, suggestAccents, themeToCss, type ThemeOptions } from "./theme";
+import { themePresets } from "./themes";
+import { darkTokens, tokens } from "./tokens";
+
+const failures = (options: ThemeOptions) =>
+  checkContrast(createTheme(options))
+    .filter((check) => !check.passes)
+    .map((check) => `${check.theme}: ${check.color} on ${check.on} (${check.ratio.toFixed(2)})`);
+
+describe("colours", () => {
+  it("reads hex and rgb, and refuses the rest", () => {
+    expect(parseColor("#07E")).toEqual({ r: 0, g: 119, b: 238, a: 1 });
+    expect(parseColor("rgb(1, 2, 3)")).toEqual({ r: 1, g: 2, b: 3, a: 1 });
+    expect(parseColor("rgb(1 2 3 / 50%)").a).toBe(0.5);
+    for (const wrong of ["", "teal", "#12", "#12345", "rgb(1 2)"])
+      expect(() => parseColor(wrong)).toThrow(/not a colour/);
+  });
+
+  it("goes to OKLCH and back without changing the colour", () => {
+    for (const color of ["#000000", "#ffffff", "#0f766e", "#facc15", "#ff0000", "#0000ff", "#777777"]) {
+      expect(fromOklch(toOklch(color))).toBe(color);
+    }
+    // Reference value of CSS Color 4 for red.
+    const red = toOklch("#ff0000");
+    expect(red.l).toBeCloseTo(0.628, 2);
+    expect(red.c).toBeCloseTo(0.2577, 2);
+    expect(red.h).toBeCloseTo(29.23, 1);
+  });
+
+  it("measures contrast as WCAG does", () => {
+    expect(contrastRatio("#000", "#fff")).toBeCloseTo(21);
+    expect(contrastRatio("#fff", "#fff")).toBe(1);
+    expect(contrastRatio("#777777", "#ffffff")).toBeCloseTo(4.48, 2);
+    expect(flatten("rgb(0 0 0 / 0.5)", "#ffffff")).toBe("#808080");
+  });
+});
+
+describe("createTheme", () => {
+  it("keeps the brand colours exactly, and gives lighter ones to the dark theme", () => {
+    const { light, dark } = createTheme({ primary: "#0F766E", accent: "#c2410c" });
+    expect(light.color?.primary).toBe("#0f766e");
+    expect(light.color?.accent).toBe("#c2410c");
+    expect(toOklch(dark.color?.primary ?? "").l).toBeGreaterThan(0.69);
+    expect(toOklch(dark.color?.primary ?? "").h).toBeCloseTo(toOklch("#0f766e").h, -1);
+  });
+
+  it("leaves accent out when there is no second colour", () => {
+    expect(Object.keys(createTheme({ primary: "#0f766e" }).light.color ?? {}).join()).not.toContain("accent");
+  });
+
+  it("takes own colours for the dark theme", () => {
+    const { dark } = createTheme({ primary: "#0f766e", dark: { primary: "#2dd4bf", accent: "#fb923c" } });
+    expect(dark.color?.primary).toBe("#2dd4bf");
+    expect(dark.color?.accent).toBe("#fb923c");
+  });
+
+  it("makes readable text for every colour", () => {
+    for (let hue = 0; hue < 360; hue += 15) {
+      for (const l of [0, 0.15, 0.3, 0.45, 0.55, 0.6, 0.65, 0.7, 0.8, 0.9, 1]) {
+        for (const c of [0, 0.08, 0.3]) {
+          const primary = fromOklch({ l, c, h: hue });
+          for (const neutral of [undefined, primary]) {
+            const wrong = checkContrast(createTheme({ primary, accent: primary, neutral })).filter(
+              // The brand colour itself as a line: that one is up to `adjust`.
+              (check) => !check.passes && !(check.color === "primary" || check.color === "accent"),
+            );
+            expect(wrong, primary).toEqual([]);
+          }
+          expect(failures({ primary, adjust: true }), `${primary}, adjusted`).toEqual([]);
+        }
+      }
+    }
+  });
+
+  it("tells about a brand colour that is hard to see on the page, and can fix it", () => {
+    expect(failures({ primary: "#facc15" })).toEqual([expect.stringContaining("light: primary on surface")]);
+    expect(createTheme({ primary: "#facc15" }).light.color?.["primary-contrast"]).not.toBe("#ffffff");
+    expect(failures({ primary: "#facc15", adjust: true })).toEqual([]);
+  });
+
+  it("sets corners, density, numbers and font only when asked", () => {
+    const plain = createTheme({ primary: "#0f766e" });
+    expect(Object.keys(plain.light)).toEqual(["color"]);
+    expect(plain.numbers).toBe("normal");
+    const { light } = createTheme({ primary: "#0f766e", radius: 0, density: "compact", font: "Inter" });
+    expect(light.radius).toEqual({ sm: "0rem", md: "0rem", lg: "0rem" });
+    expect(light.space?.["4"]).toBe("0.875rem");
+    expect(light.space?.density).toBe("0.875");
+    expect(light.font).toEqual({ family: "Inter" });
+  });
+});
+
+describe("themeToCss", () => {
+  const theme = createTheme({ primary: "#0f766e", numbers: "tabular" });
+
+  it("writes a light and a dark block", () => {
+    const css = themeToCss(theme);
+    expect(css).toMatch(/^:root \{\n {2}--nexa-color-/);
+    expect(css).toContain("--nexa-color-primary: #0f766e;");
+    expect(css).toContain("font-variant-numeric: tabular-nums;");
+    expect(css).toContain('\n[data-nexa-theme="dark"] {');
+    expect(css).not.toContain("accent");
+  });
+
+  it("works for a part of the page, where accent follows primary again", () => {
+    const css = themeToCss(theme, { selector: ".checkout" });
+    expect(css).toMatch(/^\.checkout \{/);
+    expect(css).toContain('[data-nexa-theme="dark"] .checkout,\n.checkout[data-nexa-theme="dark"],');
+    expect(css.match(/--nexa-color-accent: var\(--nexa-color-primary\);/g)).toHaveLength(2);
+  });
+});
+
+describe("ready-made themes", () => {
+  it.each(Object.entries(themePresets))("%s passes every contrast check", (_, options) => {
+    expect(failures(options)).toEqual([]);
+  });
+});
+
+describe("the default tokens", () => {
+  it("have an accent that follows primary, in both themes", () => {
+    for (const { color } of [tokens, darkTokens]) {
+      expect(color.accent).toBe("var(--nexa-color-primary)");
+      expect(color["accent-text"]).toBe("var(--nexa-color-primary-text)");
+    }
+  });
+});
+
+describe("suggestAccents", () => {
+  it("gives usable colours, also for grey", () => {
+    for (const primary of ["#0f766e", "#777777"]) {
+      const colors = suggestAccents(primary).map((one) => one.color);
+      expect(new Set(colors).size).toBe(4);
+      for (const color of colors) expect(contrastRatio(color, "#ffffff")).toBeGreaterThan(3);
+    }
+  });
+});

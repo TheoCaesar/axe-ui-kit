@@ -91,6 +91,9 @@
 .nexa-kanban__dot--primary {
   --_dot: var(--nexa-color-primary);
 }
+.nexa-kanban__dot--accent {
+  --_dot: var(--nexa-color-accent);
+}
 .nexa-kanban__dot--success {
   --_dot: var(--nexa-color-success);
 }
@@ -222,6 +225,10 @@
 .nexa-kanban__label--primary {
   --_label-bg: var(--nexa-color-primary-subtle);
   --_label-fg: var(--nexa-color-primary-text);
+}
+.nexa-kanban__label--accent {
+  --_label-bg: var(--nexa-color-accent-subtle);
+  --_label-fg: var(--nexa-color-accent-text);
 }
 .nexa-kanban__label--success {
   --_label-bg: var(--nexa-color-success-subtle);

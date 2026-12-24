@@ -63,6 +63,12 @@
   --_subtle-bg: var(--nexa-color-primary-subtle);
   --_subtle-fg: var(--nexa-color-primary-text);
 }
+.nexa-badge--accent {
+  --_solid-bg: var(--nexa-color-accent);
+  --_solid-fg: var(--nexa-color-accent-contrast);
+  --_subtle-bg: var(--nexa-color-accent-subtle);
+  --_subtle-fg: var(--nexa-color-accent-text);
+}
 .nexa-badge--success {
   --_solid-bg: var(--nexa-color-success);
   --_solid-fg: var(--nexa-color-success-contrast);

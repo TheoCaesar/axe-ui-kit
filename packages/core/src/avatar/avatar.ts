@@ -24,7 +24,15 @@ import { resolveOptions } from "../utils/resolve";
 
 export const AVATAR_SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
 export const AVATAR_SHAPES = ["circle", "square"] as const;
-export const AVATAR_COLORS = ["neutral", "primary", "success", "warning", "danger", "info"] as const;
+export const AVATAR_COLORS = [
+  "neutral",
+  "primary",
+  "accent",
+  "success",
+  "warning",
+  "danger",
+  "info",
+] as const;
 export const AVATAR_STATUSES = ["online", "away", "busy", "offline"] as const;
 export const AVATAR_GROUP_SPACINGS = ["sm", "md", "lg"] as const;
 
@@ -60,6 +68,9 @@ export const AVATAR_DEFAULTS: ResolvedAvatarOptions = {
   status: null,
 };
 
+/** What "auto" picks from. Never change it: people would get another colour. */
+const AUTO_COLORS: readonly AvatarColor[] = ["neutral", "primary", "success", "warning", "danger", "info"];
+
 export const AVATAR_CLASS = "nexa-avatar";
 
 export function resolveAvatarOptions(options: AvatarOptions = {}): ResolvedAvatarOptions {
@@ -82,7 +93,7 @@ export function getAvatarInitials(name: string | null | undefined, maxLetters = 
 /** A colour that is always the same for the same name (a small string hash). */
 export function getAvatarColor(
   name: string | null | undefined,
-  palette: readonly AvatarColor[] = AVATAR_COLORS,
+  palette: readonly AvatarColor[] = AUTO_COLORS,
 ) {
   const text = (name ?? "").trim().toLowerCase();
   if (!text) return palette[0] ?? "neutral";

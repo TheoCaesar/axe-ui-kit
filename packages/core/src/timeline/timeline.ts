@@ -24,7 +24,15 @@ export const TIMELINE_ALIGNS = ["start", "end", "alternate"] as const;
 export const TIMELINE_VARIANTS = ["solid", "outline", "subtle"] as const;
 export const TIMELINE_SIZES = ["sm", "md", "lg"] as const;
 export const TIMELINE_TIME_POSITIONS = ["inline", "opposite"] as const;
-export const TIMELINE_COLORS = ["neutral", "primary", "success", "warning", "danger", "info"] as const;
+export const TIMELINE_COLORS = [
+  "neutral",
+  "primary",
+  "accent",
+  "success",
+  "warning",
+  "danger",
+  "info",
+] as const;
 export const TIMELINE_LINES = ["solid", "dashed", "none"] as const;
 
 export type TimelineOrientation = (typeof TIMELINE_ORIENTATIONS)[number];

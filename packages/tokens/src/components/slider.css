@@ -43,6 +43,9 @@
 .nexa-slider--neutral {
   --_color: var(--nexa-color-text-muted);
 }
+.nexa-slider--accent {
+  --_color: var(--nexa-color-accent);
+}
 .nexa-slider--success {
   --_color: var(--nexa-color-success);
 }

@@ -21,7 +21,7 @@
   --_border-hover: var(--nexa-color-border-hover);
   --_accent: var(--nexa-color-primary);
   --_bg: var(--nexa-color-surface);
-  --_height: 2.5rem;
+  --_height: calc(2.5rem * var(--nexa-space-density, 1));
   --_px: var(--nexa-space-3);
   --_font-size: var(--nexa-font-size-md);
 
@@ -180,12 +180,12 @@
 
 /* Sizes */
 .nexa-input--sm {
-  --_height: 2rem;
+  --_height: calc(2rem * var(--nexa-space-density, 1));
   --_px: var(--nexa-space-2);
   --_font-size: var(--nexa-font-size-sm);
 }
 .nexa-input--lg {
-  --_height: 3rem;
+  --_height: calc(3rem * var(--nexa-space-density, 1));
   --_px: var(--nexa-space-4);
   --_font-size: var(--nexa-font-size-lg);
 }

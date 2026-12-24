@@ -9,7 +9,7 @@
 }
 
 .nexa-toggle {
-  --_height: 2.5rem;
+  --_height: calc(2.5rem * var(--nexa-space-density, 1));
   --_px: var(--nexa-space-3);
   --_on-bg: color-mix(in srgb, var(--nexa-color-text) 12%, transparent);
   --_on-fg: var(--nexa-color-text);
@@ -37,13 +37,13 @@
     color var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
 }
 .nexa-toggle--sm {
-  --_height: 2rem;
+  --_height: calc(2rem * var(--nexa-space-density, 1));
   --_px: var(--nexa-space-2);
 
   font-size: var(--nexa-font-size-xs);
 }
 .nexa-toggle--lg {
-  --_height: 3rem;
+  --_height: calc(3rem * var(--nexa-space-density, 1));
   --_px: var(--nexa-space-4);
 
   font-size: var(--nexa-font-size-md);
@@ -51,6 +51,10 @@
 .nexa-toggle--primary {
   --_on-bg: var(--nexa-color-primary-subtle);
   --_on-fg: var(--nexa-color-primary-text);
+}
+.nexa-toggle--accent {
+  --_on-bg: var(--nexa-color-accent-subtle);
+  --_on-fg: var(--nexa-color-accent-text);
 }
 .nexa-toggle--outline {
   border-color: var(--nexa-color-border);
@@ -158,6 +162,11 @@
 .nexa-toggle-group--segmented > .nexa-toggle--primary[data-state="on"]:hover:not(:disabled) {
   background: var(--nexa-color-primary);
   color: var(--nexa-color-primary-contrast);
+}
+.nexa-toggle-group--segmented > .nexa-toggle--accent[data-state="on"],
+.nexa-toggle-group--segmented > .nexa-toggle--accent[data-state="on"]:hover:not(:disabled) {
+  background: var(--nexa-color-accent);
+  color: var(--nexa-color-accent-contrast);
 }
 
 /* Windows high contrast mode drops backgrounds. */

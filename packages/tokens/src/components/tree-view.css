@@ -10,7 +10,7 @@
 }
 
 .nexa-tree {
-  --_height: 2.25rem;
+  --_height: calc(2.25rem * var(--nexa-space-density, 1));
   --_indent: 1.25rem;
   --_font-size: var(--nexa-font-size-sm);
   --_icon: 1.125rem;
@@ -23,12 +23,12 @@
   line-height: 1.35;
 }
 .nexa-tree--sm {
-  --_height: 1.75rem;
+  --_height: calc(1.75rem * var(--nexa-space-density, 1));
   --_indent: 1rem;
   --_icon: 1rem;
 }
 .nexa-tree--lg {
-  --_height: 2.75rem;
+  --_height: calc(2.75rem * var(--nexa-space-density, 1));
   --_indent: 1.5rem;
   --_font-size: var(--nexa-font-size-md);
   --_icon: 1.25rem;

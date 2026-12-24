@@ -3,6 +3,7 @@
  *   dist/tokens.css            CSS custom properties (light + dark theme)
  *   dist/components/<name>.css component styles, copied from src/components
  *   dist/nexa-ui.css            tokens + every component, in one file
+ *   dist/themes/<name>.css     ready-made themes, to load after nexa-ui.css
  *
  * Run with plain Node (24+ runs TypeScript files directly).
  */
@@ -10,6 +11,8 @@ import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { toCssVariables } from "../src/css-vars.ts";
+import { createTheme, themeToCss } from "../src/theme.ts";
+import { themePresets } from "../src/themes.ts";
 import { darkTokens, tokens } from "../src/tokens.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -37,4 +40,13 @@ for (const file of files) {
 }
 await writeFile(join(dist, "nexa-ui.css"), bundle);
 
-console.log(`tokens.css, nexa-ui.css and ${files.length} component file(s) written to dist/`);
+const distThemes = join(dist, "themes");
+await mkdir(distThemes, { recursive: true });
+const themes = Object.entries(themePresets);
+for (const [name, options] of themes) {
+  await writeFile(join(distThemes, `${name}.css`), header + themeToCss(createTheme(options)));
+}
+
+console.log(
+  `tokens.css, nexa-ui.css, ${files.length} component and ${themes.length} theme file(s) written to dist/`,
+);

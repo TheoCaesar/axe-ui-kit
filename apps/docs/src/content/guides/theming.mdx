@@ -2,18 +2,64 @@
 title: Theming
 description: Your own colours, corners and font, in light and dark.
 order: 4
-keywords: [colors, colours, css variables, tokens, dark mode, light mode, brand, customize, configure, font, radius]
+keywords: [accent, secondary, preset, compact, density, colors, colours, css variables, tokens, dark mode, light mode, brand, customize, configure, font, radius]
 ---
 
 Every colour, size and corner in nexa-ui is a CSS variable whose name starts with `--nexa-`. Change a variable, and everything
 that uses it follows. React and Angular share the same variables, so one theme works for both.
 
-## Try it
+There are three ways, from the least to the most work:
 
-<ThemeBuilder />
+1. Take [a ready-made theme](#ready-made-themes).
+2. Pick your colours in the [theme builder](../theme-builder/), and copy the CSS.
+3. [Set the variables yourself](#make-your-own-theme).
 
-This is the CSS for the light theme. For an app that also has a dark theme, add [the dark values](#your-colours-in-the-dark-theme)
-too.
+## Ready-made themes
+
+Each theme has two brand colours that go together, for light and dark. Load one **after** the styles of nexa-ui:
+
+```css
+@import "@nexa-ui/tokens/nexa-ui.css";
+@import "@nexa-ui/tokens/themes/finance.css";
+```
+
+| Theme | Colours | Also |
+| --- | --- | --- |
+| `finance` | Dark blue and teal | Compact, cool greys, small corners, and numbers that line up in columns |
+| `ocean` | Blue and orange | Rounder corners |
+| `forest` | Green and amber | Slightly green greys |
+| `sunset` | Rose and violet | Warm greys, very round |
+| `graphite` | Almost black and blue | Neutral greys, small corners |
+
+Try them in the [theme builder](../theme-builder/) under "Start from".
+
+## Two brand colours
+
+`primary` is your main colour. The second one is `accent`. Use it for what should stand out next to the main colour:
+
+<Only for="react">
+
+```tsx
+<Button>Pay</Button>
+<Button color="accent">Invite a friend</Button>
+<Badge color="accent">New</Badge>
+```
+
+</Only>
+<Only for="angular">
+
+```html
+<button nexaButton>Pay</button>
+<button nexaButton color="accent">Invite a friend</button>
+<span nexaBadge color="accent">New</span>
+```
+
+</Only>
+
+Avatar, Badge, Button, Chip, EventCalendar, Kanban, Progress, Rating, Slider, Spinner, Switch, Timeline and ToggleGroup take it.
+As long as you don't set an accent colour, it looks the same as `primary`.
+
+`secondary` is something else: the grey of quiet buttons.
 
 ## Make your own theme
 
@@ -47,6 +93,11 @@ import "./theme.css";
   --nexa-color-primary-subtle: #ccfbf1;
   --nexa-color-primary-text: #115e59;
   --nexa-color-focus: #0f766e;
+  --nexa-color-accent: #c2410c;
+  --nexa-color-accent-hover: #a83300;
+  --nexa-color-accent-contrast: #ffffff;
+  --nexa-color-accent-subtle: #ffe9e2;
+  --nexa-color-accent-text: #872700;
   --nexa-radius-md: 0.75rem;
   --nexa-font-family: "Inter", system-ui, sans-serif;
 }
@@ -56,8 +107,9 @@ You only list what you change. The rest keeps its default. nexa-ui doesn't load 
 
 ### The shades of a colour
 
-Set each shade yourself. The others are not worked out from `--nexa-color-primary`, so if you change only that one, a button
-turns back to indigo when you point at it.
+In CSS, set each shade yourself. The others are not worked out from `--nexa-color-primary`, so if you change only that one, a button
+turns back to indigo when you point at it. The [theme builder](../theme-builder/) and [`createTheme`](#make-a-theme-in-code) do work
+them out.
 
 | Ends in | What it is for |
 | --- | --- |
@@ -72,7 +124,58 @@ Not every colour has all five. [All variables](#all-variables) shows which there
 ### Check the contrast
 
 Text must stand out from what is behind it. Aim for a contrast of at least 4.5 to 1 between `-contrast` and the colour itself,
-and between `-text` and `-subtle`. The developer tools of your browser show it.
+and between `-text` and `-subtle`. The theme builder measures it for you, and so do the developer tools of your browser.
+
+## Make a theme in code
+
+`createTheme` does the same as the theme builder. Use it when the colours are only known while the app runs, such as a colour per
+customer:
+
+```ts
+import { createTheme, themeToCss } from "@nexa-ui/tokens";
+
+const theme = createTheme({ primary: "#0f766e", accent: "#c2410c" });
+
+const style = document.createElement("style");
+style.textContent = themeToCss(theme);
+document.head.append(style);
+```
+
+| Option | What it does |
+| --- | --- |
+| `primary` | Your main colour, as hex or `rgb()` |
+| `accent` | The second colour |
+| `neutral` | Gives the greys the tint of this colour |
+| `dark` | Own colours for the dark theme: `{ primary, accent }`. Without it, lighter ones are made |
+| `adjust` | `true` makes a very light colour darker, until it is easy to see on a white page |
+| `radius` | Corners, in rem |
+| `density` | `"compact"`, `"default"` or `"comfortable"` |
+| `numbers` | `"tabular"` lines up numbers in columns |
+| `font` | The value of `font-family` |
+
+Start from a ready-made theme with `createTheme({ ...themePresets.finance, primary: "#7c2d12" })`.
+
+`checkContrast(theme)` gives a list of all measured contrasts, each with `passes`. That makes a good test, so nobody picks a colour
+that can't be read:
+
+```ts
+expect(checkContrast(theme).filter((check) => !check.passes)).toEqual([]);
+```
+
+A colour that can't be read as a colour, such as `"teal"`, throws an error. Catch it when people type the colour themselves.
+
+## Compact or roomy
+
+One set of variables makes everything smaller or larger. `--nexa-space-1` to `-6` are the space in and between things.
+`--nexa-space-density` is what the height of fields, table rows, trees and bars is multiplied by:
+
+```css
+:root {
+  --nexa-space-density: 0.875;
+}
+```
+
+The theme builder and `createTheme` set both.
 
 ## Dark theme
 
@@ -132,7 +235,10 @@ The variables work on any element, not only on `:root`:
 }
 ```
 
-These values count in the dark theme too. For other ones there, use `[data-nexa-theme="dark"] .checkout`.
+These values count in the dark theme too. For other ones there, use `[data-nexa-theme="dark"] .checkout`. If the part uses
+`color="accent"`, set the accent colours as well, or it gets those of the page.
+
+`themeToCss(theme, { selector: ".checkout" })` writes all of this for you.
 
 **Menus, lists and dialogs open outside that part.** They are placed at the end of `<body>`, so they keep the theme of the whole
 page. If a whole screen has its own theme, put the class on `<body>` while that screen is open, and they follow.
