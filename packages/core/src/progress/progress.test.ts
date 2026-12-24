@@ -75,4 +75,12 @@ describe("classes and geometry", () => {
     expect(getCircularProgressDashOffset(25, 100)).toBe(75);
     expect(getCircularProgressDashOffset(100, 100)).toBe(0);
   });
+
+  it("draws half a circle", () => {
+    expect(getCircularProgressClassName({ value: 5 }, "half")).toContain("nexa-progress-circle--half");
+    const g = getCircularProgressGeometry(4, "half");
+    expect(g).toMatchObject({ viewBox: "0 0 44 24", radius: 20, transform: "rotate(180 22 22)" });
+    expect(g.circumference).toBeCloseTo(62.83, 2);
+    expect(getCircularProgressGeometry(4).dashArray).toBeUndefined();
+  });
 });

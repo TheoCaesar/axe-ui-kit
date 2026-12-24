@@ -200,6 +200,35 @@
   --_size: 4rem;
 }
 
+/* Half a circle. It is wider, because the number goes in it. */
+.nexa-progress-circle--half {
+  --_size: 6rem;
+
+  height: auto;
+}
+.nexa-progress-circle--half.nexa-progress-circle--sm {
+  --_size: 4rem;
+}
+.nexa-progress-circle--half.nexa-progress-circle--lg {
+  --_size: 10rem;
+}
+.nexa-progress-circle--half > svg {
+  height: auto;
+  rotate: none;
+}
+.nexa-progress-circle--half .nexa-progress-circle__track {
+  stroke-linecap: round;
+}
+.nexa-progress-circle--half .nexa-progress-circle__value {
+  bottom: 0;
+  font-size: calc(var(--_size) * 0.2);
+  line-height: 1;
+}
+/* Fills from the right, like the bar. */
+[dir="rtl"] .nexa-progress-circle--half > svg {
+  scale: -1 1;
+}
+
 /* Indeterminate: the whole ring turns while the arc grows and shrinks (the Material look). */
 .nexa-progress-circle--indeterminate > svg {
   animation: nexa-spin 1.4s linear infinite;
@@ -208,6 +237,24 @@
   stroke-dasharray: 80px 200px;
   stroke-dashoffset: 0;
   animation: nexa-progress-dash 1.4s ease-in-out infinite;
+}
+
+/* Half a circle can't turn. A short line travels along it, from one end to the other. */
+.nexa-progress-circle--half.nexa-progress-circle--indeterminate > svg {
+  animation: none;
+}
+.nexa-progress-circle--half.nexa-progress-circle--indeterminate .nexa-progress-circle__bar {
+  stroke-dasharray: 20px 300px;
+  animation-name: nexa-progress-half;
+}
+
+@keyframes nexa-progress-half {
+  from {
+    stroke-dashoffset: 24px;
+  }
+  to {
+    stroke-dashoffset: -70px;
+  }
 }
 
 @keyframes nexa-progress-dash {

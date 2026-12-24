@@ -35,6 +35,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const TextOnly: Story = {
+  args: { label: "Show details", openLabel: "Hide details" },
+};
+/** `inline`: the button is as wide as its text, for a small "show more" in a page. */
+export const ArrowNextToTheText: Story = {
   args: { label: "Show details", openLabel: "Hide details", inline: true },
 };
 export const TextWithIcon: Story = {

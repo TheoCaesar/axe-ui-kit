@@ -71,6 +71,14 @@ describe("<CircularProgress>", () => {
     );
   });
 
+  it("can be half a circle", () => {
+    const { container } = render(<CircularProgress shape="half" aria-label="Storage" value={50} />);
+    expect(container.querySelector(".nexa-progress-circle--half")).not.toBeNull();
+    const bar = container.querySelector(".nexa-progress-circle__bar")!;
+    const length = Number(bar.getAttribute("stroke-dasharray")!.split(" ")[0]);
+    expect(Number(bar.getAttribute("stroke-dashoffset"))).toBeCloseTo(length / 2);
+  });
+
   it("spins when indeterminate", () => {
     const { container } = render(<CircularProgress aria-label="Loading" />);
     expect(container.querySelector(".nexa-progress-circle--indeterminate")).not.toBeNull();

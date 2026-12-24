@@ -11,6 +11,7 @@ import { NexaCircularProgress, NexaProgress } from "./progress";
     <nexa-progress id="p1" label="Uploading" [value]="value()" [max]="12" showValue [buffer]="buffer()" />
     <nexa-progress id="p2" ariaLabel="Files" [value]="2" [max]="5" [formatValue]="files" showValue />
     <nexa-circular-progress id="c1" aria-label="Storage" [value]="value()" showValue />
+    <nexa-circular-progress id="c2" shape="half" aria-label="Storage" [value]="50" />
   `,
 })
 class Host {
@@ -72,6 +73,16 @@ describe("NexaProgress", () => {
 });
 
 describe("NexaCircularProgress", () => {
+  it("can be half a circle", () => {
+    const fixture = TestBed.createComponent(Host);
+    fixture.detectChanges();
+    const root = byId(fixture.nativeElement, "c2")!;
+    expect(root.classList.contains("nexa-progress-circle--half")).toBe(true);
+    const bar = root.querySelector(".nexa-progress-circle__bar")!;
+    const length = Number(bar.getAttribute("stroke-dasharray")!.split(" ")[0]);
+    expect(Number(bar.getAttribute("stroke-dashoffset"))).toBeCloseTo(length / 2);
+  });
+
   it("draws the arc with the value inside, and spins when indeterminate", () => {
     const fixture = TestBed.createComponent(Host);
     fixture.componentInstance.value.set(12);

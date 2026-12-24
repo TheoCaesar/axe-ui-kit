@@ -64,6 +64,24 @@ export const Circular: Story = {
   ),
 };
 
+/** The number, colour and range in the controls work here too. */
+export const HalfCircle: Story = {
+  args: { value: 72 },
+  render: ({ value, color, min, max, showValue, formatValue }) => (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: 32, alignItems: "end" }}>
+      {PROGRESS_SIZES.map((size) => (
+        <CircularProgress
+          key={size}
+          shape="half"
+          {...{ size, value, color, min, max, showValue, formatValue }}
+          aria-label="Storage used"
+        />
+      ))}
+      <CircularProgress shape="half" aria-label="Loading" />
+    </div>
+  ),
+};
+
 function LiveDemo() {
   const [value, setValue] = useState(0);
   useEffect(() => {

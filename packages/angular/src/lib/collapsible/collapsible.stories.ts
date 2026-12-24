@@ -52,6 +52,15 @@ export default meta;
 type Story = StoryObj<Args>;
 
 export const TextOnly: Story = {
+  args: { label: "Show details", openLabel: "Hide details" },
+  render: (args) => ({
+    props: args,
+    moduleMetadata,
+    template: `<nexa-collapsible [label]="label" [variant]="variant" ${inputs}>${text}</nexa-collapsible>`,
+  }),
+};
+/** `inline`: the button is as wide as its text, for a small "show more" in a page. */
+export const ArrowNextToTheText: Story = {
   args: { label: "Show details", openLabel: "Hide details", inline: true },
   render: (args) => ({
     props: args,

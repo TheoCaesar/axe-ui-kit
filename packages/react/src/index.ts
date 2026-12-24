@@ -15,7 +15,7 @@ export type { InputProps } from "./input/input";
 export { PasswordInput } from "./input/password-input";
 export type { PasswordInputProps } from "./input/password-input";
 export { CircularProgress, Progress } from "./progress/progress";
-export type { ProgressProps } from "./progress/progress";
+export type { CircularProgressProps, ProgressProps } from "./progress/progress";
 export { Radio, RadioGroup } from "./radio/radio";
 export type { RadioGroupProps, RadioProps } from "./radio/radio";
 export { Skeleton } from "./skeleton/skeleton";

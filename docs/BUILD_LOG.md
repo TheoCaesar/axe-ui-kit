@@ -3033,3 +3033,20 @@ pnpm docs:dev
 ```
 
 Restart a Storybook that was already running. It doesn't see new CSS files.
+
+## Step 86. Half a circle, and a clearer text-only Collapsible
+
+**Why:** you asked for a half circle progress. And in the text-only Collapsible the arrow was right next to the text, not at the end.
+
+**What:**
+
+- **CircularProgress has `shape="half"`.** Everything else works as before: value, colours, own texts, and no value for "busy".
+- **Collapsible itself did not change.** Text at the start and arrow at the end was already the default. The story and the docs example
+  "Text only" used the option `inline`, which makes the button as wide as its text. They show the default now. `inline` has its own
+  story, "Arrow next to the text", because it is useful for a small "show more" in a page.
+
+**How it works:** the half is the same SVG circle, turned so that it starts on the left. The dash of its line is as long as half the
+circle and the gap is longer than the rest, so the lower half stays empty. The drawing is cut off just below the middle. A full circle
+turns around when there is no value. Half a circle can't, so there a short line travels from one end to the other.
+
+**Check:** the tests, and both stories in a real browser in the default look and the five themes, light and dark.

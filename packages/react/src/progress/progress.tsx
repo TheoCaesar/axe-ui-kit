@@ -11,6 +11,7 @@ import {
   getProgressPercent,
   isProgressIndeterminate,
   resolveProgressOptions,
+  type CircularProgressShape,
   type ProgressOptions,
 } from "@nexa-ui/core";
 import { useId, type HTMLAttributes, type ReactNode, type Ref } from "react";
@@ -104,12 +105,19 @@ export function Progress({
   );
 }
 
+export interface CircularProgressProps extends SharedProgressProps {
+  /** "circle": a ring. "half": half a circle, open at the bottom, with room for the number. */
+  shape?: CircularProgressShape;
+}
+
 /**
- * A ring. Leave out `value` for a spinning, indeterminate one.
+ * A ring, or half of one. Leave out `value` for a moving, indeterminate one.
  *
  *   <CircularProgress value={72} showValue aria-label="Storage used" />
+ *   <CircularProgress shape="half" value={72} showValue aria-label="Storage used" />
  */
 export function CircularProgress({
+  shape = "circle",
   value,
   min,
   max,
@@ -120,7 +128,7 @@ export function CircularProgress({
   className,
   ref,
   ...rest
-}: SharedProgressProps) {
+}: CircularProgressProps) {
   const options: ProgressOptions = { value, min, max, size, color };
   const o = resolveProgressOptions(options);
   const indeterminate = isProgressIndeterminate(o.value);
@@ -128,14 +136,14 @@ export function CircularProgress({
   const valueText = indeterminate
     ? null
     : (formatValue?.(percent, o.value as number) ?? formatProgressPercent(percent));
-  const g = getCircularProgressGeometry(CIRCULAR_PROGRESS_THICKNESS[o.size]);
+  const g = getCircularProgressGeometry(CIRCULAR_PROGRESS_THICKNESS[o.size], shape);
 
   return (
     <div
       {...rest}
       {...getProgressAttributes(options, valueText)}
       ref={ref}
-      className={cx(getCircularProgressClassName(options), className)}
+      className={cx(getCircularProgressClassName(options, shape), className)}
     >
       <svg viewBox={g.viewBox} aria-hidden="true">
         <circle
@@ -144,6 +152,8 @@ export function CircularProgress({
           cy={g.center}
           r={g.radius}
           strokeWidth={g.strokeWidth}
+          strokeDasharray={g.dashArray}
+          transform={g.transform}
         />
         <circle
           className="nexa-progress-circle__bar"
@@ -151,7 +161,8 @@ export function CircularProgress({
           cy={g.center}
           r={g.radius}
           strokeWidth={g.strokeWidth}
-          strokeDasharray={indeterminate ? undefined : g.circumference}
+          strokeDasharray={indeterminate ? undefined : (g.dashArray ?? g.circumference)}
+          transform={g.transform}
           strokeDashoffset={
             indeterminate ? undefined : getCircularProgressDashOffset(percent, g.circumference)
           }

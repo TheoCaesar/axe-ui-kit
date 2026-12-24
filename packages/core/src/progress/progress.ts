@@ -25,6 +25,8 @@ import { resolveOptions } from "../utils/resolve";
  *       circle.nexa-progress-circle__track
  *       circle.nexa-progress-circle__bar    stroke-dasharray / stroke-dashoffset
  *     span.nexa-progress-circle__value      optional "40%" in the middle
+ *
+ * With shape "half" the same two circles show only their top half (a gauge).
  */
 
 export const PROGRESS_SIZES = ["sm", "md", "lg"] as const;
@@ -38,6 +40,9 @@ export const PROGRESS_COLORS = [
   "info",
 ] as const;
 
+export const CIRCULAR_PROGRESS_SHAPES = ["circle", "half"] as const;
+
+export type CircularProgressShape = (typeof CIRCULAR_PROGRESS_SHAPES)[number];
 export type ProgressSize = (typeof PROGRESS_SIZES)[number];
 export type ProgressColor = (typeof PROGRESS_COLORS)[number];
 
@@ -113,12 +118,16 @@ export function getProgressClassName(options: ProgressOptions = {}): string {
   );
 }
 
-export function getCircularProgressClassName(options: ProgressOptions = {}): string {
+export function getCircularProgressClassName(
+  options: ProgressOptions = {},
+  shape: CircularProgressShape = "circle",
+): string {
   const o = resolveProgressOptions(options);
   return cx(
     PROGRESS_CIRCLE_CLASS,
     `${PROGRESS_CIRCLE_CLASS}--${o.size}`,
     `${PROGRESS_CIRCLE_CLASS}--${o.color}`,
+    shape === "half" && `${PROGRESS_CIRCLE_CLASS}--half`,
     isProgressIndeterminate(o.value) && `${PROGRESS_CIRCLE_CLASS}--indeterminate`,
   );
 }
@@ -176,7 +185,12 @@ export interface CircularProgressGeometry {
   center: number;
   radius: number;
   strokeWidth: number;
+  /** How long the whole line is: around the circle, or half of that. */
   circumference: number;
+  /** Half only: draws the line once, and nothing on the rest of the circle. */
+  dashArray?: string;
+  /** Half only: an SVG transform, so the line starts on the left. */
+  transform?: string;
 }
 
 const CIRCLE_BOX = 44;
@@ -185,8 +199,25 @@ const CIRCLE_BOX = 44;
 export const CIRCULAR_PROGRESS_THICKNESS: Record<ProgressSize, number> = { sm: 4, md: 3.6, lg: 3.2 };
 
 /** The circle the ring is drawn on; the stroke stays inside the 44×44 box. */
-export function getCircularProgressGeometry(strokeWidth = 3.6): CircularProgressGeometry {
+export function getCircularProgressGeometry(
+  strokeWidth = 3.6,
+  shape: CircularProgressShape = "circle",
+): CircularProgressGeometry {
   const radius = (CIRCLE_BOX - strokeWidth) / 2;
+  if (shape === "half") {
+    const center = CIRCLE_BOX / 2;
+    const length = Math.PI * radius;
+    return {
+      // Below the middle there is only room for the round ends of the line.
+      viewBox: `0 0 ${CIRCLE_BOX} ${center + strokeWidth / 2}`,
+      center,
+      radius,
+      strokeWidth,
+      circumference: length,
+      dashArray: `${length} ${4 * length}`,
+      transform: `rotate(180 ${center} ${center})`,
+    };
+  }
   return {
     viewBox: `0 0 ${CIRCLE_BOX} ${CIRCLE_BOX}`,
     center: CIRCLE_BOX / 2,

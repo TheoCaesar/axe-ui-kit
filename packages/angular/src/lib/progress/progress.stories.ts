@@ -63,3 +63,19 @@ export const Circular: Story = {
     </div>`,
   }),
 };
+
+/** The number, colour and range in the controls work here too. */
+export const HalfCircle: Story = {
+  args: { value: 72 },
+  render: (args) => ({
+    props: { ...args, sizes: PROGRESS_SIZES },
+    moduleMetadata: { imports: [NexaCircularProgress] },
+    template: `<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: end">
+      @for (s of sizes; track s) {
+        <nexa-circular-progress shape="half" [size]="s" [value]="value" [max]="max" [color]="color"
+          [showValue]="showValue" aria-label="Storage used" />
+      }
+      <nexa-circular-progress shape="half" aria-label="Loading" />
+    </div>`,
+  }),
+};

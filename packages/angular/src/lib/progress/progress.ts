@@ -12,6 +12,7 @@ import {
   getProgressPercent,
   isProgressIndeterminate,
   resolveProgressOptions,
+  type CircularProgressShape,
   type ProgressColor,
   type ProgressOptions,
   type ProgressSize,
@@ -127,8 +128,9 @@ export class NexaProgress extends ProgressBase {
 }
 
 /**
- * A ring. Leave out `value` for a spinning, indeterminate one. Name it with `aria-label`.
+ * A ring, or half of one. Leave out `value` for a moving, indeterminate one. Name it with `aria-label`.
  *
+ *   <nexa-circular-progress shape="half" [value]="72" showValue aria-label="Storage used" />
  *   <nexa-circular-progress [value]="72" showValue aria-label="Storage used" />
  */
 @Component({
@@ -150,6 +152,8 @@ export class NexaProgress extends ProgressBase {
         [attr.cy]="g().center"
         [attr.r]="g().radius"
         [attr.stroke-width]="g().strokeWidth"
+        [attr.stroke-dasharray]="g().dashArray"
+        [attr.transform]="g().transform"
       />
       <circle
         class="nexa-progress-circle__bar"
@@ -157,7 +161,8 @@ export class NexaProgress extends ProgressBase {
         [attr.cy]="g().center"
         [attr.r]="g().radius"
         [attr.stroke-width]="g().strokeWidth"
-        [attr.stroke-dasharray]="indeterminate() ? null : g().circumference"
+        [attr.stroke-dasharray]="indeterminate() ? null : (g().dashArray ?? g().circumference)"
+        [attr.transform]="g().transform"
         [attr.stroke-dashoffset]="indeterminate() ? null : dashOffset()"
       />
     </svg>
@@ -167,6 +172,9 @@ export class NexaProgress extends ProgressBase {
   `,
 })
 export class NexaCircularProgress extends ProgressBase {
+  /** "circle": a ring. "half": half a circle, open at the bottom, with room for the number. */
+  readonly shape = input<CircularProgressShape>("circle");
+
   protected readonly options = computed<ProgressOptions>(() => ({
     value: this.value(),
     min: this.min(),
@@ -174,10 +182,10 @@ export class NexaCircularProgress extends ProgressBase {
     size: this.size(),
     color: this.color(),
   }));
-  protected readonly className = computed(() => getCircularProgressClassName(this.options()));
+  protected readonly className = computed(() => getCircularProgressClassName(this.options(), this.shape()));
   protected readonly attrs = computed(() => getProgressAttributes(this.options(), this.valueText()));
   protected readonly g = computed(() =>
-    getCircularProgressGeometry(CIRCULAR_PROGRESS_THICKNESS[this.resolved().size]),
+    getCircularProgressGeometry(CIRCULAR_PROGRESS_THICKNESS[this.resolved().size], this.shape()),
   );
   protected readonly dashOffset = computed(() =>
     getCircularProgressDashOffset(this.percent(), this.g().circumference),
