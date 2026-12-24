@@ -2915,3 +2915,17 @@ like one piece when you pointed at it.
   and the theme builder tells you to make it stronger.
 
 **Check:** the same script as in Step 78 measured all stories again, now with `bordered` off.
+
+## Step 80. A docs server that keeps up with the tokens
+
+**Why:** the theme builder crashed on `pnpm docs:dev` with "themeToVariables is not a function". That server had been running since
+before the function existed. It keeps the first `packages/tokens/dist` it loaded, also after a new build.
+
+**How:** Step 69 made the docs read React and the core from `src/`. The tokens do that now too, in `apps/docs/astro.config.ts`. The
+CSS files of the tokens still come from `dist/`, because a build makes them.
+
+**Good to know:** a change in `astro.config.ts` itself needs a restart. Press Ctrl+C in the terminal of the old server first,
+because Astro doesn't start a second one next to it.
+
+**Check:** on a new docs server, a function was added to the tokens and used in the theme builder. The page showed it without a
+restart. It also still worked after a new build of the tokens.

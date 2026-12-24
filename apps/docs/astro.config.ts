@@ -12,9 +12,11 @@ const angularInBrowser: Plugin = {
 };
 
 /**
- * `pnpm docs:dev` reads React and the core from src/, not from dist/. A build empties dist/ for a moment and fills it a
- * while later. A page that loads in between has a component that isn't there yet, and crashes. Now you also see a change
- * in the kit at once. (Angular still comes from dist/, because it needs its own compiler.)
+ * `pnpm docs:dev` reads React, the core and the code of the tokens from src/, not from dist/. A build empties dist/ for a
+ * moment and fills it a while later. A page that loads in between has a component that isn't there yet, and crashes. And
+ * the server keeps the first dist/ it loaded, so a function that is added later "is not a function" until a restart. Now
+ * you also see a change in the kit at once. (Angular still comes from dist/, because it needs its own compiler. So do the
+ * CSS files of the tokens, because a build makes them.)
  */
 const kitFromSource: Plugin = {
   name: "nexa-docs:kit-from-source",
@@ -22,7 +24,7 @@ const kitFromSource: Plugin = {
     command === "serve"
       ? {
           resolve: {
-            alias: ["core", "react"].map((name) => ({
+            alias: ["core", "react", "tokens"].map((name) => ({
               find: new RegExp(`^@nexa-ui/${name}$`),
               replacement: fileURLToPath(new URL(`../../packages/${name}/src/index.ts`, import.meta.url)),
             })),
