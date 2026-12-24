@@ -45,6 +45,8 @@ export const tokens = {
     "danger-text": "#991b1b",
     "info-subtle": "#e0f2fe",
     "info-text": "#075985",
+    /** Behind everything: the background of your page. The same as surface, until a theme sets it. */
+    page: "var(--nexa-color-surface)",
     surface: "#ffffff",
     /** Background of "filled" fields and subtle areas. */
     "surface-muted": "#f1f5f9",
@@ -125,6 +127,7 @@ export const darkTokens = {
     "danger-text": "#fca5a5",
     "info-subtle": "rgb(56 189 248 / 0.15)",
     "info-text": "#7dd3fc",
+    page: "var(--nexa-color-surface)",
     surface: "#0f172a",
     "surface-muted": "#1e293b",
     "surface-raised": "#1e293b",

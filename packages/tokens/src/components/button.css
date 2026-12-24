@@ -26,7 +26,7 @@
   justify-content: center;
   gap: var(--nexa-space-2);
   border: 1px solid transparent;
-  border-radius: var(--nexa-radius-md);
+  border-radius: var(--nexa-radius-button, var(--nexa-radius-md));
   background: var(--_bg);
   color: var(--_fg);
   font-family: var(--nexa-font-family);

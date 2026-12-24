@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 import { contrastRatio, flatten, fromOklch, parseColor, toOklch } from "./color";
-import { checkContrast, createTheme, suggestAccents, themeToCss, type ThemeOptions } from "./theme";
+import {
+  checkContrast,
+  createTheme,
+  suggestAccents,
+  themeToCss,
+  themeToVariables,
+  type ThemeOptions,
+} from "./theme";
 import { themePresets } from "./themes";
 import { darkTokens, tokens } from "./tokens";
 
@@ -61,8 +68,8 @@ describe("createTheme", () => {
       for (const l of [0, 0.15, 0.3, 0.45, 0.55, 0.6, 0.65, 0.7, 0.8, 0.9, 1]) {
         for (const c of [0, 0.08, 0.3]) {
           const primary = fromOklch({ l, c, h: hue });
-          for (const neutral of [undefined, primary]) {
-            const wrong = checkContrast(createTheme({ primary, accent: primary, neutral })).filter(
+          for (const more of [{}, { neutral: primary }, { neutral: primary, page: "#e8e8e8" }]) {
+            const wrong = checkContrast(createTheme({ primary, accent: primary, ...more })).filter(
               // The brand colour itself as a line: that one is up to `adjust`.
               (check) => !check.passes && !(check.color === "primary" || check.color === "accent"),
             );
@@ -86,9 +93,57 @@ describe("createTheme", () => {
     expect(plain.numbers).toBe("normal");
     const { light } = createTheme({ primary: "#0f766e", radius: 0, density: "compact", font: "Inter" });
     expect(light.radius).toEqual({ sm: "0rem", md: "0rem", lg: "0rem" });
+    expect(createTheme({ primary: "#0f766e", radius: 1 }).light.radius?.sm).toBe("0.375rem");
     expect(light.space?.["4"]).toBe("0.875rem");
     expect(light.space?.density).toBe("0.875");
     expect(light.font).toEqual({ family: "Inter" });
+  });
+});
+
+describe("the look of a theme", () => {
+  const primary = "#0f766e";
+
+  it("gives the page its own colour, in the dark theme darker than the cards", () => {
+    const { light, dark } = createTheme({ primary, page: "#F8F2E4" });
+    expect(light.color?.page).toBe("#f8f2e4");
+    expect(toOklch(dark.color?.page ?? "").l).toBeLessThan(toOklch(dark.color?.surface ?? "").l);
+    expect(createTheme({ primary, page: "#fff", dark: { page: "#000" } }).dark.color?.page).toBe("#000000");
+  });
+
+  it("makes strong borders that are easy to see", () => {
+    const { light, dark } = createTheme({ primary, borders: "strong" });
+    expect(contrastRatio(light.color?.border ?? "", "#ffffff")).toBeGreaterThan(3);
+    expect(contrastRatio(dark.color?.border ?? "", dark.color?.surface ?? "")).toBeGreaterThan(3);
+  });
+
+  it("sets shadows in both themes, and lines in their place", () => {
+    const soft = createTheme({ primary, shadows: "soft" });
+    expect(soft.light.shadow?.md).not.toBe(soft.dark.shadow?.md);
+    expect(createTheme({ primary, shadows: "outline" }).dark.shadow?.lg).toBe(
+      "0 0 0 1px var(--nexa-color-border)",
+    );
+    expect(createTheme({ primary, shadows: "default" }).light.shadow).toBeUndefined();
+  });
+
+  it("makes round buttons and titles in another font, also in one part of the page", () => {
+    const theme = createTheme({ primary, buttons: "pill", headingFont: "Georgia, serif" });
+    expect(theme.light.radius).toEqual({ button: "9999px" });
+    expect(themeToCss(theme)).toContain("\n.nexa-alert__title,\n.nexa-card__title,");
+    expect(themeToCss(theme, { selector: ".shop" })).toContain("\n.shop .nexa-card__title,");
+    expect(themeToCss(createTheme({ primary }))).not.toContain("__title");
+  });
+});
+
+describe("themeToVariables", () => {
+  it("has everything, so an element can be light on a dark page", () => {
+    const theme = createTheme({ primary: "#0f766e", radius: 1 });
+    const light = themeToVariables(theme);
+    expect(light["--nexa-color-surface"]).toBe("#ffffff");
+    expect(light["--nexa-color-primary"]).toBe("#0f766e");
+    const dark = themeToVariables(theme, "dark");
+    expect(dark["--nexa-color-surface"]).toBe(darkTokens.color.surface);
+    expect(dark["--nexa-color-primary"]).toBe(theme.dark.color?.primary);
+    expect(dark["--nexa-radius-md"]).toBe("1rem");
   });
 });
 

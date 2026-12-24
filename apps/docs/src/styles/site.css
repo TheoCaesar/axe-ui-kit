@@ -39,7 +39,7 @@
 }
 body {
   margin: 0;
-  background: var(--nexa-color-surface);
+  background: var(--nexa-color-page);
   color: var(--nexa-color-text);
   font-family: var(--nexa-font-family);
   line-height: 1.6;
@@ -782,8 +782,16 @@ a.nexa-button {
   min-width: 0;
   padding: 1.5rem;
   border-radius: calc(0.75rem - 1px) 0 0 0;
-  background: var(--nexa-color-surface);
+  background: var(--nexa-color-page);
   color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+}
+.theme-preview .nexa-card__title {
+  font-family: var(--nexa-font-heading, inherit);
+}
+.theme-preview__form {
+  display: grid;
+  gap: 1rem;
 }
 .theme-preview__content {
   display: grid;
@@ -792,10 +800,9 @@ a.nexa-button {
   margin: 0 auto;
 }
 .theme-preview__amount {
-  display: inline-flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.5rem;
+  display: inline-grid;
+  justify-items: end;
+  gap: 0.25rem;
 }
 .theme-builder .playground__controls {
   max-height: none;

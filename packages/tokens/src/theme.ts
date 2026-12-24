@@ -10,6 +10,9 @@ import { toCssVariables } from "./css-vars.ts";
 import { darkTokens, tokens, type TokenGroup, type Tokens } from "./tokens.ts";
 
 export type ThemeDensity = "compact" | "default" | "comfortable";
+export type ThemeBorders = "soft" | "default" | "strong";
+/** "outline": a line in place of a shadow. "crisp": small and close. "soft": large, in a hint of the main colour. */
+export type ThemeShadows = "outline" | "crisp" | "default" | "soft";
 
 export interface ThemeOptions {
   /** Your brand colour, as hex or rgb(). */
@@ -18,8 +21,10 @@ export interface ThemeOptions {
   accent?: string;
   /** Gives the greys (text, borders, backgrounds) the tint of this colour. */
   neutral?: string;
-  /** Brand colours for the dark theme. Without them, lighter ones are made from the light theme. */
-  dark?: { primary?: string; accent?: string };
+  /** The background of the page. Cards and fields stay white, so they stand out from it. */
+  page?: string;
+  /** Own colours for the dark theme. Without them, they are made from those of the light theme. */
+  dark?: { primary?: string; accent?: string; page?: string };
   /**
    * A light brand colour such as yellow is hard to see as a line on a white page. `true` makes it darker until it
    * stands out. By default your colour stays exactly as it is. Text is readable either way.
@@ -27,16 +32,32 @@ export interface ThemeOptions {
   adjust?: boolean;
   /** Corners, in rem. Small and large ones follow. */
   radius?: number;
+  /** "pill" makes buttons fully round, whatever the other corners are. */
+  buttons?: "default" | "pill";
+  borders?: ThemeBorders;
+  shadows?: ThemeShadows;
   /** Space in and around components, and the height of fields and rows. */
   density?: ThemeDensity;
   /** "tabular" gives every digit the same width, so numbers line up in columns. */
   numbers?: "normal" | "tabular";
   /** The value of CSS `font-family`. nexa-ui doesn't load the font. */
   font?: string;
+  /** Another font for titles, such as those of cards and dialogs. */
+  headingFont?: string;
+}
+
+/** Variables without a default, because what they fall back on depends on the place in the page. */
+interface ExtraTokens {
+  radius: { button?: string };
+  font: { heading?: string };
 }
 
 /** Some of the tokens, by group. */
-export type ThemeTokens = { [Group in TokenGroup]?: { [Name in keyof Tokens[Group]]?: string } };
+export type ThemeTokens = {
+  [Group in TokenGroup]?: { [Name in keyof Tokens[Group]]?: string } & (Group extends keyof ExtraTokens
+    ? ExtraTokens[Group]
+    : unknown);
+};
 
 export interface Theme {
   light: ThemeTokens;
@@ -57,9 +78,24 @@ const DENSITY: Record<ThemeDensity, number> = { compact: 0.875, default: 1, comf
 
 const rem = (value: number) => `${Number(value.toFixed(4))}rem`;
 const defaults: Record<Mode, Record<ColorName, string>> = {
-  light: tokens.color,
-  dark: { ...tokens.color, ...darkTokens.color },
+  light: { ...tokens.color, page: tokens.color.surface },
+  dark: { ...tokens.color, ...darkTokens.color, page: darkTokens.color.surface },
 };
+/** The tint of the default greys. */
+const SLATE = "#64748b";
+/** Everything that text and lines can be on. */
+const backgrounds = (colors: Record<ColorName, string>) => [
+  colors.surface,
+  colors["surface-muted"],
+  colors["surface-raised"],
+  colors.page,
+];
+/** Switches the variables without a default off, so a part of the page doesn't get those of the whole page. */
+const NO_EXTRAS: ThemeTokens = { radius: { button: "initial" }, font: { heading: "initial" } };
+/** Titles of components, for a theme with its own font for them. */
+const TITLES = ["alert", "card", "dialog", "empty-state", "event-calendar", "popover"].map(
+  (name) => `.nexa-${name}__title`,
+);
 
 /** Makes a colour lighter or darker in small steps until it is good enough. */
 function shift(color: Oklch, step: number, goodEnough: (hex: string) => boolean): string {
@@ -96,7 +132,7 @@ function brandShades(
   adjust: boolean,
 ) {
   const given = toOklch(brand);
-  const pages = [page.surface, page["surface-muted"], page["surface-raised"]];
+  const pages = backgrounds(page);
   const standsOut = (ratio: number) => (hex: string) =>
     pages.every((one) => contrastRatio(hex, one) >= ratio);
 
@@ -127,42 +163,83 @@ function brandShades(
   return { main, hover: hoverOf(main, contrast), contrast, subtle, text };
 }
 
+/** How light borders are, and borders you point at. "strong" ones have a contrast of 3 to 1. */
+const BORDERS: Record<Mode, Record<ThemeBorders, [number, number]>> = {
+  light: { soft: [0.91, 0.8], default: [0.869, 0.704], strong: [0.6, 0.42] },
+  dark: { soft: [0.36, 0.46], default: [0.446, 0.554], strong: [0.62, 0.78] },
+};
+
 /** The greys, with a tint. Lightness and chroma of each step are those of the default greys. */
-function greys(neutral: string, mode: Mode): Colors {
-  const { c, h } = toOklch(neutral);
-  const strength = Math.min(1, c / 0.046);
+function greys(options: ThemeOptions, mode: Mode): Colors {
+  const { c, h } = toOklch(options.neutral ?? SLATE);
+  // A colourful tint may go a little further than the default greys, but stays a grey.
+  const strength = Math.min(1.6, c / 0.046);
   const grey = (l: number, chroma: number) => fromOklch({ l, c: chroma * strength, h });
+  const [border, borderHover] = BORDERS[mode][options.borders ?? "default"];
   if (mode === "light") {
+    const page = options.page;
+    // On a coloured page the soft backgrounds are a little darker, or they would disappear into it.
+    const muted = page ? grey(0.945, 0.012) : grey(0.968, 0.007);
+    const readable = (hex: string) =>
+      ["#ffffff", muted, ...(page ? [page] : [])].every((one) => contrastRatio(hex, one) >= TEXT);
     return {
-      secondary: grey(0.929, 0.013),
-      "secondary-hover": grey(0.869, 0.022),
+      ...(page && { page: toHex(parseColor(page)) }),
+      secondary: page ? grey(0.905, 0.016) : grey(0.929, 0.013),
+      "secondary-hover": page ? grey(0.85, 0.024) : grey(0.869, 0.022),
       "secondary-contrast": grey(0.208, 0.042),
-      "surface-muted": grey(0.968, 0.007),
-      border: grey(0.869, 0.022),
-      "border-hover": grey(0.704, 0.04),
+      "surface-muted": muted,
+      border: grey(border, 0.022),
+      "border-hover": grey(borderHover, 0.04),
       text: grey(0.208, 0.042),
-      "text-muted": grey(0.52, 0.046),
+      "text-muted": shift({ l: 0.52, c: 0.046 * strength, h }, -0.01, readable),
     };
   }
+  const page = options.dark?.page ?? (options.page && grey(0.16, 0.034));
   return {
+    ...(page && { page: toHex(parseColor(page)) }),
     secondary: grey(0.372, 0.044),
     "secondary-hover": grey(0.446, 0.043),
     "secondary-contrast": grey(0.968, 0.007),
     surface: grey(0.208, 0.042),
     "surface-muted": grey(0.279, 0.041),
     "surface-raised": grey(0.279, 0.041),
-    border: grey(0.446, 0.043),
-    "border-hover": grey(0.554, 0.046),
+    border: grey(border, 0.043),
+    "border-hover": grey(borderHover, 0.046),
     text: grey(0.968, 0.007),
     "text-muted": grey(0.75, 0.04),
   };
 }
 
+function shadowsFor(style: ThemeShadows, primary: string, mode: Mode): ThemeTokens["shadow"] {
+  if (style === "default") return undefined;
+  const line = "0 0 0 1px var(--nexa-color-border)";
+  if (style === "outline") return { sm: line, md: line, lg: line };
+  const { c, h } = toOklch(primary);
+  const { r, g, b } = parseColor(
+    mode === "dark" ? "#000000" : fromOklch({ l: 0.35, c: Math.min(c, 0.1), h }),
+  );
+  const shade = (alpha: number) =>
+    `rgb(${r} ${g} ${b} / ${mode === "dark" ? Math.min(0.7, alpha * 2.5) : alpha})`;
+  if (style === "crisp") {
+    return {
+      sm: `0 1px 1px ${shade(0.08)}`,
+      md: `0 1px 3px ${shade(0.16)}`,
+      lg: `0 6px 16px -4px ${shade(0.24)}`,
+    };
+  }
+  return {
+    sm: `0 2px 8px ${shade(0.12)}`,
+    md: `0 14px 36px -10px ${shade(0.26)}, 0 4px 12px ${shade(0.08)}`,
+    lg: `0 32px 72px -16px ${shade(0.36)}`,
+  };
+}
+
 function colorsFor(mode: Mode, options: ThemeOptions): Colors {
-  // Without a tint only the muted text changes: a little darker, so it is readable on a grey background too.
-  const base: Colors = options.neutral
-    ? greys(options.neutral, mode)
-    : { "text-muted": mode === "light" ? "#5b687e" : defaults.dark["text-muted"] };
+  // Without these options only the muted text changes: a little darker, so it is readable on a grey background too.
+  const base: Colors =
+    options.neutral || options.page || options.dark?.page || options.borders
+      ? greys(options, mode)
+      : { "text-muted": mode === "light" ? "#5b687e" : defaults.dark["text-muted"] };
   const page = { ...defaults[mode], ...base };
   const adjust = options.adjust ?? false;
   const shadesOf = (name: "primary" | "accent", light: string) => {
@@ -180,9 +257,7 @@ function colorsFor(mode: Mode, options: ThemeOptions): Colors {
     "primary-text": primary.text,
     // Always easy to see, because people who use the keyboard have nothing else to go by.
     focus: shift(toOklch(primary.main), mode === "light" ? -0.01 : 0.01, (hex) =>
-      [page.surface, page["surface-muted"], page["surface-raised"]].every(
-        (one) => contrastRatio(hex, one) >= LINE,
-      ),
+      backgrounds(page).every((one) => contrastRatio(hex, one) >= LINE),
     ),
   };
   const second = options.accent ?? (options.dark?.accent && options.primary);
@@ -199,10 +274,12 @@ function colorsFor(mode: Mode, options: ThemeOptions): Colors {
 
 export function createTheme(options: ThemeOptions): Theme {
   const light: ThemeTokens = { color: colorsFor("light", options) };
-  if (options.radius !== undefined) {
-    const { radius } = options;
-    light.radius = { sm: rem(radius / 2), md: rem(radius), lg: rem(radius * 1.5) };
+  const { radius } = options;
+  if (radius !== undefined) {
+    // Not rounder than this, or a checkbox looks like a radio button.
+    light.radius = { sm: rem(Math.min(radius / 2, 0.375)), md: rem(radius), lg: rem(radius * 1.5) };
   }
+  if (options.buttons === "pill") light.radius = { ...light.radius, button: tokens.radius.full };
   const density = DENSITY[options.density ?? "default"];
   if (density !== 1) {
     const steps = Object.entries(tokens.space).filter(([name]) => name !== "density");
@@ -210,7 +287,13 @@ export function createTheme(options: ThemeOptions): Theme {
     light.space = { ...Object.fromEntries(scaled), density: String(density) };
   }
   if (options.font) light.font = { family: options.font };
-  return { light, dark: { color: colorsFor("dark", options) }, numbers: options.numbers ?? "normal" };
+  if (options.headingFont) light.font = { ...light.font, heading: options.headingFont };
+  const dark: ThemeTokens = { color: colorsFor("dark", options) };
+  if (options.shadows && options.shadows !== "default") {
+    light.shadow = shadowsFor(options.shadows, options.primary, "light");
+    dark.shadow = shadowsFor(options.shadows, options.primary, "dark");
+  }
+  return { light, dark, numbers: options.numbers ?? "normal" };
 }
 
 export interface ThemeCssOptions {
@@ -232,7 +315,37 @@ export function themeToCss(theme: Theme, { selector = ":root" }: ThemeCssOptions
   const block = (name: string, content: string[]) =>
     `${name} {\n${content.map((line) => `  ${line}`).join("\n")}\n}\n`;
   const numbers = theme.numbers === "tabular" ? ["font-variant-numeric: tabular-nums;"] : [];
-  return `${block(selector, [...lines(theme.light), ...numbers])}\n${block(darkSelectors.join(",\n"), lines(theme.dark))}`;
+  const radius = { ...NO_EXTRAS.radius, ...theme.light.radius };
+  const font = { ...NO_EXTRAS.font, ...theme.light.font };
+  const blocks = [
+    block(selector, [...lines(whole ? theme.light : { ...theme.light, radius, font }), ...numbers]),
+    block(darkSelectors.join(",\n"), lines(theme.dark)),
+  ];
+  if (theme.light.font?.heading) {
+    const titles = whole ? TITLES : TITLES.map((title) => `${selector} ${title}`);
+    blocks.push(block(titles.join(",\n"), ["font-family: var(--nexa-font-heading);"]));
+  }
+  return blocks.join("\n");
+}
+
+/**
+ * Every variable of the theme in one mode, with the defaults, as `{ "--nexa-color-primary": "#…" }`. For the `style` of
+ * one element, such as a preview that is light on a dark page.
+ */
+export function themeToVariables(theme: Theme, mode: Mode = "light"): Record<string, string> {
+  const layers: ThemeTokens[] = [
+    tokens,
+    NO_EXTRAS,
+    theme.light,
+    ...(mode === "dark" ? [darkTokens, theme.dark] : []),
+  ];
+  const variables: Record<string, string> = {};
+  for (const layer of layers) {
+    for (const [group, values] of Object.entries(layer)) {
+      for (const [name, value] of Object.entries(values)) variables[`--nexa-${group}-${name}`] = value;
+    }
+  }
+  return variables;
 }
 
 const accentLikePrimary: Colors = Object.fromEntries(
@@ -258,6 +371,8 @@ export function checkContrast(theme: Theme): ContrastCheck[] {
     ["text-muted", "surface", TEXT],
     ["text-muted", "surface-muted", TEXT],
   ];
+  const { page } = theme.light.color ?? {};
+  if (page) pairs.push(["text", "page", TEXT], ["text-muted", "page", TEXT]);
   for (const name of theme.light.color?.accent ? (["primary", "accent"] as const) : (["primary"] as const)) {
     pairs.push(
       [`${name}-contrast`, name, TEXT],
@@ -266,8 +381,10 @@ export function checkContrast(theme: Theme): ContrastCheck[] {
       [`${name}-text`, "surface", TEXT],
       [name, "surface", LINE],
     );
+    if (page) pairs.push([`${name}-text`, "page", TEXT], [name, "page", LINE]);
   }
   pairs.push(["focus", "surface", LINE]);
+  if (page) pairs.push(["focus", "page", LINE]);
 
   return (["light", "dark"] as const).flatMap((mode) => {
     const colors = {

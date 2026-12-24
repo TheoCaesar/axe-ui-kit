@@ -45,6 +45,7 @@ export function applyTheme({ mode, brand }: Record<string, unknown>): void {
     document.head.append(style);
   }
   const options = brand === "default" ? undefined : themePresets[brand as ThemePreset];
-  const page = "body { background: var(--nexa-color-surface); color: var(--nexa-color-text); }";
-  style.textContent = (options ? themeToCss(createTheme(options)) : "") + (mode === "dark" ? page : "");
+  const page = "body { background: var(--nexa-color-page); color: var(--nexa-color-text); }";
+  style.textContent =
+    (options ? themeToCss(createTheme(options)) : "") + (mode === "dark" || options ? page : "");
 }

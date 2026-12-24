@@ -2826,3 +2826,38 @@ task at a time, everything passed:
 ```powershell
 pnpm turbo run build test lint check-types build-storybook --concurrency=1
 ```
+
+## Step 77. Themes that look different, and a page to compare them
+
+**Why:** you switched themes in Storybook and little changed. The switch worked, but the themes changed only the colours. Most of a
+component is white, grey and text, so a new button colour is a small change.
+
+**What I learned from others.** I took ideas, not anybody's look, logo or fonts:
+
+| From | Idea | Used in |
+| --- | --- | --- |
+| [IBM Carbon](https://carbondesignsystem.com/elements/color/overview/) | White and grey layers take turns. In dark, each layer is lighter than the one below | A tinted page with white cards, and a dark page that is darker than the cards |
+| [Google Material 3](https://material.io/blog/tone-based-surface-color-m3) | Tinted surfaces, and fully round buttons | The pages of Ocean, Forest and Sunset, and the buttons of Sunset |
+| [Atlassian](https://atlassian.design/foundations/elevation) | A surface and its shadow belong together | `shadows` is one choice for all sizes |
+| [Josh Comeau](https://www.joshwcomeau.com/css/designing-shadows) | A shadow in the tint of the page, not in black | Ocean and Sunset |
+| [J.P. Morgan Salt](https://saltdesignsystem.com/salt/themes/index) and [Goldman Sachs](https://design.gs.com/foundation/design-system-concepts) | Density as a setting, few colours | Finance |
+| [Vercel Geist](https://vercel.com/geist/introduction) | High contrast | Graphite |
+| [Starbucks](https://creative.starbucks.com/typography) | A serif for the special moments, a sans for the rest | The titles of Forest |
+| [Stripe](https://stripe.com/blog/accessible-color-systems) | Colours made in a space that matches the eye | Confirms OKLCH, from Step 76 |
+
+**What:**
+
+- **New options of `createTheme`:** `page`, `borders`, `shadows`, `buttons` and `headingFont`. The five themes use them.
+- **`--nexa-color-page`,** the colour behind the cards. It is the same as `--nexa-color-surface` until a theme sets it.
+- **Themes, then Compare,** in both Storybooks. **Side By Side** shows the default and the five themes, **Chosen Theme** a whole page.
+- **The theme builder** has a control for each new option.
+
+**How it works:**
+
+- **`--nexa-radius-button` has no default.** Button uses `var(--nexa-radius-button, var(--nexa-radius-md))`, so an app that changes only
+  `--nexa-radius-md` still changes its buttons.
+- **The font of titles is a rule in the theme file only.** In the styles of the components it would win from the `h2` styles of an app.
+- **Checkboxes get at most 0.375rem of corner.** Rounder ones look like radio buttons.
+- **`checkContrast` also measures text on the page colour,** when a theme sets one.
+
+**Check:** Step 76 has the commands. The styles of 0.2.0 and the new ones still give the same pictures when no theme is loaded.

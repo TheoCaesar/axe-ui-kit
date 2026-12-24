@@ -3,6 +3,12 @@ import {
   Avatar,
   Badge,
   Button,
+  Card,
+  CardBody,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
   Checkbox,
   Chip,
   ColorPicker,
@@ -12,6 +18,7 @@ import {
   Progress,
   Select,
   Slider,
+  Stat,
   Switch,
   Tabs,
   TabsList,
@@ -23,17 +30,18 @@ import {
 import {
   checkContrast,
   createTheme,
-  darkTokens,
   suggestAccents,
   themePresets,
   themeToCss,
-  tokens,
+  themeToVariables,
   type Theme,
+  type ThemeBorders,
   type ThemeDensity,
   type ThemeOptions,
   type ThemePreset,
+  type ThemeShadows,
 } from "@nexa-ui/tokens";
-import { useState, type CSSProperties } from "react";
+import { useState } from "react";
 import { CopyButton } from "../playgrounds/copy-button";
 
 type Mode = "light" | "dark";
@@ -43,34 +51,63 @@ interface Choices {
   primary: string;
   accent: string | null;
   neutral: string | null;
+  page: string | null;
   radius: number;
+  pill: boolean;
+  borders: ThemeBorders;
+  shadows: ThemeShadows;
   density: ThemeDensity;
+  font: string;
+  headingFont: string;
   tabular: boolean;
   adjust: boolean;
+  /** Comes with a ready-made theme. Each goes away when you change the light colour it belongs to. */
+  dark: { primary?: string; accent?: string; page?: string };
 }
 
 const START: Choices = {
   primary: "#0f766e",
   accent: "#c2410c",
   neutral: null,
+  page: null,
   radius: 0.5,
+  pill: false,
+  borders: "default",
+  shadows: "default",
   density: "default",
+  font: "",
+  headingFont: "",
   tabular: false,
   adjust: false,
+  dark: {},
 };
+/** Fonts that computers already have. "" is the default. */
+const FONTS = [
+  { value: "", label: "Default" },
+  { value: themePresets.forest.headingFont, label: "Serif" },
+  { value: themePresets.graphite.font, label: "Helvetica" },
+  { value: "ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace", label: "Monospace" },
+];
 const PRESETS = Object.keys(themePresets) as ThemePreset[];
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 function fromPreset(name: ThemePreset): Choices {
   const options: ThemeOptions = themePresets[name];
   return {
+    ...START,
     primary: options.primary,
     accent: options.accent ?? null,
     neutral: options.neutral ?? null,
-    radius: options.radius ?? 0.5,
+    page: options.page ?? null,
+    radius: options.radius ?? START.radius,
+    pill: options.buttons === "pill",
+    borders: options.borders ?? "default",
+    shadows: options.shadows ?? "default",
     density: options.density ?? "default",
+    font: options.font ?? "",
+    headingFont: options.headingFont ?? "",
     tabular: options.numbers === "tabular",
-    adjust: false,
+    dark: options.dark ?? {},
   };
 }
 
@@ -79,29 +116,18 @@ function toOptions(choices: Choices): ThemeOptions {
     primary: choices.primary,
     ...(choices.accent && { accent: choices.accent }),
     ...(choices.neutral && { neutral: choices.neutral }),
+    ...(choices.page && { page: choices.page }),
+    ...(Object.values(choices.dark).some(Boolean) && { dark: choices.dark }),
     ...(choices.adjust && { adjust: true }),
-    ...(choices.radius !== 0.5 && { radius: choices.radius }),
+    ...(choices.radius !== START.radius && { radius: choices.radius }),
+    ...(choices.pill && { buttons: "pill" as const }),
+    ...(choices.borders !== "default" && { borders: choices.borders }),
+    ...(choices.shadows !== "default" && { shadows: choices.shadows }),
     ...(choices.density !== "default" && { density: choices.density }),
     ...(choices.tabular && { numbers: "tabular" as const }),
+    ...(choices.font && { font: choices.font }),
+    ...(choices.headingFont && { headingFont: choices.headingFont }),
   };
-}
-
-/**
- * All variables for one theme, as inline styles. The defaults are in it as well, so the preview can be light on a dark
- * page, and the other way round.
- */
-function toStyle(theme: Theme, mode: Mode): CSSProperties {
-  const layers = [tokens, theme.light, ...(mode === "dark" ? [darkTokens, theme.dark] : [])];
-  const style: Record<string, string> = {};
-  for (const layer of layers) {
-    for (const [group, values] of Object.entries(layer)) {
-      for (const [name, value] of Object.entries(values as Record<string, string>)) {
-        style[`--nexa-${group}-${name}`] = value;
-      }
-    }
-  }
-  if (theme.numbers === "tabular") style.fontVariantNumeric = "tabular-nums";
-  return style as CSSProperties;
 }
 
 const payments = [
@@ -113,14 +139,80 @@ const payments = [
 function Preview() {
   return (
     <div className="theme-preview__content">
-      <div className="demo-row">
-        <Button>Send money</Button>
-        <Button color="accent">Invite</Button>
-        <Button variant="secondary">Cancel</Button>
-        <Button variant="ghost" color="primary">
-          Details
-        </Button>
-      </div>
+      <Card variant="elevated">
+        <CardHeader>
+          <CardTitle>Holiday account</CardTitle>
+          <CardDescription>Shared with Grace</CardDescription>
+        </CardHeader>
+        <CardBody>
+          <Stat
+            label="Balance"
+            value={1240.55}
+            format={{ style: "currency", currency: "EUR" }}
+            change={4.2}
+          />
+        </CardBody>
+        <CardFooter>
+          <Button>Send money</Button>
+          <Button color="accent">Invite</Button>
+          <Button variant="secondary">Cancel</Button>
+        </CardFooter>
+      </Card>
+      <Card>
+        <CardBody>
+          <Tabs defaultValue="payments">
+            <TabsList aria-label="Account">
+              <TabsTrigger value="payments">Payments</TabsTrigger>
+              <TabsTrigger value="settings">Settings</TabsTrigger>
+            </TabsList>
+            <TabsPanel value="payments">
+              <List aria-label="Payments" divided>
+                {payments.map((one) => (
+                  <ListItem
+                    key={one.name}
+                    start={
+                      <Avatar
+                        name={one.name}
+                        size="sm"
+                        color={one.name === "Salary" ? "accent" : "primary"}
+                      />
+                    }
+                    description={one.when}
+                    end={
+                      <span className="theme-preview__amount">
+                        {one.amount}
+                        <Badge size="sm" color={one.color}>
+                          {one.status}
+                        </Badge>
+                      </span>
+                    }
+                  >
+                    {one.name}
+                  </ListItem>
+                ))}
+              </List>
+            </TabsPanel>
+            <TabsPanel value="settings">
+              <Input label="Name of the account" defaultValue="Holiday" fullWidth />
+            </TabsPanel>
+          </Tabs>
+        </CardBody>
+      </Card>
+      <Card variant="elevated">
+        <CardHeader>
+          <CardTitle>Save every month</CardTitle>
+        </CardHeader>
+        <CardBody className="theme-preview__form">
+          <Input label="Amount" defaultValue="250.00" prefix="€" helperText="You have €1,240.55." fullWidth />
+          <div className="demo-row">
+            <Checkbox defaultChecked>Remind me</Checkbox>
+            <Switch defaultChecked color="accent">
+              Round up
+            </Switch>
+          </div>
+          <Progress label="Holiday" value={64} showValue />
+        </CardBody>
+      </Card>
       <div className="demo-row">
         <Badge color="primary">Primary</Badge>
         <Badge color="accent">Accent</Badge>
@@ -131,48 +223,6 @@ function Preview() {
           Shared
         </Chip>
       </div>
-      <Tabs defaultValue="payments">
-        <TabsList aria-label="Account">
-          <TabsTrigger value="payments">Payments</TabsTrigger>
-          <TabsTrigger value="settings">Settings</TabsTrigger>
-        </TabsList>
-        <TabsPanel value="payments">
-          <List aria-label="Payments" variant="outline" divided>
-            {payments.map((one) => (
-              <ListItem
-                key={one.name}
-                start={
-                  <Avatar name={one.name} size="sm" color={one.name === "Salary" ? "accent" : "primary"} />
-                }
-                description={one.when}
-                end={
-                  <span className="theme-preview__amount">
-                    {one.amount}
-                    <Badge size="sm" color={one.color}>
-                      {one.status}
-                    </Badge>
-                  </span>
-                }
-              >
-                {one.name}
-              </ListItem>
-            ))}
-          </List>
-        </TabsPanel>
-        <TabsPanel value="settings">
-          <Input label="Name of the account" defaultValue="Holiday" fullWidth />
-        </TabsPanel>
-      </Tabs>
-      <Input label="Amount" defaultValue="250.00" prefix="€" helperText="You have €1,240.55." fullWidth />
-      <div className="demo-row">
-        <Checkbox defaultChecked>Every month</Checkbox>
-        <Switch defaultChecked>Message me</Switch>
-        <Switch defaultChecked color="accent">
-          Round up
-        </Switch>
-      </div>
-      <Progress label="Holiday" value={64} showValue />
-      <Progress label="New bike" value={38} showValue color="accent" />
     </div>
   );
 }
@@ -183,7 +233,8 @@ const NAMES: Record<string, string> = {
   focus: "Focus ring",
   text: "Text",
   "text-muted": "Muted text",
-  surface: "page",
+  page: "page",
+  surface: "cards",
   "surface-muted": "grey background",
 };
 /** "primary-contrast" on "primary-hover" → "Main colour: text on the colour, while pointing". */
@@ -193,8 +244,9 @@ function describe(color: string, on: string): string {
   const name = NAMES[brand];
   if (part === "contrast")
     return `${name}: text on it${on.endsWith("-hover") ? ", while pointing at it" : ""}`;
-  if (part === "text") return `${name}: as text on ${on === "surface" ? "the page" : "its soft background"}`;
-  return `${name}: lines and icons on the page`;
+  if (part === "text")
+    return `${name}: as text on ${on.endsWith("-subtle") ? "its soft background" : `the ${NAMES[on]}`}`;
+  return `${name}: lines and icons on the ${NAMES[on]}`;
 }
 
 function Contrast({ theme, onAdjust }: { theme: Theme; onAdjust: () => void }) {
@@ -282,7 +334,10 @@ export function ThemeBuilder() {
       <div
         className="theme-preview"
         data-nexa-theme={mode === "dark" ? "dark" : undefined}
-        style={toStyle(theme, mode)}
+        style={{
+          ...themeToVariables(theme, mode),
+          fontVariantNumeric: theme.numbers === "tabular" ? "tabular-nums" : "normal",
+        }}
       >
         <Preview />
       </div>
@@ -313,7 +368,9 @@ export function ThemeBuilder() {
           size="sm"
           fullWidth
           value={choices.primary}
-          onValueChange={(next) => next && change({ primary: next })}
+          onValueChange={(next) =>
+            next && change({ primary: next, dark: { ...choices.dark, primary: undefined } })
+          }
         />
         <ColorPicker
           label="Second colour"
@@ -351,6 +408,15 @@ export function ThemeBuilder() {
           value={choices.neutral}
           onValueChange={(neutral) => change({ neutral })}
         />
+        <ColorPicker
+          label="Page"
+          size="sm"
+          fullWidth
+          clearable
+          placeholder="White"
+          value={choices.page}
+          onValueChange={(page) => change({ page, dark: { ...choices.dark, page: undefined } })}
+        />
         <Slider
           label="Corners"
           size="sm"
@@ -361,6 +427,52 @@ export function ThemeBuilder() {
           onValueChange={(radius) => change({ radius })}
           showValue
           formatValue={(value) => `${value}rem`}
+        />
+        <Switch size="sm" checked={choices.pill} onCheckedChange={(pill) => change({ pill })}>
+          Round buttons
+        </Switch>
+        <Select
+          label="Borders"
+          size="sm"
+          fullWidth
+          options={[
+            { value: "soft", label: "Soft" },
+            { value: "default", label: "Default" },
+            { value: "strong", label: "Strong" },
+          ]}
+          value={choices.borders}
+          onValueChange={(next) => next && change({ borders: next as ThemeBorders })}
+        />
+        <Select
+          label="Shadows"
+          size="sm"
+          fullWidth
+          options={[
+            { value: "outline", label: "A line, no shadow" },
+            { value: "crisp", label: "Crisp" },
+            { value: "default", label: "Default" },
+            { value: "soft", label: "Soft" },
+          ]}
+          value={choices.shadows}
+          onValueChange={(next) => next && change({ shadows: next as ThemeShadows })}
+        />
+        <Select
+          label="Font"
+          size="sm"
+          fullWidth
+          options={FONTS.map(({ label }) => ({ value: label, label }))}
+          value={FONTS.find((one) => one.value === choices.font)?.label ?? null}
+          onValueChange={(next) => change({ font: FONTS.find((one) => one.label === next)?.value ?? "" })}
+        />
+        <Select
+          label="Font of titles"
+          size="sm"
+          fullWidth
+          options={FONTS.map(({ label }) => ({ value: label, label: label === "Default" ? "Same" : label }))}
+          value={FONTS.find((one) => one.value === choices.headingFont)?.label ?? null}
+          onValueChange={(next) =>
+            change({ headingFont: FONTS.find((one) => one.label === next)?.value ?? "" })
+          }
         />
         <Select
           label="Space"
