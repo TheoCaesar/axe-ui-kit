@@ -1,5 +1,5 @@
 import { BarChart } from "@nexa-ui/react";
-import { bool } from "../controls";
+import { bool, colors } from "../controls";
 import type { PlaygroundSpec } from "../playground";
 
 const rows = [
@@ -12,6 +12,8 @@ const series = [{ key: "share", label: "Developers in %" }];
 
 export default {
   controls: {
+    colorMenu: bool(),
+    colors: colors(["the bars"]),
     showValues: bool(true),
     patterns: bool(),
     grid: bool(true),

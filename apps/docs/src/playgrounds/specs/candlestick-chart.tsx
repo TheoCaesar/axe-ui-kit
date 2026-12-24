@@ -1,5 +1,5 @@
 import { CandlestickChart } from "@nexa-ui/react";
-import { bool } from "../controls";
+import { bool, colors } from "../controls";
 import type { PlaygroundSpec } from "../playground";
 
 const prices = [
@@ -15,6 +15,8 @@ const prices = [
 
 export default {
   controls: {
+    colorMenu: bool(),
+    colors: colors(["Up", "Down"], ["success", "danger"]),
     showVolume: bool(true),
     grid: bool(true),
     showLabel: bool(),

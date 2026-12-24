@@ -1,6 +1,6 @@
 import { RADAR_CHART_GRIDS } from "@nexa-ui/core";
 import { RadarChart } from "@nexa-ui/react";
-import { bool, oneOf } from "../controls";
+import { bool, colors, oneOf } from "../controls";
 import type { PlaygroundSpec } from "../playground";
 
 const rows = [
@@ -17,6 +17,8 @@ const series = [
 
 export default {
   controls: {
+    colorMenu: bool(),
+    colors: colors(["Our team", "Average"]),
     grid: oneOf(RADAR_CHART_GRIDS, "polygon"),
     dots: bool(true),
     filled: bool(true),

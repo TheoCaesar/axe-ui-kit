@@ -1,5 +1,5 @@
 import type { Type } from "@angular/core";
-import { Button, Input, Select, Slider, Switch } from "@nexa-ui/react";
+import { Button, ColorPicker, Input, Select, Slider, Switch } from "@nexa-ui/react";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { AngularMount } from "../runtime/angular.ng";
 import { getFramework, onFrameworkChange, type Framework } from "../runtime/framework";
@@ -77,6 +77,37 @@ function Field({
           onValueChange={onChange}
         />
       );
+    case "color":
+      return (
+        <ColorPicker
+          size="sm"
+          fullWidth
+          clearable
+          label={label}
+          placeholder="From the theme"
+          value={(value as string | undefined) ?? null}
+          onValueChange={(next) => onChange(next ?? undefined)}
+        />
+      );
+    case "colors": {
+      const list = value as typeof control.value;
+      return control.names.map((one, i) => (
+        <ColorPicker
+          key={one}
+          size="sm"
+          fullWidth
+          clearable
+          label={`Color of ${one}`}
+          placeholder="From the theme"
+          value={list[i] === control.value[i] ? null : String(list[i])}
+          onValueChange={(next) => {
+            const changed = list.map((old, j) => (j === i ? (next ?? control.value[i]!) : old));
+            // The same list again when everything is back, so it is no longer in the code.
+            onChange(changed.every((color, j) => color === control.value[j]) ? control.value : changed);
+          }}
+        />
+      ));
+    }
     case "text":
       return <Input size="sm" fullWidth label={label} value={value as string} onValueChange={onChange} />;
   }

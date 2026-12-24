@@ -1,6 +1,6 @@
 import { CHART_STACKS } from "@nexa-ui/core";
 import { ColumnChart } from "@nexa-ui/react";
-import { bool, oneOf } from "../controls";
+import { bool, colors, oneOf } from "../controls";
 import type { PlaygroundSpec } from "../playground";
 
 const rows = [
@@ -17,6 +17,8 @@ const series = [
 
 export default {
   controls: {
+    colorMenu: bool(),
+    colors: colors(["Revenue", "Costs"]),
     stack: oneOf(CHART_STACKS, "none"),
     showValues: bool(),
     patterns: bool(),

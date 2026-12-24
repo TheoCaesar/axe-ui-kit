@@ -1,5 +1,5 @@
 import { ScatterChart } from "@nexa-ui/react";
-import { bool } from "../controls";
+import { bool, colors } from "../controls";
 import type { PlaygroundSpec } from "../playground";
 
 const homes = [
@@ -20,6 +20,8 @@ const groups = [
 
 export default {
   controls: {
+    colorMenu: bool(),
+    colors: colors(["City", "Village"]),
     trendLine: bool(),
     patterns: bool(),
     grid: bool(true),

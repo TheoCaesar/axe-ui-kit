@@ -13,6 +13,8 @@ import { Play } from "../play.ng";
     [thickness]="args().thickness"
     [legend]="args().legend"
     [showLabel]="args().showLabel"
+    [colors]="args().colors"
+    [colorMenu]="args().colorMenu"
     [bordered]="args().bordered"
   />`,
 })

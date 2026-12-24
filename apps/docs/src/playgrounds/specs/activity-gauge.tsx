@@ -1,6 +1,6 @@
 import { CHART_LEGENDS } from "@nexa-ui/core";
 import { ActivityGauge } from "@nexa-ui/react";
-import { bool, number, oneOf, text } from "../controls";
+import { bool, colors, number, oneOf, text } from "../controls";
 import type { PlaygroundSpec } from "../playground";
 
 const rings = [
@@ -11,6 +11,8 @@ const rings = [
 
 export default {
   controls: {
+    colorMenu: bool(),
+    colors: colors(["Move", "Exercise", "Stand"]),
     centerValue: text("78%"),
     centerLabel: text("of your goals"),
     thickness: number(18, 6, 28),

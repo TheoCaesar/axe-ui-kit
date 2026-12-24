@@ -1,5 +1,5 @@
 import { WaterfallChart } from "@nexa-ui/react";
-import { bool, oneOf } from "../controls";
+import { bool, colors, oneOf } from "../controls";
 import type { PlaygroundSpec } from "../playground";
 
 const steps = [
@@ -13,6 +13,8 @@ const steps = [
 
 export default {
   controls: {
+    colorMenu: bool(),
+    colors: colors(["More", "Less", "Total"], ["success", "danger", "primary"]),
     showValues: bool(true),
     goodWhen: oneOf(["up", "down"], "up"),
     patterns: bool(),

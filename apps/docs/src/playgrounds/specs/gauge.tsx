@@ -1,10 +1,12 @@
 import { GAUGE_SHAPES, GAUGE_VARIANTS } from "@nexa-ui/core";
 import { Gauge } from "@nexa-ui/react";
-import { bool, number, oneOf, text } from "../controls";
+import { bool, color, number, oneOf, text } from "../controls";
 import type { PlaygroundSpec } from "../playground";
 
 export default {
   controls: {
+    colorMenu: bool(),
+    color: color(),
     value: number(72, 0, 100),
     shape: oneOf(GAUGE_SHAPES, "arc"),
     variant: oneOf(GAUGE_VARIANTS, "bar"),

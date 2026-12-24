@@ -1,6 +1,6 @@
 import { CHART_LEGENDS, PIE_CHART_VALUES } from "@nexa-ui/core";
 import { DonutChart } from "@nexa-ui/react";
-import { bool, oneOf, text } from "../controls";
+import { bool, colors, oneOf, text } from "../controls";
 import type { PlaygroundSpec } from "../playground";
 
 const traffic = [
@@ -12,6 +12,8 @@ const traffic = [
 
 export default {
   controls: {
+    colorMenu: bool(),
+    colors: colors(["Search", "Social media", "Direct", "Email"]),
     centerValue: text("11,050"),
     centerLabel: text("Visitors"),
     showValues: oneOf(PIE_CHART_VALUES, "none"),

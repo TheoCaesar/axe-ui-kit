@@ -1,5 +1,5 @@
 import { BulletChart } from "@nexa-ui/react";
-import { bool, oneOf } from "../controls";
+import { bool, color } from "../controls";
 import type { PlaygroundSpec } from "../playground";
 
 const goals = [
@@ -11,7 +11,8 @@ const rangeLabels = ["Poor", "Fair", "Good"];
 
 export default {
   controls: {
-    color: oneOf(["primary", "accent", "success"], "primary"),
+    colorMenu: bool(),
+    color: color(),
     showValues: bool(true),
     showLabel: bool(),
     tableButton: bool(),

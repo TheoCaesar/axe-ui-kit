@@ -1,6 +1,6 @@
 import { CHART_CURVES, CHART_STACKS } from "@nexa-ui/core";
 import { AreaChart } from "@nexa-ui/react";
-import { bool, oneOf } from "../controls";
+import { bool, colors, oneOf } from "../controls";
 import type { PlaygroundSpec } from "../playground";
 
 const rows = [
@@ -18,6 +18,8 @@ const series = [
 
 export default {
   controls: {
+    colorMenu: bool(),
+    colors: colors(["Search", "Social media", "Email"]),
     stack: oneOf(CHART_STACKS, "stacked"),
     curve: oneOf(CHART_CURVES, "linear"),
     dots: bool(),

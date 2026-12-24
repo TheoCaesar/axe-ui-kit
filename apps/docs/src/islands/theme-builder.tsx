@@ -11,10 +11,17 @@ import {
   CardTitle,
   Checkbox,
   Chip,
+  ColorPanel,
   ColorPicker,
+  ColumnChart,
+  DonutChart,
   Input,
   List,
   ListItem,
+  Popover,
+  PopoverContent,
+  PopoverTitle,
+  PopoverTrigger,
   Progress,
   Select,
   Slider,
@@ -53,6 +60,8 @@ interface Choices {
   neutral: string | null;
   /** May be see-through. */
   page: string | null;
+  /** The colours of charts. Null: they go with the main colour. */
+  charts: readonly string[] | null;
   radius: number;
   pill: boolean;
   borders: ThemeBorders;
@@ -71,6 +80,7 @@ const START: Choices = {
   accent: "#c2410c",
   neutral: null,
   page: null,
+  charts: null,
   radius: 0.5,
   pill: false,
   borders: "default",
@@ -100,6 +110,7 @@ function fromPreset(name: ThemePreset): Choices {
     accent: options.accent ?? null,
     neutral: options.neutral ?? null,
     page: options.page ?? null,
+    charts: options.charts ?? null,
     radius: options.radius ?? START.radius,
     pill: options.buttons === "pill",
     borders: options.borders ?? "default",
@@ -122,6 +133,7 @@ function toOptions(choices: Choices): ThemeOptions {
     ...(choices.accent && { accent: choices.accent }),
     ...(choices.neutral && { neutral: choices.neutral }),
     ...(choices.page && { page: choices.page }),
+    ...(choices.charts && { charts: choices.charts }),
     ...(Object.values(choices.dark).some(Boolean) && { dark: choices.dark }),
     ...(choices.adjust && { adjust: true }),
     ...(choices.radius !== START.radius && { radius: choices.radius }),
@@ -140,6 +152,27 @@ const payments = [
   { name: "Salary", when: "Yesterday", amount: "+€2,411.00", status: "Received", color: "success" },
   { name: "City Energy", when: "21 December", amount: "−€111.75", status: "Paid", color: "neutral" },
 ] as const;
+
+const months = [
+  { month: "Oct", income: 2411, spent: 1840, saved: 250 },
+  { month: "Nov", income: 2411, spent: 2105, saved: 180 },
+  { month: "Dec", income: 2790, spent: 2360, saved: 250 },
+];
+const money = [
+  { key: "income", label: "Income" },
+  { key: "spent", label: "Spent" },
+  { key: "saved", label: "Saved" },
+];
+const spending = [
+  { label: "Home", value: 890 },
+  { label: "Food", value: 420 },
+  { label: "Travel", value: 310 },
+  { label: "Health", value: 190 },
+  { label: "Fun", value: 170 },
+  { label: "Clothes", value: 140 },
+  { label: "Gifts", value: 130 },
+  { label: "Other", value: 110 },
+];
 
 function Preview() {
   return (
@@ -216,6 +249,19 @@ function Preview() {
             </Switch>
           </div>
           <Progress label="Holiday" value={64} showValue />
+        </CardBody>
+      </Card>
+      <Card>
+        <CardBody className="theme-preview__charts">
+          <ColumnChart
+            label="Money per month"
+            showLabel
+            data={months}
+            x="month"
+            series={money}
+            height={180}
+          />
+          <DonutChart label="Where it went" showLabel data={spending} height={180} />
         </CardBody>
       </Card>
       <div className="demo-row">
@@ -330,6 +376,48 @@ function Contrast({ theme, onAdjust }: { theme: Theme; onAdjust: () => void }) {
           </table>
         </div>
       </details>
+    </div>
+  );
+}
+
+const CHART_SLOTS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
+
+/** Eight colours to press. Changing one keeps the others where they are. */
+function ChartColors({
+  colors,
+  own,
+  onChange,
+}: {
+  colors: readonly string[];
+  own: boolean;
+  onChange: (colors: readonly string[] | null) => void;
+}) {
+  return (
+    <div className="theme-builder__charts" role="group" aria-label="Colours of charts">
+      <span>Colours of charts</span>
+      <div>
+        {colors.map((color, i) => (
+          <Popover key={i}>
+            <PopoverTrigger asChild>
+              <button
+                type="button"
+                aria-label={`Chart colour ${i + 1}, ${color}`}
+                style={{ background: color }}
+              />
+            </PopoverTrigger>
+            <PopoverContent size="auto">
+              <PopoverTitle>Chart colour {i + 1}</PopoverTitle>
+              <ColorPanel
+                value={color}
+                onValueChange={(next) => onChange(colors.map((old, j) => (j === i ? next : old)))}
+              />
+            </PopoverContent>
+          </Popover>
+        ))}
+      </div>
+      <Button size="sm" variant="ghost" disabled={!own} onClick={() => onChange(null)}>
+        Follow the main colour
+      </Button>
     </div>
   );
 }
@@ -449,6 +537,12 @@ export function ThemeBuilder() {
               ...(solid(page) !== solid(choices.page) && { dark: { ...choices.dark, page: undefined } }),
             })
           }
+        />
+        <ChartColors
+          // What you chose, or else what the theme made of it.
+          colors={choices.charts ?? CHART_SLOTS.map((slot) => theme.light.color?.[`chart-${slot}`] ?? "")}
+          own={choices.charts !== null}
+          onChange={(charts) => change({ charts })}
         />
         <Slider
           label="Corners"

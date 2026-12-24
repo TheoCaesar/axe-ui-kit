@@ -1,5 +1,5 @@
 import { BubbleChart } from "@nexa-ui/react";
-import { bool, number } from "../controls";
+import { bool, colors, number } from "../controls";
 import type { PlaygroundSpec } from "../playground";
 
 const companies = [
@@ -17,6 +17,8 @@ const groups = [
 
 export default {
   controls: {
+    colorMenu: bool(),
+    colors: colors(["Software", "Retail"]),
     showLabels: bool(true),
     maxRadius: number(32, 12, 56),
     patterns: bool(),

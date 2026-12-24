@@ -1,6 +1,6 @@
 import { CHART_LEGENDS, PIE_CHART_VALUES } from "@nexa-ui/core";
 import { PieChart } from "@nexa-ui/react";
-import { bool, oneOf } from "../controls";
+import { bool, colors, oneOf } from "../controls";
 import type { PlaygroundSpec } from "../playground";
 
 const traffic = [
@@ -12,6 +12,8 @@ const traffic = [
 
 export default {
   controls: {
+    colorMenu: bool(),
+    colors: colors(["Search", "Social media", "Direct", "Email"]),
     showValues: oneOf(PIE_CHART_VALUES, "percent"),
     legend: oneOf(CHART_LEGENDS, "auto"),
     patterns: bool(),

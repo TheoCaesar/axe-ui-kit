@@ -3170,3 +3170,25 @@ $env:VITEST_MAX_WORKERS=3; pnpm --filter @nexa-ui/angular test
 And in a real browser, in both frameworks: mouse, right-click, keyboard, a finger that taps and holds, a narrow screen, light and dark.
 
 See it yourself in the Storybooks, under Charts, All charts: "Own Colours", "Colour By Value" and "People Choose Colours".
+
+## Step 93. Black charts in the docs, and colours to try there
+
+**What was wrong:** charts were black boxes in `pnpm docs:dev`, while Storybook showed them well. A drawing without styles is black. The
+docs server had started before the charts existed, and it kept the `nexa-ui.css` it started with.
+
+**What changed:**
+
+- `pnpm docs:dev` puts the styles together from `packages/tokens/src` now. A new component has its styles at once, and you see a change
+  in a CSS file without a build or a restart. The website itself still uses the built file, as an app does.
+- Every chart has a color picker in "Try it", one for each line, bar or slice, and a switch for `colorMenu`. Three charts only had a list
+  with "primary", "accent" and "success", and the others had nothing.
+- The Theme builder has the eight colours of charts, and charts in its preview.
+
+**Check:**
+
+```bash
+pnpm --filter @nexa-ui/tokens build
+pnpm docs:dev
+```
+
+Then change a colour in `packages/tokens/src/components/chart.css`: the page follows by itself.

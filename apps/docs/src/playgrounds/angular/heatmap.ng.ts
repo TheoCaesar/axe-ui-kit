@@ -12,6 +12,7 @@ import { Play } from "../play.ng";
     [color]="args().color"
     [showLabel]="args().showLabel"
     [tableButton]="args().tableButton"
+    [colorMenu]="args().colorMenu"
     [bordered]="args().bordered"
   />`,
 })

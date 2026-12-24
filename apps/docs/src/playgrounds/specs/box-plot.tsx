@@ -1,5 +1,5 @@
 import { BoxPlot } from "@nexa-ui/react";
-import { bool, oneOf } from "../controls";
+import { bool, color } from "../controls";
 import type { PlaygroundSpec } from "../playground";
 
 const times = [
@@ -10,7 +10,8 @@ const times = [
 
 export default {
   controls: {
-    color: oneOf(["primary", "accent", "success"], "primary"),
+    colorMenu: bool(),
+    color: color(),
     showOutliers: bool(true),
     grid: bool(true),
     showLabel: bool(),

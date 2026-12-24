@@ -1,5 +1,5 @@
 import { Heatmap } from "@nexa-ui/react";
-import { bool, oneOf } from "../controls";
+import { bool, color } from "../controls";
 import type { PlaygroundSpec } from "../playground";
 
 const cells = ["Mon", "Tue", "Wed", "Thu", "Fri"].flatMap((day, d) =>
@@ -12,8 +12,9 @@ const cells = ["Mon", "Tue", "Wed", "Thu", "Fri"].flatMap((day, d) =>
 
 export default {
   controls: {
+    colorMenu: bool(),
+    color: color(),
     showValues: bool(),
-    color: oneOf(["primary", "accent", "success", "danger"], "primary"),
     showLabel: bool(),
     tableButton: bool(),
     bordered: bool(),
