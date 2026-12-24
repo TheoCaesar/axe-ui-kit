@@ -4,21 +4,28 @@ import {
   CHART_PATTERN_PATHS,
   CHART_START_WIDTH,
   attachChart,
+  createPointReference,
   cx,
   getChartClassName,
   getChartLabels,
   getChartLegend,
+  getChartMenuSwatches,
   getChartPointInfo,
   getChartPointText,
   getChartTableRows,
   placeChartTooltip,
+  readChartColor,
+  setPickedColor,
   watchChartWidth,
   type ChartContext,
   type ChartLabels,
   type ChartLegendItem,
+  type ChartMenuRequest,
   type ChartOptions,
+  type ChartPickedColors,
   type ChartPointInfo,
   type ChartScene,
+  type ChartSwatch,
 } from "@nexa-ui/core";
 import {
   memo,
@@ -30,10 +37,20 @@ import {
   useState,
   type CSSProperties,
   type HTMLAttributes,
+  type MouseEvent,
   type ReactNode,
   type Ref,
 } from "react";
+import { mergeRefs } from "../utils/merge-refs";
+import { useControllableState } from "../utils/use-controllable-state";
 import { useLatest } from "../utils/use-latest";
+import {
+  ColorMenu,
+  ColorPopover,
+  getReadyColors,
+  type ColorPanelState,
+  type OpenColorMenu,
+} from "./chart-color-menu";
 
 /** What every chart takes, besides its own options. */
 export interface ChartProps extends ChartOptions, Omit<HTMLAttributes<HTMLElement>, "children"> {
@@ -47,11 +64,18 @@ export interface ChartProps extends ChartOptions, Omit<HTMLAttributes<HTMLElemen
   onActiveChange?: (point: ChartPointInfo | null) => void;
   /** Called on a click, a tap, or Enter. */
   onPointSelect?: (point: ChartPointInfo) => void;
+  /** The colours people chose in the menu of `colorMenu`, when you keep them yourself: `{ revenue: "#b45309" }`. */
+  pickedColors?: ChartPickedColors;
+  /** The colours to start with, such as the ones you saved. */
+  defaultPickedColors?: ChartPickedColors;
+  /** Called with all chosen colours when somebody is done with one, so you can save them. */
+  onPickedColorsChange?: (colors: ChartPickedColors) => void;
   /** Your own content for the details. */
   renderTooltip?: (point: ChartPointInfo) => ReactNode;
   ref?: Ref<HTMLElement>;
 }
 
+const NONE: ChartPickedColors = {};
 const variables = (values: Record<string, string | number | undefined>) => values as CSSProperties;
 
 /** Draws any scene of the core. Only used inside the kit. */
@@ -61,10 +85,15 @@ export function ChartFrame({
   height = CHART_DEFAULTS.height,
   legend,
   patterns,
+  colors,
   tooltip = CHART_DEFAULTS.tooltip,
   bordered,
   showLabel,
   tableButton,
+  colorMenu = CHART_DEFAULTS.colorMenu,
+  pickedColors: pickedProp,
+  defaultPickedColors = NONE,
+  onPickedColorsChange,
   locale,
   labels: ownLabels,
   onActiveChange,
@@ -79,8 +108,20 @@ export function ChartFrame({
   const [hidden, setHidden] = useState<ReadonlySet<string>>(new Set());
   const [highlight, setHighlight] = useState<string | null>(null);
   const [asTable, setAsTable] = useState(false);
-  const scene = build({ width, height, hidden, patterns, locale, labels });
-  const place = getChartLegend(legend, scene);
+  const [picked, setPicked] = useControllableState({
+    value: pickedProp,
+    defaultValue: defaultPickedColors,
+    onChange: onPickedColorsChange,
+  });
+  const [menu, setMenu] = useState<OpenColorMenu | null>(null);
+  const [panel, setPanel] = useState<ColorPanelState | null>(null);
+  const figure = useRef<HTMLElement>(null);
+  const opener = useRef<HTMLElement>(null);
+  const figureRef = useMemo(() => mergeRefs(ref, figure), [ref]);
+  // While somebody chooses, only the chart shows it. The app hears about it when they are done.
+  const pickedColors = panel?.color ? setPickedColor(picked, panel.swatch.key, panel.color) : picked;
+  const scene = build({ width, height, hidden, patterns, colors, pickedColors, locale, labels });
+  const place = getChartLegend(legend, scene, colorMenu);
 
   const toggle = (id: string) => {
     const next = new Set(hidden);
@@ -89,10 +130,39 @@ export function ChartFrame({
     setHighlight(null);
   };
 
+  const openMenu = (swatches: ChartSwatch[], at: Pick<OpenColorMenu, "x" | "y" | "focus">) => {
+    opener.current = document.activeElement as HTMLElement | null;
+    setHighlight(null);
+    const reference = createPointReference(at.x, at.y, figure.current!);
+    setMenu((old) => ({ ...at, swatches, reference, count: (old?.count ?? 0) + 1 }));
+  };
+  const openPanel = (swatch: ChartSwatch) => {
+    const chart = figure.current!;
+    const box = chart.getBoundingClientRect();
+    setPanel({
+      swatch,
+      left: menu!.x - box.left,
+      top: menu!.y - box.top,
+      start: readChartColor(chart, swatch.color),
+      ready: getReadyColors(chart),
+      color: null,
+    });
+  };
+  const closePanel = () => {
+    if (panel?.color && panel.color !== picked[panel.swatch.key]) setPicked(pickedColors);
+    setPanel(null);
+  };
+  const reset = (swatch?: ChartSwatch) => {
+    const keys = swatch ? [swatch.key] : scene.swatches.map((one) => one.key);
+    const next = keys.reduce<ChartPickedColors>((all, key) => setPickedColor(all, key, null), picked);
+    if (Object.keys(next).length !== Object.keys(picked).length) setPicked(next);
+    setPanel(null);
+  };
+
   return (
     <figure
       {...rest}
-      ref={ref}
+      ref={figureRef}
       aria-label={label}
       className={cx(getChartClassName({ bordered, legend: place }), className)}
     >
@@ -132,13 +202,47 @@ export function ChartFrame({
               onWidth={setWidth}
               onActiveChange={onActiveChange}
               onPointSelect={onPointSelect}
+              colorMenu={colorMenu}
+              onMenu={(request) => openMenu(getChartMenuSwatches(scene, request), request)}
               renderTooltip={renderTooltip}
             />
-            {place !== "none" && <Legend scene={scene} onToggle={toggle} onHighlight={setHighlight} />}
+            {place !== "none" && (
+              <Legend
+                scene={scene}
+                hiddenLabel={labels.hidden}
+                colorMenu={colorMenu}
+                onMenu={openMenu}
+                onToggle={toggle}
+                onHighlight={setHighlight}
+              />
+            )}
           </div>
           <div className="nexa-visually-hidden">
             <ChartTable scene={scene} label={label} visible={false} />
           </div>
+          {menu && (
+            <ColorMenu
+              menu={menu}
+              scene={scene}
+              labels={labels}
+              picked={picked}
+              onChange={openPanel}
+              onReset={reset}
+              onToggle={toggle}
+              onClose={() => setMenu(null)}
+            />
+          )}
+          {panel && (
+            <ColorPopover
+              panel={panel}
+              labels={labels}
+              changed={pickedColors[panel.swatch.key] !== undefined}
+              opener={opener}
+              onColor={(color) => setPanel({ ...panel, color })}
+              onReset={() => reset(panel.swatch)}
+              onClose={closePanel}
+            />
+          )}
         </>
       )}
     </figure>
@@ -147,8 +251,9 @@ export function ChartFrame({
 
 interface PlotProps extends Pick<
   ChartProps,
-  "label" | "tooltip" | "onActiveChange" | "onPointSelect" | "renderTooltip"
+  "label" | "tooltip" | "onActiveChange" | "onPointSelect" | "renderTooltip" | "colorMenu"
 > {
+  onMenu: (request: ChartMenuRequest) => void;
   scene: ChartScene;
   labels: ChartLabels;
   highlight: string | null;
@@ -166,6 +271,8 @@ function ChartPlot({
   onActiveChange,
   onPointSelect,
   renderTooltip,
+  colorMenu = false,
+  onMenu,
 }: PlotProps) {
   const id = useId();
   const plot = useRef<HTMLDivElement>(null);
@@ -173,7 +280,7 @@ function ChartPlot({
   const [active, setActive] = useState<number | null>(null);
   const [aloud, setAloud] = useState(false);
   const point = active === null ? undefined : scene.points[active];
-  const latest = useLatest({ scene, active, onWidth, onActiveChange, onPointSelect });
+  const latest = useLatest({ scene, active, onWidth, onActiveChange, onPointSelect, colorMenu, onMenu });
 
   useEffect(() => watchChartWidth(plot.current!, (width) => latest.current.onWidth(width)), [latest]);
   useEffect(
@@ -193,6 +300,8 @@ function ChartPlot({
           const now = latest.current.scene.points[index];
           if (now) latest.current.onPointSelect?.(getChartPointInfo(now));
         },
+        getColorMenu: () => latest.current.colorMenu,
+        onMenu: (request) => latest.current.onMenu(request),
       }),
     [latest],
   );
@@ -210,6 +319,7 @@ function ChartPlot({
       aria-describedby={empty ? undefined : `${id}hint`}
       tabIndex={empty ? undefined : 0}
       data-active={point ? "" : undefined}
+      data-color-menu={colorMenu ? "" : undefined}
     >
       <Drawing scene={scene} id={id} highlight={highlight} />
       {point && point.active.length > 0 && (
@@ -289,6 +399,7 @@ const Drawing = memo(function Drawing({
               className={name}
               x={mark.x}
               y={mark.y}
+              data-swatch={mark.series}
               textAnchor={mark.anchor}
               style={variables({ "--_c": mark.color })}
             >
@@ -303,6 +414,7 @@ const Drawing = memo(function Drawing({
             opacity={mark.opacity}
             strokeDasharray={mark.dash}
             data-pattern={mark.pattern}
+            data-swatch={mark.swatch ?? mark.series}
             style={variables({
               "--_c": mark.color,
               "--_w": mark.width === undefined ? undefined : `${mark.width}px`,
@@ -372,10 +484,16 @@ function LegendKey({ item, scene, id }: { item: ChartLegendItem; scene: ChartSce
 
 function Legend({
   scene,
+  hiddenLabel,
+  colorMenu,
+  onMenu,
   onToggle,
   onHighlight,
 }: {
   scene: ChartScene;
+  hiddenLabel: string;
+  colorMenu: ChartOptions["colorMenu"];
+  onMenu: (swatches: ChartSwatch[], at: Pick<OpenColorMenu, "x" | "y" | "focus">) => void;
   onToggle: (id: string) => void;
   onHighlight: (id: string | null) => void;
 }) {
@@ -394,6 +512,19 @@ function Legend({
   return (
     <ul className="nexa-chart__legend">
       {scene.legend.map((item) => {
+        const swatch = colorMenu ? scene.swatches.find((one) => one.id === item.id) : undefined;
+        // With a menu, pressing opens it. Hiding is one of its items.
+        const opens = swatch !== undefined && colorMenu === true;
+        const open = (event: MouseEvent<HTMLElement>, pointer: boolean) => {
+          const box = event.currentTarget.getBoundingClientRect();
+          onMenu([swatch!], { x: box.left, y: box.bottom + 4, focus: pointer ? "none" : "first" });
+        };
+        const onContextMenu = swatch
+          ? (event: MouseEvent<HTMLElement>) => {
+              event.preventDefault();
+              open(event, event.button === 2);
+            }
+          : undefined;
         const content = (
           <>
             <LegendKey item={item} scene={scene} id={id} />
@@ -402,12 +533,17 @@ function Legend({
         );
         return (
           <li key={item.id}>
-            {item.toggles ? (
+            {item.toggles || opens ? (
               <button
                 type="button"
                 className="nexa-chart__legend-item"
-                aria-pressed={!item.hidden}
-                onClick={() => onToggle(item.id)}
+                aria-pressed={opens ? undefined : !item.hidden}
+                aria-haspopup={opens ? "menu" : undefined}
+                aria-label={opens && item.hidden ? `${item.label}, ${hiddenLabel}` : undefined}
+                data-hidden={item.hidden ? "" : undefined}
+                // A click with the keyboard has no count.
+                onClick={(event) => (opens ? open(event, event.detail > 0) : onToggle(item.id))}
+                onContextMenu={onContextMenu}
                 onPointerEnter={() => onHighlight(item.hidden ? null : item.id)}
                 onPointerLeave={() => onHighlight(null)}
                 onFocus={() => onHighlight(item.hidden ? null : item.id)}
@@ -416,7 +552,9 @@ function Legend({
                 {content}
               </button>
             ) : (
-              <span className="nexa-chart__legend-item">{content}</span>
+              <span className="nexa-chart__legend-item" onContextMenu={onContextMenu}>
+                {content}
+              </span>
             )}
           </li>
         );

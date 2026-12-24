@@ -139,3 +139,80 @@ describe("legend, patterns and table", () => {
     expect(screen.queryByRole("application")).toBeNull();
   });
 });
+
+describe("colours", () => {
+  const colorOf = (container: HTMLElement, key: string) =>
+    container
+      .querySelector<SVGElement>(`.nexa-chart__plot .nexa-chart__line[data-swatch="${key}"]`)!
+      .style.getPropertyValue("--_c");
+  const item = (name: string) => screen.getByRole("menuitem", { name });
+
+  it("take a list for the whole chart", () => {
+    const { container } = render(<LineChart {...line.props} colors={[4, "success"]} />);
+    expect(colorOf(container, "revenue")).toBe("var(--nexa-color-chart-4)");
+    expect(colorOf(container, "costs")).toBe("var(--nexa-color-success)");
+  });
+
+  it("can be changed from the legend, and changed back", () => {
+    const onChange = vi.fn();
+    const { container } = render(<LineChart {...line.props} colorMenu onPickedColorsChange={onChange} />);
+    const legend = screen.getByRole("button", { name: "Costs" });
+    legend.focus();
+    fireEvent.click(legend);
+    expect(screen.queryByRole("menuitem", { name: "Original colour" })).toBeNull();
+    fireEvent.click(item("Change colour"));
+    const area = screen.getByRole("dialog", { name: "Costs" }).querySelector(".nexa-color-panel__area")!;
+    fireEvent.keyDown(area.querySelector("[tabindex]") ?? area, { key: "ArrowUp" });
+    // The chart shows it at once. The app hears about it when you are done.
+    const chosen = /#[\da-f]{6}/.exec(colorOf(container, "costs"))![0];
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Done" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(onChange).toHaveBeenCalledExactlyOnceWith({ costs: chosen });
+    expect(document.activeElement).toBe(legend);
+
+    fireEvent.click(legend);
+    fireEvent.click(item("Original colour"));
+    expect(onChange).toHaveBeenLastCalledWith({});
+    expect(colorOf(container, "costs")).toBe("var(--nexa-color-chart-2)");
+  });
+
+  it("can still be hidden, from the menu", () => {
+    const { container } = render(<LineChart {...line.props} colorMenu />);
+    fireEvent.click(screen.getByRole("button", { name: "Costs" }));
+    fireEvent.click(item("Hide"));
+    expect(container.querySelectorAll(".nexa-chart__plot .nexa-chart__line")).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button", { name: "Costs, hidden" }));
+    fireEvent.click(item("Show"));
+    expect(container.querySelectorAll(".nexa-chart__plot .nexa-chart__line")).toHaveLength(2);
+  });
+
+  it("start with what you saved, and all go back at once", () => {
+    const onChange = vi.fn();
+    render(
+      <LineChart
+        {...line.props}
+        colorMenu="right-click"
+        defaultPickedColors={{ costs: "#0f766e" }}
+        onPickedColorsChange={onChange}
+      />,
+    );
+    // The legend still hides and shows.
+    expect(screen.getByRole("button", { name: "Costs" }).getAttribute("aria-pressed")).toBe("true");
+    fireEvent.contextMenu(plot(), { button: 2 });
+    expect(screen.getAllByRole("menuitem").map((one) => one.textContent)).toEqual([
+      "Revenue",
+      "Costs",
+      "All original colours",
+    ]);
+    fireEvent.click(item("All original colours"));
+    expect(onChange).toHaveBeenCalledWith({});
+  });
+
+  it("stay as they are without the option", () => {
+    render(line);
+    fireEvent.contextMenu(plot(), { button: 2 });
+    fireEvent.click(screen.getByRole("button", { name: "Costs" }));
+    expect(screen.queryByRole("menu")).toBeNull();
+  });
+});

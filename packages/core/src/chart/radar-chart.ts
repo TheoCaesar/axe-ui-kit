@@ -1,5 +1,12 @@
 import { readNumber, readX, text } from "./axes";
-import { CHART_DEFAULTS, emptyScene, getChartLabels, getSeriesLegend, resolveChartSeries } from "./chart";
+import {
+  CHART_DEFAULTS,
+  emptyScene,
+  getChartLabels,
+  getSeriesLegend,
+  getSeriesSwatches,
+  resolveChartSeries,
+} from "./chart";
 import { fitText, getChartFormatter, getNiceTicks, getTextWidth, getTickFormatter } from "./scale";
 import { circlePath, linePath, markerPath, onCircle, polygonPath } from "./shapes";
 import type {
@@ -43,10 +50,11 @@ export function getRadarChart(options: RadarChartOptions, context: ChartContext)
   const patterns: ChartPattern[] = [];
   const series = resolveChartSeries(options.series, context, patterns);
   const legend = getSeriesLegend(series, "line");
+  const swatches = getSeriesSwatches(series);
   const visible = series.filter((one) => !one.hidden);
   const cells = data.map((row) => visible.map((one) => readNumber(row, one.key)));
   const values = cells.flat().filter((value) => value !== null);
-  if (data.length < 3 || values.length === 0) return emptyScene(context, { legend, patterns });
+  if (data.length < 3 || values.length === 0) return emptyScene(context, { legend, swatches, patterns });
 
   const write = getChartFormatter(options.format, context.locale);
   const names = data.map((row) => String(readX(row, options.x)));
@@ -98,13 +106,12 @@ export function getRadarChart(options: RadarChartOptions, context: ChartContext)
       marks.push({ ...shared, part: "area", d: polygonPath(corners), pattern: one.pattern });
     marks.push({ ...shared, part: "line", d: polygonPath(corners), dash: one.dash });
     if (options.dots !== false)
-      front.push({
-        ...shared,
-        part: "dot",
-        d: corners
-          .flatMap((p, i) => (cells[i]![k] === null ? [] : [markerPath(one.marker, p.x, p.y, 4)]))
-          .join(""),
-      });
+      for (const [i, p] of corners.entries()) {
+        const value = cells[i]![k];
+        if (value === null || value === undefined) continue;
+        const { color } = one.lookOf(value, data[i]!, i);
+        front.push({ ...shared, part: "dot", d: markerPath(one.marker, p.x, p.y, 4), color });
+      }
   }
 
   const step = (2 * Math.PI) / data.length;
@@ -116,7 +123,11 @@ export function getRadarChart(options: RadarChartOptions, context: ChartContext)
     return {
       ...at(i, far),
       title: name,
-      details: present.map(({ one, value }) => ({ label: one.label, value: write(value), color: one.color })),
+      details: present.map(({ one, value }) => ({
+        label: one.label,
+        value: write(value),
+        color: one.lookOf(value, data[i]!, i).color,
+      })),
       hit: {
         type: "arc",
         x: cx,
@@ -130,7 +141,12 @@ export function getRadarChart(options: RadarChartOptions, context: ChartContext)
         { type: "shape", part: "crosshair", d: linePath(cx, cy, edge.x, edge.y) },
         ...present.map(({ one, value }) => {
           const p = at(i, value);
-          return { type: "shape" as const, part: "dot-active", d: circlePath(p.x, p.y, 5), color: one.color };
+          return {
+            type: "shape" as const,
+            part: "dot-active",
+            d: circlePath(p.x, p.y, 5),
+            color: one.lookOf(value, data[i]!, i).color,
+          };
         }),
       ],
       data: data[i],
@@ -143,6 +159,7 @@ export function getRadarChart(options: RadarChartOptions, context: ChartContext)
     marks: [...marks, ...front],
     points,
     legend,
+    swatches,
     patterns,
     table: {
       head: [labels.category, ...visible.map((one) => one.label)],

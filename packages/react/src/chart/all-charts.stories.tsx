@@ -1,4 +1,4 @@
-import type { ChartPointInfo } from "@nexa-ui/core";
+import type { ChartPickedColors, ChartPointInfo } from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import {
@@ -24,6 +24,9 @@ import {
   prices,
   goals,
   responseTimes,
+  changePerMonth,
+  changeSeries,
+  bestMonth,
 } from "./chart-samples";
 import {
   ActivityGauge,
@@ -164,3 +167,109 @@ function DetailsDemo(shared: Args) {
 }
 /** Your own content in the details, and something happens when you press a month (or Enter). */
 export const YourOwnDetails: Story = { render: (args) => <DetailsDemo {...args} /> };
+
+const grid = {
+  display: "grid",
+  gap: 16,
+  gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))",
+};
+const violet = ["#7c3aed", "#db2777", "#f59e0b", "#0891b2"];
+
+/** `colors` for a whole chart. A very light or dark colour is moved a little, so it stays visible in both themes. */
+export const OwnColours: Story = {
+  render: (args) => (
+    <div style={grid}>
+      <LineChart
+        {...args}
+        showLabel
+        label="Money per month"
+        data={months}
+        x="month"
+        series={moneySeries}
+        format={EUROS}
+        colors={violet}
+      />
+      <DonutChart {...args} showLabel label="Where visitors come from" data={traffic} colors={violet} />
+      <Heatmap
+        {...args}
+        showLabel
+        label="Busy hours"
+        data={busyHours}
+        colors={["#fde68a", "#f97316", "#7f1d1d"]}
+      />
+      <CandlestickChart
+        {...args}
+        showLabel
+        label="Share price"
+        data={prices}
+        colors={["#0891b2", "#f59e0b"]}
+      />
+    </div>
+  ),
+};
+
+/** `colorBy` looks at each value: red below zero, or one month that stands out. */
+export const ColourByValue: Story = {
+  render: (args) => (
+    <div style={grid}>
+      <ColumnChart
+        {...args}
+        showLabel
+        label="Growth per month"
+        data={changePerMonth}
+        x="month"
+        series={changeSeries}
+        showValues
+      />
+      <ColumnChart
+        {...args}
+        showLabel
+        label="August was the best month"
+        data={months}
+        x="month"
+        series={bestMonth}
+        format={EUROS}
+      />
+    </div>
+  ),
+};
+
+function PeopleChooseDemo(args: Args) {
+  const [colors, setColors] = useState<ChartPickedColors>({});
+  const shared = {
+    ...args,
+    showLabel: true,
+    colorMenu: true,
+    pickedColors: colors,
+    onPickedColorsChange: setColors,
+  };
+  return (
+    <>
+      <div style={grid}>
+        <LineChart
+          {...shared}
+          label="Money per month"
+          data={months}
+          x="month"
+          series={moneySeries}
+          format={EUROS}
+        />
+        <ColumnChart
+          {...shared}
+          label="The same colours here"
+          data={months}
+          x="month"
+          series={moneySeries}
+          format={EUROS}
+        />
+        <DonutChart {...shared} label="Where visitors come from" data={traffic} />
+        <Heatmap {...shared} label="Busy hours" data={busyHours} />
+      </div>
+      <p>
+        To save: <code>{JSON.stringify(colors)}</code>
+      </p>
+    </>
+  );
+}
+/** Press a line, a bar, a slice or a name in the legend, and choose "Change colour". On a phone, hold your finger on it. */
+export const PeopleChooseColours: Story = { render: (args) => <PeopleChooseDemo {...args} /> };

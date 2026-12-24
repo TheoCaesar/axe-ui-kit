@@ -3124,3 +3124,49 @@ pnpm docs:dev
 ```
 
 Restart a Storybook that was already running. It doesn't see new CSS files.
+
+## Step 91. Changing the colours of a chart
+
+**What:** you could already give one line or slice a `color`, and a whole theme its `charts`. New are:
+
+- `colors` for one whole chart, in the order of the legend.
+- `colorBy` on a series, for a colour by value: red below zero, or one month that stands out.
+- `color` on a single row, box, step or point, in the charts that didn't have it yet.
+
+**Why the colours of the theme stay the default:** they are measured, for light and dark and for people who are colour blind. Your own
+colour is not. So a colour that is too light or too dark for the background is moved until it has a contrast of 3 to 1.
+
+**How:** CSS does that itself, with `oklch(from … )` and two limits: `--nexa-chart-lightness-min` and `-max`. They are different in light
+and dark, so the same colour works in both. A test tries colours from the whole circle in every ready-made theme.
+
+## Step 92. People can choose the colours themselves
+
+**What:** `colorMenu` on any chart. Press a line, a bar, a slice or a name in the legend, choose "Change colour", and our own color picker
+opens next to it. The menu also has "Original colour". It is off by default.
+
+**Why it works this way:**
+
+- **The core says what can change.** Every chart has a list of `swatches`: what it is called, which colour it has, and under which name it
+  is saved. So the menu is written once, and works in all of them.
+- **A tap still shows the details.** On a phone you hold your finger on the chart, or tap a name in the legend.
+- **`colorMenu="right-click"`** is for apps where a click already does something.
+- **The chart shows the colour while you choose, the app hears about it once,** when you are done. So saving doesn't happen a hundred times
+  while somebody drags through the picker.
+- **`pickedColors` is plain data,** such as `{ costs: "#b45309" }`. Two charts with the same names can share it.
+
+The menu and the picker are the ones the kit already had. Only the long press is new.
+
+**Check:**
+
+```bash
+pnpm --filter @nexa-ui/core test
+pnpm --filter @nexa-ui/react test
+```
+
+```powershell
+$env:VITEST_MAX_WORKERS=3; pnpm --filter @nexa-ui/angular test
+```
+
+And in a real browser, in both frameworks: mouse, right-click, keyboard, a finger that taps and holds, a narrow screen, light and dark.
+
+See it yourself in the Storybooks, under Charts, All charts: "Own Colours", "Colour By Value" and "People Choose Colours".

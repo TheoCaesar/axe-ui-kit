@@ -243,6 +243,28 @@ export const responseTimes: BoxPlotItem[] = [
 }));
 
 /** Controls that every chart has. */
+/** Growth per month: red when it is less than nothing. */
+export const changePerMonth = [
+  { month: "Jan", change: 4.2 },
+  { month: "Feb", change: -1.8 },
+  { month: "Mar", change: 2.6 },
+  { month: "Apr", change: -3.1 },
+  { month: "May", change: 5.4 },
+  { month: "Jun", change: 1.2 },
+];
+export const changeSeries: ChartSeriesInput[] = [
+  { key: "change", label: "Growth in %", colorBy: (value) => (value < 0 ? "danger" : "success") },
+];
+/** One bar that stands out. */
+export const bestMonth: ChartSeriesInput[] = [
+  {
+    key: "revenue",
+    label: "Revenue",
+    color: "neutral",
+    colorBy: (_, row) => ("month" in row && row.month === "Aug" ? "primary" : undefined),
+  },
+];
+
 export const CHART_ARG_TYPES = {
   legend: { control: "select", options: CHART_LEGENDS },
   height: { control: { type: "range", min: 120, max: 600, step: 10 } },

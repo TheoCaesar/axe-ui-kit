@@ -2,8 +2,12 @@ import { PERCENT, text } from "./axes";
 import {
   CHART_DEFAULTS,
   getChartColor,
+  getChartItemColor,
+  getChartRoleColor,
   getChartLabels,
+  getPickedColor,
   getSeriesLegend,
+  getSeriesSwatches,
   resolveChartSeries,
   emptyScene,
 } from "./chart";
@@ -99,16 +103,32 @@ export function getGauge(options: GaugeOptions, context: ChartContext): ChartSce
   const at = (v: number) => -reach + ((clamp(v, min, max) - min) / (max - min)) * 2 * reach;
 
   const active = ranges.length > 0 ? getGaugeRange(value, ranges) : -1;
-  const colorOf = (index: number) => getChartColor(ranges[index]?.color ?? RANGE_COLORS[index], index);
-  const color = active >= 0 ? colorOf(active) : getChartColor(options.color ?? GAUGE_DEFAULTS.color, 0);
+  const colorOf = (index: number) => {
+    const range = ranges[index]!;
+    const own =
+      range.color === undefined
+        ? getChartRoleColor(context, index, RANGE_COLORS[index] ?? index + 1)
+        : getChartColor(range.color, index, context.colors);
+    return getPickedColor(context, range.label, own);
+  };
+  const color =
+    active >= 0
+      ? colorOf(active)
+      : getPickedColor(context, "value", getChartItemColor(context, options.color, 0));
   const caption = options.caption ?? ranges[active]?.label;
   const patterns: ChartPattern[] = [];
   const marks: ChartMark[] = [];
   const points: ChartPoint[] = [];
   // A stroke with a round end sticks out by half its thickness.
   const cap = thickness / 2 / r;
-  const ring = (part: string, from: number, to: number, ringColor?: string): ChartMark => ({
+  const swatches =
+    ranges.length > 0
+      ? ranges.map((one, i) => ({ id: String(i), key: one.label, label: one.label, color: colorOf(i) }))
+      : [{ id: "value", key: "value", label: labels.value, color }];
+  const activeId = active >= 0 ? String(active) : "value";
+  const ring = (part: string, from: number, to: number, ringColor: string, swatch = activeId): ChartMark => ({
     type: "shape",
+    swatch,
     part,
     d: arcPath(cx, cy, r, from, to),
     color: ringColor,
@@ -131,6 +151,7 @@ export function getGauge(options: GaugeOptions, context: ChartContext): ChartSce
           band.from + (i ? gap : 0),
           band.to - (i < bands.length - 1 ? gap : 0),
           colorOf(i),
+          String(i),
         ),
       );
     }
@@ -198,6 +219,7 @@ export function getGauge(options: GaugeOptions, context: ChartContext): ChartSce
     ],
     data: value,
     index: 0,
+    swatch: activeId,
   };
   const inner = radius - thickness - 4;
   if (ranges.length === 0) {
@@ -231,6 +253,7 @@ export function getGauge(options: GaugeOptions, context: ChartContext): ChartSce
         active: [{ type: "shape", part: "ring-outline", d: arcPath(cx, cy, radius + 3, band.from, band.to) }],
         data: band.range,
         index: i,
+        swatch: String(i),
       });
     }
   }
@@ -247,6 +270,7 @@ export function getGauge(options: GaugeOptions, context: ChartContext): ChartSce
       hidden: false,
       toggles: false,
     })),
+    swatches,
     patterns,
     table: {
       head: [labels.category, labels.value],
@@ -288,13 +312,19 @@ export function getActivityGauge(options: ActivityGaugeOptions, context: ChartCo
   const labels = getChartLabels(context.labels);
   const patterns: ChartPattern[] = [];
   const all = resolveChartSeries(
-    options.data.map((one, i) => ({ key: String(i), label: one.label, color: one.color })),
+    options.data.map((one, i) => ({
+      key: String(i),
+      colorKey: one.label,
+      label: one.label,
+      color: one.color,
+    })),
     { ...context, patterns: false },
     patterns,
   );
   const legend = getSeriesLegend(all, "box");
+  const swatches = getSeriesSwatches(all);
   const visible = all.filter((one) => !one.hidden);
-  if (visible.length === 0) return emptyScene(context, { legend });
+  if (visible.length === 0) return emptyScene(context, { legend, swatches });
   const write = getChartFormatter(options.format, context.locale);
   const share = getChartFormatter(PERCENT, context.locale);
   const { width, height } = context;
@@ -367,6 +397,7 @@ export function getActivityGauge(options: ActivityGaugeOptions, context: ChartCo
     marks,
     points,
     legend,
+    swatches,
     patterns,
     table: {
       head: [labels.category, labels.value, labels.target],

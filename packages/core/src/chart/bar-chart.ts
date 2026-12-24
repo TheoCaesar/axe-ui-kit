@@ -10,7 +10,14 @@ import {
   type ChartAxisOptions,
   type PlotArea,
 } from "./axes";
-import { CHART_DEFAULTS, emptyScene, getChartLabels, getSeriesLegend, resolveChartSeries } from "./chart";
+import {
+  CHART_DEFAULTS,
+  emptyScene,
+  getChartLabels,
+  getSeriesLegend,
+  getSeriesSwatches,
+  resolveChartSeries,
+} from "./chart";
 import { stackValues, type ChartStack } from "./line-chart";
 import { fitText, formatXValue, getChartFormatter, getTextWidth, linearScale } from "./scale";
 import { boxPath, linePath } from "./shapes";
@@ -49,10 +56,10 @@ export const BAR_CHART_DEFAULTS = {
   grid: true,
 } as const;
 
-/** Corners of the end of a bar. */
 /** The same as a BarChart, standing up. */
 export const COLUMN_CHART_DEFAULTS = BAR_CHART_DEFAULTS;
 
+/** Corners of the end of a bar. */
 export const BAR_RADIUS = 4;
 /** Between bars that are next to or on top of each other. */
 export const BAR_GAP = 2;
@@ -69,6 +76,7 @@ export function getBarChart(
   const series = resolveChartSeries(options.series, context, patterns);
   const visible = series.filter((one) => !one.hidden);
   const legend = getSeriesLegend(series, "box");
+  const swatches = getSeriesSwatches(series);
   const write = getChartFormatter(options.format, context.locale);
   const share = getChartFormatter(PERCENT, context.locale);
   const stack = options.stack ?? "none";
@@ -77,7 +85,7 @@ export function getBarChart(
 
   const cells = data.map((row) => visible.map((one) => readNumber(row, one.key)));
   if (!cells.some((row) => row.some((value) => value !== null))) {
-    return emptyScene(context, { legend, patterns });
+    return emptyScene(context, { legend, swatches, patterns });
   }
   const spans =
     stack === "none"
@@ -142,7 +150,8 @@ export function getBarChart(
       const d = upright
         ? boxPath(side, low, thickness, size, BAR_RADIUS, isEnd ? end : "none")
         : boxPath(low, side, size, thickness, BAR_RADIUS, isEnd ? end : "none");
-      bars.push({ type: "shape", part: "bar", d, color: one.color, pattern: one.pattern, series: one.key });
+      const look = one.lookOf(value, data[i]!, i);
+      bars.push({ type: "shape", part: "bar", d, ...look, series: one.key });
 
       if (!options.showValues) continue;
       const label = percent ? share(span.to - span.from) : write(value);
@@ -156,7 +165,7 @@ export function getBarChart(
         const at = (low + high) / 2;
         texts.push(
           text(upright ? middle : at, upright ? at : middle, label, "inside", "middle", {
-            color: one.color,
+            color: look.color,
             series: one.key,
           }),
         );
@@ -195,7 +204,7 @@ export function getBarChart(
           ...present.map(({ one, value }) => ({
             label: one.label,
             value: percent ? `${share(total ? value / total : 0)} (${write(value)})` : write(value),
-            color: one.color,
+            color: one.lookOf(value, data[i]!, i).color,
           })),
           ...(stack === "stacked" && present.length > 1
             ? [{ label: labels.total, value: write(present.reduce((sum, { value }) => sum + value, 0)) }]
@@ -215,6 +224,7 @@ export function getBarChart(
     marks: [...back, ...bars, ...front, ...texts],
     points,
     legend,
+    swatches,
     patterns,
     table: {
       head: [options.xTitle ?? labels.category, ...visible.map((one) => one.label)],

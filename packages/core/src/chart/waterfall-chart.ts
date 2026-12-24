@@ -1,9 +1,24 @@
 import { getLabelStep, getUprightFrame, text, type ChartAxisOptions } from "./axes";
 import { BAR_RADIUS } from "./bar-chart";
-import { CHART_DEFAULTS, emptyScene, getChartColor, getChartLabels } from "./chart";
+import {
+  CHART_DEFAULTS,
+  emptyScene,
+  getChartColor,
+  getChartLabels,
+  getChartRoleColor,
+  getPickedColor,
+} from "./chart";
 import { getChartFormatter } from "./scale";
 import { boxPath, linePath } from "./shapes";
-import type { ChartContext, ChartLegendItem, ChartMark, ChartPattern, ChartPoint, ChartScene } from "./types";
+import type {
+  ChartColor,
+  ChartContext,
+  ChartLegendItem,
+  ChartMark,
+  ChartPattern,
+  ChartPoint,
+  ChartScene,
+} from "./types";
 
 export interface WaterfallStep {
   label: string;
@@ -11,6 +26,7 @@ export interface WaterfallStep {
   value?: number;
   /** A bar from zero: the start, the end, or a sum in between. */
   total?: boolean;
+  color?: ChartColor;
 }
 
 export interface WaterfallChartOptions extends Omit<ChartAxisOptions, "xFormat"> {
@@ -58,9 +74,17 @@ export function getWaterfallChart(options: WaterfallChartOptions, context: Chart
   const bars = getWaterfallBars(data);
   const goodUp = options.goodWhen !== "down";
   const colors = {
-    increase: getChartColor(goodUp ? "success" : "danger", 0),
-    decrease: getChartColor(goodUp ? "danger" : "success", 0),
-    total: getChartColor("primary", 0),
+    increase: getPickedColor(
+      context,
+      "increase",
+      getChartRoleColor(context, 0, goodUp ? "success" : "danger"),
+    ),
+    decrease: getPickedColor(
+      context,
+      "decrease",
+      getChartRoleColor(context, 1, goodUp ? "danger" : "success"),
+    ),
+    total: getPickedColor(context, "total", getChartRoleColor(context, 2, "primary")),
   };
   const patterns: ChartPattern[] = context.patterns
     ? [
@@ -87,6 +111,8 @@ export function getWaterfallChart(options: WaterfallChartOptions, context: Chart
   const texts: ChartMark[] = [];
   const step = getLabelStep(bars.map(signed), band + 8);
   const points = bars.map((bar, i): ChartPoint => {
+    const own = data[i]!.color;
+    const color = own === undefined ? colors[bar.kind] : getChartColor(own, i, context.colors);
     const left = x(i) - size / 2;
     const [from, to] = [y(bar.from), y(bar.to)];
     const top = Math.min(from, to);
@@ -96,8 +122,9 @@ export function getWaterfallChart(options: WaterfallChartOptions, context: Chart
       type: "shape",
       part: "bar",
       d,
-      color: colors[bar.kind],
-      pattern: context.patterns ? patternOf[bar.kind] : undefined,
+      color,
+      pattern: context.patterns && own === undefined ? patternOf[bar.kind] : undefined,
+      swatch: bar.kind,
     });
     if (i < bars.length - 1) {
       marks.push({
@@ -119,7 +146,7 @@ export function getWaterfallChart(options: WaterfallChartOptions, context: Chart
         {
           label: bar.kind === "total" ? labels.total : labels[bar.kind],
           value: signed(bar),
-          color: colors[bar.kind],
+          color,
         },
         ...(bar.kind === "total" ? [] : [{ label: labels.total, value: write(bar.to) }]),
       ],
@@ -133,6 +160,7 @@ export function getWaterfallChart(options: WaterfallChartOptions, context: Chart
       ],
       data: data[i],
       index: i,
+      swatch: bar.kind,
     };
   });
   const kinds = (["increase", "decrease", "total"] as const).filter((kind) =>
@@ -152,6 +180,7 @@ export function getWaterfallChart(options: WaterfallChartOptions, context: Chart
       hidden: false,
       toggles: false,
     })),
+    swatches: kinds.map((kind) => ({ id: kind, key: kind, label: labels[kind], color: colors[kind] })),
     patterns,
     table: {
       head: [options.xTitle ?? labels.category, labels.change, labels.total],

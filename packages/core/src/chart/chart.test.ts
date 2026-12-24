@@ -12,6 +12,7 @@ import {
   getCandlestickChart,
   getChartColor,
   getChartLegend,
+  getChartMenuSwatches,
   getChartMove,
   getChartPointText,
   getDonutChart,
@@ -27,6 +28,8 @@ import {
   getWaterfallChart,
   groupSlices,
   placeChartTooltip,
+  setPickedColor,
+  type ChartColorMenu,
   type ChartContext,
   type ChartScene,
 } from "./index";
@@ -171,7 +174,7 @@ describe("pointing and keys", () => {
     expect(getChartMove("ArrowRight", null, 0)).toBeNull();
   });
 
-  const setup = () => {
+  const setup = (colorMenu: ChartColorMenu = false) => {
     const listeners = new Map<string, (event: object) => void>();
     const source = {
       addEventListener: (type: string, listener: (event: never) => void) =>
@@ -190,10 +193,18 @@ describe("pointing and keys", () => {
     const scene = getBarChart({ data: months, x: "month", series }, context, "vertical");
     const onActive = vi.fn((index: number | null) => void (active = index));
     const onSelect = vi.fn();
-    const stop = attachChart(plot, { getScene: () => scene, getActive: () => active, onActive, onSelect });
+    const onMenu = vi.fn();
+    const stop = attachChart(plot, {
+      getScene: () => scene,
+      getActive: () => active,
+      onActive,
+      onSelect,
+      getColorMenu: () => colorMenu,
+      onMenu,
+    });
     const fire = (type: string, event: object = {}) =>
       listeners.get(type)!({ pointerType: "mouse", preventDefault() {}, stopPropagation() {}, ...event });
-    return { listeners, fire, onActive, onSelect, stop, scene, plot };
+    return { listeners, fire, onActive, onSelect, onMenu, stop, scene, plot };
   };
   it("follows the mouse, also when the drawing is scaled", () => {
     const { fire, onActive, onSelect, scene } = setup();
@@ -229,6 +240,63 @@ describe("pointing and keys", () => {
     stop();
     expect(listeners.size).toBe(0);
   });
+  it("opens the menu for colours with a click, a right-click and Enter", () => {
+    const { fire, onMenu, onSelect, onActive, scene } = setup(true);
+    const at = { clientX: 100 + scene.points[1]!.x / 2 - 10, clientY: 100 };
+    fire("pointerdown", at);
+    fire("click", at);
+    expect(onSelect).toHaveBeenCalledWith(1);
+    expect(onActive).toHaveBeenLastCalledWith(null, false);
+    expect(onMenu).toHaveBeenLastCalledWith(
+      expect.objectContaining({ index: 1, x: at.clientX, focus: "none" }),
+    );
+    fire("contextmenu", { ...at, button: 2 });
+    expect(onMenu).toHaveBeenCalledTimes(2);
+    fire("keydown", { key: "Home" });
+    fire("keydown", { key: "Enter" });
+    expect(onMenu).toHaveBeenLastCalledWith(expect.objectContaining({ index: 0, focus: "first" }));
+    // Focus comes back from the menu: the keyboard goes on at the same value.
+    fire("focus");
+    expect(onActive).toHaveBeenLastCalledWith(0, true);
+  });
+  it("leaves the click alone with right-click, and does nothing without the option", () => {
+    const right = setup("right-click");
+    const at = { clientX: 100 + right.scene.points[1]!.x / 2 - 10, clientY: 100 };
+    right.fire("click", at);
+    expect(right.onSelect).toHaveBeenCalled();
+    expect(right.onMenu).not.toHaveBeenCalled();
+    right.fire("contextmenu", { ...at, button: 2 });
+    expect(right.onMenu).toHaveBeenCalledTimes(1);
+    const off = setup();
+    const preventDefault = vi.fn();
+    off.fire("contextmenu", { ...at, button: 2, preventDefault });
+    expect(preventDefault).not.toHaveBeenCalled();
+    expect(off.onMenu).not.toHaveBeenCalled();
+  });
+  it("opens it once with a long press, while a tap shows the details", () => {
+    vi.useFakeTimers();
+    const { fire, onMenu, onSelect, scene } = setup(true);
+    const at = { clientX: 100 + scene.points[1]!.x / 2 - 10, clientY: 100, pointerType: "touch" };
+    fire("pointerdown", at);
+    fire("pointerup", at);
+    fire("click", at);
+    vi.advanceTimersByTime(1000);
+    expect(onSelect).toHaveBeenCalledTimes(1);
+    expect(onMenu).not.toHaveBeenCalled();
+    fire("pointerdown", at);
+    vi.advanceTimersByTime(600);
+    fire("contextmenu", { ...at, button: 0 });
+    fire("pointerup", at);
+    fire("click", at);
+    expect(onMenu).toHaveBeenCalledTimes(1);
+    expect(onSelect).toHaveBeenCalledTimes(1);
+    // A finger that moves is scrolling.
+    fire("pointerdown", at);
+    fire("pointermove", { ...at, clientY: 160 });
+    vi.advanceTimersByTime(600);
+    expect(onMenu).toHaveBeenCalledTimes(1);
+    vi.useRealTimers();
+  });
   it("keeps the details inside the chart", () => {
     const { plot } = setup();
     const place = (x: number, width: number) => {
@@ -248,7 +316,8 @@ describe("colours and legend", () => {
     expect(getChartColor(undefined, 9)).toBe("var(--nexa-color-chart-2)");
     expect(getChartColor(3, 0)).toBe("var(--nexa-color-chart-3)");
     expect(getChartColor("danger", 0)).toBe("var(--nexa-color-danger)");
-    expect(getChartColor("#123456", 0)).toBe("#123456");
+    // Your own colour stays light or dark enough for the theme.
+    expect(getChartColor("#123456", 0)).toMatch(/^oklch\(from #123456 clamp\(/);
   });
   it("shows a legend only when there is something to tell apart", () => {
     const one = getLineChart({ data: months, x: "month", series: series.slice(0, 1) }, context);
@@ -610,4 +679,149 @@ describe("every chart", () => {
       }
     });
   }
+});
+
+describe("changing colours", () => {
+  const colorsOf = (scene: ChartScene, part: string) =>
+    scene.marks.flatMap((one) => (one.type === "shape" && one.part === part ? [one.color] : []));
+  const theme = (name: string | number) =>
+    `var(--nexa-color-${typeof name === "number" ? `chart-${name}` : name})`;
+  const bars = { data: months, x: "month", series };
+
+  it("takes a list for the whole chart, in the order of the legend", () => {
+    const scene = getBarChart(bars, { ...context, colors: [3, "danger"] });
+    expect(scene.legend.map((one) => one.color)).toEqual([theme(3), theme("danger")]);
+    // A colour of its own wins, and a number means a place in the list.
+    const own = getBarChart(
+      { ...bars, series: [{ ...series[0]!, color: 2 }, series[1]!] },
+      { ...context, colors: [3, "danger"] },
+    );
+    expect(own.legend[0]!.color).toBe(theme("danger"));
+  });
+
+  it("gives a bar its own colour by value", () => {
+    const change = {
+      key: "change",
+      label: "Change",
+      colorBy: (value: number) => (value < 0 ? "danger" : undefined),
+    };
+    const data = [
+      { month: "Jan", change: 4 },
+      { month: "Feb", change: -2 },
+    ];
+    const scene = getBarChart({ data, x: "month", series: [change] }, context);
+    expect(colorsOf(scene, "bar")).toEqual([theme(1), theme("danger")]);
+    expect(scene.points[1]!.details[0]!.color).toBe(theme("danger"));
+  });
+
+  it("lets the colour somebody chose go before the ones by value", () => {
+    const change = { key: "change", label: "Change", colorBy: () => "danger" as const };
+    const scene = getBarChart(
+      { data: [{ month: "Jan", change: -2 }], x: "month", series: [change] },
+      { ...context, pickedColors: { change: "#0f766e" } },
+    );
+    expect(colorsOf(scene, "bar")[0]).toContain("#0f766e");
+  });
+
+  it("leaves the pale end of a heatmap pale", () => {
+    const data = [
+      { x: "Mon", y: "9:00", value: 1 },
+      { x: "Tue", y: "9:00", value: 4 },
+    ];
+    const scene = getHeatmap({ data }, { ...context, colors: ["#fde68a", "danger"] });
+    expect(colorsOf(scene, "cell")[0]).toBe(`color-mix(in oklab, ${theme("danger")} 0%, #fde68a)`);
+  });
+
+  it("gives every chart something to change, and shows what was chosen", () => {
+    const candles = [candle("2026-01-05", 10, 14, 9, 12), candle("2026-01-06", 12, 13, 8, 9)];
+    const steps = [
+      { label: "Start", value: 5 },
+      { label: "More", value: 3 },
+      { label: "Less", value: -2 },
+    ];
+    const box = { label: "A", min: 1, q1: 2, median: 3, q3: 4, max: 5 };
+    const cells = [
+      { x: "Mon", y: "9:00", value: -1 },
+      { x: "Tue", y: "9:00", value: 4 },
+    ];
+    const charts: [string, string[], (own: ChartContext) => ChartScene][] = [
+      ["line", ["revenue", "costs"], (own) => getLineChart(bars, own)],
+      ["area", ["revenue", "costs"], (own) => getAreaChart(bars, own)],
+      ["bar", ["revenue", "costs"], (own) => getBarChart(bars, own)],
+      ["radar", ["revenue", "costs"], (own) => getRadarChart(bars, own)],
+      [
+        "pie",
+        ["A", "B"],
+        (own) =>
+          getPieChart(
+            {
+              data: [
+                { label: "A", value: 1 },
+                { label: "B", value: 2 },
+              ],
+            },
+            own,
+          ),
+      ],
+      ["gauge", ["value"], (own) => getGauge({ value: 40 }, own)],
+      [
+        "ranges",
+        ["Low", "High"],
+        (own) =>
+          getGauge(
+            {
+              value: 40,
+              ranges: [
+                { label: "Low", to: 50 },
+                { label: "High", to: 100 },
+              ],
+            },
+            own,
+          ),
+      ],
+      ["rings", ["Move"], (own) => getActivityGauge({ data: [{ label: "Move", value: 60 }] }, own)],
+      [
+        "bullet",
+        ["Sales"],
+        (own) => getBulletChart({ data: [{ label: "Sales", value: 60, target: 70 }] }, own),
+      ],
+      ["box plot", ["A"], (own) => getBoxPlot({ data: [box] }, own)],
+      ["candles", ["increase", "decrease"], (own) => getCandlestickChart({ data: candles }, own)],
+      ["waterfall", ["increase", "decrease"], (own) => getWaterfallChart({ data: steps }, own)],
+      ["heatmap", ["value"], (own) => getHeatmap({ data: cells }, own)],
+      ["diverging", ["low", "high"], (own) => getHeatmap({ data: cells, scale: "diverging" }, own)],
+    ];
+    for (const [name, keys, draw] of charts) {
+      const before = draw(context);
+      expect(
+        before.swatches.map((one) => one.key),
+        name,
+      ).toEqual(expect.arrayContaining(keys));
+      const ids = new Set(before.swatches.map((one) => one.id));
+      expect(ids.size, name).toBe(before.swatches.length);
+      for (const point of before.points) {
+        const id = point.swatch ?? point.series;
+        if (id !== undefined) expect(ids.has(id), `${name}: ${id}`).toBe(true);
+      }
+      for (const key of keys) {
+        const after = draw({ ...context, pickedColors: { [key]: "#0f766e" } });
+        expect(after.swatches.find((one) => one.key === key)!.color, name).toContain("#0f766e");
+        expect(JSON.stringify(after.marks), `${name}: ${key}`).toContain("#0f766e");
+      }
+    }
+  });
+
+  it("knows what the menu is about", () => {
+    const scene = getBarChart(bars, context);
+    const keys = (at: { swatch?: string; index?: number }) =>
+      getChartMenuSwatches(scene, at).map((one) => one.key);
+    expect(keys({ swatch: "costs", index: 0 })).toEqual(["costs"]);
+    // A month has both, so you choose which one.
+    expect(keys({ index: 0 })).toEqual(["revenue", "costs"]);
+    expect(setPickedColor({ costs: "#111111" }, "revenue", "#222222")).toEqual({
+      costs: "#111111",
+      revenue: "#222222",
+    });
+    expect(setPickedColor({ costs: "#111111" }, "costs", null)).toEqual({});
+  });
 });

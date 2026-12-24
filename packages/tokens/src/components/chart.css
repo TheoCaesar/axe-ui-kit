@@ -380,6 +380,40 @@
   padding-inline-start: 0;
 }
 
+/* ---------- Changing colours ---------- */
+
+/* A long press opens our menu, not the one for selecting text. */
+.nexa-chart__plot[data-color-menu] {
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.nexa-chart__plot[data-color-menu] [data-swatch] {
+  cursor: pointer;
+}
+/* The colour in front of an item of the menu, which is not inside the chart. */
+.nexa-chart__sample {
+  display: block;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 0.25rem;
+  background: var(--_c);
+}
+/* The place that was pressed. The panel stands next to it. */
+.nexa-chart__menu-anchor {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.nexa-chart__color-panel {
+  margin-top: var(--nexa-space-3);
+}
+.nexa-chart__color-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--nexa-space-2);
+  margin-top: var(--nexa-space-3);
+}
+
 /* ---------- Legend ---------- */
 
 .nexa-chart__legend {
@@ -412,11 +446,11 @@ button.nexa-chart__legend-item {
 button.nexa-chart__legend-item:hover {
   background: var(--nexa-color-surface-muted);
 }
-.nexa-chart__legend-item[aria-pressed="false"] {
+.nexa-chart__legend-item[data-hidden] {
   color: var(--nexa-color-text-muted);
   text-decoration: line-through;
 }
-.nexa-chart__legend-item[aria-pressed="false"] .nexa-chart__key {
+.nexa-chart__legend-item[data-hidden] .nexa-chart__key {
   opacity: 0.35;
 }
 .nexa-chart__key {

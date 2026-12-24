@@ -265,7 +265,7 @@ kbd {
   max-width: 42rem;
   margin: 0 0 1rem;
 }
-.prose li + li {
+.prose li + li:not([data-example] *) {
   margin-top: 0.25rem;
 }
 :is(.prose > :is(p, ul, ol, table), .prose > :is(.for-react, .for-angular) > :is(p, ul, ol), .api)

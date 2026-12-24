@@ -1,5 +1,12 @@
 import { PERCENT, text } from "./axes";
-import { CHART_DEFAULTS, emptyScene, getChartLabels, getSeriesLegend, resolveChartSeries } from "./chart";
+import {
+  CHART_DEFAULTS,
+  emptyScene,
+  getChartLabels,
+  getSeriesLegend,
+  getSeriesSwatches,
+  resolveChartSeries,
+} from "./chart";
 import { getChartFormatter, getTextWidth } from "./scale";
 import { onCircle, slicePath } from "./shapes";
 import type {
@@ -83,6 +90,7 @@ function drawPie(options: DonutChartOptions, context: ChartContext, hole: number
   const all = resolveChartSeries(
     slices.map((one, i) => ({
       key: String(one.index ?? "other"),
+      colorKey: one.label,
       label: one.label,
       color: one.color ?? i + 1,
     })),
@@ -90,9 +98,10 @@ function drawPie(options: DonutChartOptions, context: ChartContext, hole: number
     patterns,
   );
   const legend = getSeriesLegend(all, "box");
+  const swatches = getSeriesSwatches(all);
   const visible = slices.flatMap((slice, i) => (all[i]!.hidden ? [] : [{ slice, look: all[i]! }]));
   const total = visible.reduce((sum, one) => sum + one.slice.value, 0);
-  if (total <= 0) return emptyScene(context, { legend, patterns });
+  if (total <= 0) return emptyScene(context, { legend, swatches, patterns });
 
   const write = getChartFormatter(options.format, context.locale);
   const share = getChartFormatter(PERCENT, context.locale);
@@ -156,6 +165,7 @@ function drawPie(options: DonutChartOptions, context: ChartContext, hole: number
     marks: [...marks, ...texts],
     points,
     legend,
+    swatches,
     patterns,
     table: {
       head: [labels.category, labels.value, labels.share],

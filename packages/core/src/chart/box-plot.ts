@@ -1,8 +1,8 @@
 import { getUprightFrame, isNumber, type ChartAxisOptions } from "./axes";
-import { CHART_DEFAULTS, emptyScene, getChartColor, getChartLabels } from "./chart";
+import { CHART_DEFAULTS, emptyScene, getChartItemColor, getChartLabels, getPickedColor } from "./chart";
 import { getChartFormatter } from "./scale";
 import { boxPath, circlePath, linePath } from "./shapes";
-import type { ChartColor, ChartContext, ChartMark, ChartPoint, ChartScene } from "./types";
+import type { ChartColor, ChartContext, ChartMark, ChartPoint, ChartScene, ChartSwatch } from "./types";
 
 export interface BoxPlotSummary {
   /** End of the lower line: the lowest value that isn't an outlier. */
@@ -86,13 +86,20 @@ export function getBoxPlot(options: BoxPlotOptions, context: ChartContext): Char
   );
   const size = Math.min(48, band * 0.5);
   const marks: ChartMark[] = [];
+  const swatches: ChartSwatch[] = [];
   const points = boxes.flatMap((box, i): ChartPoint[] => {
     if (!box) return [];
     const item = data[i]!;
-    const color = getChartColor(item.color ?? options.color ?? BOX_PLOT_DEFAULTS.color, 0);
+    const color = getPickedColor(
+      context,
+      item.label,
+      getChartItemColor(context, item.color ?? options.color, i),
+    );
+    const swatch = String(i);
+    swatches.push({ id: swatch, key: item.label, label: item.label, color });
     const at = x(i);
     const cap = size / 4;
-    const shape = (part: string, d: string): ChartMark => ({ type: "shape", part, d, color });
+    const shape = (part: string, d: string): ChartMark => ({ type: "shape", part, d, color, swatch });
     marks.push(
       shape(
         "whisker",
@@ -139,6 +146,7 @@ export function getBoxPlot(options: BoxPlotOptions, context: ChartContext): Char
         ],
         data: item,
         index: i,
+        swatch,
       },
     ];
   });
@@ -148,6 +156,7 @@ export function getBoxPlot(options: BoxPlotOptions, context: ChartContext): Char
     marks: [...back, ...marks, ...front],
     points,
     legend: [],
+    swatches,
     patterns: [],
     table: {
       head: [

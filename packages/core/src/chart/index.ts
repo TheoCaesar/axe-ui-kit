@@ -3,8 +3,10 @@ export * from "./chart";
 export {
   attachChart,
   placeChartTooltip,
+  readChartColor,
   watchChartWidth,
   type ChartHandlers,
+  type ChartMenuRequest,
   type ChartPlotElement,
   type ChartTooltipElement,
 } from "./attach";

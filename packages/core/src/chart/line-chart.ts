@@ -7,7 +7,14 @@ import {
   type ChartAxisOptions,
   type ChartXScale,
 } from "./axes";
-import { CHART_DEFAULTS, emptyScene, getSeriesLegend, getChartLabels, resolveChartSeries } from "./chart";
+import {
+  CHART_DEFAULTS,
+  emptyScene,
+  getSeriesLegend,
+  getSeriesSwatches,
+  getChartLabels,
+  resolveChartSeries,
+} from "./chart";
 import { clamp, getChartFormatter } from "./scale";
 import { areaPath, circlePath, curvePath, linePath, markerPath, type ChartCurve, type XY } from "./shapes";
 import type {
@@ -98,6 +105,7 @@ function drawLines(
   const series = resolveChartSeries(options.series, context, patterns);
   const visible = series.filter((one) => !one.hidden);
   const legend = getSeriesLegend(series, filled ? "box" : "line");
+  const swatches = getSeriesSwatches(series);
   const write = getChartFormatter(options.format, context.locale);
   const stack = filled ? (options.stack ?? "none") : "none";
   const percent = stack === "percent";
@@ -106,7 +114,7 @@ function drawLines(
   const xs = data.map((row) => readX(row, options.x));
   const cells = data.map((row) => visible.map((one) => readNumber(row, one.key)));
   if (!cells.some((row) => row.some((value) => value !== null))) {
-    return emptyScene(context, { legend, patterns });
+    return emptyScene(context, { legend, swatches, patterns });
   }
   const spans =
     stack === "none"
@@ -136,7 +144,7 @@ function drawLines(
   const dots: ChartMark[] = [];
   for (const [k, one] of visible.entries()) {
     // Where a value is missing, the line stops and starts again.
-    const parts: { top: XY; bottom: XY }[][] = [[]];
+    const parts: { top: XY; bottom: XY; row: number }[][] = [[]];
     for (const i of data.keys()) {
       if (cells[i]![k] === null && stack === "none") {
         if (!options.connectGaps && parts.at(-1)!.length > 0) parts.push([]);
@@ -146,6 +154,7 @@ function drawLines(
       parts.at(-1)!.push({
         top: { x: x(i), y: y(span.to) },
         bottom: { x: x(i), y: stack === "none" ? base : y(span.from) },
+        row: i,
       });
     }
     for (const part of parts) {
@@ -167,11 +176,13 @@ function drawLines(
       if (part.length > 1) lines.push({ ...shared, part: "line", d: curvePath(tops, curve), dash: one.dash });
       // One value between two gaps has no line, so it always gets a dot.
       if (options.dots || part.length === 1) {
-        dots.push({
-          ...shared,
-          part: "dot",
-          d: tops.map((p) => markerPath(one.marker, p.x, p.y, 4)).join(""),
-        });
+        const drawn = part.map(({ top, row }) => ({
+          d: markerPath(one.marker, top.x, top.y, 4),
+          color: one.lookOf(cells[row]![k] ?? 0, data[row]!, row).color,
+        }));
+        // One shape for all dots, unless they have colours of their own.
+        const groups = one.varies ? drawn : [{ d: drawn.map((dot) => dot.d).join(""), color: one.color }];
+        dots.push(...groups.map((dot) => ({ ...shared, part: "dot", ...dot })));
       }
     }
   }
@@ -201,7 +212,7 @@ function drawLines(
         details: present.map(({ one, value }) => ({
           label: one.label,
           value: percent ? `${share(total ? value / total : 0)} (${write(value)})` : write(value),
-          color: one.color,
+          color: one.lookOf(value, data[i]!, i).color,
         })),
         hit: {
           type: "rect",
@@ -212,11 +223,11 @@ function drawLines(
         },
         active: [
           { type: "shape", part: "crosshair", d: linePath(at, area.top, at, area.bottom) },
-          ...present.map(({ one }, n) => ({
+          ...present.map(({ one, value }, n) => ({
             type: "shape" as const,
             part: "dot-active",
             d: circlePath(at, heights[n]!, 5),
-            color: one.color,
+            color: one.lookOf(value, data[i]!, i).color,
           })),
         ],
         data: data[i],
@@ -232,6 +243,7 @@ function drawLines(
     marks: [...frame.back, ...fills, ...lines.reverse(), ...frame.front, ...dots, ...endTexts],
     points,
     legend,
+    swatches,
     patterns,
     table: {
       head: [options.xTitle ?? labels.category, ...visible.map((one) => one.label)],

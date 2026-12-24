@@ -1,5 +1,5 @@
 import { getUprightFrame, isNumber, type ChartAxisOptions } from "./axes";
-import { CHART_DEFAULTS, emptyScene, getChartColor, getChartLabels } from "./chart";
+import { CHART_DEFAULTS, emptyScene, getChartLabels, getChartRoleColor, getPickedColor } from "./chart";
 import { formatXValue, getChartFormatter } from "./scale";
 import { boxPath, linePath } from "./shapes";
 import type { ChartContext, ChartMark, ChartNumberFormat, ChartPoint, ChartScene } from "./types";
@@ -59,8 +59,8 @@ export function getCandlestickChart(options: CandlestickChartOptions, context: C
   );
   const names = data.map((one) => formatXValue(one.x, options.xFormat, context.locale, isDates));
   const size = Math.max(1.5, Math.min(14, band * 0.66));
-  const up = getChartColor("success", 0);
-  const down = getChartColor("danger", 0);
+  const up = getPickedColor(context, "increase", getChartRoleColor(context, 0, "success"));
+  const down = getPickedColor(context, "decrease", getChartRoleColor(context, 1, "danger"));
   const percent = new Intl.NumberFormat(context.locale, {
     style: "percent",
     minimumFractionDigits: 2,
@@ -71,6 +71,7 @@ export function getCandlestickChart(options: CandlestickChartOptions, context: C
   const points = data.map((one, i): ChartPoint => {
     const rose = one.close >= one.open;
     const color = rose ? up : down;
+    const swatch = rose ? "up" : "down";
     const at = x(i);
     const [top, base] = [y(Math.max(one.open, one.close)), y(Math.min(one.open, one.close))];
     marks.push({
@@ -78,6 +79,7 @@ export function getCandlestickChart(options: CandlestickChartOptions, context: C
       part: "wick",
       d: linePath(at, y(one.high), at, top) + linePath(at, base, at, y(one.low)),
       color,
+      swatch,
     });
     const height = Math.max(1, base - top);
     // Very thin candles have no room for an open middle.
@@ -89,10 +91,17 @@ export function getCandlestickChart(options: CandlestickChartOptions, context: C
         ? boxPath(at - size / 2 + 0.75, top + 0.75, size - 1.5, Math.max(0.5, height - 1.5), 1)
         : boxPath(at - size / 2, top, size, height, 1),
       color,
+      swatch,
     });
     if (volume && one.volume) {
       const h = (one.volume / largest) * (volumeHeight - 8);
-      marks.push({ type: "shape", part: "volume", d: boxPath(at - size / 2, bottom - h, size, h, 1), color });
+      marks.push({
+        type: "shape",
+        part: "volume",
+        d: boxPath(at - size / 2, bottom - h, size, h, 1),
+        color,
+        swatch,
+      });
     }
     return {
       x: at + band / 2,
@@ -112,6 +121,7 @@ export function getCandlestickChart(options: CandlestickChartOptions, context: C
       active: [{ type: "shape", part: "crosshair", d: linePath(at, area.top, at, bottom) }],
       data: one,
       index: i,
+      swatch,
     };
   });
   const box = { kind: "box", hidden: false, toggles: false } as const;
@@ -123,6 +133,10 @@ export function getCandlestickChart(options: CandlestickChartOptions, context: C
     legend: [
       { ...box, id: "up", label: labels.increase, color: up, marker: "M2.75 2.75H13.25V13.25H2.75Z" },
       { ...box, id: "down", label: labels.decrease, color: down },
+    ],
+    swatches: [
+      { id: "up", key: "increase", label: labels.increase, color: up },
+      { id: "down", key: "decrease", label: labels.decrease, color: down },
     ],
     patterns: [],
     table: {

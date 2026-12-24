@@ -2,7 +2,7 @@
 title: Charts
 description: Which chart to pick, and what all of them can do.
 order: 6
-keywords: [graph, tooltip, legend, patterns, colour blind, table, axis, dates, format, data visualization, events, hover]
+keywords: [graph, colors, change colour, color picker, context menu, tooltip, legend, patterns, colour blind, table, axis, dates, format, data visualization, events, hover]
 ---
 
 The charts are drawn by nexa-ui itself, without a chart library. So they follow your theme, work with the keyboard, and are the same in
@@ -72,15 +72,55 @@ Both give you the `title`, the `details` as text, the part of your own `data` it
 ## The legend
 
 With `legend="auto"` there is one as soon as there is something to tell apart. `"top"`, `"bottom"`, `"right"` and `"none"` say it
-yourself. In most charts the names are buttons: press one to hide that series, and point at one to see it better.
+yourself. In most charts the names are buttons: press one to hide that series, and point at one to see it better. With
+[`colorMenu`](#let-people-choose) they open the menu.
 
 ## Colours
 
 Every theme has eight chart colours, `--nexa-color-chart-1` to `-8`, for light and dark. They are chosen so that neighbours are easy to
 tell apart, also for people who are colour blind. A series gets them in order, and keeps its own when you hide another one.
 
-For another colour, give a series a `color`: a number from 1 to 8, a name with a meaning such as `"success"` or `"danger"`, or any CSS
-colour.
+Wherever you give a colour, it can be a number from 1 to 8, a name with a meaning such as `"success"` or `"danger"`, or any CSS colour.
+A CSS colour that is too light or too dark for the background is moved a little, in light and in dark. So one colour is enough for both.
+
+| What you want | How |
+| --- | --- |
+| Colours for a whole chart | `colors` on the chart |
+| One series, slice, ring, range, row or box | `color` on that one |
+| A bar or dot by its value | `colorBy` on the series |
+| All charts of your app | `charts` in `createTheme` |
+| Let people choose | `colorMenu` on the chart |
+
+`colors` goes in the order of the legend, or of your data when there is no legend. What you leave out keeps its own colour. In a
+Candlestick chart it is up and down, in a Waterfall chart more, less and total, and a Heatmap goes from the first colour to the last. There a
+pale first colour stays pale.
+
+`colorBy` gets the value, the row and its place. Give nothing back, and the value has the colour of its series:
+
+<Example name="charts/by-value" wide />
+
+### Let people choose
+
+With `colorMenu`, the people who use your app can change the colours. It is off by default. Press a line, a bar, a slice or a name in
+the legend, and choose "Change colour". The menu also has the way back:
+
+<Example name="charts/color-menu" wide />
+
+| With | How the menu opens |
+| --- | --- |
+| A mouse | A click or a right-click |
+| A finger | Hold it on the chart, or tap a name in the legend. A tap on the chart still shows the details |
+| The keyboard | <kbd>Enter</kbd>, <kbd>Space</kbd>, or <kbd>Shift</kbd> <kbd>F10</kbd> |
+
+- The names in the legend open the menu too, so hiding a series is in there.
+- Does a click already do something in your app? Then `colorMenu="right-click"` leaves the click and the legend as they are.
+- A colour somebody chose goes before `colorBy`.
+- Nothing is saved for you. Keep the colours yourself, with <Only for="react">`pickedColors` and `onPickedColorsChange`</Only><Only for="angular">`[(pickedColors)]`</Only>.
+  It is plain data, such as `{ costs: "#b45309" }`, and you hear about it once, when somebody is done choosing.
+- The names in it are the `key` of a series or group, and the `label` of a slice, ring, range, row or box. Charts with the same names
+  can share them.
+
+### For the whole app
 
 The theme you make with `createTheme` starts with the chart colour closest to your main colour. Or choose them yourself with
 `charts`:
@@ -113,7 +153,7 @@ Large numbers along the axis become short, such as €40K. The details show them
 | <kbd>Tab</kbd> | Goes to the chart, then to the names in the legend |
 | Arrow keys | Go from value to value |
 | <kbd>Home</kbd> and <kbd>End</kbd> | Go to the first and the last value |
-| <kbd>Enter</kbd> or <kbd>Space</kbd> | Picks the value |
+| <kbd>Enter</kbd> or <kbd>Space</kbd> | Picks the value, and opens the menu with `colorMenu` |
 | <kbd>Escape</kbd> | Closes the details |
 
 ## Accessibility

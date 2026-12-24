@@ -105,6 +105,14 @@ export const tokens = {
     "weight-semibold": "600",
   },
   motion: { "duration-fast": "120ms", "duration-normal": "200ms", easing: "cubic-bezier(0.2, 0, 0, 1)" },
+  /**
+   * A colour you pick for a chart yourself stays between these (lightness in oklch, 0 to 1). So a yellow is still easy
+   * to see on a light page, and a dark blue on a dark one.
+   */
+  chart: {
+    "lightness-min": "0",
+    "lightness-max": "0.6",
+  },
   shadow: {
     sm: "0 1px 2px rgb(15 23 42 / 0.08)",
     /** Floating panels: popovers, menus, toasts. */
@@ -172,6 +180,10 @@ export const darkTokens = {
     "chart-8": "#d74033",
     "chart-negative": "#ff8504",
     "chart-positive": "#299cff",
+  },
+  chart: {
+    "lightness-min": "0.61",
+    "lightness-max": "1",
   },
   shadow: {
     md: "0 8px 24px -6px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.3)",

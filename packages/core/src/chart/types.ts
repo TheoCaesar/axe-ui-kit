@@ -21,7 +21,10 @@ export const CHART_NAMED_COLORS = [
   "info",
 ] as const;
 export type ChartNamedColor = (typeof CHART_NAMED_COLORS)[number];
-/** 1 to 8: a chart colour of the theme. Or a colour with a meaning, or any CSS colour. */
+/**
+ * 1 to 8: a chart colour of the theme, or of the `colors` of this chart. Or a colour with a meaning, or any CSS colour.
+ * A CSS colour that is hard to see on the page gets a bit darker or lighter.
+ */
 export type ChartColor = number | ChartNamedColor | (string & {});
 
 /** As in `Intl.NumberFormat`, or your own function. */
@@ -58,6 +61,16 @@ export interface ChartLabels {
   minimum: string;
   maximum: string;
   outliers: string;
+  /** The menu for colours. */
+  colors: string;
+  changeColor: string;
+  originalColor: string;
+  originalColors: string;
+  hide: string;
+  show: string;
+  /** Read after the name of something that was hidden. */
+  hidden: string;
+  done: string;
 }
 
 export const CHART_LABELS: ChartLabels = {
@@ -85,7 +98,21 @@ export const CHART_LABELS: ChartLabels = {
   minimum: "Minimum",
   maximum: "Maximum",
   outliers: "Outliers",
+  colors: "Colours",
+  changeColor: "Change colour",
+  originalColor: "Original colour",
+  originalColors: "All original colours",
+  hide: "Hide",
+  show: "Show",
+  hidden: "hidden",
+  done: "Done",
 };
+
+/**
+ * Colours that people chose themselves, by name: `{ revenue: "#b45309" }`. The name is the `key` of a series or group,
+ * and the `label` of a slice, ring, range, row or box. It is plain data, so you can save it as it is.
+ */
+export type ChartPickedColors = Readonly<Record<string, string>>;
 
 /** What the drawing depends on besides the options of the chart itself. */
 export interface ChartContext {
@@ -96,6 +123,10 @@ export interface ChartContext {
   hidden?: ReadonlySet<string>;
   /** Textures, dashes and other markers besides colour. */
   patterns?: boolean;
+  /** Instead of the chart colours of the theme. */
+  colors?: readonly ChartColor[];
+  /** What people chose in the colour menu. */
+  pickedColors?: ChartPickedColors;
   locale?: string;
   labels?: Partial<ChartLabels>;
 }
@@ -107,6 +138,11 @@ export interface ChartSeriesInput {
   /** Shown in the legend and the details. Default: the key. */
   label?: string;
   color?: ChartColor;
+  /**
+   * Another colour for some of the values, such as red below zero: `(value) => (value < 0 ? "danger" : undefined)`.
+   * For bars, and for the dots of lines. `undefined` keeps the colour of the series.
+   */
+  colorBy?(value: number, row: object, index: number): ChartColor | undefined;
 }
 
 /** A line across the chart, such as a target or an average. */
@@ -135,6 +171,8 @@ export interface ChartShape {
   width?: number;
   /** What it belongs to in the legend. */
   series?: string;
+  /** Id of its swatch, when that isn't the series. */
+  swatch?: string;
 }
 export interface ChartText {
   type: "text";
@@ -178,6 +216,8 @@ export interface ChartPoint {
   /** Its place in your data. */
   index: number;
   series?: string;
+  /** Id of its swatch, when that isn't the series. */
+  swatch?: string;
 }
 
 export interface ChartLegendItem {
@@ -193,6 +233,15 @@ export interface ChartLegendItem {
   toggles: boolean;
 }
 
+/** One colour of the chart that people can change. */
+export interface ChartSwatch {
+  id: string;
+  /** Its name in `pickedColors`. */
+  key: string;
+  label: string;
+  color: string;
+}
+
 export interface ChartPattern {
   /** Which of the textures. */
   variant: number;
@@ -205,6 +254,7 @@ export interface ChartScene {
   marks: ChartMark[];
   points: ChartPoint[];
   legend: ChartLegendItem[];
+  swatches: ChartSwatch[];
   /** The colours from low to high, for a Heatmap. */
   scale?: { colors: string[]; low: string; high: string };
   patterns: ChartPattern[];

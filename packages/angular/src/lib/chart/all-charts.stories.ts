@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@analogjs/storybook-angular";
+import { JsonPipe } from "@angular/common";
 import type { ChartPointInfo } from "@nexa-ui/core";
 import * as samples from "./chart-samples";
 import { NexaChartTooltip } from "./chart-view";
@@ -102,5 +103,56 @@ export const YourOwnDetails: Story = {
         </ng-template>
       </nexa-column-chart>
       <p>You point at: <b>{{ active?.title ?? "nothing" }}</b>. You picked: <b>{{ picked?.title ?? "nothing yet" }}</b>.</p>`,
+  }),
+};
+
+const grid =
+  "display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr))";
+const violet = ["#7c3aed", "#db2777", "#f59e0b", "#0891b2"];
+
+/** `colors` for a whole chart. A very light or dark colour is moved a little, so it stays visible in both themes. */
+export const OwnColours: Story = {
+  render: (args) => ({
+    props: {
+      ...samples,
+      ...args,
+      violet,
+      warm: ["#fde68a", "#f97316", "#7f1d1d"],
+      upDown: ["#0891b2", "#f59e0b"],
+    },
+    moduleMetadata: { imports: [NexaLineChart, NexaDonutChart, NexaHeatmap, NexaCandlestickChart] },
+    template: `<div style="${grid}">
+      <nexa-line-chart showLabel [patterns]="patterns" [bordered]="bordered" label="Money per month" [data]="months" x="month" [series]="moneySeries" [format]="EUROS" [colors]="violet" />
+      <nexa-donut-chart showLabel [patterns]="patterns" [bordered]="bordered" label="Where visitors come from" [data]="traffic" [colors]="violet" />
+      <nexa-heatmap showLabel [patterns]="patterns" [bordered]="bordered" label="Busy hours" [data]="busyHours" [colors]="warm" />
+      <nexa-candlestick-chart showLabel [patterns]="patterns" [bordered]="bordered" label="Share price" [data]="prices" [colors]="upDown" />
+    </div>`,
+  }),
+};
+
+/** `colorBy` looks at each value: red below zero, or one month that stands out. */
+export const ColourByValue: Story = {
+  render: (args) => ({
+    props: { ...samples, ...args },
+    moduleMetadata: { imports: [NexaColumnChart] },
+    template: `<div style="${grid}">
+      <nexa-column-chart showLabel [patterns]="patterns" [bordered]="bordered" label="Growth per month" [data]="changePerMonth" x="month" [series]="changeSeries" showValues />
+      <nexa-column-chart showLabel [patterns]="patterns" [bordered]="bordered" label="August was the best month" [data]="months" x="month" [series]="bestMonth" [format]="EUROS" />
+    </div>`,
+  }),
+};
+
+/** Press a line, a bar, a slice or a name in the legend, and choose "Change colour". On a phone, hold your finger on it. */
+export const PeopleChooseColours: Story = {
+  render: (args) => ({
+    props: { ...samples, ...args, colors: {} },
+    moduleMetadata: { imports: [NexaLineChart, NexaColumnChart, NexaDonutChart, NexaHeatmap, JsonPipe] },
+    template: `<div style="${grid}">
+        <nexa-line-chart showLabel colorMenu [(pickedColors)]="colors" [patterns]="patterns" [bordered]="bordered" label="Money per month" [data]="months" x="month" [series]="moneySeries" [format]="EUROS" />
+        <nexa-column-chart showLabel colorMenu [(pickedColors)]="colors" [patterns]="patterns" [bordered]="bordered" label="The same colours here" [data]="months" x="month" [series]="moneySeries" [format]="EUROS" />
+        <nexa-donut-chart showLabel colorMenu [(pickedColors)]="colors" [patterns]="patterns" [bordered]="bordered" label="Where visitors come from" [data]="traffic" />
+        <nexa-heatmap showLabel colorMenu [(pickedColors)]="colors" [patterns]="patterns" [bordered]="bordered" label="Busy hours" [data]="busyHours" />
+      </div>
+      <p>To save: <code>{{ colors | json }}</code></p>`,
   }),
 };

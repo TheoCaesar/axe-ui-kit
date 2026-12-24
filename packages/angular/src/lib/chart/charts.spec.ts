@@ -1,6 +1,6 @@
 import { Component, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
-import type { ChartPointInfo } from "@nexa-ui/core";
+import type { ChartColorMenu, ChartPickedColors, ChartPointInfo } from "@nexa-ui/core";
 import { NexaChartTooltip } from "./chart-view";
 import {
   NexaActivityGauge,
@@ -199,5 +199,97 @@ describe("NexaLineChart", () => {
     fixture.detectChanges();
     expect(find(".nexa-chart__empty")?.textContent).toBe("No data");
     expect(find(".nexa-chart__plot")?.hasAttribute("tabindex")).toBe(false);
+  });
+});
+
+@Component({
+  imports: [NexaLineChart],
+  template: `<nexa-line-chart
+    label="Money"
+    [data]="data"
+    x="month"
+    [series]="series"
+    [colors]="[4, 'success']"
+    [colorMenu]="colorMenu()"
+    [(pickedColors)]="picked"
+  />`,
+})
+class Colored {
+  readonly data = data;
+  readonly series = series;
+  readonly colorMenu = signal<ChartColorMenu>(true);
+  readonly picked = signal<ChartPickedColors>({});
+}
+
+describe("colours", () => {
+  function open() {
+    const fixture = TestBed.createComponent(Colored);
+    document.body.appendChild(fixture.nativeElement);
+    fixture.detectChanges();
+    const root: HTMLElement = fixture.nativeElement;
+    const act = (run: () => void) => {
+      run();
+      fixture.detectChanges();
+    };
+    const byText = (selector: string, text: string) =>
+      [...document.querySelectorAll<HTMLElement>(selector)].find((one) => one.textContent!.trim() === text)!;
+    const legend = () => byText(".nexa-chart__legend-item", "Costs");
+    const items = () =>
+      [...document.querySelectorAll("[role=menuitem]")].map((one) => one.textContent!.trim());
+    const color = () =>
+      root
+        .querySelector<SVGElement>('.nexa-chart__plot .nexa-chart__line[data-swatch="costs"]')!
+        .style.getPropertyValue("--_c");
+    return { fixture, root, act, byText, legend, items, color, host: fixture.componentInstance };
+  }
+  afterEach(() => TestBed.resetTestingModule());
+
+  it("can be changed from the legend, and changed back", () => {
+    const { act, byText, legend, items, color, host } = open();
+    expect(color()).toBe("var(--nexa-color-success)");
+    legend().focus();
+    act(() => legend().click());
+    expect(items()).toEqual(["Change colour", "Hide"]);
+    act(() => byText("[role=menuitem]", "Change colour").click());
+    const area = document.querySelector<HTMLElement>("[role=dialog] .nexa-color-panel__area")!;
+    const handle = area.querySelector("[tabindex]") ?? area;
+    act(() => handle.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true })));
+    // The chart shows it at once. The app hears about it when you are done.
+    const chosen = /#[\da-f]{6}/.exec(color())![0];
+    expect(host.picked()).toEqual({});
+    act(() => byText("[role=dialog] button", "Done").click());
+    expect(document.querySelector("[role=dialog]")).toBeNull();
+    expect(host.picked()).toEqual({ costs: chosen });
+    expect(document.activeElement).toBe(legend());
+    act(() => legend().click());
+    act(() => byText("[role=menuitem]", "Original colour").click());
+    expect(host.picked()).toEqual({});
+    expect(color()).toBe("var(--nexa-color-success)");
+  });
+
+  it("can still be hidden, from the menu", () => {
+    const { root, act, byText, legend } = open();
+    act(() => legend().click());
+    act(() => byText("[role=menuitem]", "Hide").click());
+    expect(root.querySelectorAll(".nexa-chart__plot .nexa-chart__line")).toHaveLength(1);
+    expect(legend().getAttribute("aria-label")).toBe("Costs, hidden");
+  });
+
+  it("leaves the legend alone with right-click, and is off by default", () => {
+    const { root, fixture, act, legend, items, host } = open();
+    const press = () =>
+      root
+        .querySelector(".nexa-chart__plot")!
+        .dispatchEvent(new MouseEvent("contextmenu", { button: 2, bubbles: true, cancelable: true }));
+    host.colorMenu.set("right-click");
+    host.picked.set({ costs: "#0f766e" });
+    fixture.detectChanges();
+    expect(legend().getAttribute("aria-pressed")).toBe("true");
+    act(press);
+    expect(items()).toEqual(["Revenue", "Costs", "All original colours"]);
+    host.colorMenu.set(false);
+    fixture.detectChanges();
+    act(press);
+    expect(items()).toEqual([]);
   });
 });

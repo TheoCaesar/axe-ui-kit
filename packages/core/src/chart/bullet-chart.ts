@@ -1,9 +1,17 @@
 import { getSidewaysFrame } from "./bar-chart";
 import { text } from "./axes";
-import { CHART_DEFAULTS, emptyScene, getChartColor, getChartLabels } from "./chart";
+import { CHART_DEFAULTS, emptyScene, getChartItemColor, getChartLabels, getPickedColor } from "./chart";
 import { clamp, fitText, getChartFormatter, getTextWidth, linearScale } from "./scale";
 import { boxPath, linePath } from "./shapes";
-import type { ChartColor, ChartContext, ChartMark, ChartNumberFormat, ChartPoint, ChartScene } from "./types";
+import type {
+  ChartColor,
+  ChartContext,
+  ChartMark,
+  ChartNumberFormat,
+  ChartPoint,
+  ChartScene,
+  ChartSwatch,
+} from "./types";
 
 export interface BulletItem {
   label: string;
@@ -15,6 +23,7 @@ export interface BulletItem {
   /** End of the scale of this row. Rows with an own end don't share the axis. */
   max?: number;
   format?: ChartNumberFormat;
+  color?: ChartColor;
 }
 
 export interface BulletChartOptions {
@@ -37,7 +46,6 @@ export function getBulletChart(options: BulletChartOptions, context: ChartContex
   const { data } = options;
   if (data.length === 0) return emptyScene(context);
   const labels = getChartLabels(context.labels);
-  const color = getChartColor(options.color ?? BULLET_CHART_DEFAULTS.color, 0);
   const writers = data.map((one) => getChartFormatter(one.format ?? options.format, context.locale));
   const names = data.map((one) => one.label);
   const { width, height } = context;
@@ -82,9 +90,16 @@ export function getBulletChart(options: BulletChartOptions, context: ChartContex
     `color-mix(in srgb, var(--nexa-color-text) ${Math.round(30 - (index / Math.max(1, all - 1)) * 20)}%, transparent)`;
 
   const points: ChartPoint[] = [];
+  const swatches: ChartSwatch[] = [];
   for (const [i, one] of data.entries()) {
     const place = places[i]!;
     const write = writers[i]!;
+    const color = getPickedColor(
+      context,
+      one.label,
+      getChartItemColor(context, one.color ?? options.color, i),
+    );
+    swatches.push({ id: String(i), key: one.label, label: one.label, color });
     const middle = top + band * (i + 0.5);
     const at = (value: number) => clamp(place(value), left, right);
     const ranges = [...(one.ranges ?? [])].sort((a, b) => a - b);
@@ -118,6 +133,7 @@ export function getBulletChart(options: BulletChartOptions, context: ChartContex
       part: "bar",
       d: boxPath(left, middle - thickness / 6, at(one.value) - left, thickness / 3, 2, "right"),
       color,
+      swatch: String(i),
     });
     if (one.target !== undefined) {
       const x = at(one.target);
@@ -143,6 +159,7 @@ export function getBulletChart(options: BulletChartOptions, context: ChartContex
       active: [{ type: "shape", part: "band-active", d: boxPath(0, top + band * i, width, band, 4) }],
       data: one,
       index: i,
+      swatch: String(i),
     });
   }
   const names2 = options.rangeLabels ?? [];
@@ -159,6 +176,7 @@ export function getBulletChart(options: BulletChartOptions, context: ChartContex
       hidden: false,
       toggles: false,
     })),
+    swatches,
     patterns: [],
     table: {
       head: [labels.category, labels.value, labels.target],

@@ -1,5 +1,13 @@
 import { isNumber, text } from "./axes";
-import { CHART_DEFAULTS, emptyScene, getChartColor, getChartLabels } from "./chart";
+import {
+  CHART_DEFAULTS,
+  emptyScene,
+  getChartColor,
+  isNamedColor,
+  getChartItemColor,
+  getChartLabels,
+  getPickedColor,
+} from "./chart";
 import { clamp, fitText, getChartFormatter, getTextWidth, formatXValue } from "./scale";
 import { boxPath } from "./shapes";
 import type {
@@ -74,11 +82,40 @@ export function getHeatmap(options: HeatmapOptions, context: ChartContext): Char
     const reach = Math.max(Math.abs(max - middle), Math.abs(min - middle)) || 1;
     [min, max] = [middle - reach, middle + reach];
   }
-  const color = getChartColor(options.color ?? HEATMAP_DEFAULTS.color, 0);
+  const color = getPickedColor(context, "value", getChartItemColor(context, options.color, 0));
+  // With several colours, a cell lies between the two next to its value.
+  // The lowest may be as pale as you like, so your own colours stay as they are.
+  const stepColor = (one: ChartColor) =>
+    typeof one === "string" && !isNamedColor(one) ? one : getChartColor(one, 0);
+  const steps =
+    !options.color && (diverging || !context.pickedColors?.value) && (context.colors?.length ?? 0) > 1
+      ? context.colors!
+      : undefined;
+  const sides = ["low", "high"].map((key, i) =>
+    getPickedColor(
+      context,
+      key,
+      steps ? getChartColor(steps[i], i) : `var(--nexa-color-chart-${i === 0 ? "negative" : "positive"})`,
+    ),
+  );
+  const swatches = diverging
+    ? [
+        { id: "low", key: "low", label: labels.low, color: sides[0]! },
+        { id: "high", key: "high", label: labels.high, color: sides[1]! },
+      ]
+    : [{ id: "value", key: "value", label: labels.value, color }];
+  const swatchOf = (value: number | null) =>
+    !diverging || value === null ? undefined : value < middle ? "low" : "high";
   const colorOf = (value: number): string => {
-    if (!diverging) return mix(color, max > min ? clamp((value - min) / (max - min), 0, 1) : 1, BASE);
+    if (!diverging) {
+      const part = max > min ? clamp((value - min) / (max - min), 0, 1) : 1;
+      if (!steps) return mix(color, part, BASE);
+      const at = Math.min(Math.floor(part * (steps.length - 1)), steps.length - 2);
+      const share = Math.round((part * (steps.length - 1) - at) * 100);
+      return `color-mix(in oklab, ${stepColor(steps[at + 1]!)} ${share}%, ${stepColor(steps[at]!)})`;
+    }
     const part = clamp((value - middle) / (max - middle), -1, 1);
-    return mix(`var(--nexa-color-chart-${part < 0 ? "negative" : "positive"})`, Math.abs(part), BASE);
+    return mix(sides[part < 0 ? 0 : 1]!, Math.abs(part), BASE);
   };
 
   const left = Math.min(Math.max(...rows.map((one) => getTextWidth(one))) + 12, width * 0.34);
@@ -111,7 +148,13 @@ export function getHeatmap(options: HeatmapOptions, context: ChartContext): Char
       const [x, y] = [left + w * i, top + h * j];
       const d = boxPath(x + gap / 2, y + gap / 2, w - gap, h - gap, Math.min(4, w / 5));
       const fill = value === null ? undefined : colorOf(value);
-      marks.push({ type: "shape", part: value === null ? "cell-empty" : "cell", d, color: fill });
+      marks.push({
+        type: "shape",
+        part: value === null ? "cell-empty" : "cell",
+        d,
+        color: fill,
+        swatch: swatchOf(value),
+      });
       const label = value === null ? labels.noData : write(value);
       if (options.showValues && value !== null && getTextWidth(label, 11) <= w - gap - 4 && h - gap >= 14)
         marks.push(text(x + w / 2, y + h / 2, label, "inside", "middle", { color: fill }));
@@ -124,6 +167,7 @@ export function getHeatmap(options: HeatmapOptions, context: ChartContext): Char
         active: [{ type: "shape", part: "outline", d }],
         data: cell?.one ?? { x: column, y: row, value: null },
         index: cell?.index ?? -1,
+        swatch: swatchOf(value),
       });
     }
   }
@@ -133,12 +177,14 @@ export function getHeatmap(options: HeatmapOptions, context: ChartContext): Char
     marks,
     points,
     legend: [],
+    swatches,
     patterns: [],
     columns: columns.length,
     scale: {
-      colors: (diverging ? [min, (min + middle) / 2, middle, (middle + max) / 2, max] : [min, max]).map(
-        colorOf,
-      ),
+      colors: (diverging
+        ? [min, (min + middle) / 2, middle, (middle + max) / 2, max]
+        : (steps ?? [0, 1]).map((_, i, all) => min + ((max - min) * i) / (all.length - 1))
+      ).map(colorOf),
       low: write(min),
       high: write(max),
     },

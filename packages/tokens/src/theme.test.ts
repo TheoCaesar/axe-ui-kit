@@ -231,6 +231,25 @@ describe("the colours of charts", () => {
     expect([color!["chart-1"], color!["chart-2"]]).toEqual(["#7a1fa2", "#00796b"]);
     expect(new Set(slots.map((slot) => color![`chart-${slot}`])).size).toBe(8);
   });
+  it("has limits that keep any other colour visible, in every theme", () => {
+    for (const [name, options] of Object.entries(themePresets)) {
+      const theme = createTheme(options);
+      for (const mode of ["light", "dark"] as const) {
+        const all = { ...(mode === "light" ? tokens : darkTokens).color, ...theme[mode].color } as Record<
+          string,
+          string
+        >;
+        const limits = (mode === "light" ? tokens : darkTokens).chart;
+        const l = Number(mode === "light" ? limits["lightness-max"] : limits["lightness-min"]);
+        for (const c of [0, 0.1, 0.2])
+          for (let h = 0; h < 360; h += 30)
+            expect(
+              contrastRatio(fromOklch({ l, c, h }), all.surface!),
+              `${name} ${mode} ${c} ${h}`,
+            ).toBeGreaterThan(3);
+      }
+    }
+  });
 });
 
 describe("themeToVariables", () => {

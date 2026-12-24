@@ -1,5 +1,13 @@
 import { getNumberAxis, getReferences, isNumber, text, type ChartAxisOptions } from "./axes";
-import { CHART_DEFAULTS, emptyScene, getChartLabels, getSeriesLegend, resolveChartSeries } from "./chart";
+import {
+  CHART_DEFAULTS,
+  emptyScene,
+  getChartColor,
+  getChartLabels,
+  getSeriesLegend,
+  getSeriesSwatches,
+  resolveChartSeries,
+} from "./chart";
 import { clamp, getChartFormatter, getNiceTicks, getTextWidth, getTickFormatter, linearScale } from "./scale";
 import { circlePath, linePath, markerPath } from "./shapes";
 import type {
@@ -21,6 +29,8 @@ export interface ScatterPoint {
   label?: string;
   /** Points of the same group have the same colour. */
   group?: string;
+  /** For one point that has to stand out. */
+  color?: ChartColor;
 }
 /** The colour of a group. Groups that aren't in the list get the next chart colour. */
 export interface ScatterGroupInput {
@@ -97,11 +107,12 @@ function drawPoints(
   );
   const byKey = new Map(groups.map((one) => [one.key, one]));
   const legend = groups.length > 1 ? getSeriesLegend(groups, "dot") : [];
+  const swatches = getSeriesSwatches(groups);
   const rows = options.data.flatMap((data, index) => {
     const group = byKey.get(data.group ?? "")!;
     return group.hidden || !isNumber(data.x) || !isNumber(data.y) ? [] : [{ data, index, group }];
   });
-  if (rows.length === 0) return emptyScene(context, { legend, patterns });
+  if (rows.length === 0) return emptyScene(context, { legend, swatches, patterns });
 
   const writeY = getChartFormatter(options.format, context.locale);
   const writeX = getChartFormatter(options.xFormat, context.locale);
@@ -175,15 +186,16 @@ function drawPoints(
     px: x(one.data.x),
     py: y(one.data.y),
     r: radiusOf(one.data.size),
+    color: one.data.color === undefined ? one.group.color : getChartColor(one.data.color, 0, context.colors),
   }));
   const texts: ChartMark[] = [];
-  for (const { data, group, px, py, r } of [...placed].sort((a, b) => b.r - a.r)) {
+  for (const { data, group, color, px, py, r } of [...placed].sort((a, b) => b.r - a.r)) {
     marks.push({
       type: "shape",
       part: bubbles ? "bubble" : "dot",
       d: bubbles ? circlePath(px, py, r) : markerPath(group.marker, px, py, r),
-      color: group.color,
-      pattern: bubbles ? group.pattern : undefined,
+      color,
+      pattern: bubbles && color === group.color ? group.pattern : undefined,
       series: group.key,
     });
     if (bubbles && options.showLabels && data.label && getTextWidth(data.label, 11) <= 2 * r - 6)
@@ -212,12 +224,12 @@ function drawPoints(
 
   const points = [...placed]
     .sort((a, b) => a.px - b.px || a.py - b.py)
-    .map(({ data, index, group, px, py, r }): ChartPoint => ({
+    .map(({ data, index, group, color, px, py, r }): ChartPoint => ({
       x: px + (bubbles ? r * 0.7 : 0),
       y: py,
       title: data.label ?? (groups.length > 1 ? group.label : ""),
       details: [
-        ...(groups.length > 1 && data.label ? [{ label: group.label, value: "", color: group.color }] : []),
+        ...(groups.length > 1 && data.label ? [{ label: group.label, value: "", color }] : []),
         { label: options.xTitle ?? "X", value: writeX(data.x) },
         { label: options.yTitle ?? "Y", value: writeY(data.y) },
         ...(bubbles && data.size !== undefined
@@ -237,6 +249,7 @@ function drawPoints(
     marks,
     points,
     legend,
+    swatches,
     patterns,
     table: {
       head: [
