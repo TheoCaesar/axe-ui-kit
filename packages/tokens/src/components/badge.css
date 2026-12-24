@@ -49,6 +49,7 @@
 .nexa-badge--subtle {
   background: var(--_subtle-bg);
   color: var(--_subtle-fg);
+  border-color: color-mix(in srgb, currentColor var(--nexa-edge-soft), transparent);
 }
 .nexa-badge--outline {
   border-color: currentColor;

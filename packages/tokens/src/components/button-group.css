@@ -66,7 +66,7 @@
 .nexa-button-group--attached
   > :is(.nexa-button, .nexa-button-group__text)
   ~ .nexa-button:not(.nexa-button--ghost) {
-  border-color: transparent;
+  border-color: var(--_edge, transparent);
 }
 .nexa-button-group--attached.nexa-button-group--horizontal
   > :is(.nexa-button, .nexa-button-group__text)

@@ -57,7 +57,7 @@
   --_on-fg: var(--nexa-color-accent-text);
 }
 .nexa-toggle--outline {
-  border-color: var(--nexa-color-border);
+  border-color: var(--nexa-color-border-control);
 }
 .nexa-toggle > svg:not([width]) {
   flex-shrink: 0;
@@ -112,7 +112,7 @@
 
 /* Joined buttons share their border. */
 .nexa-toggle-group--outline > .nexa-toggle {
-  border-color: var(--nexa-color-border);
+  border-color: var(--nexa-color-border-control);
   border-radius: 0;
 }
 .nexa-toggle-group--outline > .nexa-toggle:focus-visible {
@@ -147,7 +147,7 @@
   gap: 2px;
   padding: 3px;
   border-radius: var(--nexa-radius-md);
-  background: color-mix(in srgb, var(--nexa-color-text) 9%, var(--nexa-color-surface));
+  background: color-mix(in srgb, var(--nexa-color-text) 9%, var(--nexa-color-page));
 }
 .nexa-toggle-group--segmented > .nexa-toggle {
   min-height: calc(var(--_height) - 6px);
@@ -156,6 +156,7 @@
 .nexa-toggle-group--segmented > .nexa-toggle--neutral[data-state="on"],
 .nexa-toggle-group--segmented > .nexa-toggle--neutral[data-state="on"]:hover:not(:disabled) {
   background: var(--nexa-color-surface);
+  border-color: var(--nexa-color-border-filled);
   box-shadow: var(--nexa-shadow-sm);
 }
 .nexa-toggle-group--segmented > .nexa-toggle--primary[data-state="on"],

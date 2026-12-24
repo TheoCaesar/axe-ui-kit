@@ -74,6 +74,11 @@
   overflow: auto;
   overscroll-behavior: contain;
 }
+/* The popover is its panel already. */
+.nexa-date-picker__popover .nexa-calendar {
+  --nexa-color-panel: transparent;
+  --nexa-edge-panel: 0px;
+}
 .nexa-date-picker__panel {
   display: grid;
   grid-auto-flow: column;

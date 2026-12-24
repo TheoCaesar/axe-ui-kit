@@ -6,5 +6,7 @@ Add `createTheme`: makes all shades for the light and dark theme from one or two
 `themeToCss` writes the CSS, `checkContrast` measures it against WCAG AA, and `suggestAccents` finds a second colour. Five ready-made
 themes: `@nexa-ui/tokens/themes/finance.css`, `ocean`, `forest`, `sunset` and `graphite`. A theme
 can also set the page behind the cards (`--nexa-color-page`), borders, shadows, round buttons, and a font for titles.
+Fields, badges,
+chips, alerts, avatars, calendars and accordions keep clear edges on a coloured page, and `checkContrast` measures that too.
 `themeToVariables` gives the variables for one element. `--nexa-space-density` makes fields, rows and bars
 lower or higher. Nothing changes for apps that don't use these.

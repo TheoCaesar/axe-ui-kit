@@ -20,7 +20,7 @@
   --_size: 1.125rem;
   --_accent: var(--nexa-color-primary);
   --_accent-fg: var(--nexa-color-primary-contrast);
-  --_border: var(--nexa-color-border);
+  --_border: var(--nexa-color-border-control);
   --_font-size: var(--nexa-font-size-md);
 
   display: inline-flex;
@@ -84,7 +84,7 @@
 }
 
 .nexa-checkbox__main:hover .nexa-checkbox__box {
-  border-color: var(--nexa-color-border-hover);
+  border-color: var(--nexa-color-border-control-hover);
 }
 
 .nexa-checkbox__input:focus-visible + .nexa-checkbox__box {

@@ -122,7 +122,7 @@
   width: var(--_icon);
   height: var(--_icon);
   margin-inline: var(--nexa-space-1) var(--nexa-space-2);
-  border: 2px solid var(--nexa-color-border-hover);
+  border: 2px solid var(--nexa-color-border-control-hover);
   border-radius: var(--nexa-radius-sm);
   background: var(--nexa-color-surface);
   color: transparent;

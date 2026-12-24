@@ -139,6 +139,20 @@
 .nexa-accordion--line > .nexa-accordion__item {
   border-bottom: 1px solid var(--nexa-color-border);
 }
+/* A theme with a coloured page gives these two a panel. */
+.nexa-accordion--line,
+.nexa-accordion--plain {
+  border: var(--nexa-edge-panel) solid var(--nexa-color-border);
+  border-radius: var(--nexa-radius-md);
+  background: var(--nexa-color-panel);
+}
+.nexa-accordion--line > .nexa-accordion__item:last-child {
+  border-bottom-width: calc(1px - var(--nexa-edge-panel));
+}
+.nexa-accordion--line > .nexa-accordion__item:first-child > .nexa-accordion__heading,
+.nexa-accordion--line > .nexa-accordion__item:last-child > .nexa-accordion__heading {
+  border-radius: min(var(--nexa-radius-md), var(--nexa-edge-panel) * 100);
+}
 .nexa-accordion--contained {
   border: 1px solid var(--nexa-color-border);
   border-radius: var(--nexa-radius-md);

@@ -17,8 +17,8 @@
 }
 
 .nexa-input {
-  --_border: var(--nexa-color-border);
-  --_border-hover: var(--nexa-color-border-hover);
+  --_border: var(--nexa-color-border-control);
+  --_border-hover: var(--nexa-color-border-control-hover);
   --_accent: var(--nexa-color-primary);
   --_bg: var(--nexa-color-surface);
   --_height: calc(2.5rem * var(--nexa-space-density, 1));
@@ -165,7 +165,7 @@
 /* Variants */
 .nexa-input--filled {
   --_bg: var(--nexa-color-surface-muted);
-  --_border: transparent;
+  --_border: var(--nexa-color-border-filled);
 }
 
 .nexa-input--underline .nexa-input__control {

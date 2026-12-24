@@ -18,7 +18,7 @@
   --_thumb: calc(var(--_track-h) - 2 * var(--_pad));
   --_accent: var(--nexa-color-primary);
   --_accent-fg: var(--nexa-color-primary-contrast);
-  --_track-off: var(--nexa-color-border);
+  --_track-off: var(--nexa-color-border-control);
   --_font-size: var(--nexa-font-size-md);
 
   display: inline-flex;

@@ -235,12 +235,22 @@ const NAMES: Record<string, string> = {
   "text-muted": "Muted text",
   page: "page",
   surface: "cards",
-  "surface-muted": "grey background",
+  "surface-muted": "soft grey background",
+  secondary: "grey button",
+  border: "border",
+  "border-control": "edge of fields",
+  danger: "error message",
+  success: "success",
+  warning: "warning",
+  info: "information",
 };
 /** "primary-contrast" on "primary-hover" → "Main colour: text on the colour, while pointing". */
 function describe(color: string, on: string): string {
   const [brand = "", part] = color.split("-");
-  if (!["primary", "accent"].includes(brand)) return `${NAMES[color]} on the ${NAMES[on]}`;
+  if (part === "subtle") return `${capital(NAMES[brand] ?? "")}: soft background on the ${NAMES[on]}`;
+  if (part === "text" && !["primary", "accent"].includes(brand) && on.endsWith("-subtle"))
+    return `${capital(NAMES[brand] ?? "")}: text on its soft background`;
+  if (!["primary", "accent"].includes(brand)) return `${capital(NAMES[color] ?? "")} on the ${NAMES[on]}`;
   const name = NAMES[brand];
   if (part === "contrast")
     return `${name}: text on it${on.endsWith("-hover") ? ", while pointing at it" : ""}`;
@@ -256,7 +266,8 @@ function Contrast({ theme, onAdjust }: { theme: Theme; onAdjust: () => void }) {
     <div className="theme-builder__contrast">
       {failed.length === 0 ? (
         <Alert status="success" role="status">
-          All {checks.length} contrast checks pass (WCAG AA).
+          All {checks.length} checks pass. Text is readable (WCAG AA), and everything stands out from the
+          page.
         </Alert>
       ) : (
         <Alert
@@ -279,7 +290,7 @@ function Contrast({ theme, onAdjust }: { theme: Theme; onAdjust: () => void }) {
         </Alert>
       )}
       <details>
-        <summary>All contrast checks</summary>
+        <summary>All checks</summary>
         <div className="table-scroll" tabIndex={0} role="region" aria-label="Contrast checks">
           <table className="tokens">
             <thead>
@@ -296,7 +307,7 @@ function Contrast({ theme, onAdjust }: { theme: Theme; onAdjust: () => void }) {
                 <tr key={`${check.theme} ${check.color} ${check.on}`}>
                   <td>{describe(check.color, check.on)}</td>
                   <td>{capital(check.theme)}</td>
-                  <td>{(Math.floor(check.ratio * 10) / 10).toFixed(1)}</td>
+                  <td>{(Math.floor(check.ratio * 100) / 100).toFixed(2)}</td>
                   <td>{check.needed}</td>
                   <td>{check.passes ? "Passes" : "Too low"}</td>
                 </tr>

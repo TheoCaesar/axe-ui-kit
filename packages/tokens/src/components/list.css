@@ -225,6 +225,7 @@ button.nexa-list__heading:hover {
   overflow: hidden;
   border: 1px solid var(--nexa-color-border);
   border-radius: var(--nexa-radius-lg);
+  background: var(--nexa-color-panel);
 }
 .nexa-list--outline .nexa-list__item {
   border-radius: 0;

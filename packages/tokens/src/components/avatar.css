@@ -32,6 +32,7 @@
   line-height: 1;
   vertical-align: middle;
   user-select: none;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor var(--nexa-edge-soft), transparent);
 }
 
 .nexa-avatar__image {
@@ -136,7 +137,9 @@
 }
 /* A ring separates overlapping avatars. */
 .nexa-avatar-group .nexa-avatar {
-  box-shadow: 0 0 0 2px var(--nexa-color-surface);
+  box-shadow:
+    0 0 0 2px var(--nexa-color-surface),
+    inset 0 0 0 1px color-mix(in srgb, currentColor var(--nexa-edge-soft), transparent);
 }
 .nexa-avatar-group--sm {
   --_overlap: -0.5rem;

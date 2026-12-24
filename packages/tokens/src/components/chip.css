@@ -15,7 +15,7 @@
   --_solid-fg: var(--nexa-color-surface);
   --_subtle-bg: var(--nexa-color-surface-muted);
   --_subtle-fg: var(--nexa-color-text);
-  --_edge: var(--nexa-color-border);
+  --_edge: var(--nexa-color-border-control);
   /* Size */
   --_height: 1.75rem;
   --_px: 0.625rem;
@@ -119,6 +119,7 @@
 
 /* Variants */
 .nexa-chip--subtle {
+  --_border: color-mix(in srgb, currentColor var(--nexa-edge-soft), transparent);
   --_bg: var(--_subtle-bg);
   --_fg: var(--_subtle-fg);
 }

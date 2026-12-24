@@ -50,10 +50,17 @@ export const tokens = {
     surface: "#ffffff",
     /** Background of "filled" fields and subtle areas. */
     "surface-muted": "#f1f5f9",
+    /** Behind a Calendar, Accordion or List that is not in a card. Without a theme, the page shows. */
+    panel: "transparent",
     /** Background of floating things such as dialogs. */
     "surface-raised": "#ffffff",
     border: "#cbd5e1",
     "border-hover": "#94a3b8",
+    /** Edges of what you fill in or switch on: fields, checkboxes, switches. The same as border, until a theme sets it. */
+    "border-control": "var(--nexa-color-border)",
+    "border-control-hover": "var(--nexa-color-border-hover)",
+    /** The edge of "filled" fields and grey buttons. */
+    "border-filled": "transparent",
     /** The dimmed layer behind a modal dialog. */
     overlay: "rgb(15 23 42 / 0.55)",
     text: "#0f172a",
@@ -69,6 +76,13 @@ export const tokens = {
     "6": "1.5rem",
     /** Fields, rows and bars multiply their height by this. */
     density: "1",
+  },
+  /** Lines that the default look doesn't have. A theme with a coloured page needs them. */
+  edge: {
+    /** Around soft backgrounds, such as those of badges and alerts: how much of the text colour is in the line. */
+    soft: "0%",
+    /** How wide the line around a panel is. */
+    panel: "0px",
   },
   radius: { sm: "0.25rem", md: "0.5rem", lg: "0.75rem", full: "9999px" },
   font: {
@@ -133,6 +147,8 @@ export const darkTokens = {
     "surface-raised": "#1e293b",
     border: "#475569",
     "border-hover": "#64748b",
+    "border-control": "var(--nexa-color-border)",
+    "border-control-hover": "var(--nexa-color-border-hover)",
     overlay: "rgb(2 6 23 / 0.7)",
     text: "#f1f5f9",
     "text-muted": "#94a3b8",

@@ -19,7 +19,7 @@
   --_bg: var(--_subtle-bg);
   --_fg: var(--_subtle-fg);
   --_icon: var(--_accent);
-  --_border: transparent;
+  --_border: color-mix(in srgb, currentColor var(--nexa-edge-soft), transparent);
 
   display: flex;
   align-items: flex-start;
@@ -138,6 +138,7 @@
   --_bg: var(--_accent);
   --_fg: var(--_solid-fg);
   --_icon: currentColor;
+  --_border: transparent;
 }
 .nexa-alert--outline {
   --_bg: transparent;

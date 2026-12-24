@@ -48,7 +48,7 @@
   align-items: center;
   gap: var(--nexa-space-1);
   padding: var(--_py) var(--nexa-space-4);
-  border: 1.5px dashed var(--nexa-color-border-hover);
+  border: 1.5px dashed var(--nexa-color-border-control-hover);
   border-radius: var(--nexa-radius-lg);
   background: var(--nexa-color-surface);
   font-size: var(--_font-size);

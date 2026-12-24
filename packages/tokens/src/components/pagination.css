@@ -107,7 +107,7 @@
 .nexa-pagination__input {
   height: var(--_size);
   padding: 0 var(--nexa-space-2);
-  border: 1px solid var(--nexa-color-border);
+  border: 1px solid var(--nexa-color-border-control);
   border-radius: var(--nexa-radius-md);
   background: var(--nexa-color-surface);
   color: var(--nexa-color-text);
@@ -125,9 +125,10 @@
 
 /* Variants */
 .nexa-pagination--outline {
-  --_border: var(--nexa-color-border);
+  --_border: var(--nexa-color-border-control);
 }
 .nexa-pagination--subtle {
+  --_border: var(--nexa-color-border-filled);
   --_bg: var(--nexa-color-surface-muted);
 }
 .nexa-pagination--circle {

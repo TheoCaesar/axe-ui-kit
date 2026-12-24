@@ -11,7 +11,7 @@
   height: 1.5em;
   padding: 0;
   overflow: hidden;
-  border: 1px solid var(--nexa-color-border-hover);
+  border: 1px solid var(--nexa-color-border-control-hover);
   border-radius: var(--nexa-radius-sm);
   background: transparent;
   cursor: pointer;

@@ -72,6 +72,12 @@ type Mode = "light" | "dark";
 
 const TEXT = 4.5;
 const LINE = 3;
+/** Soft backgrounds against the page, so you can see where they begin. WCAG has no number for this. */
+const FILL = 1.2;
+/** The same for the soft colours of badges and alerts. They have a line around them too. */
+const SOFT = 1.1;
+/** That line: half of the text colour, which is enough for a contrast of 3 to 1 in most themes. */
+const EDGE = { soft: "55%", panel: "1px" };
 /** A little extra for coloured text, because buttons get a darker background when you point at them. */
 const COLORED_TEXT = 6;
 const DENSITY: Record<ThemeDensity, number> = { compact: 0.875, default: 1, comfortable: 1.125 };
@@ -81,6 +87,7 @@ const defaults: Record<Mode, Record<ColorName, string>> = {
   light: { ...tokens.color, page: tokens.color.surface },
   dark: { ...tokens.color, ...darkTokens.color, page: darkTokens.color.surface },
 };
+const STATUSES = ["success", "warning", "danger", "info"] as const;
 /** The tint of the default greys. */
 const SLATE = "#64748b";
 /** Everything that text and lines can be on. */
@@ -106,6 +113,32 @@ function shift(color: Oklch, step: number, goodEnough: (hex: string) => boolean)
     hex = fromOklch({ ...color, l });
   }
   return hex;
+}
+
+/** For `shift`: far enough from each of these colours. */
+const apartFrom =
+  (ratio: number, ...others: string[]) =>
+  (hex: string) =>
+    others.every((one) => contrastRatio(hex, one) >= ratio);
+
+/** A soft background in a colour. It stays visible on everything it can be on. */
+function softFill(
+  color: Oklch,
+  mode: Mode,
+  colors: Record<ColorName, string>,
+  ratio: number,
+  ...more: string[]
+): string {
+  if (mode === "light") {
+    return shift(color, -0.005, apartFrom(ratio, colors.surface, colors.page, ...more));
+  }
+  // See-through in the dark theme, so it is lighter than whatever is behind it.
+  const { r, g, b } = parseColor(fromOklch(color));
+  let alpha = 0.18;
+  const fill = () => `rgb(${r} ${g} ${b} / ${alpha.toFixed(2)})`;
+  const visible = () => backgrounds(colors).every((one) => contrastRatio(flatten(fill(), one), one) >= ratio);
+  while (!visible() && alpha < 0.4) alpha += 0.01;
+  return fill();
 }
 
 /** White or almost black, whichever is readable. Black always is where the other two are not. */
@@ -149,65 +182,113 @@ function brandShades(
   const contrast = textOn(main, mode);
   const { c, h } = toOklch(main);
   if (mode === "light") {
-    const subtle = fromOklch({ l: 0.95, c: Math.min(c * 0.3, 0.04), h });
+    // A chosen item in a grey Sidebar has this colour too. That grey is 70% of surface-muted.
+    const { r, g, b } = parseColor(page["surface-muted"]);
+    const sidebar = flatten(`rgb(${r} ${g} ${b} / 0.7)`, page.surface);
+    const subtle = softFill({ l: 0.94, c: Math.min(c * 0.4, 0.06), h }, mode, page, FILL, sidebar);
     const text = shift({ l: Math.min(given.l, 0.42), c, h }, -0.01, (hex) =>
       [subtle, ...pages].every((one) => contrastRatio(hex, one) >= COLORED_TEXT),
     );
     return { main, hover: hoverOf(main, contrast), contrast, subtle, text };
   }
-  const { r, g, b } = parseColor(main);
-  const subtle = `rgb(${r} ${g} ${b} / 0.18)`;
+  const subtle = softFill(toOklch(main), mode, page, FILL);
   const text = shift({ l: 0.87, c: Math.min(c, 0.08), h }, 0.01, (hex) =>
     pages.every((one) => contrastRatio(hex, flatten(subtle, one)) >= COLORED_TEXT),
   );
   return { main, hover: hoverOf(main, contrast), contrast, subtle, text };
 }
 
-/** How light borders are, and borders you point at. "strong" ones have a contrast of 3 to 1. */
+/** How light borders are, and borders you point at. */
 const BORDERS: Record<Mode, Record<ThemeBorders, [number, number]>> = {
   light: { soft: [0.91, 0.8], default: [0.869, 0.704], strong: [0.6, 0.42] },
   dark: { soft: [0.36, 0.46], default: [0.446, 0.554], strong: [0.62, 0.78] },
 };
+/** The contrast they have at least, with everything they can be on. */
+const BORDER_CONTRAST: Record<ThemeBorders, number> = { soft: 1.3, default: 1.5, strong: LINE };
 
-/** The greys, with a tint. Lightness and chroma of each step are those of the default greys. */
+/**
+ * The greys, with a tint. They start from the lightness of the default greys, and move until each one is easy to tell
+ * from the page and from the one below it: page, card, soft background, grey button.
+ */
 function greys(options: ThemeOptions, mode: Mode): Colors {
   const { c, h } = toOklch(options.neutral ?? SLATE);
   // A colourful tint may go a little further than the default greys, but stays a grey.
   const strength = Math.min(1.6, c / 0.046);
-  const grey = (l: number, chroma: number) => fromOklch({ l, c: chroma * strength, h });
-  const [border, borderHover] = BORDERS[mode][options.borders ?? "default"];
-  if (mode === "light") {
-    const page = options.page;
-    // On a coloured page the soft backgrounds are a little darker, or they would disappear into it.
-    const muted = page ? grey(0.945, 0.012) : grey(0.968, 0.007);
-    const readable = (hex: string) =>
-      ["#ffffff", muted, ...(page ? [page] : [])].every((one) => contrastRatio(hex, one) >= TEXT);
-    return {
-      ...(page && { page: toHex(parseColor(page)) }),
-      secondary: page ? grey(0.905, 0.016) : grey(0.929, 0.013),
-      "secondary-hover": page ? grey(0.85, 0.024) : grey(0.869, 0.022),
-      "secondary-contrast": grey(0.208, 0.042),
-      "surface-muted": muted,
-      border: grey(border, 0.022),
-      "border-hover": grey(borderHover, 0.04),
-      text: grey(0.208, 0.042),
-      "text-muted": shift({ l: 0.52, c: 0.046 * strength, h }, -0.01, readable),
-    };
-  }
-  const page = options.dark?.page ?? (options.page && grey(0.16, 0.034));
+  const step = mode === "light" ? -0.005 : 0.005;
+  const at = (l: number, chroma: number): Oklch => ({ l, c: chroma * strength, h });
+  const grey = (l: number, chroma: number) => fromOklch(at(l, chroma));
+  const move = (l: number, chroma: number, ratio: number, ...from: string[]) =>
+    shift(at(l, chroma), step, apartFrom(ratio, ...from));
+
+  const given = mode === "light" ? options.page : (options.dark?.page ?? (options.page && grey(0.14, 0.03)));
+  const surface = mode === "light" ? "#ffffff" : given ? move(0.208, 0.042, FILL, given) : grey(0.208, 0.042);
+  const page = given ? toHex(parseColor(given)) : surface;
+  const raised = mode === "light" ? surface : move(0.27, 0.041, FILL, surface, page);
+  const muted = move(mode === "light" ? 0.968 : 0.279, mode === "light" ? 0.016 : 0.041, FILL, raised, page);
+  // Always the next step after the soft background, also when that one had to move far.
+  const mutedL = toOklch(muted).l;
+  const secondary =
+    mode === "light"
+      ? move(Math.min(0.929, mutedL), 0.024, FILL, muted)
+      : move(Math.max(0.372, mutedL), 0.044, FILL, muted);
+  const secondaryHover = grey(toOklch(secondary).l + 12 * step, mode === "light" ? 0.032 : 0.043);
+
+  const under = [page, surface, raised];
+  const style = options.borders ?? "default";
+  const line = (index: 0 | 1, ratio: number) =>
+    move(BORDERS[mode][style][index], mode === "light" ? 0.03 : 0.043, ratio, ...under);
+  const control = move(mode === "light" ? 0.66 : 0.5, 0.045, LINE, ...under);
+
   return {
-    ...(page && { page: toHex(parseColor(page)) }),
-    secondary: grey(0.372, 0.044),
-    "secondary-hover": grey(0.446, 0.043),
-    "secondary-contrast": grey(0.968, 0.007),
-    surface: grey(0.208, 0.042),
-    "surface-muted": grey(0.279, 0.041),
-    "surface-raised": grey(0.279, 0.041),
-    border: grey(border, 0.043),
-    "border-hover": grey(borderHover, 0.046),
-    text: grey(0.968, 0.007),
-    "text-muted": grey(0.75, 0.04),
+    ...(given && { page }),
+    ...(mode === "dark" && { surface, "surface-raised": raised }),
+    "surface-muted": muted,
+    panel: surface,
+    secondary,
+    "secondary-hover": secondaryHover,
+    "secondary-contrast": move(mode === "light" ? 0.208 : 0.968, 0.02, TEXT, secondary, secondaryHover),
+    border: line(0, BORDER_CONTRAST[style]),
+    "border-hover": line(1, BORDER_CONTRAST[style] * 1.4),
+    "border-control": control,
+    "border-control-hover": grey(toOklch(control).l + 28 * step, 0.046),
+    "border-filled": control,
+    text: mode === "light" ? grey(0.208, 0.042) : grey(0.968, 0.007),
+    "text-muted": move(
+      mode === "light" ? 0.52 : 0.75,
+      mode === "light" ? 0.046 : 0.04,
+      TEXT,
+      ...under,
+      muted,
+    ),
   };
+}
+
+/** Success, warning, danger and info. Their soft backgrounds must be visible on the page of this theme too. */
+function statusShades(mode: Mode, page: Record<ColorName, string>): Colors {
+  const colors: Colors = {};
+  for (const name of STATUSES) {
+    const { c, h } = toOklch(defaults[mode][`${name}-subtle`]);
+    const subtle = softFill(
+      mode === "light" ? { l: 0.95, c: Math.min(c * 2, 0.1), h } : toOklch(defaults.dark[name]),
+      mode,
+      page,
+      SOFT,
+    );
+    const behind = backgrounds(page).flatMap((one) => [one, flatten(subtle, one)]);
+    colors[`${name}-subtle`] = subtle;
+    colors[`${name}-text`] = shift(
+      toOklch(defaults[mode][`${name}-text`]),
+      mode === "light" ? -0.01 : 0.01,
+      apartFrom(TEXT, ...behind),
+    );
+  }
+  // Also the colour of messages under a field.
+  const danger = shift(
+    toOklch(defaults[mode].danger),
+    mode === "light" ? -0.01 : 0.01,
+    apartFrom(TEXT, page.page, page.surface),
+  );
+  return { ...colors, danger };
 }
 
 function shadowsFor(style: ThemeShadows, primary: string, mode: Mode): ThemeTokens["shadow"] {
@@ -235,12 +316,8 @@ function shadowsFor(style: ThemeShadows, primary: string, mode: Mode): ThemeToke
 }
 
 function colorsFor(mode: Mode, options: ThemeOptions): Colors {
-  // Without these options only the muted text changes: a little darker, so it is readable on a grey background too.
-  const base: Colors =
-    options.neutral || options.page || options.dark?.page || options.borders
-      ? greys(options, mode)
-      : { "text-muted": mode === "light" ? "#5b687e" : defaults.dark["text-muted"] };
-  const page = { ...defaults[mode], ...base };
+  const base = greys(options, mode);
+  const page = { ...defaults[mode], page: base.surface ?? defaults[mode].surface, ...base };
   const adjust = options.adjust ?? false;
   const shadesOf = (name: "primary" | "accent", light: string) => {
     const own = mode === "dark" ? options.dark?.[name] : undefined;
@@ -250,6 +327,7 @@ function colorsFor(mode: Mode, options: ThemeOptions): Colors {
   const primary = shadesOf("primary", options.primary);
   const colors: Colors = {
     ...base,
+    ...statusShades(mode, page),
     primary: primary.main,
     "primary-hover": primary.hover,
     "primary-contrast": primary.contrast,
@@ -273,7 +351,7 @@ function colorsFor(mode: Mode, options: ThemeOptions): Colors {
 }
 
 export function createTheme(options: ThemeOptions): Theme {
-  const light: ThemeTokens = { color: colorsFor("light", options) };
+  const light: ThemeTokens = { color: colorsFor("light", options), edge: EDGE };
   const { radius } = options;
   if (radius !== undefined) {
     // Not rounder than this, or a checkbox looks like a radio button.
@@ -359,12 +437,12 @@ export interface ContrastCheck {
   on: ColorName;
   /** From 1 to 21. */
   ratio: number;
-  /** What WCAG AA asks for: 4.5 for text, 3 for lines and icons. */
+  /** What WCAG AA asks for: 4.5 for text, 3 for icons and the edges of fields. And 1.2 for soft backgrounds. */
   needed: number;
   passes: boolean;
 }
 
-/** Measures the texts and lines of a theme against WCAG AA, in light and dark. */
+/** Measures a theme, in light and dark: is every text readable, and does everything stand out from the page? */
 export function checkContrast(theme: Theme): ContrastCheck[] {
   const pairs: [ColorName, ColorName, number][] = [
     ["text", "surface", TEXT],
@@ -385,6 +463,17 @@ export function checkContrast(theme: Theme): ContrastCheck[] {
   }
   pairs.push(["focus", "surface", LINE]);
   if (page) pairs.push(["focus", "page", LINE]);
+  // Can you see where things begin and end?
+  const under: ColorName[] = page ? ["surface", "page"] : ["surface"];
+  const fills = Object.keys(tokens.color).filter((name) => name.endsWith("-subtle")) as ColorName[];
+  for (const on of under) {
+    pairs.push(["border-control", on, LINE], ["border", on, FILL], ["danger", on, TEXT]);
+    pairs.push(["surface-muted", on, FILL], ["secondary", on, FILL]);
+    for (const fill of fills) {
+      if (theme.light.color?.accent || !fill.startsWith("accent")) pairs.push([fill, on, SOFT]);
+    }
+  }
+  for (const name of STATUSES) pairs.push([`${name}-text`, `${name}-subtle`, TEXT]);
 
   return (["light", "dark"] as const).flatMap((mode) => {
     const colors = {

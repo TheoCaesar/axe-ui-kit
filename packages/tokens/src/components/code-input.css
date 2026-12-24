@@ -14,7 +14,7 @@
 .nexa-code-input {
   --_box: 2.75rem;
   --_font-size: var(--nexa-font-size-lg);
-  --_border: var(--nexa-color-border);
+  --_border: var(--nexa-color-border-control);
   --_accent: var(--nexa-color-primary);
   --_bg: var(--nexa-color-surface);
 
@@ -75,7 +75,7 @@
   transition: border-color var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
 }
 .nexa-code-input__control:hover .nexa-code-input__slot {
-  border-color: var(--nexa-color-border-hover);
+  border-color: var(--nexa-color-border-control-hover);
 }
 .nexa-code-input__control .nexa-code-input__slot[data-active] {
   z-index: 0;
@@ -99,7 +99,7 @@
 /* Variants */
 .nexa-code-input--filled {
   --_bg: var(--nexa-color-surface-muted);
-  --_border: transparent;
+  --_border: var(--nexa-color-border-filled);
 }
 .nexa-code-input--underline .nexa-code-input__slot {
   border-width: 0 0 2px;

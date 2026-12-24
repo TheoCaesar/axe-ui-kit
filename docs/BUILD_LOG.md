@@ -2861,3 +2861,28 @@ component is white, grey and text, so a new button colour is a small change.
 - **`checkContrast` also measures text on the page colour,** when a theme sets one.
 
 **Check:** Step 76 has the commands. The styles of 0.2.0 and the new ones still give the same pictures when no theme is loaded.
+
+## Step 78. Themes: components stand out from the page
+
+**Why:** you saw that alerts, code inputs, chips, calendars, badges, avatars and accordions blended with the page of a theme. I measured
+it: their soft backgrounds had a contrast of 1.01 to 1.05 with the page. That is as good as the same colour. Without a theme it is 1.10
+to 1.23. The cause: the soft colours were chosen for a white page, and the themes got a coloured one.
+
+**What:**
+
+- **The greys are steps now.** Page, card, soft background and grey button each have a contrast of at least 1.2 with the one below.
+- **Soft colours are made for the page of the theme.** That goes for success, warning, danger and info too.
+- **A line in their own colour** around badges, chips, alerts, avatars and tags, so you see them without pointing at them.
+- **Fields, checkboxes, radios and switches have an edge of 3 to 1,** which is what WCAG asks for (1.4.11). "Filled" fields and grey
+  buttons get an edge too.
+- **Calendar, Accordion and an outlined List get their own background** when they are directly on the page.
+- **`checkContrast` measures all of this,** so the tests and the theme builder tell you when a theme goes wrong.
+
+**How it works:** the components got variables that do nothing by default, such as `--nexa-edge-soft: 0%` and
+`--nexa-color-panel: transparent`. A theme sets them. So the look without a theme is still the one of 0.2.0.
+
+`theme.ts` starts from the lightness of the default greys and moves in small steps until the contrast is enough. So it also works for a
+page colour that somebody picks in the theme builder.
+
+**Check:** a script opened 220 React stories in the default look and the five themes, light and dark, and measured every background and
+border against what is behind it. Before, 58 kinds of parts were weaker than 1.25.

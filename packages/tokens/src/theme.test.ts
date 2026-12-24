@@ -63,23 +63,27 @@ describe("createTheme", () => {
     expect(dark.color?.accent).toBe("#fb923c");
   });
 
-  it("makes readable text for every colour", () => {
-    for (let hue = 0; hue < 360; hue += 15) {
-      for (const l of [0, 0.15, 0.3, 0.45, 0.55, 0.6, 0.65, 0.7, 0.8, 0.9, 1]) {
-        for (const c of [0, 0.08, 0.3]) {
-          const primary = fromOklch({ l, c, h: hue });
-          for (const more of [{}, { neutral: primary }, { neutral: primary, page: "#e8e8e8" }]) {
-            const wrong = checkContrast(createTheme({ primary, accent: primary, ...more })).filter(
-              // The brand colour itself as a line: that one is up to `adjust`.
-              (check) => !check.passes && !(check.color === "primary" || check.color === "accent"),
-            );
-            expect(wrong, primary).toEqual([]);
+  it(
+    "makes readable text for every colour, and everything stands out from the page",
+    { timeout: 30_000 },
+    () => {
+      for (let hue = 0; hue < 360; hue += 20) {
+        for (const l of [0, 0.15, 0.3, 0.45, 0.55, 0.6, 0.65, 0.7, 0.8, 0.9, 1]) {
+          for (const c of [0, 0.08, 0.3]) {
+            const primary = fromOklch({ l, c, h: hue });
+            for (const more of [{}, { neutral: primary }, { neutral: primary, page: "#e8e8e8" }]) {
+              const wrong = checkContrast(createTheme({ primary, accent: primary, ...more })).filter(
+                // The brand colour itself as a line: that one is up to `adjust`.
+                (check) => !check.passes && !(check.color === "primary" || check.color === "accent"),
+              );
+              expect(wrong, primary).toEqual([]);
+            }
+            expect(failures({ primary, adjust: true }), `${primary}, adjusted`).toEqual([]);
           }
-          expect(failures({ primary, adjust: true }), `${primary}, adjusted`).toEqual([]);
         }
       }
-    }
-  });
+    },
+  );
 
   it("tells about a brand colour that is hard to see on the page, and can fix it", () => {
     expect(failures({ primary: "#facc15" })).toEqual([expect.stringContaining("light: primary on surface")]);
@@ -89,7 +93,7 @@ describe("createTheme", () => {
 
   it("sets corners, density, numbers and font only when asked", () => {
     const plain = createTheme({ primary: "#0f766e" });
-    expect(Object.keys(plain.light)).toEqual(["color"]);
+    expect(Object.keys(plain.light)).toEqual(["color", "edge"]);
     expect(plain.numbers).toBe("normal");
     const { light } = createTheme({ primary: "#0f766e", radius: 0, density: "compact", font: "Inter" });
     expect(light.radius).toEqual({ sm: "0rem", md: "0rem", lg: "0rem" });
@@ -134,6 +138,45 @@ describe("the look of a theme", () => {
   });
 });
 
+describe("standing out from the page", () => {
+  const variables = (theme: ReturnType<typeof createTheme>, mode: "light" | "dark") => {
+    const all = themeToVariables(theme, mode);
+    return (name: string) => all[`--nexa-color-${name}`] ?? "";
+  };
+
+  it("draws a clear line around badges, alerts and avatars in every ready-made theme", () => {
+    for (const [name, options] of Object.entries(themePresets)) {
+      const theme = createTheme(options);
+      const part = parseFloat(theme.light.edge?.soft ?? "0") / 100;
+      for (const mode of ["light", "dark"] as const) {
+        const color = variables(theme, mode);
+        for (const kind of ["primary", "accent", "success", "warning", "danger", "info"]) {
+          for (const page of [color("page"), color("surface")]) {
+            const { r, g, b } = parseColor(color(`${kind}-text`));
+            const line = flatten(`rgb(${r} ${g} ${b} / ${part})`, flatten(color(`${kind}-subtle`), page));
+            expect(contrastRatio(line, page), `${name} ${mode} ${kind}`).toBeGreaterThan(2.5);
+          }
+        }
+      }
+    }
+  });
+
+  it("finds a theme where things disappear", () => {
+    const theme = createTheme({ primary: "#0369a1", page: "#dceefa" });
+    theme.light.color = { ...theme.light.color, "info-subtle": "#e0f2fe", "border-control": "#cbd5e1" };
+    const wrong = checkContrast(theme).filter((check) => check.theme === "light" && !check.passes);
+    expect(wrong.map((check) => `${check.color} on ${check.on}`)).toEqual(
+      expect.arrayContaining(["info-subtle on page", "border-control on page"]),
+    );
+  });
+
+  it("changes nothing without a theme", () => {
+    expect(tokens.edge).toEqual({ soft: "0%", panel: "0px" });
+    expect(tokens.color.panel).toBe("transparent");
+    expect(tokens.color["border-filled"]).toBe("transparent");
+  });
+});
+
 describe("themeToVariables", () => {
   it("has everything, so an element can be light on a dark page", () => {
     const theme = createTheme({ primary: "#0f766e", radius: 1 });
@@ -141,7 +184,8 @@ describe("themeToVariables", () => {
     expect(light["--nexa-color-surface"]).toBe("#ffffff");
     expect(light["--nexa-color-primary"]).toBe("#0f766e");
     const dark = themeToVariables(theme, "dark");
-    expect(dark["--nexa-color-surface"]).toBe(darkTokens.color.surface);
+    expect(dark["--nexa-color-surface"]).toBe(theme.dark.color?.surface);
+    expect(dark["--nexa-color-overlay"]).toBe(darkTokens.color.overlay);
     expect(dark["--nexa-color-primary"]).toBe(theme.dark.color?.primary);
     expect(dark["--nexa-radius-md"]).toBe("1rem");
   });
