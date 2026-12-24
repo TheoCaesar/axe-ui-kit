@@ -159,17 +159,21 @@ describe("standing out from the page", () => {
     }
   });
 
-  it("makes the page lighter with pageOpacity, and leaves it alone without", () => {
-    const pageOf = (pageOpacity?: number) => {
-      const { light } = createTheme({ primary: "#0369a1", page: "#80c0ff", pageOpacity });
-      return light.color?.page;
-    };
-    expect([pageOf(), pageOf(1), pageOf(0.5), pageOf(0)]).toEqual([
-      "#80c0ff",
-      "#80c0ff",
-      "#c0e0ff",
-      "#ffffff",
-    ]);
+  it("puts a see-through page on white, and measures the colour that comes out", () => {
+    const pageOf = (page: string) => createTheme({ primary: "#0369a1", page }).light.color?.page;
+    expect(pageOf("#80c0ff")).toBe("#80c0ff");
+    expect(pageOf("rgb(128 192 255 / 0.5)")).toBe("#c0e0ff");
+    expect(pageOf("#80c0ff00")).toBe("#ffffff");
+    const measured = (page: string) => checkContrast(createTheme({ primary: "#0369a1", page })).slice(0, 12);
+    expect(measured("rgb(128 192 255 / 0.5)")[3]).toEqual(measured("#c0e0ff")[3]);
+  });
+
+  it("makes the dark page less colourful with opacity, and puts an own one on the default dark page", () => {
+    const darkOf = (page: string, own?: string) =>
+      createTheme({ primary: "#0369a1", neutral: "#0369a1", page, dark: { page: own } }).dark.color?.page ??
+      "";
+    expect(toOklch(darkOf("#80c0ff33")).c).toBeLessThan(toOklch(darkOf("#80c0ff")).c);
+    expect(darkOf("#80c0ff", "#00000000")).toBe(darkTokens.color.surface);
   });
 
   it("gives a panel only on a coloured page", () => {
@@ -180,9 +184,15 @@ describe("standing out from the page", () => {
   });
 
   it("tells about a page that is almost white, because cards disappear on it", () => {
-    expect(failures({ primary: "#0369a1", page: "#dceefa", pageOpacity: 0.2 })).toEqual([
+    expect(failures({ primary: "#0369a1", page: "rgb(220 238 250 / 0.2)" })).toEqual([
       expect.stringContaining("light: surface on page"),
     ]);
+  });
+
+  it("keeps grey buttons visible on a strong page", () => {
+    expect(
+      failures({ primary: "#0369a1", page: "#ffcc00" }).filter((one) => one.includes("secondary")),
+    ).toEqual([]);
   });
 
   it("finds a theme where things disappear", () => {

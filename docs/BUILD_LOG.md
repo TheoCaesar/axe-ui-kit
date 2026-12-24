@@ -2929,3 +2929,23 @@ because Astro doesn't start a second one next to it.
 
 **Check:** on a new docs server, a function was added to the tokens and used in the theme builder. The page showed it without a
 restart. It also still worked after a new build of the tokens.
+
+## Step 81. The page colour has an opacity
+
+**Why:** you missed the opacity bar in the colour picker of the theme builder. Our ColorPicker has one (`alpha`), but the builder
+didn't switch it on. It had a separate slider, "Strength of the page", for the same thing.
+
+**What:**
+
+- **Page has the opacity bar now,** and the slider is gone. The opacity is under the field, and in the
+  last two digits of the colour: `#bfe1f673` is 45%.
+- **`createTheme` reads the opacity from `page`.** The option `pageOpacity` from Step 79 is gone. It was never on npm.
+- **The other colours stay solid.** Text and icons are on them or made from them, and you couldn't tell if those are readable when
+  something else shines through.
+
+**How it works:** the page is mixed with white first. Everything else, also the contrast checks, uses the colour that comes out. The CSS
+has that solid colour, because nothing should shine through a page. The TypeScript keeps your colour with its opacity.
+
+**Also fixed:** on a strong page, such as bright yellow, a grey button could get the same lightness as the page.
+
+**Check:** the five themes look the same. Rounding moved a few colours of Ocean and Sunset by up to 7 of 255.

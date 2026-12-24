@@ -51,9 +51,8 @@ interface Choices {
   primary: string;
   accent: string | null;
   neutral: string | null;
+  /** May be see-through. */
   page: string | null;
-  /** How strong the page colour is, in percent. */
-  pageOpacity: number;
   radius: number;
   pill: boolean;
   borders: ThemeBorders;
@@ -72,7 +71,6 @@ const START: Choices = {
   accent: "#c2410c",
   neutral: null,
   page: null,
-  pageOpacity: 100,
   radius: 0.5,
   pill: false,
   borders: "default",
@@ -102,7 +100,6 @@ function fromPreset(name: ThemePreset): Choices {
     accent: options.accent ?? null,
     neutral: options.neutral ?? null,
     page: options.page ?? null,
-    pageOpacity: Math.round((options.pageOpacity ?? 1) * 100),
     radius: options.radius ?? START.radius,
     pill: options.buttons === "pill",
     borders: options.borders ?? "default",
@@ -115,13 +112,16 @@ function fromPreset(name: ThemePreset): Choices {
   };
 }
 
+/** The parts of "#bfe1f673": the colour, and its opacity in percent. */
+const solid = (color: string | null) => color?.slice(0, 7);
+const opacity = (color: string) => Math.round((parseInt(color.slice(7) || "ff", 16) / 255) * 100);
+
 function toOptions(choices: Choices): ThemeOptions {
   return {
     primary: choices.primary,
     ...(choices.accent && { accent: choices.accent }),
     ...(choices.neutral && { neutral: choices.neutral }),
     ...(choices.page && { page: choices.page }),
-    ...(choices.page && choices.pageOpacity < 100 && { pageOpacity: choices.pageOpacity / 100 }),
     ...(Object.values(choices.dark).some(Boolean) && { dark: choices.dark }),
     ...(choices.adjust && { adjust: true }),
     ...(choices.radius !== START.radius && { radius: choices.radius }),
@@ -300,7 +300,7 @@ function Contrast({ theme, onAdjust }: { theme: Theme; onAdjust: () => void }) {
                 `${describe(check.color, check.on)}, ${check.theme} theme (${check.ratio.toFixed(1)} to 1)`,
             )
             .join(". ")}
-          .{cards.length > 0 && " Make the page stronger, or choose a darker colour for it."}
+          .{cards.length > 0 && " Give the page more opacity, or choose a darker colour for it."}
         </Alert>
       )}
       <details>
@@ -440,21 +440,16 @@ export function ThemeBuilder() {
           clearable
           placeholder="White"
           value={choices.page}
-          onValueChange={(page) => change({ page, dark: { ...choices.dark, page: undefined } })}
+          alpha
+          helperText={choices.page && `Opacity ${opacity(choices.page)}%`}
+          onValueChange={(page) =>
+            // Another opacity is still the same colour.
+            change({
+              page,
+              ...(solid(page) !== solid(choices.page) && { dark: { ...choices.dark, page: undefined } }),
+            })
+          }
         />
-        {choices.page && (
-          <Slider
-            label="Strength of the page"
-            size="sm"
-            min={10}
-            max={100}
-            step={5}
-            value={choices.pageOpacity}
-            onValueChange={(pageOpacity) => change({ pageOpacity })}
-            showValue
-            formatValue={(value) => `${value}%`}
-          />
-        )}
         <Slider
           label="Corners"
           size="sm"

@@ -21,13 +21,12 @@ export interface ThemeOptions {
   accent?: string;
   /** Gives the greys (text, borders, backgrounds) the tint of this colour. */
   neutral?: string;
-  /** The background of the page. Cards and fields stay white, so they stand out from it. */
-  page?: string;
   /**
-   * How strong `page` is, from 0 (white) to 1 (exactly your colour, the default). A light page lets the components stand
-   * out by their colour. In the dark theme it makes the tint of the page weaker.
+   * The background of the page. Cards and fields stay white, so they stand out from it. It may be see-through, such as
+   * "rgb(191 225 246 / 0.45)": the page is then that colour on white. A light page lets the components stand out by their
+   * colour. In the dark theme, opacity makes the tint of the page weaker.
    */
-  pageOpacity?: number;
+  page?: string;
   /** Own colours for the dark theme. Without them, they are made from those of the light theme. */
   dark?: { primary?: string; accent?: string; page?: string };
   /**
@@ -209,17 +208,15 @@ const BORDERS: Record<Mode, Record<ThemeBorders, [number, number]>> = {
 /** The contrast they have at least, with everything they can be on. */
 const BORDER_CONTRAST: Record<ThemeBorders, number> = { soft: 1.3, default: 1.5, strong: LINE };
 
-/** The colour of the page, if the theme has one. */
+/** The colour of the page, if the theme has one. Always solid, so everything else is measured against what you see. */
 function pageOf(
   options: ThemeOptions,
   mode: Mode,
   darkPage: (opacity: number) => string,
 ): string | undefined {
-  const opacity = Math.min(1, Math.max(0, options.pageOpacity ?? 1));
-  if (mode === "dark") return options.dark?.page ?? (options.page && darkPage(opacity));
+  if (mode === "dark" && options.dark?.page) return flatten(options.dark.page, defaults.dark.surface);
   if (!options.page) return undefined;
-  const { r, g, b } = parseColor(options.page);
-  return flatten(`rgb(${r} ${g} ${b} / ${opacity})`, "#ffffff");
+  return mode === "dark" ? darkPage(parseColor(options.page).a) : flatten(options.page, "#ffffff");
 }
 
 /** Has the page a colour of its own, so white cards stand out from it? */
@@ -248,8 +245,8 @@ function greys(options: ThemeOptions, mode: Mode): Colors {
   const mutedL = toOklch(muted).l;
   const secondary =
     mode === "light"
-      ? move(Math.min(0.929, mutedL), 0.024, FILL, muted)
-      : move(Math.max(0.372, mutedL), 0.044, FILL, muted);
+      ? move(Math.min(0.929, mutedL), 0.024, FILL, muted, page)
+      : move(Math.max(0.372, mutedL), 0.044, FILL, muted, page);
   const secondaryHover = grey(toOklch(secondary).l + 12 * step, mode === "light" ? 0.032 : 0.043);
 
   const under = [page, surface, raised];
