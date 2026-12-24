@@ -10,6 +10,7 @@ export * from "./calendar/calendar";
 export * from "./calendar/dates";
 export * from "./card/card";
 export * from "./carousel/carousel";
+export * from "./chart/index";
 export * from "./checkbox/checkbox";
 export * from "./chip/chip";
 export * from "./code-input/code-input";
@@ -101,6 +102,7 @@ export * from "./tooltip/tooltip";
 export * from "./tour/tour";
 export * from "./tree-view/tree-view";
 export * from "./utility-buttons/utility-buttons";
+export * from "./workflow-graph/workflow-graph";
 export { cx } from "./utils/cx";
 export {
   FOCUSABLE_SELECTOR,

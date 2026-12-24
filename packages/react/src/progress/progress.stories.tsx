@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { PROGRESS_COLORS, PROGRESS_SIZES } from "@nexa-ui/core";
+import { PROGRESS_COLORS, PROGRESS_SIZES, PROGRESS_VALUE_POSITIONS } from "@nexa-ui/core";
 import { useEffect, useState } from "react";
 import { CircularProgress, Progress } from "./progress";
 
@@ -10,6 +10,7 @@ const meta = {
   argTypes: {
     size: { control: "select", options: PROGRESS_SIZES },
     color: { control: "select", options: PROGRESS_COLORS },
+    valuePosition: { control: "select", options: PROGRESS_VALUE_POSITIONS },
     value: { control: { type: "range", min: 0, max: 100 } },
   },
   // The bar fills its container; "padded" gives it the page width.
@@ -44,6 +45,17 @@ export const StripedAndAnimated: Story = { args: { striped: true, animated: true
 export const Buffer: Story = { args: { label: "Video", value: 30, buffer: 65 } };
 export const CustomValueText: Story = {
   args: { label: "Copying", value: 3, max: 12, formatValue: (_: number, v: number) => `${v} of 12 files` },
+};
+
+/** The number at the end, below, or in a label that moves along with the bar. */
+export const ValuePositions: Story = {
+  render: (args) => (
+    <div style={{ display: "grid", gap: 32 }}>
+      {PROGRESS_VALUE_POSITIONS.map((position) => (
+        <Progress key={position} {...args} valuePosition={position} label={position} />
+      ))}
+    </div>
+  ),
 };
 
 export const Circular: Story = {

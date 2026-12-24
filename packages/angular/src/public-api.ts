@@ -253,3 +253,23 @@ export { NexaInlineEdit } from "./lib/inline-edit/inline-edit";
 export { NEXA_IMAGE, NexaImage, NexaImageFallback } from "./lib/image/image";
 export { NexaFeedbackPrompt } from "./lib/feedback-prompt/feedback-prompt";
 export { NEXA_TOUR, NexaTour, NexaTourStep } from "./lib/tour/tour";
+export { NexaChartTooltip } from "./lib/chart/chart-view";
+export {
+  NexaActivityGauge,
+  NexaAreaChart,
+  NexaBarChart,
+  NexaBoxPlot,
+  NexaBubbleChart,
+  NexaBulletChart,
+  NexaCandlestickChart,
+  NexaColumnChart,
+  NexaDonutChart,
+  NexaGauge,
+  NexaHeatmap,
+  NexaLineChart,
+  NexaPieChart,
+  NexaRadarChart,
+  NexaScatterChart,
+  NexaWaterfallChart,
+} from "./lib/chart/charts";
+export { NexaWorkflowGraph } from "./lib/workflow-graph/workflow-graph";

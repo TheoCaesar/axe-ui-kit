@@ -51,6 +51,18 @@ describe("<Progress>", () => {
     expect(container.querySelector(".nexa-progress")?.getAttribute("aria-label")).toBeNull();
   });
 
+  it("can have the value at the end, below, or in a label that moves along", () => {
+    const { container, rerender } = render(
+      <Progress label="Uploading" value={40} showValue valuePosition="floating-top" />,
+    );
+    const root = container.querySelector<HTMLElement>(".nexa-progress")!;
+    expect(root.className).toContain("nexa-progress--value-floating-top");
+    expect(root.outerHTML).toContain("--_at: 40%");
+    expect(screen.getAllByText("40%")).toHaveLength(1);
+    rerender(<Progress label="Uploading" value={40} showValue valuePosition="end" />);
+    expect(root.className).toContain("nexa-progress--value-end");
+  });
+
   it("is indeterminate without a value", () => {
     const { container } = render(<Progress aria-label="Loading" striped animated />);
     const bar = screen.getByRole("progressbar");

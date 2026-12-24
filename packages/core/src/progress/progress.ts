@@ -17,6 +17,7 @@ import { resolveOptions } from "../utils/resolve";
  *     div.nexa-progress__track              role="progressbar" + aria-value*
  *       div.nexa-progress__buffer           optional (MUI's buffer variant: e.g. video download ahead of playback)
  *       div.nexa-progress__bar              the filled part (transform: translateX)
+ *     span.nexa-progress__value             here instead, with another valuePosition
  *
  * Circular anatomy:
  *
@@ -42,6 +43,10 @@ export const PROGRESS_COLORS = [
 
 export const CIRCULAR_PROGRESS_SHAPES = ["circle", "half"] as const;
 
+export const PROGRESS_VALUE_POSITIONS = ["top", "end", "bottom", "floating-top", "floating-bottom"] as const;
+/** Where the value of a bar is. "floating": in a small box that moves along with the end of the bar. */
+export type ProgressValuePosition = (typeof PROGRESS_VALUE_POSITIONS)[number];
+
 export type CircularProgressShape = (typeof CIRCULAR_PROGRESS_SHAPES)[number];
 export type ProgressSize = (typeof PROGRESS_SIZES)[number];
 export type ProgressColor = (typeof PROGRESS_COLORS)[number];
@@ -59,6 +64,8 @@ export interface ProgressOptions {
   animated?: boolean;
   /** Linear only: a second, lighter bar, e.g. how much of a video has downloaded. Same scale as value. */
   buffer?: number | null;
+  /** Linear only: where the value is shown. */
+  valuePosition?: ProgressValuePosition;
 }
 
 export interface ResolvedProgressOptions {
@@ -70,6 +77,7 @@ export interface ResolvedProgressOptions {
   striped: boolean;
   animated: boolean;
   buffer: number | null;
+  valuePosition: ProgressValuePosition;
 }
 
 export const PROGRESS_DEFAULTS: ResolvedProgressOptions = {
@@ -81,6 +89,7 @@ export const PROGRESS_DEFAULTS: ResolvedProgressOptions = {
   striped: false,
   animated: false,
   buffer: null,
+  valuePosition: "top",
 };
 
 export const PROGRESS_CLASS = "nexa-progress";
@@ -113,6 +122,7 @@ export function getProgressClassName(options: ProgressOptions = {}): string {
     `${PROGRESS_CLASS}--${o.size}`,
     `${PROGRESS_CLASS}--${o.color}`,
     isProgressIndeterminate(o.value) && `${PROGRESS_CLASS}--indeterminate`,
+    o.valuePosition !== "top" && `${PROGRESS_CLASS}--value-${o.valuePosition}`,
     o.striped && `${PROGRESS_CLASS}--striped`,
     o.striped && o.animated && `${PROGRESS_CLASS}--animated`,
   );

@@ -283,3 +283,42 @@ export type { TourProps, TourStep } from "./tour/tour";
 export { BackButton, CloseButton, MoreButton } from "./utility-buttons/utility-buttons";
 export type { BackButtonProps, CloseButtonProps, MoreButtonProps } from "./utility-buttons/utility-buttons";
 export type { ElementSource } from "./utils/element-source";
+export {
+  ActivityGauge,
+  AreaChart,
+  BarChart,
+  BoxPlot,
+  BubbleChart,
+  BulletChart,
+  CandlestickChart,
+  ColumnChart,
+  DonutChart,
+  Gauge,
+  Heatmap,
+  LineChart,
+  PieChart,
+  RadarChart,
+  ScatterChart,
+  WaterfallChart,
+} from "./chart/charts";
+export type {
+  ActivityGaugeProps,
+  AreaChartProps,
+  BarChartProps,
+  BoxPlotProps,
+  BubbleChartProps,
+  BulletChartProps,
+  CandlestickChartProps,
+  ColumnChartProps,
+  DonutChartProps,
+  GaugeProps,
+  HeatmapProps,
+  LineChartProps,
+  PieChartProps,
+  RadarChartProps,
+  ScatterChartProps,
+  WaterfallChartProps,
+} from "./chart/charts";
+export type { ChartProps } from "./chart/chart-frame";
+export { WorkflowGraph } from "./workflow-graph/workflow-graph";
+export type { WorkflowGraphProps } from "./workflow-graph/workflow-graph";

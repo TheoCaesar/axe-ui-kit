@@ -211,6 +211,28 @@ describe("standing out from the page", () => {
   });
 });
 
+describe("the colours of charts", () => {
+  const slots = [1, 2, 3, 4, 5, 6, 7, 8] as const;
+  it("start with the one closest to the brand colour, and keep their order", () => {
+    const colors = (primary: string) => {
+      const { color } = createTheme({ primary }).light;
+      return slots.map((slot) => color![`chart-${slot}`]!);
+    };
+    const [blue, green] = [colors("#1d6fe0"), colors("#1f8a2f")];
+    const gap = (one: string, other: string) => Math.abs(toOklch(one).h - toOklch(other).h);
+    expect(gap(blue[0]!, "#1d6fe0")).toBeLessThan(20);
+    expect(gap(green[0]!, "#1f8a2f")).toBeLessThan(20);
+    expect(new Set(blue).size).toBe(8);
+    const start = blue.indexOf(green[0]!);
+    expect([...blue.slice(start), ...blue.slice(0, start)]).toEqual(green);
+  });
+  it("can be your own", () => {
+    const { color } = createTheme({ primary: "#1d6fe0", charts: ["#7a1fa2", "#00796b"] }).light;
+    expect([color!["chart-1"], color!["chart-2"]]).toEqual(["#7a1fa2", "#00796b"]);
+    expect(new Set(slots.map((slot) => color![`chart-${slot}`])).size).toBe(8);
+  });
+});
+
 describe("themeToVariables", () => {
   it("has everything, so an element can be light on a dark page", () => {
     const theme = createTheme({ primary: "#0f766e", radius: 1 });

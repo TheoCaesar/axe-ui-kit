@@ -66,6 +66,21 @@ export const tokens = {
     text: "#0f172a",
     "text-muted": "#64748b",
     focus: "#6366f1",
+    /**
+     * Series in charts, in this order. Neighbours can be told apart by people who are colour blind too, also when
+     * the list starts at another one, as it does in a theme. Each one is at least 3 to 1 on a page or card.
+     */
+    "chart-1": "#6c68ea",
+    "chart-2": "#cb3e89",
+    "chart-3": "#2c9600",
+    "chart-4": "#865900",
+    "chart-5": "#177aea",
+    "chart-6": "#009279",
+    "chart-7": "#de5300",
+    "chart-8": "#ac0605",
+    /** Below and above the middle, in a Heatmap. */
+    "chart-negative": "#de5300",
+    "chart-positive": "#177aea",
   },
   space: {
     "1": "0.25rem",
@@ -147,6 +162,16 @@ export const darkTokens = {
     overlay: "rgb(2 6 23 / 0.7)",
     text: "#f1f5f9",
     "text-muted": "#94a3b8",
+    "chart-1": "#a37aff",
+    "chart-2": "#e65fb3",
+    "chart-3": "#3abf51",
+    "chart-4": "#b37900",
+    "chart-5": "#299cff",
+    "chart-6": "#00b0a2",
+    "chart-7": "#ff8504",
+    "chart-8": "#d74033",
+    "chart-negative": "#ff8504",
+    "chart-positive": "#299cff",
   },
   shadow: {
     md: "0 8px 24px -6px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.3)",

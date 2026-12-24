@@ -4,7 +4,7 @@ description: How far along something is, as a bar or a circle.
 group: Feedback
 react: [Progress, CircularProgress]
 angular: [NexaProgress, NexaCircularProgress]
-keywords: [loading, bar, upload, percent, circular, half circle, semicircle, gauge]
+keywords: [tooltip, label, floating, loading, bar, upload, percent, circular, half circle, semicircle, gauge]
 ---
 
 ## Examples
@@ -18,6 +18,12 @@ keywords: [loading, bar, upload, percent, circular, half circle, semicircle, gau
 `shape="half"` has more room for the number. The sizes are bigger than those of the circle.
 
 <Example name="progress/half" />
+
+### Where the number is
+
+`valuePosition` puts it at the end, below the bar, or in a label that moves along with it.
+
+<Example name="progress/value-position" />
 
 ### When you don't know how long it takes
 

@@ -1,0 +1,41 @@
+---
+title: Workflow graph
+description: Steps as boxes joined by lines, for pipelines, approvals and orders.
+group: Charts
+react: [WorkflowGraph]
+angular: [NexaWorkflowGraph]
+types: [WorkflowStepInput, WorkflowLinkInput]
+keywords: [pipeline, flowchart, diagram, dag, nodes, process, approval, github actions, ci]
+wide: true
+---
+
+You say which steps come before which. Where the boxes go is worked out for you, with as few crossing lines as it can.
+
+## Examples
+
+### Choices, and a way back
+
+A text on a line says when it is taken. Steps may go in a circle, such as back to the start when something has to change.
+
+<Example name="workflow-graph/approval" wide />
+
+### Steps you can press
+
+<Example name="workflow-graph/press" wide />
+
+## Keyboard
+
+With steps you can press:
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves to the next step |
+| Arrow keys | Go along the lines, and to the steps next to it |
+| <kbd>Home</kbd> and <kbd>End</kbd> | Go to the first and the last step |
+| <kbd>Enter</kbd> or <kbd>Space</kbd> | Presses the step |
+
+## Accessibility
+
+- It is a list, in the order of the steps. Each one says its status and what it comes after, such as "Deploy, Waiting, after Build". So the lines are not needed to understand it.
+- Every status has its own icon as well as a colour.
+- `label` says what it is about.

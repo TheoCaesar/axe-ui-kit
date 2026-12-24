@@ -10,6 +10,7 @@ import { NexaCircularProgress, NexaProgress } from "./progress";
     <nexa-spinner id="s2" [label]="null" />
     <nexa-progress id="p1" label="Uploading" [value]="value()" [max]="12" showValue [buffer]="buffer()" />
     <nexa-progress id="p2" ariaLabel="Files" [value]="2" [max]="5" [formatValue]="files" showValue />
+    <nexa-progress id="p3" label="Installing" [value]="40" showValue valuePosition="floating-bottom" />
     <nexa-circular-progress id="c1" aria-label="Storage" [value]="value()" showValue />
     <nexa-circular-progress id="c2" shape="half" aria-label="Storage" [value]="50" />
   `,
@@ -58,6 +59,15 @@ describe("NexaProgress", () => {
     const track = byId(fixture.nativeElement, "p2")?.querySelector('[role="progressbar"]');
     expect(track?.getAttribute("aria-label")).toBe("Files");
     expect(track?.getAttribute("aria-valuetext")).toBe("2 of 5 files");
+  });
+
+  it("can have the value in a label that moves along", () => {
+    const fixture = TestBed.createComponent(Host);
+    fixture.detectChanges();
+    const root = byId(fixture.nativeElement, "p3")!;
+    expect(root.classList.contains("nexa-progress--value-floating-bottom")).toBe(true);
+    expect(root.outerHTML).toContain("--_at: 40%");
+    expect(root.querySelectorAll(".nexa-progress__value")).toHaveLength(1);
   });
 
   it("is indeterminate without a value", () => {

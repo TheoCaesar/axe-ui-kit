@@ -2,7 +2,7 @@ import { glob } from "astro/loaders";
 import { defineCollection } from "astro:content";
 import { z } from "astro/zod";
 
-export const GROUPS = ["Inputs", "Display", "Feedback", "Overlays", "Navigation"] as const;
+export const GROUPS = ["Inputs", "Display", "Charts", "Feedback", "Overlays", "Navigation"] as const;
 
 /** One page per component: src/content/components/<name>.mdx. */
 const components = defineCollection({

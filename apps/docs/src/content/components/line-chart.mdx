@@ -1,0 +1,35 @@
+---
+title: Line chart
+description: Lines through values, for how something changes over time.
+group: Charts
+react: [LineChart]
+angular: [NexaLineChart]
+types: [ChartSeriesInput, ChartReferenceInput]
+keywords: [graph, trend, time series, chart]
+wide: true
+---
+
+## Examples
+
+### Dates
+
+With `xScale="time"` days are as far apart as they are in time, and the axis picks days, weeks, months or years. Write a day as `"2026-12-24"`, so it is the same day for everybody.
+
+<Example name="line-chart/dates" wide />
+
+### A target
+
+`references` draws lines across the chart. `endLabels` writes the last value next to each line.
+
+<Example name="line-chart/target" wide />
+
+### Missing values
+
+A value that is `null` or not there leaves a gap, because a line would say something you don't know. `connectGaps` draws through it.
+
+<Example name="line-chart/missing" wide />
+
+## For every chart
+
+The [guide about charts](/docs/charts/) is about what they share: details, the legend, colours and patterns, numbers and dates, the
+keyboard, and the table.

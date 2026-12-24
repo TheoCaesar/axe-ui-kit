@@ -1,4 +1,4 @@
-import { PROGRESS_COLORS, PROGRESS_SIZES } from "@nexa-ui/core";
+import { PROGRESS_COLORS, PROGRESS_SIZES, PROGRESS_VALUE_POSITIONS } from "@nexa-ui/core";
 import { Progress } from "@nexa-ui/react";
 import { bool, number, oneOf, text } from "../controls";
 import type { PlaygroundSpec } from "../playground";
@@ -10,6 +10,7 @@ export default {
     color: oneOf(PROGRESS_COLORS, "primary"),
     size: oneOf(PROGRESS_SIZES, "md"),
     showValue: bool(true),
+    valuePosition: oneOf(PROGRESS_VALUE_POSITIONS, "top"),
     striped: bool(),
     animated: bool(),
   },

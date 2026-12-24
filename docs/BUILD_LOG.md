@@ -3050,3 +3050,77 @@ circle and the gap is longer than the rest, so the lower half stays empty. The d
 turns around when there is no value. Half a circle can't, so there a short line travels from one end to the other.
 
 **Check:** the tests, and both stories in a real browser in the default look and the five themes, light and dark.
+
+## Step 87. Batch 3, charts and measures
+
+**What:** Line, Area, Bar, Column, Pie, Donut, Gauge, Activity gauge, Radar, Scatter, Bubble, Heatmap, Waterfall, Candlestick, Bullet and
+Box plot. A Workflow graph with boxes and lines. And on the Progress bar, `valuePosition` for a value at the end, below, or in a label that
+moves along.
+
+**Why we draw them ourselves:** Recharts only works in React, and Highcharts needs a paid license for most companies. With one drawing in
+our own core, React and Angular get the same chart, it follows the theme, and nothing extra has to be downloaded.
+
+**How it works:**
+
+- **A chart is a function in `packages/core/src/chart/`.** It takes your data and the width, and returns a list of what to draw: shapes,
+  texts, the points you can visit, the legend and the table. We call that list a scene.
+- **React and Angular each have one component that draws any scene:** `ChartFrame` and `NexaChartView`. They also do the details, the
+  keyboard, the legend and the table. So a new chart is one new function, and everything else comes for free.
+- **Pointing is worked out with numbers.** Each point has an area that belongs to it, often much bigger than what you see. So you don't
+  have to hit a dot of 8 pixels.
+- **A tap keeps the details open,** until you tap somewhere else. The arrow keys, Home, End, Enter and Escape work too.
+- **The axis picks round numbers.** For dates it picks whole days, weeks, months or years.
+
+## Step 88. Eight colours for charts
+
+**What:** `--nexa-color-chart-1` to `-8`, for light and dark.
+
+**How we chose them:** a script measured each colour next to its neighbour, also as people see them who are colour blind, and against the
+background (at least 3 to 1). Your theme starts with the colour closest to its main colour and keeps the order, so the neighbours stay
+easy to tell apart. With `charts` in `createTheme` you choose your own.
+
+`patterns` adds stripes, dashes and other markers, for who can't go by colour, or for paper.
+
+## Step 89. The Workflow graph
+
+You only say which step comes after which. The core puts the steps in columns, looks for the order with the fewest crossing lines, and
+leads long lines around the boxes. A line that goes back, such as "Changes" in an approval, goes below. On screen it is a normal list, so
+a screen reader can follow it: "Deploy, Waiting, after Build".
+
+## Step 90. Checking batch 3
+
+**What the checks found, and what changed:**
+
+- The numbers at the ends of the Gauge fell off the bottom of the drawing.
+- The Waterfall chart left out every second name when it was narrow. Names go on two rows now.
+- A quarter of the Bullet chart was empty, because its axis went on to the next round number.
+- The needle of the Gauge had a white hole in the middle.
+- An axis said "Sept 26" for September 2026, which looks like a day. It says "Sept" now, and the year stands at January.
+- The small charts in the gallery of the docs were tiny. That page has no script, so a chart can't measure its place there. They are drawn
+  600px wide now, and zoomed out.
+- Every new colour made `createTheme` do more work. It remembers how light a colour is now, and is as fast as before.
+- `key` was missing in the tables of options of the charts, because React has a `key` of its own that we leave out.
+
+**Check:** the tests, which also draw every chart in four sizes and look for texts outside the drawing. Then a real browser: all new
+stories in both frameworks, and hover, tap, keyboard, legend, table and a narrow screen.
+
+```bash
+pnpm turbo run build test lint check-types build-storybook --concurrency=3
+```
+
+If it says "Failed to start forks worker", the computer was too busy to start a test file. That is not a failed test. Run that package again
+with fewer files at a time:
+
+```powershell
+$env:VITEST_MAX_WORKERS=3; pnpm --filter @nexa-ui/angular test
+```
+
+See it yourself:
+
+```bash
+pnpm storybook:react
+pnpm storybook:angular
+pnpm docs:dev
+```
+
+Restart a Storybook that was already running. It doesn't see new CSS files.

@@ -1,0 +1,125 @@
+---
+title: Charts
+description: Which chart to pick, and what all of them can do.
+order: 6
+keywords: [graph, tooltip, legend, patterns, colour blind, table, axis, dates, format, data visualization, events, hover]
+---
+
+The charts are drawn by nexa-ui itself, without a chart library. So they follow your theme, work with the keyboard, and are the same in
+React and Angular.
+
+## Which one?
+
+| You want to show | Use |
+| --- | --- |
+| How something changes over time | [Line chart](/components/line-chart/), or [Area chart](/components/area-chart/) when the amounts add up |
+| Which one is larger | [Column chart](/components/column-chart/), or [Bar chart](/components/bar-chart/) for long names |
+| Parts of a whole | [Donut chart](/components/donut-chart/) or [Pie chart](/components/pie-chart/) for a few parts, a stacked bar for more |
+| How good one value is | [Gauge](/components/gauge/) |
+| Results next to their goals | [Bullet chart](/components/bullet-chart/) or [Activity gauge](/components/activity-gauge/) |
+| If two numbers belong together | [Scatter chart](/components/scatter-chart/), or [Bubble chart](/components/bubble-chart/) with a third number |
+| When it is busy | [Heatmap](/components/heatmap/) |
+| How you get from one number to another | [Waterfall chart](/components/waterfall-chart/) |
+| Several scores of one thing | [Radar chart](/components/radar-chart/) |
+| How values are spread | [Box plot](/components/box-plot/) |
+| Prices per day | [Candlestick chart](/components/candlestick-chart/) |
+| Steps, and what comes after what | [Workflow graph](/components/workflow-graph/) |
+
+## Size
+
+A chart is as wide as the place it is in, and follows when that changes. `height` is the height of the drawing in px. The legend comes
+on top of that.
+
+## Details
+
+People see the numbers of what they point at with a mouse, tap on, or reach with the arrow keys. `tooltip` turns that off. You can put
+your own content in it:
+
+<Only for="react">
+
+```tsx
+<LineChart
+  label="Revenue"
+  data={rows}
+  x="month"
+  series={series}
+  renderTooltip={(point) => <b>{point.title}</b>}
+/>
+```
+
+</Only>
+<Only for="angular">
+
+```html
+<nexa-line-chart label="Revenue" [data]="rows" x="month" [series]="series">
+  <ng-template nexaChartTooltip let-point><b>{{ point.title }}</b></ng-template>
+</nexa-line-chart>
+```
+
+Import `NexaChartTooltip` next to the chart.
+
+</Only>
+
+To do something yourself, listen to these:
+
+| React | Angular | When |
+| --- | --- | --- |
+| `onActiveChange` | `activeChange` | Somebody points at something else. `null` when that ends |
+| `onPointSelect` | `pointSelect` | A click, a tap or <kbd>Enter</kbd>, for example to open the orders of that month |
+
+Both give you the `title`, the `details` as text, the part of your own `data` it is about, and its `index`.
+
+## The legend
+
+With `legend="auto"` there is one as soon as there is something to tell apart. `"top"`, `"bottom"`, `"right"` and `"none"` say it
+yourself. In most charts the names are buttons: press one to hide that series, and point at one to see it better.
+
+## Colours
+
+Every theme has eight chart colours, `--nexa-color-chart-1` to `-8`, for light and dark. They are chosen so that neighbours are easy to
+tell apart, also for people who are colour blind. A series gets them in order, and keeps its own when you hide another one.
+
+For another colour, give a series a `color`: a number from 1 to 8, a name with a meaning such as `"success"` or `"danger"`, or any CSS
+colour.
+
+The theme you make with `createTheme` starts with the chart colour closest to your main colour. Or choose them yourself with
+`charts`:
+
+```ts
+createTheme({ primary: "#0f766e", charts: ["#0f766e", "#c2410c", "#1d4ed8"] });
+```
+
+## Not by colour alone
+
+`patterns` adds stripes and dots to areas, dashes to lines, and a marker of its own for each series. It also helps on paper without
+colour. From the ninth series on they are always there, because then the colours start again.
+
+## Numbers and dates
+
+`format` takes the options of `Intl.NumberFormat`, or your own function. Give the options a fixed place outside the component, or in a field
+of the class:
+
+```ts
+const euros = { style: "currency", currency: "EUR", maximumFractionDigits: 0 } as const;
+```
+
+Large numbers along the axis become short, such as €40K. The details show them in full. `xFormat` does the same for dates and names.
+`locale` sets the language, and `labels` holds the few words the charts use themselves.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Goes to the chart, then to the names in the legend |
+| Arrow keys | Go from value to value |
+| <kbd>Home</kbd> and <kbd>End</kbd> | Go to the first and the last value |
+| <kbd>Enter</kbd> or <kbd>Space</kbd> | Picks the value |
+| <kbd>Escape</kbd> | Closes the details |
+
+## Accessibility
+
+- `label` is required. Screen readers read it, and `showLabel` shows it above the chart as well.
+- With the arrow keys, screen readers read each value.
+- Every chart also has its values as a table that only screen readers see, up to 200 rows. `tableButton` lets everybody switch to it, with
+  all rows.
+- Bars always start at zero, because people compare their length. The axis of a line may start higher. Set `yMin` to 0 if you don't want that.

@@ -97,6 +97,41 @@
   scale: -1 1;
 }
 
+/* The value after the bar, below it, or in a box that goes along with its end */
+.nexa-progress--value-end {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  column-gap: var(--nexa-space-3);
+}
+.nexa-progress--value-end .nexa-progress__header {
+  grid-column: 1 / -1;
+}
+.nexa-progress--value-floating-top .nexa-progress__value,
+.nexa-progress--value-floating-bottom .nexa-progress__value {
+  /* In the middle of the end of the bar, but never past the sides. */
+  position: relative;
+  align-self: flex-start;
+  margin-inline-start: clamp(0%, var(--_at) - 1.5rem, 100% - 3rem);
+  min-width: 3rem;
+  padding: 0 var(--nexa-space-2);
+  border-radius: var(--nexa-radius-sm);
+  background: var(--nexa-color-text);
+  color: var(--nexa-color-surface);
+  font-size: var(--nexa-font-size-xs);
+  font-weight: var(--nexa-font-weight-medium);
+  line-height: 1.6;
+  text-align: center;
+  white-space: nowrap;
+  transition: margin var(--nexa-motion-duration-normal) var(--nexa-motion-easing);
+}
+.nexa-progress--value-floating-top .nexa-progress__value {
+  margin-bottom: 0.125rem;
+}
+.nexa-progress--value-floating-bottom .nexa-progress__value {
+  margin-top: 0.125rem;
+}
+
 /* Sizes (bar thickness) */
 .nexa-progress--sm {
   --_height: 0.25rem;
@@ -282,6 +317,7 @@
 @media (prefers-reduced-motion: reduce) {
   .nexa-progress__bar,
   .nexa-progress__buffer,
+  .nexa-progress .nexa-progress__value,
   .nexa-progress-circle__bar {
     transition: none;
   }

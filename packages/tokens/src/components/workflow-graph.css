@@ -1,0 +1,199 @@
+/*
+ * WorkflowGraph styles. Class names come from @nexa-ui/core. The places and
+ * sizes of the boxes come from getWorkflowLayout, in px.
+ */
+
+.nexa-workflow,
+.nexa-workflow * {
+  box-sizing: border-box;
+}
+
+.nexa-workflow {
+  max-width: 100%;
+  overflow: auto;
+  padding: var(--nexa-space-panel);
+  border-radius: var(--nexa-radius-md);
+  background: var(--nexa-color-panel);
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+  font-size: var(--nexa-font-size-sm);
+}
+.nexa-workflow--bordered {
+  padding: max(var(--nexa-space-panel), var(--nexa-space-4));
+  border: 1px solid var(--nexa-color-border);
+}
+.nexa-workflow__canvas {
+  position: relative;
+  /* The first step is on the left, also on a page that reads from right to left. */
+  direction: ltr;
+}
+.nexa-workflow__lines {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.nexa-workflow__line {
+  fill: none;
+  stroke: var(--nexa-color-border-hover);
+  stroke-width: 2px;
+  transition: opacity var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
+}
+.nexa-workflow__line--done {
+  stroke: var(--nexa-color-text-muted);
+}
+.nexa-workflow__line--back {
+  stroke-dasharray: 5 4;
+}
+.nexa-workflow__line--active {
+  stroke: var(--nexa-color-primary);
+  stroke-width: 2.5px;
+}
+.nexa-workflow__line--dimmed {
+  opacity: 0.35;
+}
+.nexa-workflow__line--arrow {
+  stroke-dasharray: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nexa-workflow__line-label {
+  fill: var(--nexa-color-text);
+  stroke: var(--nexa-color-behind, var(--nexa-color-page));
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-size: 12px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.nexa-workflow__steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nexa-workflow__item {
+  position: absolute;
+}
+.nexa-workflow__step {
+  --_tone: var(--nexa-color-text-muted);
+
+  display: flex;
+  align-items: center;
+  gap: var(--nexa-space-2);
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: var(--nexa-space-2) var(--nexa-space-3);
+  border: 0;
+  border-radius: var(--nexa-radius-md);
+  background: var(--nexa-color-surface-muted);
+  color: inherit;
+  font: inherit;
+  line-height: 1.3;
+  text-align: start;
+  transition: opacity var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
+}
+.nexa-workflow__step--running {
+  --_tone: var(--nexa-color-info-text);
+
+  background: var(--nexa-color-info-subtle);
+}
+.nexa-workflow__step--waiting {
+  --_tone: var(--nexa-color-warning-text);
+
+  background: var(--nexa-color-warning-subtle);
+}
+.nexa-workflow__step--success {
+  --_tone: var(--nexa-color-success-text);
+
+  background: var(--nexa-color-success-subtle);
+}
+.nexa-workflow__step--failed {
+  --_tone: var(--nexa-color-danger-text);
+
+  background: var(--nexa-color-danger-subtle);
+}
+.nexa-workflow__step--pressable {
+  cursor: pointer;
+}
+.nexa-workflow__step--pressable:hover {
+  box-shadow: inset 0 0 0 1px var(--_tone);
+}
+.nexa-workflow__step--selected,
+.nexa-workflow__step--selected:hover {
+  box-shadow: inset 0 0 0 2px var(--nexa-color-primary);
+}
+.nexa-workflow__step:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 2px;
+}
+.nexa-workflow__step--dimmed {
+  opacity: 0.5;
+}
+
+.nexa-workflow__icon {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--_tone);
+}
+.nexa-workflow__icon > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.nexa-workflow__step--running .nexa-workflow__icon > svg {
+  animation: nexa-spin 1.2s linear infinite;
+}
+.nexa-workflow__text {
+  flex: 1;
+  min-width: 0;
+}
+.nexa-workflow__label,
+.nexa-workflow__description {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nexa-workflow__label {
+  font-weight: var(--nexa-font-weight-medium);
+}
+.nexa-workflow__step--skipped .nexa-workflow__label,
+.nexa-workflow__step--cancelled .nexa-workflow__label {
+  text-decoration: line-through;
+}
+.nexa-workflow__description,
+.nexa-workflow__meta {
+  font-size: var(--nexa-font-size-xs);
+  /* The muted text colour is too weak on a soft colour. */
+  color: color-mix(in srgb, var(--nexa-color-text) 78%, transparent);
+}
+.nexa-workflow__meta {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Also defined by other components; repeated so this file works on its own. */
+@keyframes nexa-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexa-workflow__step--running .nexa-workflow__icon > svg {
+    animation-duration: 4s;
+  }
+  .nexa-workflow__step,
+  .nexa-workflow__line {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .nexa-workflow__step {
+    border: 1px solid;
+  }
+}

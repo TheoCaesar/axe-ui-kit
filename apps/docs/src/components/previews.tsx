@@ -87,6 +87,23 @@ import {
   ToggleGroupItem,
   TreeView,
   TruncatedText,
+  ActivityGauge,
+  AreaChart,
+  BarChart,
+  BoxPlot,
+  BubbleChart,
+  BulletChart,
+  CandlestickChart,
+  ColumnChart,
+  DonutChart,
+  Gauge,
+  Heatmap,
+  LineChart,
+  PieChart,
+  RadarChart,
+  ScatterChart,
+  WaterfallChart,
+  WorkflowGraph,
 } from "@nexa-ui/react";
 import { hills } from "../examples/image/pictures";
 import type { CSSProperties, ReactNode } from "react";
@@ -101,6 +118,33 @@ const Wide = ({ children }: { children: ReactNode }) => <div style={{ width: "12
 /** Made up. Kept apart from the field, because secret scanners such as GitGuardian flag a text inside a password field. */
 const sample = "nexa-ui-kit";
 const bar = (width: string) => <Skeleton animation="none" width={width} />;
+
+/** This page has no script, so a chart is drawn for a place of 600px wide. Zoomed out, it fits. */
+const small = {
+  height: 270,
+  legend: "none",
+  tooltip: false,
+  style: { width: 600, flex: "none", zoom: 0.4 },
+} as const;
+const quarters = [
+  { x: "Q1", a: 30, b: 18 },
+  { x: "Q2", a: 24, b: 26 },
+  { x: "Q3", a: 42, b: 22 },
+  { x: "Q4", a: 50, b: 34 },
+];
+const two = [{ key: "a" }, { key: "b" }];
+const parts = [
+  { label: "A", value: 46 },
+  { label: "B", value: 28 },
+  { label: "C", value: 16 },
+];
+const dots = [
+  [2, 3, 12],
+  [4, 5, 30],
+  [5, 4, 8],
+  [7, 8, 44],
+  [8, 6, 16],
+].map(([x, y, size]) => ({ x: x!, y: y!, size: size! }));
 
 export const previews: Record<string, () => ReactNode> = {
   accordion: () => (
@@ -665,6 +709,120 @@ export const previews: Record<string, () => ReactNode> = {
       <BackButton />
       <CloseButton />
       <MoreButton />
+    </div>
+  ),
+  "line-chart": () => <LineChart {...small} label="Line chart" data={quarters} x="x" series={two} />,
+  "area-chart": () => (
+    <AreaChart {...small} label="Area chart" data={quarters} x="x" series={two} stack="stacked" />
+  ),
+  "column-chart": () => <ColumnChart {...small} label="Column chart" data={quarters} x="x" series={two} />,
+  "bar-chart": () => (
+    <BarChart {...small} label="Bar chart" data={quarters.slice(0, 3)} x="x" series={two} stack="stacked" />
+  ),
+  "pie-chart": () => <PieChart {...small} label="Pie chart" data={parts} showValues="none" />,
+  "donut-chart": () => (
+    <DonutChart {...small} label="Donut chart" data={parts} showValues="none" centerValue="90" />
+  ),
+  gauge: () => <Gauge {...small} label="Gauge" value={72} shape="half" />,
+  "activity-gauge": () => (
+    <ActivityGauge
+      {...small}
+      label="Activity gauge"
+      thickness={26}
+      data={[
+        { label: "A", value: 82 },
+        { label: "B", value: 64 },
+      ]}
+    />
+  ),
+  "radar-chart": () => (
+    <RadarChart
+      {...small}
+      label="Radar chart"
+      data={[...quarters, { x: "Q5", a: 38, b: 40 }]}
+      x="x"
+      series={two}
+      dots={false}
+    />
+  ),
+  "scatter-chart": () => <ScatterChart {...small} label="Scatter chart" data={dots} />,
+  "bubble-chart": () => <BubbleChart {...small} label="Bubble chart" data={dots} maxRadius={40} />,
+  heatmap: () => (
+    <Heatmap
+      {...small}
+      label="Heatmap"
+      data={["A", "B", "C"].flatMap((y, r) =>
+        ["1", "2", "3", "4", "5"].map((x, c) => ({ x, y, value: ((r * 3 + c * 2) % 7) + c })),
+      )}
+    />
+  ),
+  "waterfall-chart": () => (
+    <WaterfallChart
+      {...small}
+      label="Waterfall chart"
+      showValues={false}
+      data={[
+        { label: "In", value: 50 },
+        { label: "Out", value: -20 },
+        { label: "Left", total: true },
+      ]}
+    />
+  ),
+  "candlestick-chart": () => (
+    <CandlestickChart
+      {...small}
+      label="Candlestick chart"
+      data={[
+        [4, 7],
+        [7, 6],
+        [6, 9],
+        [9, 8],
+        [8, 11],
+        [11, 10],
+        [10, 13],
+      ].map(([open, close], i) => ({
+        x: `2026-12-0${i + 1}`,
+        open: open!,
+        close: close!,
+        high: Math.max(open!, close!) + 1,
+        low: Math.min(open!, close!) - 1,
+      }))}
+    />
+  ),
+  "bullet-chart": () => (
+    <BulletChart
+      {...small}
+      height={200}
+      label="Bullet chart"
+      showValues={false}
+      data={[
+        { label: "A", value: 70, target: 80, max: 100 },
+        { label: "B", value: 55, target: 45, max: 100 },
+      ]}
+    />
+  ),
+  "box-plot": () => (
+    <BoxPlot
+      {...small}
+      label="Box plot"
+      data={[
+        { label: "A", min: 2, q1: 4, median: 5, q3: 7, max: 9 },
+        { label: "B", min: 4, q1: 6, median: 8, q3: 9, max: 12 },
+      ]}
+    />
+  ),
+  "workflow-graph": () => (
+    <div style={{ zoom: 0.6 }}>
+      <WorkflowGraph
+        label="Workflow graph"
+        stepWidth={110}
+        stepHeight={48}
+        steps={[
+          { id: "a", label: "Build", status: "success" },
+          { id: "b", label: "Test", status: "success", after: ["a"] },
+          { id: "c", label: "Check", status: "running", after: ["a"] },
+        ]}
+      />
     </div>
   ),
 };

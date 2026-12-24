@@ -14,11 +14,11 @@ import {
   type CircularProgressShape,
   type ProgressOptions,
 } from "@nexa-ui/core";
-import { useId, type HTMLAttributes, type ReactNode, type Ref } from "react";
+import { useId, type CSSProperties, type HTMLAttributes, type ReactNode, type Ref } from "react";
 
 interface SharedProgressProps
   extends
-    Omit<ProgressOptions, "striped" | "animated" | "buffer">,
+    Omit<ProgressOptions, "striped" | "animated" | "buffer" | "valuePosition">,
     Omit<HTMLAttributes<HTMLDivElement>, "color"> {
   /** Shows the value ("40%") next to or inside the bar. */
   showValue?: boolean;
@@ -31,7 +31,7 @@ interface SharedProgressProps
 }
 
 export interface ProgressProps
-  extends SharedProgressProps, Pick<ProgressOptions, "striped" | "animated" | "buffer"> {
+  extends SharedProgressProps, Pick<ProgressOptions, "striped" | "animated" | "buffer" | "valuePosition"> {
   /** Visible label above the bar; also its accessible name. Without it, pass `aria-label`. */
   label?: ReactNode;
 }
@@ -51,6 +51,7 @@ export function Progress({
   striped,
   animated,
   buffer,
+  valuePosition,
   label,
   showValue,
   formatValue,
@@ -59,7 +60,7 @@ export function Progress({
   ref,
   ...rest
 }: ProgressProps) {
-  const options: ProgressOptions = { value, min, max, size, color, striped, animated, buffer };
+  const options: ProgressOptions = { value, min, max, size, color, striped, animated, buffer, valuePosition };
   const o = resolveProgressOptions(options);
   const labelId = useId();
   const indeterminate = isProgressIndeterminate(o.value);
@@ -67,24 +68,33 @@ export function Progress({
   const valueText = indeterminate
     ? null
     : (formatValue?.(percent, o.value as number) ?? formatProgressPercent(percent));
+  const valueNode = showValue && valueText != null && (
+    <span
+      className="nexa-progress__value"
+      aria-hidden="true"
+      style={
+        o.valuePosition.startsWith("floating") ? ({ "--_at": `${percent}%` } as CSSProperties) : undefined
+      }
+    >
+      {valueText}
+    </span>
+  );
+  const onTop = o.valuePosition === "top";
   const bufferPercent = o.buffer == null ? null : getProgressPercent(o.buffer, o.min, o.max);
 
   return (
     <div {...rest} ref={ref} className={cx(getProgressClassName(options), className)}>
-      {(label != null || (showValue && valueText != null)) && (
+      {(label != null || (onTop && valueNode)) && (
         <div className="nexa-progress__header">
           {label != null && (
             <span className="nexa-progress__label" id={labelId}>
               {label}
             </span>
           )}
-          {showValue && valueText != null && (
-            <span className="nexa-progress__value" aria-hidden="true">
-              {valueText}
-            </span>
-          )}
+          {onTop && valueNode}
         </div>
       )}
+      {o.valuePosition === "floating-top" && valueNode}
       <div
         className="nexa-progress__track"
         {...getProgressAttributes(options, valueText, label != null ? labelId : null)}
@@ -101,6 +111,7 @@ export function Progress({
           style={indeterminate ? undefined : { transform: getLinearProgressTransform(percent) }}
         />
       </div>
+      {!onTop && o.valuePosition !== "floating-top" && valueNode}
     </div>
   );
 }

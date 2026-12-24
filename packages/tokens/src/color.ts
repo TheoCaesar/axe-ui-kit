@@ -119,9 +119,17 @@ export function flatten(color: string, behind: string): string {
   return toHex({ r: mix(top.r, under.r), g: mix(top.g, under.g), b: mix(top.b, under.b), a: 1 });
 }
 
+/** Making a theme compares the same few colours hundreds of times. */
+const known = new Map<string, number>();
 function luminance(color: string): number {
-  const { r, g, b } = parseColor(color);
-  return 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
+  let value = known.get(color);
+  if (value === undefined) {
+    const { r, g, b } = parseColor(color);
+    value = 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
+    if (known.size > 500) known.clear();
+    known.set(color, value);
+  }
+  return value;
 }
 
 /**

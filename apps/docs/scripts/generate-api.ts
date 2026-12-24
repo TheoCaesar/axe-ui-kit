@@ -135,7 +135,7 @@ const isOwn = (symbol: ts.Symbol) =>
   symbol.declarations?.some((node) => !/@types\/react|typescript\/lib/.test(node.getSourceFile().fileName)) ??
   false;
 
-function getEntries(component: string, type: ts.Type, at: ts.Node): ApiEntry[] {
+function getEntries(component: string, type: ts.Type, at: ts.Node, isProps = true): ApiEntry[] {
   // A union such as Select's (single or multiple) has props that only some of its parts have.
   const props = new Map<string, ts.Symbol[]>();
   for (const part of type.isUnion() ? type.types : [type])
@@ -144,7 +144,8 @@ function getEntries(component: string, type: ts.Type, at: ts.Node): ApiEntry[] {
   const entries: ApiEntry[] = [];
   for (const [name, symbols] of props) {
     const own = symbols.filter(isOwn);
-    if (own.length === 0 || name === "ref" || name === "key") continue;
+    // `ref` and `key` belong to React itself. In a plain object, `key` is a field like any other.
+    if (own.length === 0 || (isProps && (name === "ref" || name === "key"))) continue;
     const types = [
       ...new Set(own.map((symbol) => getPropType(symbol, checker.getTypeOfSymbolAtLocation(symbol, at)))),
     ];
@@ -202,13 +203,13 @@ for (const { name: exported, symbol } of [...getExports(reactTypes), ...getExpor
   if (
     node &&
     ts.isInterfaceDeclaration(node) &&
-    /Column|Option$|State$|Preset$|Content$|Input$|Mark$|Swatch$|Slot$|Move$|^FabAction$|^TourStep$/.test(
+    /Column|Option$|State$|Preset$|Content$|Input$|Mark$|Swatch$|Slot$|Move$|^FabAction$|^TourStep$|^(PieSlice|GaugeRange|ActivityRing|HeatmapCell|WaterfallStep|Candle|BulletItem|BoxPlotItem|ScatterPoint|ChartPointInfo)$/.test(
       exported,
     )
   )
     api.types[exported] ??= {
       description: getSummary(symbol),
-      entries: getEntries(exported, checker.getDeclaredTypeOfSymbol(symbol), node),
+      entries: getEntries(exported, checker.getDeclaredTypeOfSymbol(symbol), node, false),
     };
 }
 

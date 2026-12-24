@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from "@angular/common";
 import { Component, Directive, booleanAttribute, computed, input, numberAttribute } from "@angular/core";
 import {
   CIRCULAR_PROGRESS_THICKNESS,
@@ -16,6 +17,7 @@ import {
   type ProgressColor,
   type ProgressOptions,
   type ProgressSize,
+  type ProgressValuePosition,
 } from "@nexa-ui/core";
 
 const optionalNumber = (v: unknown) => (v == null || v === "" ? null : numberAttribute(v));
@@ -61,17 +63,24 @@ abstract class ProgressBase {
  */
 @Component({
   selector: "nexa-progress",
+  imports: [NgTemplateOutlet],
   host: { "[class]": "className()" },
   template: `
-    @if (label() || (showValue() && valueText() !== null)) {
+    <ng-template #valueTemplate>
+      <span class="nexa-progress__value" aria-hidden="true" [style.--_at]="at()">{{ valueText() }}</span>
+    </ng-template>
+    @if (label() || shownAt() === "top") {
       <div class="nexa-progress__header">
         @if (label()) {
           <span class="nexa-progress__label" [id]="labelId">{{ label() }}</span>
         }
-        @if (showValue() && valueText() !== null) {
-          <span class="nexa-progress__value" aria-hidden="true">{{ valueText() }}</span>
+        @if (shownAt() === "top") {
+          <ng-container [ngTemplateOutlet]="valueTemplate" />
         }
       </div>
+    }
+    @if (shownAt() === "floating-top") {
+      <ng-container [ngTemplateOutlet]="valueTemplate" />
     }
     <div
       class="nexa-progress__track"
@@ -89,6 +98,9 @@ abstract class ProgressBase {
       }
       <div class="nexa-progress__bar" [style.transform]="indeterminate() ? null : barTransform()"></div>
     </div>
+    @if (shownAt() && shownAt() !== "top" && shownAt() !== "floating-top") {
+      <ng-container [ngTemplateOutlet]="valueTemplate" />
+    }
   `,
 })
 export class NexaProgress extends ProgressBase {
@@ -98,6 +110,8 @@ export class NexaProgress extends ProgressBase {
   readonly animated = input(false, { transform: booleanAttribute });
   /** A second, lighter bar (e.g. how much of a video has downloaded). Same scale as value. */
   readonly buffer = input<number | null, unknown>(null, { transform: optionalNumber });
+  /** Where the value is shown. "floating": in a small box that goes along with the end of the bar. */
+  readonly valuePosition = input<ProgressValuePosition>();
   /** Visible label above the bar; also its accessible name. */
   readonly label = input<string>();
   /** Accessible name when there is no visible label. */
@@ -114,7 +128,15 @@ export class NexaProgress extends ProgressBase {
     striped: this.striped(),
     animated: this.animated(),
     buffer: this.buffer(),
+    valuePosition: this.valuePosition(),
   }));
+  /** Where the value is, or null when there is none. */
+  protected readonly shownAt = computed(() =>
+    this.showValue() && this.valueText() !== null ? this.resolved().valuePosition : null,
+  );
+  protected readonly at = computed(() =>
+    this.shownAt()?.startsWith("floating") ? `${this.percent()}%` : null,
+  );
   protected readonly className = computed(() => getProgressClassName(this.options()));
   protected readonly attrs = computed(() =>
     getProgressAttributes(this.options(), this.valueText(), this.label() ? this.labelId : null),

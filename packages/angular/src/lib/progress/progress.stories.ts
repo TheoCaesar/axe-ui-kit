@@ -1,4 +1,4 @@
-import { PROGRESS_COLORS, PROGRESS_SIZES } from "@nexa-ui/core";
+import { PROGRESS_COLORS, PROGRESS_SIZES, PROGRESS_VALUE_POSITIONS } from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@analogjs/storybook-angular";
 import { NexaCircularProgress, NexaProgress } from "./progress";
 
@@ -12,6 +12,7 @@ type Args = {
   animated: boolean;
   buffer: number | null;
   showValue: boolean;
+  valuePosition: (typeof PROGRESS_VALUE_POSITIONS)[number];
 };
 
 const meta: Meta<Args> = {
@@ -26,17 +27,19 @@ const meta: Meta<Args> = {
     animated: false,
     buffer: null,
     showValue: true,
+    valuePosition: "top",
   },
   argTypes: {
     size: { control: "select", options: PROGRESS_SIZES },
     color: { control: "select", options: PROGRESS_COLORS },
+    valuePosition: { control: "select", options: PROGRESS_VALUE_POSITIONS },
     value: { control: { type: "range", min: 0, max: 100 } },
   },
   render: (args) => ({
     props: args,
     moduleMetadata: { imports: [NexaProgress] },
     template: `<div style="width: 360px"><nexa-progress [label]="label" [value]="value" [max]="max" [size]="size"
-      [color]="color" [striped]="striped" [animated]="animated" [buffer]="buffer" [showValue]="showValue" /></div>`,
+      [color]="color" [striped]="striped" [animated]="animated" [buffer]="buffer" [showValue]="showValue" [valuePosition]="valuePosition" /></div>`,
   }),
 };
 
@@ -49,6 +52,20 @@ export const Large: Story = { args: { size: "lg" } };
 export const Success: Story = { args: { color: "success", value: 100 } };
 export const StripedAndAnimated: Story = { args: { striped: true, animated: true, size: "lg" } };
 export const Buffer: Story = { args: { label: "Video", value: 30, buffer: 65 } };
+
+/** The number at the end, below, or in a label that moves along with the bar. */
+export const ValuePositions: Story = {
+  render: (args) => ({
+    props: { ...args, positions: PROGRESS_VALUE_POSITIONS },
+    moduleMetadata: { imports: [NexaProgress] },
+    template: `<div style="display: grid; gap: 32px; width: 360px">
+      @for (position of positions; track position) {
+        <nexa-progress [label]="position" [value]="value" [size]="size" [color]="color" [showValue]="showValue"
+          [valuePosition]="position" />
+      }
+    </div>`,
+  }),
+};
 
 export const Circular: Story = {
   render: () => ({

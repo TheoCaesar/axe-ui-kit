@@ -1,0 +1,514 @@
+/*
+ * Chart styles, for every chart. Class names come from @nexa-ui/core
+ * (getChartClassName and the `part` of each mark). A mark gets its colour in
+ * --_c. The size of text in the drawing is in px, as the core calculates with it.
+ */
+
+.nexa-chart,
+.nexa-chart *,
+.nexa-chart *::before {
+  box-sizing: border-box;
+}
+
+.nexa-chart {
+  /* What is behind the marks: rings around dots, and the gaps in them. */
+  --_behind: var(--nexa-color-behind, var(--nexa-color-page));
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexa-space-3);
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: var(--nexa-space-panel);
+  border-radius: var(--nexa-radius-md);
+  background: var(--nexa-color-panel);
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+  font-size: var(--nexa-font-size-sm);
+}
+.nexa-chart--bordered {
+  padding: max(var(--nexa-space-panel), var(--nexa-space-4));
+  border: 1px solid var(--nexa-color-border);
+}
+
+.nexa-chart__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--nexa-space-3);
+}
+.nexa-chart__label {
+  font-weight: var(--nexa-font-weight-semibold);
+}
+.nexa-chart__table-button {
+  margin-inline-start: auto;
+  padding: var(--nexa-space-1) var(--nexa-space-2);
+  border: 0;
+  border-radius: var(--nexa-radius-sm);
+  background: var(--nexa-color-surface-muted);
+  color: inherit;
+  font: inherit;
+  font-size: var(--nexa-font-size-xs);
+  cursor: pointer;
+}
+.nexa-chart__table-button:hover {
+  background: var(--nexa-color-secondary);
+}
+
+.nexa-chart__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexa-space-3);
+  min-width: 0;
+}
+.nexa-chart--legend-top .nexa-chart__legend {
+  order: -1;
+}
+
+/* ---------- The drawing ---------- */
+
+.nexa-chart__plot {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  border-radius: var(--nexa-radius-sm);
+  /* Up and down scrolls the page; sideways goes from value to value. */
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.nexa-chart__plot:focus {
+  outline: none;
+}
+.nexa-chart__plot:focus-visible,
+.nexa-chart button:focus-visible,
+.nexa-chart__table-scroll:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 2px;
+}
+.nexa-chart__svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  /* Numbers and time go from left to right, also on a page in Arabic. */
+  direction: ltr;
+}
+.nexa-chart__svg path,
+.nexa-chart__svg text {
+  transition: opacity var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
+}
+/* Another series is pointed at in the legend. */
+.nexa-chart__svg .nexa-chart__dim {
+  opacity: 0.18;
+}
+
+/* Filled marks */
+.nexa-chart__bar,
+.nexa-chart__slice,
+.nexa-chart__cell,
+.nexa-chart__candle,
+.nexa-chart__range,
+.nexa-chart__outlier {
+  fill: var(--_c);
+}
+.nexa-chart__slice {
+  fill-rule: evenodd;
+}
+.nexa-chart__cell-empty {
+  fill: none;
+  stroke: var(--nexa-color-border);
+  stroke-dasharray: 2 3;
+}
+.nexa-chart__area {
+  fill: var(--_c);
+  fill-opacity: 0.14;
+}
+.nexa-chart__area-stacked {
+  fill: var(--_c);
+  fill-opacity: 0.5;
+}
+.nexa-chart__area[data-pattern],
+.nexa-chart__area-stacked[data-pattern] {
+  fill-opacity: 0.45;
+}
+.nexa-chart__volume {
+  fill: var(--_c);
+  fill-opacity: 0.4;
+}
+.nexa-chart__bubble {
+  fill: var(--_c);
+  fill-opacity: 0.55;
+  stroke: var(--_c);
+  stroke-width: 1.5px;
+}
+
+/* Lines */
+.nexa-chart__line,
+.nexa-chart__trend,
+.nexa-chart__wick,
+.nexa-chart__whisker,
+.nexa-chart__median,
+.nexa-chart__box,
+.nexa-chart__candle-open {
+  fill: none;
+  stroke: var(--_c);
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nexa-chart__trend {
+  stroke-width: 1.5px;
+  stroke-dasharray: 6 4;
+}
+.nexa-chart__wick,
+.nexa-chart__whisker,
+.nexa-chart__candle-open {
+  stroke-width: 1.5px;
+  stroke-linecap: butt;
+}
+.nexa-chart__box {
+  fill: var(--_c);
+  fill-opacity: 0.22;
+  stroke-width: 1.5px;
+}
+.nexa-chart__median {
+  stroke-width: 3px;
+  stroke-linecap: butt;
+}
+.nexa-chart__dot,
+.nexa-chart__dot-active {
+  fill: var(--_c);
+  stroke: var(--_behind);
+  stroke-width: 2px;
+  paint-order: stroke;
+}
+
+/* Gauges. The thickness comes from the size of the chart. */
+.nexa-chart__ring,
+.nexa-chart__ring-flat,
+.nexa-chart__track,
+.nexa-chart__track-flat {
+  fill: none;
+  stroke: var(--_c);
+  stroke-width: var(--_w);
+}
+.nexa-chart__ring,
+.nexa-chart__track {
+  stroke-linecap: round;
+}
+.nexa-chart__track,
+.nexa-chart__track-flat {
+  stroke: color-mix(in oklab, var(--_c) 20%, var(--nexa-color-surface-muted));
+}
+.nexa-chart__ring-outline {
+  fill: none;
+  stroke: var(--nexa-color-text);
+  stroke-width: 1.5px;
+}
+.nexa-chart__needle {
+  fill: var(--nexa-color-text);
+}
+.nexa-chart__target {
+  fill: none;
+  stroke: var(--nexa-color-text);
+  stroke-width: 3px;
+}
+
+/* Around the data */
+.nexa-chart__grid,
+.nexa-chart__axis,
+.nexa-chart__connector,
+.nexa-chart__crosshair,
+.nexa-chart__reference {
+  fill: none;
+  stroke: color-mix(in srgb, var(--nexa-color-text) 11%, transparent);
+  stroke-width: 1px;
+}
+.nexa-chart__axis,
+.nexa-chart__connector {
+  stroke: color-mix(in srgb, var(--nexa-color-text) 38%, transparent);
+}
+.nexa-chart__crosshair {
+  stroke: color-mix(in srgb, var(--nexa-color-text) 55%, transparent);
+}
+.nexa-chart__reference {
+  stroke: var(--nexa-color-text-muted);
+  stroke-width: 1.5px;
+  stroke-dasharray: 6 4;
+}
+.nexa-chart__band-active {
+  fill: var(--nexa-color-text);
+  fill-opacity: 0.07;
+}
+.nexa-chart__outline {
+  fill: none;
+  stroke: var(--nexa-color-text);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+/* Texts */
+.nexa-chart__svg text {
+  fill: var(--nexa-color-text-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  dominant-baseline: central;
+}
+.nexa-chart__svg .nexa-chart__category {
+  fill: var(--nexa-color-text);
+}
+.nexa-chart__svg .nexa-chart__tick-small {
+  font-size: 10px;
+}
+.nexa-chart__svg .nexa-chart__axis-title {
+  font-weight: var(--nexa-font-weight-medium);
+}
+.nexa-chart__svg .nexa-chart__value,
+.nexa-chart__svg .nexa-chart__reference-label,
+.nexa-chart__svg .nexa-chart__bubble-label {
+  fill: var(--nexa-color-text);
+  font-size: 11px;
+  font-weight: var(--nexa-font-weight-medium);
+}
+/* It may cross a bar or a line of the grid. */
+.nexa-chart__svg .nexa-chart__reference-label,
+.nexa-chart__svg .nexa-chart__tick-small {
+  stroke: var(--_behind);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.nexa-chart__svg .nexa-chart__value-strong {
+  fill: var(--nexa-color-text);
+  font-size: 14px;
+  font-weight: var(--nexa-font-weight-semibold);
+}
+.nexa-chart__svg .nexa-chart__center-value,
+.nexa-chart__svg .nexa-chart__center-value-small {
+  fill: var(--nexa-color-text);
+  font-size: 28px;
+  font-variant-numeric: normal;
+  font-weight: var(--nexa-font-weight-semibold);
+}
+.nexa-chart__svg .nexa-chart__center-value-small {
+  font-size: 18px;
+}
+.nexa-chart__svg .nexa-chart__center-label {
+  font-size: 13px;
+}
+/* On a colour: black on a light one and white on a dark one. */
+.nexa-chart__svg .nexa-chart__inside {
+  fill: #ffffff;
+  fill: oklch(from var(--_c) clamp(0, (0.64 - l) * 1000, 1) 0 0);
+  font-size: 11px;
+  font-weight: var(--nexa-font-weight-medium);
+}
+
+/* Textures */
+.nexa-chart__pattern-fill {
+  fill: var(--_c);
+}
+.nexa-chart__pattern-lines {
+  fill: none;
+  stroke: var(--_behind);
+  stroke-opacity: 0.75;
+  stroke-width: 1.5px;
+}
+
+.nexa-chart__empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--nexa-radius-sm);
+  background: var(--nexa-color-surface-muted);
+  color: var(--nexa-color-text-muted);
+}
+
+/* ---------- Details ---------- */
+
+.nexa-chart__tooltip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: max-content;
+  max-width: min(18rem, 100%);
+  padding: var(--nexa-space-2) var(--nexa-space-3);
+  border: 1px solid var(--nexa-color-border);
+  border-radius: var(--nexa-radius-sm);
+  background: var(--nexa-color-surface-raised);
+  box-shadow: var(--nexa-shadow-md);
+  color: var(--nexa-color-text);
+  font-size: var(--nexa-font-size-xs);
+  line-height: 1.5;
+  /* The pointer goes through it, to the chart. */
+  pointer-events: none;
+}
+.nexa-chart__tooltip-title {
+  margin-bottom: var(--nexa-space-1);
+  font-weight: var(--nexa-font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+.nexa-chart__tooltip-title:last-child {
+  margin-bottom: 0;
+}
+.nexa-chart__detail {
+  display: flex;
+  align-items: center;
+  gap: var(--nexa-space-2);
+}
+.nexa-chart__detail-key {
+  flex: none;
+  width: 0.75rem;
+  height: 0.1875rem;
+  border-radius: var(--nexa-radius-full);
+  background: var(--_c);
+}
+.nexa-chart__detail-label {
+  color: var(--nexa-color-text-muted);
+}
+.nexa-chart__detail-value {
+  margin-inline-start: auto;
+  padding-inline-start: var(--nexa-space-3);
+  font-weight: var(--nexa-font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+.nexa-chart__detail-label:empty + .nexa-chart__detail-value {
+  margin-inline-start: 0;
+  padding-inline-start: 0;
+}
+
+/* ---------- Legend ---------- */
+
+.nexa-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nexa-space-1) var(--nexa-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--nexa-font-size-xs);
+}
+.nexa-chart__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nexa-space-2);
+  min-height: 1.5rem;
+  padding: 0 var(--nexa-space-1);
+  border: 0;
+  border-radius: var(--nexa-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+button.nexa-chart__legend-item {
+  cursor: pointer;
+}
+button.nexa-chart__legend-item:hover {
+  background: var(--nexa-color-surface-muted);
+}
+.nexa-chart__legend-item[aria-pressed="false"] {
+  color: var(--nexa-color-text-muted);
+  text-decoration: line-through;
+}
+.nexa-chart__legend-item[aria-pressed="false"] .nexa-chart__key {
+  opacity: 0.35;
+}
+.nexa-chart__key {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  overflow: visible;
+}
+.nexa-chart__key--line {
+  width: 1.5rem;
+}
+.nexa-chart__scale {
+  display: flex;
+  align-items: center;
+  gap: var(--nexa-space-2);
+  color: var(--nexa-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.nexa-chart__scale-bar {
+  width: 8rem;
+  height: 0.625rem;
+  border-radius: var(--nexa-radius-sm);
+  background: linear-gradient(to right, var(--_colors));
+}
+[dir="rtl"] .nexa-chart__scale-bar {
+  scale: -1 1;
+}
+
+/* Next to the drawing, where there is room for it. */
+.nexa-chart--legend-right {
+  container-type: inline-size;
+}
+@container (min-width: 26rem) {
+  .nexa-chart--legend-right .nexa-chart__body {
+    flex-direction: row;
+    align-items: center;
+  }
+  .nexa-chart--legend-right .nexa-chart__legend {
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: 40%;
+  }
+}
+
+/* ---------- Table ---------- */
+
+.nexa-chart__table-scroll {
+  overflow: auto;
+  border-radius: var(--nexa-radius-sm);
+}
+.nexa-chart__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--nexa-font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+.nexa-chart__table :is(th, td) {
+  padding: var(--nexa-space-2) var(--nexa-space-3);
+  border-bottom: 1px solid var(--nexa-color-border);
+  text-align: end;
+  white-space: nowrap;
+}
+.nexa-chart__table :is(th, td):first-child {
+  text-align: start;
+}
+.nexa-chart__table th {
+  font-weight: var(--nexa-font-weight-semibold);
+}
+.nexa-chart__table tbody th {
+  font-weight: var(--nexa-font-weight-medium);
+}
+.nexa-chart__table thead th {
+  position: sticky;
+  top: 0;
+  background: var(--nexa-color-surface-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexa-chart__svg path,
+  .nexa-chart__svg text {
+    transition: none;
+  }
+}
+/* Windows can replace all colours. The marks keep theirs, or everything would look the same. */
+@media (forced-colors: active) {
+  .nexa-chart__svg,
+  .nexa-chart__key,
+  .nexa-chart__detail-key,
+  .nexa-chart__scale-bar {
+    forced-color-adjust: none;
+  }
+  .nexa-chart__svg text {
+    fill: CanvasText;
+  }
+}

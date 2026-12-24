@@ -27,6 +27,11 @@ export interface ThemeOptions {
    * colour. In the dark theme, opacity makes the tint of the page weaker.
    */
   page?: string;
+  /**
+   * Colours for charts, up to 8. Without them, charts start with the default colour that is closest to `primary`.
+   * With fewer than 8, default colours that look different fill the rest.
+   */
+  charts?: readonly string[];
   /** Own colours for the dark theme. Without them, they are made from those of the light theme. */
   dark?: { primary?: string; accent?: string; page?: string };
   /**
@@ -309,6 +314,47 @@ function statusShades(mode: Mode, page: Record<ColorName, string>): Colors {
   return { ...colors, danger };
 }
 
+const CHART_SLOTS = [1, 2, 3, 4, 5, 6, 7, 8] as const;
+const hueGap = (one: number, other: number) => Math.abs(((one - other + 540) % 360) - 180);
+
+const CHART_HUES = CHART_SLOTS.map((slot) => toOklch(defaults.light[`chart-${slot}`]).h);
+
+/**
+ * The colours of charts. The default list may start anywhere: neighbours stay easy to tell apart. So a theme starts
+ * where its own colour is. A colour that is too weak on this page moves a little.
+ */
+function chartColors(options: ThemeOptions, mode: Mode, page: Record<ColorName, string>): Colors {
+  const list = CHART_SLOTS.map((slot) => defaults[mode][`chart-${slot}`]);
+  // Black and grey have no hue to look for.
+  const brand = [options.primary, options.accent].find((one) => one && toOklch(one).c >= 0.04);
+  const hue = brand ? toOklch(brand).h : undefined;
+  const first =
+    hue === undefined
+      ? 0
+      : CHART_HUES.reduce(
+          (best, one, i) => (hueGap(one, hue) < hueGap(CHART_HUES[best]!, hue) ? i : best),
+          0,
+        );
+  let colors = [...list.slice(first), ...list.slice(0, first)];
+  if (options.charts?.length) {
+    const own = options.charts.slice(0, 8);
+    const taken = own.map((one) => toOklch(one)).filter((one) => one.c >= 0.04);
+    const far = (color: string) => Math.min(180, ...taken.map((one) => hueGap(one.h, toOklch(color).h)));
+    colors = [...own.map((one) => toHex(parseColor(one))), ...[...colors].sort((a, b) => far(b) - far(a))];
+  }
+  const on = [page.surface, page["surface-raised"], page.page];
+  const visible = apartFrom(LINE, ...on);
+  return Object.fromEntries(
+    CHART_SLOTS.map((slot, i) => {
+      const color = colors[i]!;
+      return [
+        `chart-${slot}`,
+        visible(color) ? color : shift(toOklch(color), mode === "light" ? -0.01 : 0.01, visible),
+      ];
+    }),
+  );
+}
+
 function shadowsFor(style: ThemeShadows, primary: string, mode: Mode): ThemeTokens["shadow"] {
   if (style === "default") return undefined;
   const line = "0 0 0 1px var(--nexa-color-border)";
@@ -346,6 +392,7 @@ function colorsFor(mode: Mode, options: ThemeOptions): Colors {
   const colors: Colors = {
     ...base,
     ...statusShades(mode, page),
+    ...chartColors(options, mode, page),
     primary: primary.main,
     "primary-hover": primary.hover,
     "primary-contrast": primary.contrast,
@@ -481,6 +528,10 @@ export function checkContrast(theme: Theme): ContrastCheck[] {
       [name, "surface", LINE],
     );
     if (page) pairs.push([`${name}-text`, "page", TEXT], [name, "page", LINE]);
+  }
+  for (const slot of CHART_SLOTS) {
+    pairs.push([`chart-${slot}`, "surface", LINE]);
+    if (page) pairs.push([`chart-${slot}`, "page", LINE]);
   }
   pairs.push(["focus", "surface", LINE]);
   if (page) pairs.push(["focus", "page", LINE]);
