@@ -2759,3 +2759,18 @@ pnpm turbo run build test lint check-types build-storybook --concurrency=3
 git add docs/BUILD_LOG.md
 git commit -m "Build log: getting 0.2.0 ready" -- docs/BUILD_LOG.md
 ```
+
+## Step 75. 0.2.0 is on npm
+
+**What:** GitHub published 0.2.0 of all four packages on 24 December 2026, the first automatic release.
+
+**What went wrong first:** the upload failed twice with `404 Not Found`. On npm, the trusted publisher said `release.yaml`, but the
+file is `release.yml`. So npm didn't recognise GitHub, and answers "not found" to anyone it doesn't recognise. After correcting it,
+**Re-run failed jobs** was enough. This is now in step 8b of [PUBLISHING.md](PUBLISHING.md).
+
+**Check:** new React and Angular apps installed 0.2.0 from npm, built, and showed all 136 examples of the docs site without errors.
+npm also confirmed the signatures of what was installed:
+
+```powershell
+npm audit signatures
+```

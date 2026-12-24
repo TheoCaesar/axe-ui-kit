@@ -5,18 +5,18 @@ and every later one. Checked against the npm, pnpm and Changesets docs on 23 Dec
 
 ## Where things stand
 
-Version 0.1.0 of all four packages went live on 23 December 2026.
+Version 0.2.0 of all four packages went live on 24 December 2026. It is the first one that GitHub published.
 
-| Step                                        | Who    | Status                                                     |
-| ------------------------------------------- | ------ | ---------------------------------------------------------- |
-| 1. Create an npm account                    | You    | Done                                                       |
-| 2. Create the free organization `nexa-ui`   | You    | Done                                                       |
-| 3. Turn on two-factor sign-in               | You    | Needed for step 8, so check that it's on                   |
-| 4. Prepare the packages (names, licence, …) | Claude | Done                                                       |
-| 5. Check the packages                       | Claude | Done, see step 58 of the [build log](BUILD_LOG.md)         |
-| 6. Push to GitHub and see the checks pass   | You    | Done                                                       |
-| 7. Publish version 0.1.0                    | You    | Done                                                       |
-| 8. Let GitHub publish later versions        | Both   | Step 8a: done. Step 8b: **to do**, at the release of 0.2.0 |
+| Step                                        | Who    | Status                                             |
+| ------------------------------------------- | ------ | -------------------------------------------------- |
+| 1. Create an npm account                    | You    | Done                                               |
+| 2. Create the free organization `nexa-ui`   | You    | Done                                               |
+| 3. Turn on two-factor sign-in               | You    | Needed for step 8, so check that it's on           |
+| 4. Prepare the packages (names, licence, …) | Claude | Done                                               |
+| 5. Check the packages                       | Claude | Done, see step 58 of the [build log](BUILD_LOG.md) |
+| 6. Push to GitHub and see the checks pass   | You    | Done                                               |
+| 7. Publish version 0.1.0                    | You    | Done                                               |
+| 8. Let GitHub publish later versions        | Both   | Done. Step 8c is optional                          |
 
 **Releasing a new version?** Go to [Releasing later versions](#releasing-later-versions). Steps 1 to 7 explain how the first
 release was made.
@@ -241,7 +241,7 @@ At 0.2.0 it was `release.yaml` instead of `release.yml`.
 
 ### c. Afterwards, for more safety
 
-When a package has had one automatic release, set it to **Require two-factor authentication and disallow tokens**, on the same
+When a package has had one automatic release, set it to **Require two-factor authentication and disallow bypass 2fa tokens**, on the same
 page. Then nobody can publish it with a stolen token. GitHub's way in keeps working.
 
 If you ever rename the GitHub repo or `release.yml`, change it on npm too, and the repo also in every `package.json`.
