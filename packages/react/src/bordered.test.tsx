@@ -1,6 +1,26 @@
 import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-import { Accordion, Alert, Avatar, AvatarGroup, Badge, Calendar, Chip, ChipGroup } from "./index";
+import {
+  Accordion,
+  Alert,
+  Avatar,
+  AvatarGroup,
+  Badge,
+  Calendar,
+  Chip,
+  ChipGroup,
+  Collapsible,
+  CookieNotice,
+  Countdown,
+  FeedbackPrompt,
+  Image,
+  Kbd,
+  ScrollArea,
+  SiteBanner,
+  StatusIndicator,
+  StickyBar,
+  ThemeSwitch,
+} from "./index";
 
 afterEach(cleanup);
 
@@ -12,6 +32,17 @@ describe("bordered", () => {
     ["badge", <Badge key="a" bordered />],
     ["calendar", <Calendar key="a" bordered />],
     ["chip", <Chip key="a" bordered />],
+    ["collapsible", <Collapsible key="a" bordered label="Details" />],
+    ["cookie-notice", <CookieNotice key="a" bordered open />],
+    ["countdown", <Countdown key="a" bordered to={0} />],
+    ["feedback", <FeedbackPrompt key="a" bordered />],
+    ["image", <Image key="a" bordered src="/a.png" alt="" />],
+    ["kbd", <Kbd key="a" bordered />],
+    ["scroll-area", <ScrollArea key="a" bordered />],
+    ["site-banner", <SiteBanner key="a" bordered />],
+    ["status", <StatusIndicator key="a" bordered />],
+    ["sticky-bar", <StickyBar key="a" bordered />],
+    ["theme-switch", <ThemeSwitch key="a" bordered />],
   ])("works on %s and stays out of the HTML", (name, element) => {
     const { container } = render(element);
     expect(container.querySelector(`.nexa-${name}--bordered`)).not.toBeNull();

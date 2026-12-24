@@ -1,0 +1,22 @@
+/*
+ * What BackButton, CloseButton, MoreButton and CopyButton add to a Button.
+ */
+
+/* Three dots are three very short lines; a thicker line makes them round and clear. */
+.nexa-more-button > svg {
+  stroke-width: 3.5;
+}
+/* Back points the other way where people read from right to left. */
+[dir="rtl"] .nexa-back-button > svg {
+  transform: scaleX(-1);
+}
+.nexa-copy-button[data-status="copied"] > svg {
+  color: var(--nexa-color-success-text);
+}
+.nexa-copy-button[data-status="error"] > svg {
+  color: var(--nexa-color-danger-text);
+}
+/* On a coloured button the icon keeps the colour of the text. */
+.nexa-copy-button:is(.nexa-button--primary, .nexa-button--danger) > svg {
+  color: inherit;
+}

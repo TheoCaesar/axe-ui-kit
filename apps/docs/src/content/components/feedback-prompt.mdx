@@ -1,0 +1,32 @@
+---
+title: Feedback prompt
+description: Asks if something was helpful, with thumbs or faces, and then why.
+group: Feedback
+react: [FeedbackPrompt]
+angular: [NexaFeedbackPrompt]
+keywords: [rating, survey, helpful, thumbs, smiley, nps, csat, comment]
+wide: true
+---
+
+You get the answer in two steps: the rating at once, and the comment when it is sent. So you also know something about the people who
+don't write a comment.
+
+## Examples
+
+### Below an article
+
+`inline` is one line, and without `comment` it is done after one press.
+
+<Example name="feedback-prompt/inline" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves through the ratings, the field and "Send" |
+| <kbd>Enter</kbd> or <kbd>Space</kbd> | Chooses a rating |
+
+## Accessibility
+
+- Every face has a name for screen readers, from "Bad" to "Great".
+- The thanks at the end are read out.

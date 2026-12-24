@@ -3,8 +3,10 @@ import {
   AccordionItem,
   AccordionTrigger,
   Alert,
+  AnimatedNumber,
   Avatar,
   AvatarGroup,
+  BackButton,
   Badge,
   Breadcrumb,
   Button,
@@ -16,20 +18,31 @@ import {
   CardTitle,
   Checkbox,
   Chip,
+  CloseButton,
   CodeInput,
+  Collapsible,
   ColorPicker,
   Combobox,
+  CopyButton,
+  Countdown,
   DatePicker,
   DateRangePicker,
   Divider,
   EmptyState,
-  FileUpload,
-  FormField,
-  Input,
   EventCalendar,
+  FeedbackPrompt,
+  FileUpload,
+  FloatingActionButton,
+  FormField,
+  InlineEdit,
+  Input,
   Kanban,
+  Kbd,
+  Link,
   List,
   ListItem,
+  Loader,
+  MoreButton,
   Navbar,
   NavbarBrand,
   NavbarLink,
@@ -41,32 +54,41 @@ import {
   Radio,
   RadioGroup,
   Rating,
+  ReadingProgress,
+  ScrollArea,
+  Scrollspy,
   Select,
   Sidebar,
   SidebarContent,
   SidebarGroup,
   SidebarItem,
   SidebarLayout,
+  SiteBanner,
   Skeleton,
   Slider,
   Spinner,
   Stat,
+  StatusIndicator,
   Step,
   Stepper,
   StepperList,
+  StoreButton,
   Switch,
   Tabs,
   TabsList,
   TabsTrigger,
   TagsInput,
   Textarea,
+  ThemeSwitch,
   Timeline,
   TimelineItem,
   TimePicker,
   ToggleGroup,
   ToggleGroupItem,
   TreeView,
+  TruncatedText,
 } from "@nexa-ui/react";
+import { hills } from "../examples/image/pictures";
 import type { CSSProperties, ReactNode } from "react";
 
 /** Things that only show after a click are drawn by hand, with the same classes and colours. */
@@ -490,5 +512,159 @@ export const previews: Record<string, () => ReactNode> = {
         { value: "done", title: "Done", cards: [{ value: "c", title: "Logo" }] },
       ]}
     />
+  ),
+  "animated-number": () => (
+    <AnimatedNumber value={12500} suffix="+" locale="en" style={{ fontSize: "2rem" }} />
+  ),
+  collapsible: () => (
+    <Wide>
+      <Collapsible label="Shipping" variant="subtle" size="sm" defaultOpen>
+        Two working days.
+      </Collapsible>
+    </Wide>
+  ),
+  "cookie-notice": () => (
+    <Panel>
+      <strong>Cookies on this site</strong>
+      <div className="demo-row">
+        <Button size="sm">Accept</Button>
+        <Button size="sm">Refuse</Button>
+      </div>
+    </Panel>
+  ),
+  "copy-button": () => <CopyButton value="" />,
+  countdown: () => (
+    <Countdown to={0} units={["hour", "minute", "second"]} size="sm" locale="en" completed={undefined} />
+  ),
+  "error-page": () => (
+    <div style={{ textAlign: "center" }}>
+      <strong style={{ fontSize: "1.75rem" }}>404</strong>
+      <div>We can't find this page</div>
+    </div>
+  ),
+  "feedback-prompt": () => <FeedbackPrompt variant="inline" />,
+  "floating-action-button": () => <FloatingActionButton label="Add" position="static" />,
+  image: () => <img src={hills} alt="" style={{ width: "10rem", borderRadius: "var(--nexa-radius-md)" }} />,
+  "infinite-scroll": () => (
+    <Panel>
+      {bar("100%")}
+      {bar("80%")}
+      <Loader label="Loading more…" showLabel size="sm" />
+    </Panel>
+  ),
+  "inline-edit": () => <InlineEdit label="Name" defaultValue="Summer campaign" />,
+  kbd: () => <Kbd keys="mod+k" size="lg" />,
+  link: () => <Link href="#">See our prices</Link>,
+  loader: () => <Loader size="lg" label="" />,
+  "loading-overlay": () => (
+    <Panel>
+      {bar("100%")}
+      <Loader label="Saving…" showLabel />
+      {bar("100%")}
+    </Panel>
+  ),
+  "offline-banner": () => (
+    <div className="nexa-offline nexa-offline--static">
+      <div className="nexa-offline__bar">You are offline</div>
+    </div>
+  ),
+  "reading-progress": () => (
+    <Panel>
+      <ReadingProgress position="static" style={{ "--nexa-progress": 0.6 } as CSSProperties} />
+      {bar("100%")}
+      {bar("90%")}
+      {bar("70%")}
+    </Panel>
+  ),
+  "relative-time": () => <span>Saved 5 minutes ago</span>,
+  "scroll-area": () => (
+    <Wide>
+      <ScrollArea maxHeight="5rem" hint="fade" label="Rules">
+        Be kind, say what you mean, and leave the kitchen as you found it. If something breaks, tell somebody.
+      </ScrollArea>
+    </Wide>
+  ),
+  "scroll-to-top": () => (
+    <FloatingActionButton
+      label="Back to top"
+      position="static"
+      color="surface"
+      icon={
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M12 19V5M5 12l7-7 7 7" />
+        </svg>
+      }
+    />
+  ),
+  scrollspy: () => (
+    <Scrollspy
+      size="sm"
+      title="On this page"
+      items={[
+        { value: "a", label: "Install" },
+        { value: "b", label: "Pick a theme" },
+        { value: "c", label: "Get help" },
+      ]}
+    />
+  ),
+  "show-more": () => (
+    <Wide>
+      <TruncatedText lines={2}>
+        The harbour was quiet that morning. The boats that had left were small dots.
+      </TruncatedText>
+      <Link href="#">Show more</Link>
+    </Wide>
+  ),
+  "site-banner": () => (
+    <div style={{ width: "14rem" }}>
+      <SiteBanner>Our new office is open</SiteBanner>
+    </div>
+  ),
+  "skip-link": () => <Button size="sm">Skip to content</Button>,
+  "status-indicator": () => (
+    <div className="demo-row">
+      <StatusIndicator color="success">Online</StatusIndicator>
+      <StatusIndicator color="danger" variant="subtle" icon>
+        Down
+      </StatusIndicator>
+    </div>
+  ),
+  "sticky-bar": () => (
+    <Panel>
+      {bar("100%")}
+      {bar("60%")}
+      <div className="demo-row" style={{ justifyContent: "end" }}>
+        <Button size="sm" variant="secondary">
+          Cancel
+        </Button>
+        <Button size="sm">Save</Button>
+      </div>
+    </Panel>
+  ),
+  "store-button": () => <StoreButton store="app-store" href="#" />,
+  "theme-switch": () => <ThemeSwitch storageKey={null} defaultMode="light" target={null} />,
+  tour: () => (
+    <Panel>
+      <strong>Search</strong>
+      <span>Find people here.</span>
+      <div className="demo-row">
+        <span>1 of 3</span>
+        <Button size="sm">Next</Button>
+      </div>
+    </Panel>
+  ),
+  "utility-buttons": () => (
+    <div className="demo-row">
+      <BackButton />
+      <CloseButton />
+      <MoreButton />
+    </div>
   ),
 };

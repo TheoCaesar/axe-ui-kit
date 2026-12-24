@@ -1,0 +1,49 @@
+---
+title: Theme switch
+description: Lets people choose light, dark, or what their computer says. It remembers the choice.
+group: Inputs
+react: [ThemeSwitch]
+angular: [NexaThemeSwitch]
+keywords: [dark mode, light mode, system, color scheme, appearance, toggle]
+---
+
+It sets `data-nexa-theme` on `<html>`, and every component follows. Two switches on one page never disagree, and other tabs follow too.
+
+## Examples
+
+### Only one part of the page
+
+`target` is the element that gets the theme. `storageKey` is off here, so the example doesn't change your choice for a real page.
+
+<Example name="theme-switch/target" />
+
+### No white flash
+
+The browser draws the page before your app starts. So put a small script in the `<head>`. `getThemeInitScript()` from `@nexa-ui/core`
+gives you the text of it. It reads the same choice and sets the theme at once.
+
+### Your own switch
+
+<div class="for-react">
+
+`useTheme()` gives `mode`, `theme` and `setMode`, for a switch you make yourself.
+
+</div>
+<div class="for-angular">
+
+`injectTheme()` gives `mode`, `theme` and `setMode`, for a switch you make yourself.
+
+</div>
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves to the switch |
+| <kbd>←</kbd> and <kbd>→</kbd> | Choose another one (`segmented`) |
+| <kbd>Enter</kbd> or <kbd>Space</kbd> | Goes to the next one (`toggle`) |
+
+## Accessibility
+
+- `segmented` is a group of real radio buttons. The words are there for screen readers, also when you see only icons.
+- `toggle` says in its name which one is on, such as "Theme: Dark".

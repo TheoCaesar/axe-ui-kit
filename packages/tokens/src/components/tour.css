@@ -1,0 +1,155 @@
+/*
+ * Tour styles.
+ */
+
+.nexa-tour,
+.nexa-tour * {
+  box-sizing: border-box;
+}
+/* Covers the page, so nothing behind it can be pressed by accident. */
+.nexa-tour {
+  position: fixed;
+  inset: 0;
+  z-index: var(--nexa-z-overlay);
+}
+/* One big shadow around the light makes the rest dark. */
+.nexa-tour__spotlight {
+  position: fixed;
+  border-radius: var(--nexa-radius-md);
+  box-shadow:
+    0 0 0 2px var(--nexa-color-focus),
+    0 0 0 200vmax var(--nexa-color-overlay);
+  pointer-events: none;
+}
+.nexa-tour__spotlight[data-empty] {
+  inset: 0;
+  width: auto !important;
+  height: auto !important;
+  background: var(--nexa-color-overlay);
+  box-shadow: none;
+}
+
+.nexa-tour__panel {
+  --nexa-color-panel: transparent;
+  --nexa-space-panel: 0rem;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(22rem, calc(100vw - 1rem));
+  max-height: calc(100vh - 1rem);
+  padding: var(--nexa-space-4) var(--nexa-space-5);
+  border: 1px solid var(--nexa-color-border);
+  border-radius: var(--nexa-radius-lg);
+  background: var(--nexa-color-surface-raised);
+  box-shadow: var(--nexa-shadow-lg);
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+  font-size: var(--nexa-font-size-sm);
+  line-height: 1.5;
+  animation: nexa-tour-in var(--nexa-motion-duration-normal) var(--nexa-motion-easing);
+}
+.nexa-tour__panel:focus {
+  outline: none;
+}
+.nexa-tour__panel[data-center] {
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+}
+.nexa-tour__panel[data-center] > .nexa-tour__arrow {
+  display: none;
+}
+.nexa-tour__arrow {
+  position: absolute;
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 1px solid var(--nexa-color-border);
+  background: inherit;
+  rotate: 45deg;
+}
+.nexa-tour__panel[data-placement^="top"] > .nexa-tour__arrow {
+  bottom: -0.4375rem;
+  border-width: 0 1px 1px 0;
+}
+.nexa-tour__panel[data-placement^="bottom"] > .nexa-tour__arrow {
+  top: -0.4375rem;
+  border-width: 1px 0 0 1px;
+}
+.nexa-tour__panel[data-placement^="left"] > .nexa-tour__arrow {
+  right: -0.4375rem;
+  border-width: 1px 1px 0 0;
+}
+.nexa-tour__panel[data-placement^="right"] > .nexa-tour__arrow {
+  left: -0.4375rem;
+  border-width: 0 0 1px 1px;
+}
+
+.nexa-tour__title {
+  margin: 0 0 var(--nexa-space-1);
+  padding-inline-end: var(--nexa-space-6);
+  font-size: var(--nexa-font-size-md);
+  font-weight: var(--nexa-font-weight-semibold);
+  line-height: 1.4;
+}
+.nexa-tour__content {
+  color: color-mix(in srgb, var(--nexa-color-text-muted) 60%, var(--nexa-color-text));
+}
+.nexa-tour__footer {
+  display: flex;
+  align-items: center;
+  gap: var(--nexa-space-2);
+  margin-top: var(--nexa-space-4);
+}
+.nexa-tour__progress {
+  margin-inline-end: auto;
+  color: color-mix(in srgb, var(--nexa-color-text-muted) 75%, var(--nexa-color-text));
+  font-size: var(--nexa-font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+.nexa-tour__close {
+  position: absolute;
+  top: var(--nexa-space-3);
+  inset-inline-end: var(--nexa-space-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--nexa-radius-sm);
+  background: transparent;
+  color: color-mix(in srgb, var(--nexa-color-text-muted) 75%, var(--nexa-color-text));
+  cursor: pointer;
+}
+.nexa-tour__close:hover {
+  background: var(--nexa-color-surface-muted);
+  color: var(--nexa-color-text);
+}
+.nexa-tour__close:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 1px;
+}
+.nexa-tour__close > svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+@keyframes nexa-tour-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nexa-tour__panel {
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  .nexa-tour__spotlight {
+    outline: 3px solid Highlight;
+  }
+}

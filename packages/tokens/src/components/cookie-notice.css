@@ -1,0 +1,95 @@
+/*
+ * CookieNotice styles. Class names come from @nexa-ui/core (getCookieNoticeClassName).
+ */
+
+.nexa-cookie-notice,
+.nexa-cookie-notice * {
+  box-sizing: border-box;
+}
+.nexa-cookie-notice {
+  --nexa-color-panel: transparent;
+  --nexa-space-panel: 0rem;
+
+  display: grid;
+  gap: var(--nexa-space-3) var(--nexa-space-6);
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: var(--nexa-space-5);
+  border: 0 solid var(--nexa-color-border);
+  background: var(--nexa-color-surface-raised);
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+  font-size: var(--nexa-font-size-sm);
+  line-height: 1.5;
+}
+.nexa-cookie-notice:focus {
+  outline: none;
+}
+.nexa-cookie-notice__title {
+  margin: 0 0 var(--nexa-space-1);
+  font-size: var(--nexa-font-size-md);
+  font-weight: var(--nexa-font-weight-semibold);
+}
+.nexa-cookie-notice__text {
+  color: color-mix(in srgb, var(--nexa-color-text-muted) 60%, var(--nexa-color-text));
+}
+.nexa-cookie-notice__choices {
+  display: grid;
+  gap: var(--nexa-space-3);
+  padding-block: var(--nexa-space-3);
+  border-block: 1px solid var(--nexa-color-border);
+}
+.nexa-cookie-notice__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nexa-space-2);
+}
+
+.nexa-cookie-notice:not(.nexa-cookie-notice--static) {
+  position: fixed;
+  z-index: var(--nexa-z-overlay);
+  box-shadow: 0 -4px 24px rgb(0 0 0 / 0.22);
+}
+.nexa-cookie-notice--bottom {
+  inset: auto 0 0;
+}
+@media (min-width: 60rem) {
+  .nexa-cookie-notice--bottom:not([data-choosing]) {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+}
+.nexa-cookie-notice:is(.nexa-cookie-notice--bottom-start, .nexa-cookie-notice--bottom-end) {
+  bottom: var(--nexa-space-4);
+  width: min(26rem, calc(100vw - 2 * var(--nexa-space-4)));
+  border-radius: var(--nexa-radius-lg);
+  box-shadow: var(--nexa-shadow-lg);
+}
+.nexa-cookie-notice--bottom-start {
+  inset-inline-start: var(--nexa-space-4);
+}
+.nexa-cookie-notice--bottom-end {
+  inset-inline-end: var(--nexa-space-4);
+}
+.nexa-cookie-notice--static {
+  border-radius: var(--nexa-radius-lg);
+  box-shadow: var(--nexa-shadow-md);
+}
+.nexa-cookie-notice--bordered {
+  border-width: 1px;
+}
+.nexa-cookie-notice--bordered.nexa-cookie-notice--bottom {
+  border-width: 1px 0 0;
+}
+
+@media (forced-colors: active) {
+  .nexa-cookie-notice {
+    border-width: 1px;
+  }
+}
+@media print {
+  .nexa-cookie-notice {
+    display: none;
+  }
+}

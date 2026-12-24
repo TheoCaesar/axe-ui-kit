@@ -444,6 +444,17 @@ kbd {
   max-width: 100%;
 }
 
+/* A box with a theme of its own. */
+.demo-themed {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  padding: 1.5rem;
+  border-radius: var(--nexa-radius-lg);
+  background: var(--nexa-color-surface);
+  color: var(--nexa-color-text);
+}
+
 /* Playground */
 .playground {
   display: grid;

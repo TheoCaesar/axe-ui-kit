@@ -1,0 +1,110 @@
+/*
+ * ThemeSwitch styles. Class names come from @nexa-ui/core (getThemeSwitchClassName).
+ */
+
+.nexa-theme-switch,
+.nexa-theme-switch * {
+  box-sizing: border-box;
+}
+.nexa-theme-switch {
+  --_size: 2rem;
+  --_icon: 1.125rem;
+  --_font-size: var(--nexa-font-size-sm);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid transparent;
+  border-radius: var(--nexa-radius-button, var(--nexa-radius-md));
+  background: var(--nexa-color-secondary);
+  color: var(--nexa-color-secondary-contrast);
+  font-family: var(--nexa-font-family);
+  font-size: var(--_font-size);
+  line-height: 1;
+}
+.nexa-theme-switch--bordered {
+  border-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+.nexa-theme-switch svg {
+  flex-shrink: 0;
+  width: var(--_icon);
+  height: var(--_icon);
+}
+
+.nexa-theme-switch__option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nexa-space-2);
+  min-width: var(--_size);
+  height: var(--_size);
+  border-radius: max(0px, var(--nexa-radius-button, var(--nexa-radius-md)) - 3px);
+  cursor: pointer;
+}
+.nexa-theme-switch--labels .nexa-theme-switch__option {
+  padding-inline: var(--nexa-space-3);
+}
+/* The real radio button lies over its option, so clicks and focus go to it. */
+.nexa-theme-switch__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.nexa-theme-switch__option:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.nexa-theme-switch__option[data-checked] {
+  background: var(--nexa-color-surface);
+  box-shadow: var(--nexa-shadow-sm);
+  color: var(--nexa-color-text);
+}
+.nexa-theme-switch__option:focus-within:has(:focus-visible) {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 1px;
+}
+
+/* One button */
+button.nexa-theme-switch {
+  justify-content: center;
+  gap: var(--nexa-space-2);
+  min-width: calc(var(--_size) + 8px);
+  height: calc(var(--_size) + 8px);
+  padding: 0;
+  cursor: pointer;
+}
+button.nexa-theme-switch--labels {
+  padding-inline: var(--nexa-space-4);
+}
+button.nexa-theme-switch:hover {
+  background: var(--nexa-color-secondary-hover);
+}
+button.nexa-theme-switch:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 2px;
+}
+
+.nexa-theme-switch--sm {
+  --_size: 1.5rem;
+  --_icon: 0.9375rem;
+  --_font-size: var(--nexa-font-size-xs);
+}
+.nexa-theme-switch--lg {
+  --_size: 2.5rem;
+  --_icon: 1.375rem;
+  --_font-size: var(--nexa-font-size-md);
+}
+
+@media (forced-colors: active) {
+  .nexa-theme-switch__option[data-checked] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

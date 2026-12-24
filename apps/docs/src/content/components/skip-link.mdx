@@ -1,0 +1,37 @@
+---
+title: Skip link
+description: Lets people with a keyboard jump past the menu. And hidden text, for screen readers only.
+group: Navigation
+react: [SkipLink, VisuallyHidden]
+angular: [NexaSkipLink, NexaVisuallyHidden]
+keywords: [skip to content, accessibility, a11y, screen reader, sr-only, visually hidden, bypass blocks]
+---
+
+Make it the first thing on your page. Nobody sees it until they press <kbd>Tab</kbd>. The Navbar has one built in: use
+`skipTo` there.
+
+## Examples
+
+### At the top of a page
+
+Click in the example and press <kbd>Tab</kbd>. The link shows up in the corner of the window.
+
+<Example name="skip-link/page" />
+
+### Hidden text
+
+For words that you can guess when you see the page, but not when you hear it.
+
+<Example name="skip-link/hidden-text" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> at the top of the page | Shows the link |
+| <kbd>Enter</kbd> | Moves the focus to the content |
+
+## Accessibility
+
+- WCAG 2.4.1 asks for a way to skip what is the same on every page. This is the usual one.
+- The `href` is the id of your `<main>`. It gets the focus by itself, also when it is not something you can press.

@@ -1,0 +1,34 @@
+---
+title: Show more
+description: A long text or list that starts short, with a button for the rest.
+group: Display
+react: [TruncatedText, ShowMore]
+angular: [NexaTruncatedText, NexaShowMore]
+keywords: [truncate, read more, clamp, ellipsis, expand, see all, load more]
+---
+
+## Examples
+
+### A long text
+
+The button is only there when the text doesn't fit in `lines`.
+
+<Example name="show-more/text" />
+
+### A list
+
+It hides the items after `initial`. With `step` the button shows a few more every time.
+
+<Example name="show-more/list" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves to the button |
+| <kbd>Enter</kbd> or <kbd>Space</kbd> | Shows more, or less |
+
+## Accessibility
+
+- After "Show more" on a list, the focus goes to the first new item. So people with a keyboard go on where they were.
+- Everything is on the page from the start. For a list that has to be loaded, use Infinite scroll.

@@ -202,7 +202,9 @@ for (const { name: exported, symbol } of [...getExports(reactTypes), ...getExpor
   if (
     node &&
     ts.isInterfaceDeclaration(node) &&
-    /Column|Option$|State$|Preset$|Content$|Input$|Mark$|Swatch$|Slot$|Move$/.test(exported)
+    /Column|Option$|State$|Preset$|Content$|Input$|Mark$|Swatch$|Slot$|Move$|^FabAction$|^TourStep$/.test(
+      exported,
+    )
   )
     api.types[exported] ??= {
       description: getSummary(symbol),

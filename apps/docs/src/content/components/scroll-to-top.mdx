@@ -1,0 +1,29 @@
+---
+title: Scroll to top
+description: A round button that shows up after some scrolling, and brings you back up.
+group: Navigation
+react: [ScrollToTop]
+angular: [NexaScrollToTop]
+keywords: [back to top, go up, floating button]
+---
+
+## Examples
+
+### In a box
+
+It works for the whole page. With `container` it works for one box that scrolls. Put it next to that box, in an element with
+`position: relative`.
+
+<Example name="scroll-to-top/in-a-box" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves to the button, when it is there |
+| <kbd>Enter</kbd> or <kbd>Space</kbd> | Goes to the top |
+
+## Accessibility
+
+- The focus goes to the top as well. Otherwise the next <kbd>Tab</kbd> would jump back down.
+- People who asked their computer for less motion go up at once, without gliding.

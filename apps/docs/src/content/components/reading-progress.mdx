@@ -1,0 +1,23 @@
+---
+title: Reading progress
+description: A line that fills while you scroll through a page or an article.
+group: Navigation
+react: [ReadingProgress]
+angular: [NexaReadingProgress]
+keywords: [scroll progress, scroll indicator, article, blog, bar]
+---
+
+At the top of a page you need only <span class="for-react">`<ReadingProgress />`</span><span class="for-angular">`<nexa-reading-progress />`</span>.
+Give it the `article` when there are comments or a footer below the text. Then the line is full at the end of the article.
+
+## Examples
+
+### In a box
+
+`container` is the box that scrolls, and `position="static"` leaves the line where you put it.
+
+<Example name="reading-progress/in-a-box" />
+
+## Accessibility
+
+- It is a `progressbar` with a name, so people with a screen reader can look up how far they are. It doesn't speak while you scroll.

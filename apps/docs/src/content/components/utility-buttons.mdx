@@ -1,0 +1,39 @@
+---
+title: Utility buttons
+description: Small buttons every app needs, with the right icon and name - back, close, and three dots for more.
+group: Inputs
+react: [BackButton, CloseButton, MoreButton]
+angular: [NEXA_UTILITY_BUTTONS]
+angularApi: [NexaBackButton, NexaCloseButton, NexaMoreButton]
+keywords: [back, close, more, three dots, kebab, meatball, ellipsis, overflow menu]
+---
+
+## Examples
+
+### Three dots that open a menu
+
+<span class="for-react">Put the menu items in it.</span><span class="for-angular">Put `[nexaMenuTrigger]` on it, with a
+`<nexa-menu>`.</span> `orientation` puts the dots next to or above each other.
+
+<Example name="utility-buttons/more" />
+
+### Back and close
+
+Without an `href`, Back goes one page back in the browser. Somebody who came straight to this page has no page to go back to: they
+go to `fallbackHref`.
+
+<Example name="utility-buttons/back-and-close" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves to the button |
+| <kbd>Enter</kbd> or <kbd>Space</kbd> | Presses it |
+| <kbd>↓</kbd> on More | Opens the menu and goes to the first item |
+
+## Accessibility
+
+- Buttons with only an icon have a name for screen readers: "Close" and "More". Say what it is about when a page has several, such as
+  "More actions for Ada".
+- They are Buttons, so `variant`, `size` and `color` work too.

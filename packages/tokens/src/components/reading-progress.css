@@ -1,0 +1,63 @@
+/*
+ * ReadingProgress styles. Class names come from @nexa-ui/core (getReadingProgressClassName).
+ */
+
+.nexa-reading-progress {
+  --_color: var(--nexa-color-primary);
+  --_height: 4px;
+
+  width: 100%;
+  height: var(--_height);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--_color) 22%, transparent);
+}
+.nexa-reading-progress--top,
+.nexa-reading-progress--bottom {
+  position: fixed;
+  inset-inline: 0;
+  z-index: calc(var(--nexa-z-overlay) - 1);
+}
+.nexa-reading-progress--top {
+  top: 0;
+}
+.nexa-reading-progress--bottom {
+  bottom: 0;
+}
+.nexa-reading-progress__bar {
+  width: 100%;
+  height: 100%;
+  background: var(--_color);
+  transform: scaleX(var(--nexa-progress, 0));
+  transform-origin: left;
+}
+[dir="rtl"] .nexa-reading-progress__bar {
+  transform-origin: right;
+}
+.nexa-reading-progress--sm {
+  --_height: 2px;
+}
+.nexa-reading-progress--lg {
+  --_height: 6px;
+}
+.nexa-reading-progress--accent {
+  --_color: var(--nexa-color-accent);
+}
+.nexa-reading-progress--success {
+  --_color: var(--nexa-color-success);
+}
+.nexa-reading-progress--info {
+  --_color: var(--nexa-color-info);
+}
+.nexa-reading-progress--neutral {
+  --_color: var(--nexa-color-text);
+}
+@media (forced-colors: active) {
+  .nexa-reading-progress__bar {
+    background: Highlight;
+  }
+}
+@media print {
+  .nexa-reading-progress {
+    display: none;
+  }
+}

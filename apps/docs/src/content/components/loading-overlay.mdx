@@ -1,0 +1,24 @@
+---
+title: Loading overlay
+description: A veil over a form or a page while it is busy.
+group: Feedback
+react: [LoadingOverlay]
+angular: [NEXA_LOADING_OVERLAY]
+angularApi: [NexaLoadingOverlay]
+keywords: [spinner, busy, block, mask, backdrop, saving]
+---
+
+Put it around what is busy. For content that isn't there yet, use a Skeleton: it shows what is coming.
+
+## Examples
+
+### While saving
+
+A quick answer shows nothing, because it waits for `delay` first. Otherwise it would only flash.
+
+<Example name="loading-overlay/saving" />
+
+## Accessibility
+
+- What is under the veil can't be clicked or reached with <kbd>Tab</kbd>. Afterwards the focus is back where it was.
+- Screen readers say the `label`.

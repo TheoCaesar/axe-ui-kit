@@ -1,0 +1,128 @@
+/*
+ * StatusIndicator styles. Class names come from @nexa-ui/core (getStatusIndicatorClassName).
+ */
+
+.nexa-status {
+  --_color: var(--nexa-color-text-muted);
+  --_bg: var(--nexa-color-surface-muted);
+  --_fg: var(--nexa-color-text);
+  --_font-size: var(--nexa-font-size-sm);
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  max-width: 100%;
+  border: 1px solid transparent;
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+  font-size: var(--_font-size);
+  line-height: 1.4;
+  vertical-align: middle;
+}
+.nexa-status__dot {
+  position: relative;
+  flex-shrink: 0;
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: var(--nexa-radius-full);
+  background: var(--_color);
+}
+.nexa-status__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--_color);
+}
+.nexa-status__icon > svg:not([width]) {
+  width: 1.2em;
+  height: 1.2em;
+}
+.nexa-status__label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.nexa-status :is(.nexa-status__label, .nexa-status__icon):empty {
+  display: none;
+}
+.nexa-status--pulse .nexa-status__dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: inherit;
+  animation: nexa-status-pulse 1.8s ease-out infinite;
+}
+
+.nexa-status--subtle {
+  padding: 0.2em 0.7em;
+  border-radius: var(--nexa-radius-full);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-weight: var(--nexa-font-weight-medium);
+}
+.nexa-status--subtle .nexa-status__icon {
+  color: inherit;
+}
+.nexa-status--subtle.nexa-status--bordered {
+  border-color: color-mix(in srgb, currentColor 55%, transparent);
+}
+
+.nexa-status--sm {
+  --_font-size: var(--nexa-font-size-xs);
+}
+.nexa-status--lg {
+  --_font-size: var(--nexa-font-size-md);
+}
+
+.nexa-status--primary {
+  --_color: var(--nexa-color-primary);
+  --_bg: var(--nexa-color-primary-subtle);
+  --_fg: var(--nexa-color-primary-text);
+}
+.nexa-status--accent {
+  --_color: var(--nexa-color-accent);
+  --_bg: var(--nexa-color-accent-subtle);
+  --_fg: var(--nexa-color-accent-text);
+}
+.nexa-status--success {
+  --_color: var(--nexa-color-success);
+  --_bg: var(--nexa-color-success-subtle);
+  --_fg: var(--nexa-color-success-text);
+}
+.nexa-status--warning {
+  --_color: var(--nexa-color-warning);
+  --_bg: var(--nexa-color-warning-subtle);
+  --_fg: var(--nexa-color-warning-text);
+}
+.nexa-status--danger {
+  --_color: var(--nexa-color-danger);
+  --_bg: var(--nexa-color-danger-subtle);
+  --_fg: var(--nexa-color-danger-text);
+}
+.nexa-status--info {
+  --_color: var(--nexa-color-info);
+  --_bg: var(--nexa-color-info-subtle);
+  --_fg: var(--nexa-color-info-text);
+}
+
+@keyframes nexa-status-pulse {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nexa-status--pulse .nexa-status__dot::after {
+    animation: none;
+    opacity: 0.3;
+    transform: scale(1.7);
+  }
+}
+@media (forced-colors: active) {
+  .nexa-status__dot {
+    border: 0.3em solid CanvasText;
+  }
+}

@@ -1,0 +1,31 @@
+---
+title: Infinite scroll
+description: Loads the next part of a list when you come near the end, or when you press a button.
+group: Navigation
+react: [InfiniteScroll]
+angular: [NEXA_INFINITE_SCROLL]
+angularApi: [NexaInfiniteScroll]
+keywords: [load more, lazy loading, pagination, feed, endless]
+---
+
+You load the data; it tells you when. It never asks twice at the same time.
+
+## Examples
+
+### With a button
+
+Good for lists where people look for something, and for pages with a footer. `autoLoads` does the first few by itself.
+
+<Example name="infinite-scroll/button" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves to "Load more" or "Try again" |
+| <kbd>Enter</kbd> or <kbd>Space</kbd> | Loads the next part |
+
+## Accessibility
+
+- Screen readers say that it is loading, that it failed, and that you have seen everything.
+- With `mode="auto"`, people with a keyboard can hardly reach a footer. Use the button there, or Pagination.

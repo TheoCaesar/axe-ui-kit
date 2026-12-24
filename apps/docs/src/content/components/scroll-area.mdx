@@ -1,0 +1,27 @@
+---
+title: Scroll area
+description: A box that scrolls, and shows on which side there is more.
+group: Display
+react: [ScrollArea]
+angular: [NexaScrollArea]
+keywords: [scrollbar, overflow, shadow, fade, scroll hint, viewport]
+---
+
+## Examples
+
+### Sideways
+
+<Example name="scroll-area/sideways" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves to the box when there is something to scroll |
+| <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> | Scroll |
+
+## Accessibility
+
+- Give it a `label`, such as "Terms". Screen readers say it when somebody gets to the box.
+- It scrolls the way the browser scrolls, with the bar of the computer. `hideScrollbar` hides the bar. Only use that when the hint shows
+  clearly that there is more.

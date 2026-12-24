@@ -1,0 +1,25 @@
+---
+title: Countdown
+description: Counts down to a moment, such as the start of a sale.
+group: Display
+react: [Countdown]
+angular: [NEXA_COUNTDOWN]
+angularApi: [NexaCountdown]
+keywords: [timer, launch, sale, deadline, clock, days left]
+---
+
+It looks at the clock every time. So it is right again after the computer was asleep.
+
+## Examples
+
+### When it is over
+
+<span class="for-react">`completed` is what comes in its place, and `onComplete` tells your code.</span><span class="for-angular">What
+has `nexaCountdownCompleted` comes in its place, and `(completed)` tells your code.</span>
+
+<Example name="countdown/over" />
+
+## Accessibility
+
+- It is a `timer`: screen readers can read it, but don't say every second.
+- WCAG 2.2.1 asks for a way to get more time when something stops working at zero, such as a form.

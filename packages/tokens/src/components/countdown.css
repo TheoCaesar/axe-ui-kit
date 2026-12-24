@@ -1,0 +1,62 @@
+/*
+ * Countdown styles. Class names come from @nexa-ui/core (getCountdownClassName).
+ */
+
+.nexa-countdown {
+  --_value: 1.75rem;
+  --_unit: var(--nexa-font-size-xs);
+
+  display: inline-flex;
+  flex-wrap: wrap;
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.nexa-countdown--boxes {
+  gap: var(--nexa-space-2);
+}
+.nexa-countdown--boxes .nexa-countdown__part {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
+  min-width: calc(var(--_value) * 2.4);
+  padding: var(--nexa-space-2) var(--nexa-space-3);
+  border: 1px solid transparent;
+  border-radius: var(--nexa-radius-md);
+  background: var(--nexa-color-surface-muted);
+}
+.nexa-countdown--bordered .nexa-countdown__part {
+  border-color: var(--nexa-color-border-hover);
+}
+.nexa-countdown--boxes .nexa-countdown__value {
+  font-size: var(--_value);
+  font-weight: var(--nexa-font-weight-semibold);
+}
+.nexa-countdown--boxes .nexa-countdown__unit {
+  color: color-mix(in srgb, var(--nexa-color-text-muted) 75%, var(--nexa-color-text));
+  font-size: var(--_unit);
+}
+
+.nexa-countdown--text {
+  gap: 0.4em;
+  font-size: var(--nexa-font-size-md);
+  font-weight: var(--nexa-font-weight-semibold);
+}
+
+.nexa-countdown--sm {
+  --_value: 1.25rem;
+  --_unit: 0.6875rem;
+}
+.nexa-countdown--lg {
+  --_value: 2.75rem;
+  --_unit: var(--nexa-font-size-sm);
+}
+.nexa-countdown--text.nexa-countdown--sm {
+  font-size: var(--nexa-font-size-sm);
+}
+.nexa-countdown--text.nexa-countdown--lg {
+  font-size: 1.5rem;
+}

@@ -1,0 +1,102 @@
+/*
+ * ScrollArea styles. Class names come from @nexa-ui/core (getScrollAreaClassName).
+ */
+
+.nexa-scroll-area {
+  --_shadow: color-mix(in srgb, #000 28%, transparent);
+  --_top: 0;
+  --_bottom: 0;
+  --_left: 0;
+  --_right: 0;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid transparent;
+  border-radius: var(--nexa-radius-md);
+  color: inherit;
+}
+.nexa-scroll-area__viewport {
+  flex: 1;
+  min-height: 0;
+  max-height: var(--nexa-scroll-height, none);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  border-radius: inherit;
+  scrollbar-width: thin;
+  scrollbar-color: var(--nexa-color-border-hover) transparent;
+}
+.nexa-scroll-area__viewport:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 1px;
+}
+.nexa-scroll-area--horizontal > .nexa-scroll-area__viewport {
+  overflow: auto hidden;
+}
+.nexa-scroll-area--both > .nexa-scroll-area__viewport {
+  overflow: auto;
+}
+.nexa-scroll-area--bordered {
+  border-color: var(--nexa-color-border);
+}
+.nexa-scroll-area--hide-scrollbar > .nexa-scroll-area__viewport {
+  scrollbar-width: none;
+}
+
+.nexa-scroll-area[data-more-top] {
+  --_top: 1;
+}
+.nexa-scroll-area[data-more-bottom] {
+  --_bottom: 1;
+}
+.nexa-scroll-area[data-more-left] {
+  --_left: 1;
+}
+.nexa-scroll-area[data-more-right] {
+  --_right: 1;
+}
+
+/* Lies over the content and lets every press through. */
+.nexa-scroll-area__hint {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  transition: box-shadow var(--nexa-motion-duration-normal) var(--nexa-motion-easing);
+}
+.nexa-scroll-area--hint-shadow > .nexa-scroll-area__hint {
+  box-shadow:
+    inset 0 calc(var(--_top) * 12px) 10px -10px var(--_shadow),
+    inset 0 calc(var(--_bottom) * -12px) 10px -10px var(--_shadow),
+    inset calc(var(--_left) * 12px) 0 10px -10px var(--_shadow),
+    inset calc(var(--_right) * -12px) 0 10px -10px var(--_shadow);
+}
+[data-nexa-theme="dark"] .nexa-scroll-area {
+  --_shadow: color-mix(in srgb, #000 75%, transparent);
+}
+.nexa-scroll-area--hint-fade > .nexa-scroll-area__viewport {
+  --_size: 2.25rem;
+
+  mask-image:
+    linear-gradient(
+      to bottom,
+      transparent,
+      #000 calc(var(--_top) * var(--_size)) calc(100% - var(--_bottom) * var(--_size)),
+      transparent
+    ),
+    linear-gradient(
+      to right,
+      transparent,
+      #000 calc(var(--_left) * var(--_size)) calc(100% - var(--_right) * var(--_size)),
+      transparent
+    );
+  mask-composite: intersect;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexa-scroll-area__hint {
+    transition: none;
+  }
+}

@@ -1,0 +1,146 @@
+/*
+ * Image styles. Class names come from @nexa-ui/core (getImageClassName).
+ */
+
+.nexa-image,
+.nexa-image * {
+  box-sizing: border-box;
+}
+.nexa-image {
+  --_radius: var(--nexa-radius-md);
+
+  display: block;
+  max-width: 100%;
+  margin: 0;
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+  font-size: var(--nexa-font-size-sm);
+}
+.nexa-image__frame {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  border-radius: var(--_radius);
+  background: var(--nexa-color-surface-muted);
+}
+.nexa-image[data-status="loaded"] > .nexa-image__frame {
+  background: transparent;
+}
+.nexa-image__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: opacity var(--nexa-motion-duration-normal) var(--nexa-motion-easing);
+}
+/* With fixed proportions the picture fills the frame. */
+.nexa-image__frame[style*="aspect-ratio"] > .nexa-image__img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+.nexa-image--cover .nexa-image__img {
+  object-fit: cover;
+}
+.nexa-image--contain .nexa-image__img {
+  object-fit: contain;
+}
+.nexa-image--fill .nexa-image__img {
+  object-fit: fill;
+}
+.nexa-image[data-status="loading"] .nexa-image__img {
+  opacity: 0;
+}
+.nexa-image[data-status="error"] .nexa-image__img {
+  display: none;
+}
+/* A light moves over it while it loads, as in Skeleton. */
+.nexa-image[data-status="loading"] > .nexa-image__frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--nexa-color-text) 10%, transparent),
+    transparent
+  );
+  animation: nexa-image-wave 1.6s linear infinite;
+}
+
+/* The browser only loads the one that is on screen. */
+.nexa-image__img--dark,
+[data-nexa-theme="dark"] .nexa-image__img--light {
+  display: none;
+}
+[data-nexa-theme="dark"] .nexa-image:not([data-status="error"]) .nexa-image__img--dark {
+  display: block;
+}
+/* A light part in a dark page */
+[data-nexa-theme="light"] .nexa-image:not([data-status="error"]) .nexa-image__img--light {
+  display: block;
+}
+[data-nexa-theme="light"] .nexa-image .nexa-image__img--dark {
+  display: none;
+}
+
+.nexa-image__fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nexa-space-2);
+  min-height: 6rem;
+  padding: var(--nexa-space-4);
+  color: color-mix(in srgb, var(--nexa-color-text-muted) 70%, var(--nexa-color-text));
+  text-align: center;
+}
+.nexa-image__frame[style*="aspect-ratio"] > .nexa-image__fallback {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+}
+.nexa-image__fallback > svg {
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+}
+.nexa-image__caption {
+  margin-top: var(--nexa-space-2);
+  color: color-mix(in srgb, var(--nexa-color-text-muted) 75%, var(--nexa-color-text));
+}
+.nexa-image__caption:empty {
+  display: none;
+}
+
+.nexa-image--bordered > .nexa-image__frame {
+  box-shadow: 0 0 0 1px var(--nexa-color-border);
+}
+.nexa-image--radius-none {
+  --_radius: 0;
+}
+.nexa-image--radius-sm {
+  --_radius: var(--nexa-radius-sm);
+}
+.nexa-image--radius-lg {
+  --_radius: var(--nexa-radius-lg);
+}
+.nexa-image--radius-full {
+  --_radius: var(--nexa-radius-full);
+}
+
+@keyframes nexa-image-wave {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nexa-image__img {
+    transition: none;
+  }
+  .nexa-image[data-status="loading"] > .nexa-image__frame::after {
+    animation: none;
+  }
+}

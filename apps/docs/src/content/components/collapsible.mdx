@@ -1,0 +1,35 @@
+---
+title: Collapsible
+description: One part that opens and closes, with a text or an icon.
+group: Display
+react: [Collapsible]
+angular: [NEXA_COLLAPSIBLE]
+angularApi: [NexaCollapsible]
+keywords: [disclosure, expand, details, summary, toggle, accordion]
+---
+
+For several parts below each other, use an Accordion.
+
+## Examples
+
+### Only a text
+
+`inline` makes the button as wide as its text, and `openLabel` is the text while it is open.
+
+<Example name="collapsible/text" />
+
+### With an icon and a second line
+
+<Example name="collapsible/icon" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves to the button, and into the content when it is open |
+| <kbd>Enter</kbd> or <kbd>Space</kbd> | Opens or closes it |
+
+## Accessibility
+
+- The button is `aria-expanded`, and `aria-controls` says what it opens.
+- What is closed can't be reached with <kbd>Tab</kbd>. Screen readers skip it too.

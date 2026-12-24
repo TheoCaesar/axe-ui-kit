@@ -1,0 +1,31 @@
+---
+title: Site banner
+description: A line across the top of your site, for news that concerns everybody.
+group: Feedback
+react: [SiteBanner]
+angular: [NEXA_SITE_BANNER]
+angularApi: [NexaSiteBanner]
+keywords: [announcement, notification bar, promo, news, top bar]
+wide: true
+---
+
+An Alert is about something on this page. A site banner is about the whole site.
+
+## Examples
+
+### With a link
+
+Give it a `storageKey`, and somebody who closed it doesn't see it again. Use a new key for new news.
+
+<Example name="site-banner/link" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves to the link, and to the button that closes it |
+
+## Accessibility
+
+- It is a `region` with a name, so people with a screen reader can find it and skip it.
+- It doesn't interrupt anybody. For something that can't wait, such as "payments are down", use an Alert with the role "alert".

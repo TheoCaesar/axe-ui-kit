@@ -34,6 +34,8 @@
   line-height: 1.25;
   cursor: pointer;
   user-select: none;
+  /* A link can look like a button too. */
+  text-decoration: none;
   transition:
     background-color var(--nexa-motion-duration-fast) var(--nexa-motion-easing),
     box-shadow var(--nexa-motion-duration-fast) var(--nexa-motion-easing);

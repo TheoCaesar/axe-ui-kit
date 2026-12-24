@@ -1,0 +1,34 @@
+---
+title: Inline edit
+description: A text that becomes a field when you press it.
+group: Inputs
+react: [InlineEdit]
+angular: [NexaInlineEdit]
+keywords: [edit in place, editable, rename, click to edit]
+---
+
+## Examples
+
+### With a check
+
+`validate` gives the text of what is wrong, or `null`. The field stays open until it is right.
+
+<Example name="inline-edit/check" />
+
+### Several lines
+
+<Example name="inline-edit/lines" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Enter</kbd> on the text | Starts editing, with everything selected |
+| <kbd>Enter</kbd> in the field | Saves. With several lines: <kbd>Ctrl</kbd> or <kbd>⌘</kbd> with <kbd>Enter</kbd> |
+| <kbd>Escape</kbd> | Cancels, and the old text is back |
+
+## Accessibility
+
+- The text is a button with the name "Edit", the `label` and the value. A pencil and a dotted line show that you can press it.
+- After saving, the focus is back on the text.
+- It saves when you go somewhere else. Set `saveOnBlur` to `false` when that could go wrong.

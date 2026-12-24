@@ -1,0 +1,40 @@
+---
+title: Cookie notice
+description: Asks which cookies people allow, and remembers the answer.
+group: Feedback
+react: [CookieNotice]
+angular: [NexaCookieNotice]
+types: [CookieCategoryInput]
+keywords: [gdpr, consent, privacy, tracking, banner]
+wide: true
+---
+
+It asks and remembers. **It doesn't stop any script.** Load your statistics or ads only after somebody said yes: look at the
+answer in <span class="for-react">`onDecide`</span><span class="for-angular">`(decide)`</span>, and on the next visit with `readCookieChoice()`
+from `@nexa-ui/core`. This is not legal advice. Check the rules of your country.
+
+## Examples
+
+### Your own kinds of cookies
+
+Later people must be able to change their mind. Keep a link such as "Cookie settings" on every page, and open the notice again with
+`open`.
+
+<Example name="cookie-notice/categories" />
+
+### Asking again
+
+Give a higher `version` when you start to use other cookies. Then everybody gets the question again.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves through the switches and buttons |
+| <kbd>Space</kbd> on a switch | Turns it on or off |
+
+## Accessibility
+
+- It doesn't block the page, and it doesn't take the focus.
+- "Accept all" and "Only necessary" look the same on purpose. In Europe saying no must be as easy as saying yes.
+- Nothing is on before somebody turns it on.

@@ -196,3 +196,60 @@ export {
   NexaCalendarEvent,
   NexaEventCalendar,
 } from "./lib/event-calendar/event-calendar";
+export { NexaLink } from "./lib/link/link";
+export {
+  NEXA_UTILITY_BUTTONS,
+  NexaBackButton,
+  NexaCloseButton,
+  NexaMoreButton,
+} from "./lib/utility-buttons/utility-buttons";
+export { NexaCopyButton } from "./lib/copy-button/copy-button";
+export { NexaKbd } from "./lib/kbd/kbd";
+export { NexaLoader } from "./lib/loader/loader";
+export {
+  NEXA_STATUS_INDICATOR,
+  NexaStatusIcon,
+  NexaStatusIndicator,
+} from "./lib/status-indicator/status-indicator";
+export { NexaStoreButton } from "./lib/store-button/store-button";
+export { NexaSkipLink, NexaVisuallyHidden } from "./lib/skip-link/skip-link";
+export { NEXA_COLLAPSIBLE, NexaCollapsible, NexaCollapsibleIcon } from "./lib/collapsible/collapsible";
+export { NexaShowMore, NexaTruncatedText } from "./lib/show-more/show-more";
+export { NexaScrollArea } from "./lib/scroll-area/scroll-area";
+export { NexaScrollToTop } from "./lib/scroll-to-top/scroll-to-top";
+export { NexaReadingProgress } from "./lib/reading-progress/reading-progress";
+export { NexaStickyBar } from "./lib/sticky-bar/sticky-bar";
+export { NexaScrollspy } from "./lib/scrollspy/scrollspy";
+export {
+  NEXA_INFINITE_SCROLL,
+  NexaInfiniteScroll,
+  NexaInfiniteScrollLoader,
+} from "./lib/infinite-scroll/infinite-scroll";
+export { NexaThemeSwitch, injectTheme, type InjectThemeOptions } from "./lib/theme-switch/theme-switch";
+export { NexaRelativeTime } from "./lib/relative-time/relative-time";
+export { NEXA_COUNTDOWN, NexaCountdown, NexaCountdownCompleted } from "./lib/countdown/countdown";
+export { NexaAnimatedNumber } from "./lib/animated-number/animated-number";
+export {
+  NEXA_SITE_BANNER,
+  NexaSiteBanner,
+  NexaSiteBannerAction,
+  NexaSiteBannerIcon,
+} from "./lib/site-banner/site-banner";
+export { NexaOfflineBanner, injectOnline } from "./lib/offline-banner/offline-banner";
+export { NexaCookieNotice } from "./lib/cookie-notice/cookie-notice";
+export {
+  NEXA_LOADING_OVERLAY,
+  NexaLoadingOverlay,
+  NexaLoadingOverlayLoader,
+} from "./lib/loading-overlay/loading-overlay";
+export { NEXA_ERROR_PAGE, NexaErrorPage, NexaErrorPageMedia } from "./lib/error-page/error-page";
+export {
+  NEXA_FLOATING_ACTION_BUTTON,
+  NexaFabAction,
+  NexaFabIcon,
+  NexaFloatingActionButton,
+} from "./lib/floating-action-button/floating-action-button";
+export { NexaInlineEdit } from "./lib/inline-edit/inline-edit";
+export { NEXA_IMAGE, NexaImage, NexaImageFallback } from "./lib/image/image";
+export { NexaFeedbackPrompt } from "./lib/feedback-prompt/feedback-prompt";
+export { NEXA_TOUR, NexaTour, NexaTourStep } from "./lib/tour/tour";

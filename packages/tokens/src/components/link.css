@@ -1,0 +1,76 @@
+/*
+ * Link styles. Class names come from @nexa-ui/core (getLinkClassName).
+ */
+
+.nexa-link {
+  --_color: var(--nexa-color-primary-text);
+
+  border-radius: 2px;
+  color: var(--_color);
+  font-family: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.nexa-link:hover {
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+}
+.nexa-link:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 2px;
+}
+/* For a <button> that looks like a link, such as "Show more". */
+button.nexa-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: var(--nexa-font-weight-medium);
+}
+
+.nexa-link--accent {
+  --_color: var(--nexa-color-accent-text);
+}
+.nexa-link--neutral {
+  --_color: var(--nexa-color-text);
+}
+.nexa-link--danger {
+  --_color: var(--nexa-color-danger-text);
+}
+.nexa-link--inherit {
+  --_color: inherit;
+}
+
+.nexa-link--underline-hover,
+.nexa-link--underline-none {
+  text-decoration-line: none;
+}
+.nexa-link--underline-hover:hover {
+  text-decoration-line: underline;
+}
+
+.nexa-link--disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.nexa-link--disabled:hover {
+  text-decoration-thickness: 1px;
+}
+
+.nexa-link__external {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-inline-start: 0.2em;
+  vertical-align: -0.02em;
+}
+/* React has a space before the hidden text, so that is the gap already. */
+.nexa-visually-hidden + .nexa-link__external {
+  margin-inline-start: 0;
+}
+[dir="rtl"] .nexa-link__external {
+  transform: scaleX(-1);
+}

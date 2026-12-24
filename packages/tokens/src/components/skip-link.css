@@ -1,0 +1,47 @@
+/*
+ * SkipLink and VisuallyHidden styles. Class names come from @nexa-ui/core.
+ */
+
+/* Read by screen readers, takes no place on screen. */
+.nexa-visually-hidden:not(.nexa-visually-hidden--focusable:is(:focus, :focus-within)) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Above the screen until it has focus. */
+.nexa-skip-link {
+  position: fixed;
+  top: var(--nexa-space-3);
+  inset-inline-start: var(--nexa-space-3);
+  z-index: var(--nexa-z-tooltip);
+  padding: var(--nexa-space-2) var(--nexa-space-4);
+  border-radius: var(--nexa-radius-md);
+  background: var(--nexa-color-primary);
+  box-shadow: var(--nexa-shadow-lg);
+  color: var(--nexa-color-primary-contrast);
+  font-family: var(--nexa-font-family);
+  font-size: var(--nexa-font-size-md);
+  font-weight: var(--nexa-font-weight-semibold);
+  text-decoration: none;
+  transition: transform var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
+}
+.nexa-skip-link:not(:focus) {
+  transform: translateY(calc(-100% - 2 * var(--nexa-space-3)));
+}
+.nexa-skip-link:focus {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexa-skip-link {
+    transition: none;
+  }
+}

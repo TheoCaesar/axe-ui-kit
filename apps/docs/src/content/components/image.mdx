@@ -1,0 +1,28 @@
+---
+title: Image
+description: A picture that keeps its place while it loads, with a dark version and something else when it fails.
+group: Display
+react: [Image]
+angular: [NEXA_IMAGE]
+angularApi: [NexaImage]
+keywords: [picture, photo, aspect ratio, figure, placeholder, lazy, fallback]
+---
+
+Give it a `ratio`, such as "16/9". Then nothing on the page jumps when the picture comes in.
+
+## Examples
+
+### Light and dark
+
+`darkSrc` is the picture for the dark theme. Change the theme of this website to see it.
+
+<Example name="image/light-and-dark" />
+
+### When it fails
+
+<Example name="image/fallback" />
+
+## Accessibility
+
+- `alt` says what the picture shows. For a picture that is only there to look nice, use an empty one: `alt=""`.
+- Pictures load when you come near them. Set `eager` on the big one at the top of a page, so that one comes first.

@@ -1,0 +1,8 @@
+/*
+ * AnimatedNumber: digits of the same width, so the text around it stands still.
+ */
+
+.nexa-number {
+  position: relative;
+  font-variant-numeric: tabular-nums;
+}

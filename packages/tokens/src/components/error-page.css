@@ -1,0 +1,77 @@
+/*
+ * ErrorPage styles. Class names come from @nexa-ui/core (getErrorPageClassName).
+ */
+
+.nexa-error-page {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--nexa-space-6) * 2) var(--nexa-space-5);
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+  font-size: var(--nexa-font-size-md);
+  line-height: 1.5;
+  text-align: center;
+}
+.nexa-error-page__media {
+  display: inline-flex;
+  max-width: 100%;
+  margin-bottom: var(--nexa-space-5);
+}
+.nexa-error-page__icon {
+  box-sizing: border-box;
+  width: 4.5rem;
+  height: 4.5rem;
+  padding: 1.25rem;
+  border-radius: var(--nexa-radius-full);
+  background: var(--nexa-color-primary-subtle);
+  color: var(--nexa-color-primary-text);
+}
+.nexa-error-page__code {
+  margin: 0 0 var(--nexa-space-1);
+  color: var(--nexa-color-primary-text);
+  font-size: var(--nexa-font-size-md);
+  font-weight: var(--nexa-font-weight-semibold);
+  letter-spacing: 0.04em;
+}
+.nexa-error-page__title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: var(--nexa-font-weight-semibold);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.nexa-error-page__description {
+  max-width: 34rem;
+  margin: var(--nexa-space-3) 0 0;
+  color: color-mix(in srgb, var(--nexa-color-text-muted) 75%, var(--nexa-color-text));
+}
+.nexa-error-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--nexa-space-3);
+  margin-top: var(--nexa-space-6);
+}
+.nexa-error-page__reference {
+  margin: var(--nexa-space-5) 0 0;
+  color: color-mix(in srgb, var(--nexa-color-text-muted) 75%, var(--nexa-color-text));
+  font-size: var(--nexa-font-size-xs);
+}
+.nexa-error-page :is(.nexa-error-page__media, .nexa-error-page__actions):empty {
+  display: none;
+}
+.nexa-error-page--lg {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.nexa-error-page--lg .nexa-error-page__title {
+  font-size: clamp(1.75rem, 1.25rem + 2.5vw, 2.75rem);
+}
+.nexa-error-page--lg .nexa-error-page__icon {
+  width: 6rem;
+  height: 6rem;
+  padding: 1.75rem;
+}

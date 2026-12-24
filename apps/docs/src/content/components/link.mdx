@@ -1,0 +1,49 @@
+---
+title: Link
+description: Text that goes to another page. It can look like a button too.
+group: Navigation
+react: [Link, LinkButton]
+angular: [NexaLink, NexaButton]
+keywords: [anchor, href, url, external, link button, router]
+---
+
+## Examples
+
+### In a sentence
+
+`external` opens a new tab, shows an arrow and tells screen readers so.
+
+<Example name="link/in-text" />
+
+### A link that looks like a button
+
+A link goes to a page, a button does something on this page. Use
+<span class="for-react">`LinkButton`</span><span class="for-angular">`<a nexaButton>`</span> when the first should look like the second.
+
+<Example name="link/looks-like-a-button" />
+
+### With a router
+
+<div class="for-react">
+
+Put the link of your router in it, with `asChild`: `<Link asChild><RouterLink to="/prices">Prices</RouterLink></Link>`.
+
+</div>
+<div class="for-angular">
+
+`routerLink` works on the same element: `<a nexaLink routerLink="/prices">Prices</a>`.
+
+</div>
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves to the link |
+| <kbd>Enter</kbd> | Opens it |
+
+## Accessibility
+
+- Keep the underline in a sentence. Not everybody can see that a word has another colour.
+- Let the text say where it goes. "Our prices" is better than "click here".
+- A disabled link has no address and can't be reached with <kbd>Tab</kbd>. Often it is better to leave it out.

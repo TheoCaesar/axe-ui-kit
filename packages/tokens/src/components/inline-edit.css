@@ -1,0 +1,144 @@
+/*
+ * InlineEdit styles. Class names come from @nexa-ui/core (getInlineEditClassName).
+ */
+
+.nexa-inline-edit,
+.nexa-inline-edit * {
+  box-sizing: border-box;
+}
+.nexa-inline-edit {
+  --_font-size: var(--nexa-font-size-md);
+  --_px: var(--nexa-space-2);
+  --_py: 0.375rem;
+
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--nexa-space-1);
+  max-width: 100%;
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+  font-size: var(--_font-size);
+  line-height: 1.4;
+}
+.nexa-inline-edit--full-width {
+  display: flex;
+  width: 100%;
+}
+
+/* Reading. The text and the field have the same size, so nothing moves. */
+.nexa-inline-edit__view {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nexa-space-2);
+  align-self: flex-start;
+  max-width: 100%;
+  margin: 0;
+  padding: var(--_py) var(--_px);
+  border: 1px solid transparent;
+  border-radius: var(--nexa-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: text;
+}
+.nexa-inline-edit--full-width .nexa-inline-edit__view {
+  width: 100%;
+  justify-content: space-between;
+}
+.nexa-inline-edit__view:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--nexa-color-text) 8%, transparent);
+}
+.nexa-inline-edit__view:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 0;
+}
+.nexa-inline-edit__view:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.nexa-inline-edit__value {
+  min-width: 0;
+  /* Always there, so people know that it can be changed. */
+  border-bottom: 1px dashed color-mix(in srgb, currentColor 50%, transparent);
+  overflow-wrap: anywhere;
+}
+.nexa-inline-edit--multiline .nexa-inline-edit__view {
+  align-items: flex-start;
+}
+.nexa-inline-edit--multiline .nexa-inline-edit__value {
+  border-bottom: 0;
+  white-space: pre-wrap;
+}
+.nexa-inline-edit__value[data-empty] {
+  color: color-mix(in srgb, var(--nexa-color-text-muted) 80%, var(--nexa-color-text));
+}
+.nexa-inline-edit__view > svg {
+  flex-shrink: 0;
+  width: 1em;
+  height: 1.4em;
+  color: color-mix(in srgb, var(--nexa-color-text-muted) 80%, var(--nexa-color-text));
+}
+
+/* Editing */
+.nexa-inline-edit__editor {
+  display: flex;
+  align-items: center;
+  gap: var(--nexa-space-1);
+  max-width: 100%;
+}
+.nexa-inline-edit--multiline .nexa-inline-edit__editor {
+  flex-direction: column;
+  align-items: flex-end;
+}
+.nexa-inline-edit__field {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  margin: 0;
+  padding: var(--_py) var(--_px);
+  border: 1px solid var(--nexa-color-border-control);
+  border-radius: var(--nexa-radius-sm);
+  background: var(--nexa-color-surface);
+  color: var(--nexa-color-text);
+  font: inherit;
+  field-sizing: content;
+}
+input.nexa-inline-edit__field {
+  min-width: 6ch;
+}
+textarea.nexa-inline-edit__field {
+  min-width: min(20rem, 100%);
+  min-height: 4.5em;
+  resize: vertical;
+}
+.nexa-inline-edit__field:focus {
+  border-color: var(--nexa-color-focus);
+  outline: 1px solid var(--nexa-color-focus);
+  outline-offset: 0;
+}
+.nexa-inline-edit__field[aria-invalid="true"] {
+  border-color: var(--nexa-color-danger);
+}
+.nexa-inline-edit__buttons {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: var(--nexa-space-1);
+}
+.nexa-inline-edit__error {
+  margin: 0;
+  color: var(--nexa-color-danger-text);
+  font-size: var(--nexa-font-size-sm);
+}
+
+.nexa-inline-edit--sm {
+  --_font-size: var(--nexa-font-size-sm);
+  --_py: 0.25rem;
+}
+.nexa-inline-edit--lg {
+  --_font-size: 1.5rem;
+  font-weight: var(--nexa-font-weight-semibold);
+}
+.nexa-inline-edit--lg .nexa-inline-edit__error {
+  font-weight: 400;
+}

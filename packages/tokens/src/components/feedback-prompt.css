@@ -1,0 +1,126 @@
+/*
+ * FeedbackPrompt styles. Class names come from @nexa-ui/core (getFeedbackClassName).
+ */
+
+.nexa-feedback,
+.nexa-feedback * {
+  box-sizing: border-box;
+}
+.nexa-feedback {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexa-space-3);
+  min-width: 0;
+  max-width: 28rem;
+  margin: 0;
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+  font-size: var(--nexa-font-size-sm);
+  line-height: 1.5;
+}
+.nexa-feedback__question {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nexa-space-2) var(--nexa-space-3);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.nexa-feedback__question > legend {
+  /* A legend doesn't take part in the row; floating it does. */
+  float: left;
+  padding: 0;
+  font-weight: var(--nexa-font-weight-semibold);
+}
+[dir="rtl"] .nexa-feedback__question > legend {
+  float: right;
+}
+.nexa-feedback__ratings {
+  display: inline-flex;
+  gap: var(--nexa-space-1);
+}
+.nexa-feedback__rating {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nexa-space-2);
+  min-width: 2.25rem;
+  height: 2.25rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--nexa-radius-button, var(--nexa-radius-md));
+  background: var(--nexa-color-secondary);
+  color: var(--nexa-color-secondary-contrast);
+  font: inherit;
+  font-weight: var(--nexa-font-weight-medium);
+  cursor: pointer;
+  transition: background-color var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
+}
+.nexa-feedback--thumbs .nexa-feedback__rating {
+  padding-inline: var(--nexa-space-3);
+}
+.nexa-feedback__rating > svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.nexa-feedback__rating:hover {
+  background: var(--nexa-color-secondary-hover);
+}
+.nexa-feedback__rating:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 2px;
+}
+.nexa-feedback__rating[aria-pressed="true"] {
+  background: var(--nexa-color-primary);
+  color: var(--nexa-color-primary-contrast);
+}
+.nexa-feedback__comment {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--nexa-space-3);
+}
+.nexa-feedback__thanks {
+  display: flex;
+  align-items: center;
+  gap: var(--nexa-space-2);
+  margin: 0;
+  font-weight: var(--nexa-font-weight-medium);
+}
+.nexa-feedback__thanks:focus {
+  outline: none;
+}
+.nexa-feedback__thanks > svg {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--nexa-color-success-text);
+}
+
+.nexa-feedback--card {
+  --nexa-color-panel: transparent;
+  --nexa-space-panel: 0rem;
+
+  padding: var(--nexa-space-4) var(--nexa-space-5);
+  border: 1px solid transparent;
+  border-radius: var(--nexa-radius-lg);
+  background: var(--nexa-color-surface-muted);
+}
+.nexa-feedback--card.nexa-feedback--faces .nexa-feedback__rating:not([aria-pressed="true"], :hover) {
+  background: var(--nexa-color-surface);
+  color: var(--nexa-color-text);
+}
+.nexa-feedback--bordered {
+  padding: var(--nexa-space-4) var(--nexa-space-5);
+  border: 1px solid var(--nexa-color-border);
+  border-radius: var(--nexa-radius-lg);
+}
+
+@media (forced-colors: active) {
+  .nexa-feedback__rating[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+}

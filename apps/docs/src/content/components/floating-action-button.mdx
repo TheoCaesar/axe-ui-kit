@@ -1,0 +1,32 @@
+---
+title: Floating action button
+description: A round button in the corner for the main action. It can open a few more.
+group: Inputs
+react: [FloatingActionButton]
+angular: [NEXA_FLOATING_ACTION_BUTTON]
+angularApi: [NexaFloatingActionButton, NexaFabAction]
+types: [FabAction]
+keywords: [fab, speed dial, add, create, compose, plus]
+---
+
+Use one per page, for what people do most there. `position="absolute"` keeps it in the box around it, instead of in the window.
+
+## Examples
+
+### More actions
+
+<Example name="floating-action-button/actions" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Enter</kbd> or <kbd>Space</kbd> | Presses it, or opens the actions |
+| <kbd>↑</kbd> and <kbd>↓</kbd> | Move through the actions |
+| <kbd>Escape</kbd> | Closes them, and the focus goes back to the button |
+
+## Accessibility
+
+- `label` is the name, also when you see only the icon. `extended` shows it.
+- The actions are a menu, and always have a text.
+- It covers what is behind it. Keep some room at the end of the page.

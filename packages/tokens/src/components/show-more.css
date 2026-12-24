@@ -1,0 +1,43 @@
+/*
+ * TruncatedText and ShowMore styles. Class names come from @nexa-ui/core.
+ */
+
+.nexa-truncated {
+  color: inherit;
+  line-height: 1.6;
+}
+.nexa-truncated__text {
+  overflow-wrap: anywhere;
+}
+.nexa-truncated:not([data-expanded]) > .nexa-truncated__text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--nexa-lines, 3);
+  line-clamp: var(--nexa-lines, 3);
+}
+.nexa-truncated > .nexa-link {
+  margin-top: var(--nexa-space-1);
+}
+
+.nexa-show-more {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexa-space-3);
+  min-width: 0;
+}
+.nexa-show-more__items {
+  min-width: 0;
+}
+.nexa-show-more [data-nexa-more-hidden] {
+  display: none !important;
+}
+.nexa-show-more__actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--nexa-space-2);
+}
+/* The first new row gets the focus, only to go on from there. */
+.nexa-show-more [tabindex="-1"]:focus:not(:focus-visible) {
+  outline: none;
+}

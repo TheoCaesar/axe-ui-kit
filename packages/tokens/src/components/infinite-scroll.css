@@ -1,0 +1,35 @@
+/*
+ * InfiniteScroll styles.
+ */
+
+.nexa-infinite-scroll {
+  min-width: 0;
+}
+.nexa-infinite-scroll__mark {
+  height: 1px;
+  margin-top: -1px;
+  pointer-events: none;
+}
+.nexa-infinite-scroll__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nexa-space-2) var(--nexa-space-3);
+  /* Always the same height, so the page doesn't jump when the loader comes and goes. */
+  min-height: 3.5rem;
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+  font-size: var(--nexa-font-size-sm);
+}
+.nexa-infinite-scroll__status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nexa-space-2);
+}
+.nexa-infinite-scroll__status:empty {
+  display: none;
+}
+.nexa-infinite-scroll__status--error {
+  color: var(--nexa-color-danger-text);
+}

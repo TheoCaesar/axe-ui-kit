@@ -203,3 +203,15 @@ export function positionFloating(config: PositionFloatingConfig): () => void {
     stop();
   };
 }
+
+/** Keeps `box` (with `position: fixed`) exactly around an element, also while it moves. Returns the stop function. */
+export function trackRect(reference: FloatingReference, box: FloatingElement, padding = 0): () => void {
+  const update = () => {
+    const { left, top, width, height } = reference.getBoundingClientRect();
+    box.style.setProperty("left", `${left - padding}px`);
+    box.style.setProperty("top", `${top - padding}px`);
+    box.style.setProperty("width", `${width + 2 * padding}px`);
+    box.style.setProperty("height", `${height + 2 * padding}px`);
+  };
+  return autoUpdate(reference as never, box as never, update, { animationFrame: true });
+}

@@ -1,0 +1,121 @@
+/*
+ * ScrollToTop styles. Class names come from @nexa-ui/core (getScrollToTopClassName).
+ */
+
+.nexa-scroll-top {
+  --_size: 2.75rem;
+  --_gap: var(--nexa-space-5);
+
+  box-sizing: border-box;
+  position: fixed;
+  bottom: calc(var(--_gap) + env(safe-area-inset-bottom, 0px));
+  z-index: calc(var(--nexa-z-overlay) - 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--_size);
+  height: var(--_size);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--nexa-radius-full);
+  background: var(--_bg);
+  box-shadow: var(--nexa-shadow-md);
+  color: var(--_fg);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(0.75rem);
+  visibility: hidden;
+  transition:
+    opacity var(--nexa-motion-duration-normal) var(--nexa-motion-easing),
+    transform var(--nexa-motion-duration-normal) var(--nexa-motion-easing),
+    visibility var(--nexa-motion-duration-normal),
+    background-color var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
+}
+.nexa-scroll-top[data-visible] {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+}
+.nexa-scroll-top:hover {
+  background: var(--_hover);
+}
+.nexa-scroll-top:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 2px;
+}
+.nexa-scroll-top > svg {
+  width: 45%;
+  height: 45%;
+}
+.nexa-scroll-top > .nexa-scroll-top__ring {
+  position: absolute;
+  inset: 3px;
+  width: auto;
+  height: auto;
+  width: calc(100% - 6px);
+  height: calc(100% - 6px);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  transform: rotate(-90deg);
+}
+.nexa-scroll-top__ring > circle:first-child {
+  opacity: 0.25;
+}
+/* The circle has pathLength 1, so the length of the line is the progress. */
+.nexa-scroll-top__ring > circle:last-child {
+  stroke-dasharray: var(--nexa-progress, 0) 1;
+}
+
+.nexa-scroll-top--primary {
+  --_bg: var(--nexa-color-primary);
+  --_hover: var(--nexa-color-primary-hover);
+  --_fg: var(--nexa-color-primary-contrast);
+}
+.nexa-scroll-top--surface {
+  --_bg: var(--nexa-color-surface-raised);
+  --_hover: var(--nexa-color-surface-muted);
+  --_fg: var(--nexa-color-text);
+  box-shadow:
+    0 0 0 1px var(--nexa-color-border),
+    var(--nexa-shadow-md);
+}
+
+.nexa-scroll-top--sm {
+  --_size: 2.25rem;
+}
+.nexa-scroll-top--lg {
+  --_size: 3.5rem;
+}
+
+.nexa-scroll-top--bottom-end {
+  inset-inline-end: var(--_gap);
+}
+.nexa-scroll-top--bottom-start {
+  inset-inline-start: var(--_gap);
+}
+.nexa-scroll-top--bottom-center {
+  inset-inline: 0;
+  margin-inline: auto;
+}
+.nexa-scroll-top--contained {
+  position: absolute;
+  bottom: var(--_gap);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexa-scroll-top {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .nexa-scroll-top {
+    border: 1px solid ButtonText;
+  }
+}
+@media print {
+  .nexa-scroll-top {
+    display: none;
+  }
+}

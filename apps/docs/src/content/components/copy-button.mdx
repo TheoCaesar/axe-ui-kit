@@ -1,0 +1,34 @@
+---
+title: Copy button
+description: Copies a text, and shows a tick when it worked.
+group: Inputs
+react: [CopyButton]
+angular: [NexaCopyButton]
+keywords: [clipboard, copy link, code, share]
+---
+
+## Examples
+
+### Next to code
+
+`iconOnly` shows only the icon. The text stays, as its name for screen readers.
+
+<Example name="copy-button/next-to-code" />
+
+### A text that is made when you press
+
+Give a function when the text can change, such as the address of the page with all its filters.
+
+<Example name="copy-button/made-when-pressed" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves to the button |
+| <kbd>Enter</kbd> or <kbd>Space</kbd> | Copies the text |
+
+## Accessibility
+
+- Screen readers say "Copied" after it worked, and "Could not copy" when it didn't. The browser can say no.
+- Browsers only allow copying on `https` and on `localhost`. Elsewhere the button uses an older way that still works in most browsers.

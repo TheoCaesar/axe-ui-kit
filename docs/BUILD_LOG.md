@@ -2791,12 +2791,12 @@ brand has two colours. This is batch 1 of the plan after 0.2.0.
 
 **How it works:**
 
-| File in `packages/tokens/src` | What it does                                                       |
-| ----------------------------- | ------------------------------------------------------------------ |
-| `color.ts`                    | Colour maths: reading colours, OKLCH, and the WCAG contrast        |
-| `theme.ts`                    | The recipe for the shades, the CSS, and the contrast checks        |
-| `themes.ts`                   | The ready-made themes: only a few options each                     |
-| `../scripts/build-css.ts`     | Also writes `dist/themes/<name>.css`, from the same recipe         |
+| File in `packages/tokens/src` | What it does                                                |
+| ----------------------------- | ----------------------------------------------------------- |
+| `color.ts`                    | Colour maths: reading colours, OKLCH, and the WCAG contrast |
+| `theme.ts`                    | The recipe for the shades, the CSS, and the contrast checks |
+| `themes.ts`                   | The ready-made themes: only a few options each              |
+| `../scripts/build-css.ts`     | Also writes `dist/themes/<name>.css`, from the same recipe  |
 
 - **Shades are made in OKLCH, not in HSL.** In HSL, yellow and blue of "50% light" look nothing alike: yellow is far lighter. In
   OKLCH, equal numbers look equally light, so one recipe works for all colours. The maths is about 50 lines, so there is no new
@@ -2834,16 +2834,16 @@ component is white, grey and text, so a new button colour is a small change.
 
 **What I learned from others.** I took ideas, not anybody's look, logo or fonts:
 
-| From | Idea | Used in |
-| --- | --- | --- |
-| [IBM Carbon](https://carbondesignsystem.com/elements/color/overview/) | White and grey layers take turns. In dark, each layer is lighter than the one below | A tinted page with white cards, and a dark page that is darker than the cards |
-| [Google Material 3](https://material.io/blog/tone-based-surface-color-m3) | Tinted surfaces, and fully round buttons | The pages of Ocean, Forest and Sunset, and the buttons of Sunset |
-| [Atlassian](https://atlassian.design/foundations/elevation) | A surface and its shadow belong together | `shadows` is one choice for all sizes |
-| [Josh Comeau](https://www.joshwcomeau.com/css/designing-shadows) | A shadow in the tint of the page, not in black | Ocean and Sunset |
-| [J.P. Morgan Salt](https://saltdesignsystem.com/salt/themes/index) and [Goldman Sachs](https://design.gs.com/foundation/design-system-concepts) | Density as a setting, few colours | Finance |
-| [Vercel Geist](https://vercel.com/geist/introduction) | High contrast | Graphite |
-| [Starbucks](https://creative.starbucks.com/typography) | A serif for the special moments, a sans for the rest | The titles of Forest |
-| [Stripe](https://stripe.com/blog/accessible-color-systems) | Colours made in a space that matches the eye | Confirms OKLCH, from Step 76 |
+| From                                                                                                                                            | Idea                                                                                | Used in                                                                       |
+| ----------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| [IBM Carbon](https://carbondesignsystem.com/elements/color/overview/)                                                                           | White and grey layers take turns. In dark, each layer is lighter than the one below | A tinted page with white cards, and a dark page that is darker than the cards |
+| [Google Material 3](https://material.io/blog/tone-based-surface-color-m3)                                                                       | Tinted surfaces, and fully round buttons                                            | The pages of Ocean, Forest and Sunset, and the buttons of Sunset              |
+| [Atlassian](https://atlassian.design/foundations/elevation)                                                                                     | A surface and its shadow belong together                                            | `shadows` is one choice for all sizes                                         |
+| [Josh Comeau](https://www.joshwcomeau.com/css/designing-shadows)                                                                                | A shadow in the tint of the page, not in black                                      | Ocean and Sunset                                                              |
+| [J.P. Morgan Salt](https://saltdesignsystem.com/salt/themes/index) and [Goldman Sachs](https://design.gs.com/foundation/design-system-concepts) | Density as a setting, few colours                                                   | Finance                                                                       |
+| [Vercel Geist](https://vercel.com/geist/introduction)                                                                                           | High contrast                                                                       | Graphite                                                                      |
+| [Starbucks](https://creative.starbucks.com/typography)                                                                                          | A serif for the special moments, a sans for the rest                                | The titles of Forest                                                          |
+| [Stripe](https://stripe.com/blog/accessible-color-systems)                                                                                      | Colours made in a space that matches the eye                                        | Confirms OKLCH, from Step 76                                                  |
 
 **What:**
 
@@ -2949,3 +2949,87 @@ has that solid colour, because nothing should shine through a page. The TypeScri
 **Also fixed:** on a strong page, such as bright yellow, a grey button could get the same lightness as the page.
 
 **Check:** the five themes look the same. Rounding moved a few colours of Ocean and Sunset by up to 7 of 255.
+
+## Step 82. Batch 2, the utilities: 35 components
+
+**Why:** these are the small things every app needs, and that you would otherwise write again in every project. The list came from what
+Salt, Vercel Geist and Untitled UI have and we didn't, and from what you added to it.
+
+**What:**
+
+| Group             | Components                                                                                           |
+| ----------------- | ---------------------------------------------------------------------------------------------------- |
+| Scrolling         | ScrollToTop, ReadingProgress, InfiniteScroll, StickyBar, Scrollspy, ScrollArea                       |
+| Buttons and links | Link, LinkButton, BackButton, CloseButton, MoreButton, FloatingActionButton, CopyButton, StoreButton |
+| Small parts       | Kbd, Loader, StatusIndicator, Collapsible, TruncatedText, ShowMore, SkipLink, VisuallyHidden         |
+| Time and numbers  | RelativeTime, Countdown, AnimatedNumber                                                              |
+| States of an app  | ThemeSwitch, SiteBanner, OfflineBanner, CookieNotice, LoadingOverlay, ErrorPage, Tour                |
+| Content           | InlineEdit, Image, FeedbackPrompt                                                                    |
+
+In Angular, LinkButton is `<a nexaButton>`. Back, close and more share one page in Storybook and in the docs, "Utility buttons". There
+are no new packages to install.
+
+**How it works:** every component is made in the same order, so you can make another one the same way:
+
+1. `packages/core/src/<name>/<name>.ts`: the options with their defaults, `get…ClassName()`, the ARIA attributes, and an `attach…()`
+   function when it has to listen to something. No React, no Angular, no DOM types. Then a line in `packages/core/src/index.ts`.
+2. `packages/tokens/src/components/<name>.css`: only `--nexa-*` variables, so every theme works.
+3. `packages/react/src/<name>/`: the component, a test and stories. Then a line in `index.ts`.
+4. `packages/angular/src/lib/<name>/`: the same. Then a line in `public-api.ts`.
+5. `apps/docs`: the text in `src/content/components`, a playground, examples for both, and a picture in `previews.tsx`.
+
+## Step 83. Utilities that scroll
+
+**How it works:**
+
+- **One helper for all of them,** `packages/core/src/utils/scroll.ts`. It knows how to watch the window or one box, so every component
+  can take a `container`.
+- **Scrolling renders nothing.** The progress goes straight into a CSS variable, `--nexa-progress`. Otherwise React and Angular would
+  work through the whole component for every pixel.
+- **InfiniteScroll has a mode with a button.** Loading by itself is nice in a feed, but people with a keyboard then never reach the
+  footer.
+- **ScrollToTop takes the focus along.** The button disappears when you are up. Without this, the next Tab jumped back down.
+
+## Step 84. Utilities for the states of an app
+
+**How it works:**
+
+- **ThemeSwitch** sets `data-nexa-theme`, the attribute our CSS already used. The choice is in `localStorage`. A web page is drawn before
+  your app starts, so `getThemeInitScript()` in the core gives a small script for the `<head>`. Without it you see a white flash.
+- **CookieNotice only asks and remembers.** Your app has to wait for the answer before it loads statistics or ads. "Accept all" and "Only
+  necessary" look the same on purpose, because in Europe saying no must be as easy as saying yes.
+- **OfflineBanner** listens to the browser. The browser knows if there is a network, not if your server answers.
+- **LoadingOverlay** makes what is under it `inert`, so nobody presses Save twice. It gives the focus back afterwards. It waits a moment
+  before it shows, so a fast answer doesn't flash.
+- **Tour** puts one box around the target with a very big shadow. That shadow is the dark part of the screen. It uses the same
+  positioning as Popover, and stays right while you scroll.
+
+**Good to know:** the StoreButtons are drawn in our own style, they are not the official badges. Apple and Google have rules for theirs.
+Galaxy Store and AppGallery have a plain bag as icon.
+
+## Step 85. Checking batch 2
+
+**What the checks found, and what changed:**
+
+- In dark mode the choices in the cookie notice had the colour of the box behind them. They have lines between them now.
+- Two texts had a contrast of 4.34. WCAG asks for 4.5.
+- An external link had a gap between its arrow and the full stop after it.
+- ScrollToTop lost the focus, see Step 83.
+
+**Check:** the tests, plus three scripts with a real browser (Playwright), because the tests can't see colours or layout. They opened all
+new stories in the default look and the five themes, light and dark. They tried 20 things with the keyboard and mouse in both frameworks,
+such as the focus after a tour. And they opened every new docs page with React and with Angular.
+
+```bash
+pnpm turbo run build test lint check-types build-storybook --concurrency=3
+```
+
+See it yourself:
+
+```bash
+pnpm storybook:react
+pnpm storybook:angular
+pnpm docs:dev
+```
+
+Restart a Storybook that was already running. It doesn't see new CSS files.

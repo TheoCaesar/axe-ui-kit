@@ -1,0 +1,151 @@
+/*
+ * SiteBanner styles. Class names come from @nexa-ui/core (getSiteBannerClassName).
+ */
+
+.nexa-site-banner,
+.nexa-site-banner * {
+  box-sizing: border-box;
+}
+.nexa-site-banner {
+  --_color: var(--nexa-color-primary);
+  --_contrast: var(--nexa-color-primary-contrast);
+  --_subtle: var(--nexa-color-primary-subtle);
+  --_text: var(--nexa-color-primary-text);
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--nexa-space-3);
+  width: 100%;
+  padding: var(--nexa-space-2) var(--nexa-space-4);
+  border: 0 solid color-mix(in srgb, currentColor 45%, transparent);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--nexa-font-family);
+  font-size: var(--nexa-font-size-sm);
+  line-height: 1.5;
+}
+.nexa-site-banner__body {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nexa-space-1) var(--nexa-space-3);
+  min-width: 0;
+}
+.nexa-site-banner--center .nexa-site-banner__body {
+  justify-content: center;
+  text-align: center;
+}
+.nexa-site-banner__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.nexa-site-banner__icon > svg:not([width]) {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.nexa-site-banner__text {
+  min-width: 0;
+}
+.nexa-site-banner__actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--nexa-space-2);
+}
+.nexa-site-banner :is(.nexa-site-banner__icon, .nexa-site-banner__actions):empty {
+  display: none;
+}
+/* Links in the text take its colour, or they can't be read on this background. */
+.nexa-site-banner .nexa-link {
+  color: inherit;
+  font-weight: var(--nexa-font-weight-semibold);
+}
+.nexa-site-banner__close {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0;
+  margin-inline-end: -0.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--nexa-radius-sm);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.nexa-site-banner__close > svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.nexa-site-banner__close:hover {
+  background: color-mix(in srgb, currentColor 18%, transparent);
+}
+.nexa-site-banner :is(.nexa-site-banner__close, .nexa-link):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+
+.nexa-site-banner--solid {
+  --_bg: var(--_color);
+  --_fg: var(--_contrast);
+}
+.nexa-site-banner--subtle {
+  --_bg: var(--_subtle);
+  --_fg: var(--_text);
+}
+.nexa-site-banner--bordered {
+  border-bottom-width: 1px;
+}
+.nexa-site-banner--sticky {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.nexa-site-banner--accent {
+  --_color: var(--nexa-color-accent);
+  --_contrast: var(--nexa-color-accent-contrast);
+  --_subtle: var(--nexa-color-accent-subtle);
+  --_text: var(--nexa-color-accent-text);
+}
+.nexa-site-banner--neutral {
+  --_color: var(--nexa-color-text);
+  --_contrast: var(--nexa-color-surface);
+  --_subtle: var(--nexa-color-secondary);
+  --_text: var(--nexa-color-secondary-contrast);
+}
+/* Green and blue are mixed with their text colour, or white on them is hard to read (see Button). */
+.nexa-site-banner--info {
+  --_color: color-mix(in srgb, var(--nexa-color-info), var(--nexa-color-info-text));
+  --_contrast: var(--nexa-color-info-contrast);
+  --_subtle: var(--nexa-color-info-subtle);
+  --_text: var(--nexa-color-info-text);
+}
+.nexa-site-banner--success {
+  --_color: color-mix(in srgb, var(--nexa-color-success), var(--nexa-color-success-text));
+  --_contrast: var(--nexa-color-success-contrast);
+  --_subtle: var(--nexa-color-success-subtle);
+  --_text: var(--nexa-color-success-text);
+}
+.nexa-site-banner--warning {
+  --_color: var(--nexa-color-warning);
+  --_contrast: var(--nexa-color-warning-contrast);
+  --_subtle: var(--nexa-color-warning-subtle);
+  --_text: var(--nexa-color-warning-text);
+}
+.nexa-site-banner--danger {
+  --_color: var(--nexa-color-danger);
+  --_contrast: var(--nexa-color-danger-contrast);
+  --_subtle: var(--nexa-color-danger-subtle);
+  --_text: var(--nexa-color-danger-text);
+}
+
+@media (forced-colors: active) {
+  .nexa-site-banner {
+    border-bottom-width: 1px;
+  }
+}

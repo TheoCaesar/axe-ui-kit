@@ -1,0 +1,36 @@
+---
+title: Offline banner
+description: Tells people that there is no internet, and when it is back.
+group: Feedback
+react: [OfflineBanner]
+angular: [NexaOfflineBanner]
+keywords: [network, connection, no internet, online, pwa]
+---
+
+Put it once in your app. It listens to the browser and shows up by itself.
+
+## Examples
+
+### Without a network
+
+`online` says it instead of the browser. Turn the switch off and on.
+
+<Example name="offline-banner/try-it" />
+
+### In your own code
+
+<div class="for-react">
+
+`useOnline()` gives the same answer, for example to switch off a button.
+
+</div>
+<div class="for-angular">
+
+`injectOnline()` gives a signal with the same answer, for example to switch off a button.
+
+</div>
+
+## Accessibility
+
+- It is a `status`: screen readers say it when they are done with what they were saying.
+- The browser knows whether there is a network, not whether your server answers. Check that yourself, and pass it as `online`.

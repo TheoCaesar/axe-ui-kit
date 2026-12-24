@@ -1,0 +1,32 @@
+---
+title: Scrollspy
+description: Links to the parts of a page. The one you are reading is marked.
+group: Navigation
+react: [Scrollspy]
+angular: [NexaScrollspy]
+types: [ScrollspyItemInput]
+keywords: [table of contents, toc, on this page, anchor, section navigation]
+wide: true
+---
+
+Every item has the `id` of a heading as its `value`. Give `offset` the height of a bar that stays at the top of your page.
+
+## Examples
+
+### Next to an article
+
+`level: 2` moves a link a little to the side. Here `container` is the box that scrolls. Leave it out when the whole page scrolls.
+
+<Example name="scrollspy/article" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves through the links |
+| <kbd>Enter</kbd> | Goes to that part, and the focus goes along |
+
+## Accessibility
+
+- It is a `nav` with a name. The marked link has `aria-current`.
+- Without JavaScript they are still links that work.

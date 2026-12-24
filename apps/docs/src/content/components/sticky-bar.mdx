@@ -1,0 +1,26 @@
+---
+title: Sticky bar
+description: A bar that stays in view, such as Save and Cancel below a long form.
+group: Navigation
+react: [StickyBar]
+angular: [NexaStickyBar]
+keywords: [toolbar, action bar, footer, header, save bar, fixed]
+wide: true
+---
+
+It is a part of the page, not something on top of it. So it never covers the last field: at the end of the form it goes back to its own
+place.
+
+## Examples
+
+### Below a form
+
+It gets a shadow only while something is below it.
+
+<Example name="sticky-bar/form" />
+
+## Accessibility
+
+- What is behind the bar can be hidden when somebody goes through the page with <kbd>Tab</kbd>. Put `scroll-padding-bottom` with the
+  height of the bar on what scrolls, so the browser keeps room (WCAG 2.4.11).
+- With `hideOnScroll` it comes back when something in it gets the focus.

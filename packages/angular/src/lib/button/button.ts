@@ -17,18 +17,21 @@ import { NexaButtonGroup } from "../button-group/button-group";
  *
  * Used as an attribute on a native <button>, like Angular Material:
  *   <button nexaButton variant="secondary" (click)="save()">Save</button>
- * Keeping the real <button> element means keyboard, focus and form behaviour
+ *   <a nexaButton routerLink="/start">Start</a>
+ * On an <a> it looks the same, but goes to a page.
+ * Keeping the real element means keyboard, focus and form behaviour
  * come from the browser for free.
  *
  * Add "@nexa-ui/tokens/nexa-ui.css" to your app's global styles for the look.
  */
 @Component({
-  selector: "button[nexaButton]",
+  selector: "button[nexaButton], a[nexaButton]",
   template: "<ng-content />",
   host: {
     "[class]": "className()",
-    "[attr.type]": "attrs().type",
-    "[disabled]": "attrs().disabled",
+    "[attr.type]": "isLink ? null : attrs().type",
+    "[attr.disabled]": "attrs().disabled && !isLink ? '' : null",
+    "[attr.tabindex]": "attrs().disabled && isLink ? -1 : null",
     "[attr.aria-disabled]": "attrs()['aria-disabled'] ?? null",
     "[attr.aria-busy]": "attrs()['aria-busy'] ?? null",
     "[attr.data-variant]": "attrs()['data-variant']",
@@ -51,10 +54,12 @@ export class NexaButton {
 
   /** Inputs gathered into the shape the core understands, with those of the group around it. */
   protected readonly options = computed(() => getGroupedButtonOptions(this.own(), this.group?.options()));
+  /** For the buttons that extend this one: what they are without inputs. */
+  protected readonly defaults: Pick<ButtonOptions, "variant" | "iconOnly"> = {};
   private readonly own = computed<ButtonOptions>(() => ({
-    variant: this.variant(),
+    variant: this.variant() ?? this.defaults.variant,
     color: this.color(),
-    iconOnly: this.iconOnly(),
+    iconOnly: this.iconOnly() || this.defaults.iconOnly,
     size: this.size(),
     type: this.type(),
     disabled: this.disabled(),
@@ -65,11 +70,14 @@ export class NexaButton {
   protected readonly className = computed(() => getButtonClassName(this.options()));
   protected readonly attrs = computed(() => getButtonAttributes(this.options()));
 
+  protected readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  protected readonly isLink = this.element.tagName === "A";
+
   constructor() {
     // A loading button stays focusable, so the browser still fires "click".
     // This capture-phase listener runs before the user's (click) handlers on
     // the same element and stops them while the button is inert.
-    const element = inject<ElementRef<HTMLButtonElement>>(ElementRef).nativeElement;
+    const { element } = this;
     const swallow = (event: Event) => {
       if (isButtonInert(this.options())) {
         event.preventDefault();

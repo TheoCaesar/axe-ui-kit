@@ -1,0 +1,21 @@
+---
+title: Relative time
+description: A time in words, such as "5 minutes ago". It stays right while the page is open.
+group: Display
+react: [RelativeTime]
+angular: [NexaRelativeTime]
+keywords: [time ago, date, timestamp, moment, timeago, ago]
+---
+
+## Examples
+
+### Saved a moment ago
+
+After `absoluteAfter` days it shows the date. "5 months ago" says less than "3 May".
+
+<Example name="relative-time/saved" />
+
+## Accessibility
+
+- It is a `<time>` with the exact time in it, for browsers and search engines. The exact time also shows when you hold the pointer on it.
+- That doesn't work on a phone. When the exact time matters, write it down.

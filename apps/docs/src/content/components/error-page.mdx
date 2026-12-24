@@ -1,0 +1,26 @@
+---
+title: Error page
+description: What people see when a page doesn't exist, or when something broke.
+group: Feedback
+react: [ErrorPage]
+angular: [NEXA_ERROR_PAGE]
+angularApi: [NexaErrorPage]
+keywords: ["404", "500", "403", not found, maintenance, offline, error boundary]
+wide: true
+---
+
+It has an icon and texts for 404, 403, 500, 503 and "offline". Every text can be your own. Let your server send the same code, so
+search engines know it too.
+
+## Examples
+
+### Something broke
+
+Say what people can do now. `reference` is a number they can give to your support team.
+
+<Example name="error-page/server-error" />
+
+## Accessibility
+
+- The title is an `<h1>`. Set `headingLevel` when the page has another one already.
+- Give the page a clear `<title>` too, such as "Page not found". Screen readers say that first.

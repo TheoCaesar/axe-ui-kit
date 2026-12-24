@@ -1,0 +1,34 @@
+---
+title: Tour
+description: Shows new people around, one part of the screen at a time.
+group: Overlays
+react: [Tour]
+angular: [NEXA_TOUR]
+angularApi: [NexaTour, NexaTourStep]
+types: [TourStep]
+keywords: [onboarding, walkthrough, guide, coach marks, spotlight, intro]
+---
+
+Keep it short: three or four steps. Start it when people ask for it, or once after they sign up. Your app has to remember that somebody
+has seen it.
+
+## Examples
+
+### Three steps
+
+A step without a `target` is in the middle of the screen. When a target isn't on the page, that step is in the middle too.
+
+<Example name="tour/steps" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>→</kbd> and <kbd>←</kbd> | Go to the next or previous step |
+| <kbd>Tab</kbd> | Moves through the buttons of the step |
+| <kbd>Escape</kbd> | Stops |
+
+## Accessibility
+
+- Every step is a dialog with a name, and the focus goes to it. Afterwards the focus is back where it was.
+- The page scrolls to what the step is about.
