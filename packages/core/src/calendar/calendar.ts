@@ -121,6 +121,8 @@ export interface CalendarOptions {
   disabled?: boolean;
   /** Can be looked through, not changed. */
   readOnly?: boolean;
+  /** A border around it, with some space. */
+  bordered?: boolean;
   /** What counts as today. Default: the user's clock. */
   today?: ISODate;
 }
@@ -156,6 +158,7 @@ export function resolveCalendarOptions(options: CalendarOptions = {}): ResolvedC
     showToday: false,
     disabled: false,
     readOnly: false,
+    bordered: false,
     today: options.today ?? getToday(),
   };
   return {
@@ -168,6 +171,7 @@ export function getCalendarClassName(options: CalendarOptions = {}): string {
   return cx(
     CALENDAR_CLASS,
     `${CALENDAR_CLASS}--${options.size ?? "md"}`,
+    options.bordered && `${CALENDAR_CLASS}--bordered`,
     options.disabled && `${CALENDAR_CLASS}--disabled`,
     options.readOnly && `${CALENDAR_CLASS}--readonly`,
   );

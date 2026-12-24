@@ -25,9 +25,17 @@ export class NexaBadge {
   readonly color = input<BadgeColor>();
   readonly size = input<BadgeSize>();
   readonly pill = input(false, { transform: booleanAttribute });
+  /** A thin line around a subtle badge, for a place where its colour alone is not enough. */
+  readonly bordered = input(false, { transform: booleanAttribute });
 
   protected readonly className = computed(() =>
-    getBadgeClassName({ variant: this.variant(), color: this.color(), size: this.size(), pill: this.pill() }),
+    getBadgeClassName({
+      variant: this.variant(),
+      color: this.color(),
+      size: this.size(),
+      pill: this.pill(),
+      bordered: this.bordered(),
+    }),
   );
 }
 

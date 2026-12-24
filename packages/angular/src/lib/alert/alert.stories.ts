@@ -81,3 +81,14 @@ export const AnnouncedOnSave: Story = {
     </div>`,
   }),
 };
+
+export const Bordered: Story = {
+  render: () => ({
+    moduleMetadata: { imports: [NEXA_ALERT] },
+    template: `<div style="display: grid; gap: 16px">
+      @for (bordered of [false, true]; track bordered) {
+        <nexa-alert [bordered]="bordered" alertTitle="Heads up">A new version is available.</nexa-alert>
+      }
+    </div>`,
+  }),
+};

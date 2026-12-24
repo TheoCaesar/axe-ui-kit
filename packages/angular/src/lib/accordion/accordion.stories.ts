@@ -111,3 +111,14 @@ export const Controlled: Story = {
     };
   },
 };
+
+export const Bordered: Story = {
+  render: () => ({
+    moduleMetadata: { imports: [...NEXA_ACCORDION] },
+    template: `<div style="display: flex; gap: 16px; align-items: flex-start">
+      @for (bordered of [false, true]; track bordered) {
+        <nexa-accordion [bordered]="bordered" style="width: 280px"><nexa-accordion-item value="a" heading="Can I return an item?">Yes, within 30 days.</nexa-accordion-item><nexa-accordion-item value="b" heading="Is it free?">Yes.</nexa-accordion-item></nexa-accordion>
+      }
+    </div>`,
+  }),
+};

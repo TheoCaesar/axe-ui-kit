@@ -15,6 +15,7 @@ import { Play } from "../play.ng";
         [showWeekNumbers]="args().showWeekNumbers"
         [showToday]="args().showToday"
         [disabled]="args().disabled"
+        [bordered]="args().bordered"
       />
     }
   `,

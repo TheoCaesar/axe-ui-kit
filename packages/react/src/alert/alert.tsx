@@ -62,6 +62,7 @@ export function Alert({
   variant,
   role,
   closable,
+  bordered,
   title,
   children,
   icon,
@@ -82,7 +83,7 @@ export function Alert({
   const baseId = useId();
   if (!open) return null;
 
-  const options: AlertOptions = { status, variant, role, closable, hideIcon: icon === false };
+  const options: AlertOptions = { status, variant, role, closable, bordered, hideIcon: icon === false };
   const resolved = resolveAlertOptions(options);
   const ids = getAlertIds(baseId);
 

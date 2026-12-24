@@ -18,9 +18,13 @@ export interface BadgeProps extends BadgeOptions, Omit<HTMLAttributes<HTMLSpanEl
  *   <Badge color="success">Paid</Badge>
  *   <Badge variant="solid" color="primary" pill>New</Badge>
  */
-export function Badge({ variant, color, size, pill, className, ref, ...rest }: BadgeProps) {
+export function Badge({ variant, color, size, pill, bordered, className, ref, ...rest }: BadgeProps) {
   return (
-    <span {...rest} ref={ref} className={cx(getBadgeClassName({ variant, color, size, pill }), className)} />
+    <span
+      {...rest}
+      ref={ref}
+      className={cx(getBadgeClassName({ variant, color, size, pill, bordered }), className)}
+    />
   );
 }
 

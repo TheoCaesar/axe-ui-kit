@@ -41,6 +41,8 @@ export interface AlertOptions {
   closable?: boolean;
   /** Hides the status icon. */
   hideIcon?: boolean;
+  /** A thin line around a subtle alert, for a place where its colour alone is not enough. */
+  bordered?: boolean;
 }
 
 export interface ResolvedAlertOptions extends Required<Omit<AlertOptions, "role">> {
@@ -52,6 +54,7 @@ export const ALERT_DEFAULTS: Required<Omit<AlertOptions, "role">> = {
   variant: "subtle",
   closable: false,
   hideIcon: false,
+  bordered: false,
 };
 
 export const ALERT_CLASS = "nexa-alert";
@@ -73,6 +76,7 @@ export function getAlertClassName(options: AlertOptions = {}): string {
     `${ALERT_CLASS}--${o.status}`,
     `${ALERT_CLASS}--${o.variant}`,
     o.closable && `${ALERT_CLASS}--closable`,
+    o.bordered && `${ALERT_CLASS}--bordered`,
   );
 }
 

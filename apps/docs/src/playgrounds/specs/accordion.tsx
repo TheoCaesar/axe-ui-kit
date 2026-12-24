@@ -10,6 +10,7 @@ export default {
     size: oneOf(ACCORDION_SIZES, "md"),
     chevronPosition: oneOf(ACCORDION_CHEVRON_POSITIONS, "end"),
     multiple: bool(),
+    bordered: bool(),
     collapsible: bool(true),
     disabled: bool(),
   },

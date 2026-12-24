@@ -14,6 +14,7 @@ import { Play } from "../play.ng";
       [selectable]="args().selectable"
       [removable]="args().removable"
       [disabled]="args().disabled"
+      [bordered]="args().bordered"
       >{{ args().label }}</nexa-chip
     >
   `,

@@ -12,6 +12,7 @@ export default {
     showWeekNumbers: bool(),
     showToday: bool(),
     disabled: bool(),
+    bordered: bool(),
   },
   render: (props) => <Calendar key={props.mode} {...props} />,
   react: (a) => `<Calendar${a} />`,

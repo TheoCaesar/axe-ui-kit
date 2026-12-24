@@ -54,6 +54,8 @@
 }
 
 .nexa-sidebar {
+  --nexa-color-behind: var(--nexa-color-surface);
+
   position: sticky;
   top: calc(var(--nexa-sidebar-top, 0px) + var(--_gap));
   display: flex;

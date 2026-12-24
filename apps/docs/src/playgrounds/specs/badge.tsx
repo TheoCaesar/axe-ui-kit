@@ -10,6 +10,7 @@ export default {
     color: oneOf(BADGE_COLORS, "neutral"),
     size: oneOf(BADGE_SIZES, "md"),
     pill: bool(),
+    bordered: bool(),
   },
   render: ({ label, ...props }) => <Badge {...props}>{label}</Badge>,
   react: (a, { label }) => `<Badge${a}>${label}</Badge>`,

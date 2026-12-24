@@ -12,6 +12,7 @@ import { Play } from "../play.ng";
       [size]="args().size"
       [chevronPosition]="args().chevronPosition"
       [multiple]="args().multiple"
+      [bordered]="args().bordered"
       [collapsible]="args().collapsible"
       [disabled]="args().disabled"
     >

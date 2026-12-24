@@ -56,7 +56,7 @@ export const OnAnIcon: Story = {
     template: `<div style="display: flex; gap: 32px">
       @for (n of counts; track n) {
         <nexa-badge-anchor [content]="n" [label]="n + ' notifications'">
-          <button nexaButton variant="ghost" aria-label="Notifications">${bell}</button>
+          <button nexaButton iconOnly variant="ghost" aria-label="Notifications">${bell}</button>
         </nexa-badge-anchor>
       }
     </div>`,
@@ -92,6 +92,17 @@ export const MaxAndZero: Story = {
       <nexa-badge-anchor [content]="count" [max]="9" [label]="count + ' items in cart'">${circle}</nexa-badge-anchor>
       <button nexaButton size="sm" (click)="count = count + 1">Add</button>
       <button nexaButton size="sm" variant="secondary" (click)="count = 0">Clear</button>
+    </div>`,
+  }),
+};
+
+export const Bordered: Story = {
+  render: () => ({
+    moduleMetadata: { imports: [NexaBadge] },
+    template: `<div style="display: flex; gap: 16px; align-items: flex-start">
+      @for (bordered of [false, true]; track bordered) {
+        <span nexaBadge [bordered]="bordered" color="success">Paid</span>
+      }
     </div>`,
   }),
 };

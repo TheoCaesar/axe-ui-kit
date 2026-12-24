@@ -32,7 +32,11 @@
   line-height: 1;
   vertical-align: middle;
   user-select: none;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor var(--nexa-edge-soft), transparent);
+}
+.nexa-avatar--bordered {
+  /* An outline, because it is also on top of a picture. */
+  outline: 1px solid color-mix(in srgb, currentColor 55%, transparent);
+  outline-offset: -1px;
 }
 
 .nexa-avatar__image {
@@ -106,7 +110,7 @@
   width: max(0.5rem, calc(var(--_size) * 0.28));
   height: max(0.5rem, calc(var(--_size) * 0.28));
   border-radius: var(--nexa-radius-full);
-  box-shadow: 0 0 0 2px var(--nexa-color-surface);
+  box-shadow: 0 0 0 2px var(--nexa-color-behind, var(--nexa-color-page));
   background: var(--nexa-color-text-muted);
 }
 .nexa-avatar--circle .nexa-avatar__status {
@@ -137,9 +141,7 @@
 }
 /* A ring separates overlapping avatars. */
 .nexa-avatar-group .nexa-avatar {
-  box-shadow:
-    0 0 0 2px var(--nexa-color-surface),
-    inset 0 0 0 1px color-mix(in srgb, currentColor var(--nexa-edge-soft), transparent);
+  box-shadow: 0 0 0 2px var(--nexa-color-behind, var(--nexa-color-page));
 }
 .nexa-avatar-group--sm {
   --_overlap: -0.5rem;

@@ -1,6 +1,7 @@
 import {
   Component,
   Directive,
+  booleanAttribute,
   computed,
   contentChild,
   contentChildren,
@@ -55,6 +56,8 @@ export class NexaAvatarGroup {
   /** Applied to every avatar in the group. */
   readonly size = input<AvatarSize>();
   readonly shape = input<AvatarShape>();
+  /** A thin line around every avatar in the group. */
+  readonly bordered = input(false, { transform: booleanAttribute });
   /** Spoken text of the "+N" avatar. */
   readonly surplusLabel = input<(surplus: number) => string>((n) => `${n} more`);
 
@@ -63,7 +66,7 @@ export class NexaAvatarGroup {
   protected readonly className = computed(() => getAvatarGroupClassName({ spacing: this.spacing() }));
   protected readonly surplusClassName = computed(
     () =>
-      `${getAvatarClassName({ size: this.size(), shape: this.shape(), color: "neutral" })} nexa-avatar--surplus`,
+      `${getAvatarClassName({ size: this.size(), shape: this.shape(), color: "neutral", bordered: this.bordered() })} nexa-avatar--surplus`,
   );
 
   /** @internal True for avatars past the `max`. */
@@ -126,6 +129,8 @@ export class NexaAvatar {
   readonly shape = input<AvatarShape>();
   readonly color = input<AvatarColor | "auto">();
   readonly status = input<AvatarStatus | null>(null);
+  /** A thin line around it, for a place where its colour alone is not enough. */
+  readonly bordered = input(false, { transform: booleanAttribute });
   /** Overrides the spoken status text. */
   readonly statusLabel = input<string>();
   readonly crossOrigin = input<string>();
@@ -145,6 +150,7 @@ export class NexaAvatar {
         size: this.size() ?? this.group?.size(),
         shape: this.shape() ?? this.group?.shape(),
         color: this.color(),
+        bordered: this.bordered() || this.group?.bordered(),
       },
       this.name(),
     ),

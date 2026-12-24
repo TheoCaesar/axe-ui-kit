@@ -89,3 +89,14 @@ export const Group: Story = {
     </nexa-avatar-group>`,
   }),
 };
+
+export const Bordered: Story = {
+  render: () => ({
+    moduleMetadata: { imports: [NEXA_AVATAR] },
+    template: `<div style="display: flex; gap: 16px; align-items: flex-start">
+      @for (bordered of [false, true]; track bordered) {
+        <nexa-avatar [bordered]="bordered" name="Ada Lovelace" />
+      }
+    </div>`,
+  }),
+};

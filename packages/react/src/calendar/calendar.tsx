@@ -129,6 +129,7 @@ export function Calendar({
   maxSelected,
   disabled,
   readOnly,
+  bordered,
   today,
   value,
   defaultValue,
@@ -161,6 +162,7 @@ export function Calendar({
     maxSelected,
     disabled,
     readOnly,
+    bordered,
     today,
   };
   const texts = resolveOptions(CALENDAR_LABELS, labels);

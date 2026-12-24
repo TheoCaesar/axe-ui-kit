@@ -2886,3 +2886,32 @@ page colour that somebody picks in the theme builder.
 
 **Check:** a script opened 220 React stories in the default look and the five themes, light and dark, and measured every background and
 border against what is behind it. Before, 58 kinds of parts were weaker than 1.25.
+
+## Step 79. Colour first, a border only when you ask for it
+
+**Why:** you liked that components stood out, but not that the lines were always there. You asked for a page that is weaker than the
+components, and for borders as an option. Plain cards and Kanban boards still blended with the page, and a badge on an icon only looked
+like one piece when you pointed at it.
+
+**What:**
+
+- **The page is the lightest tint.** `createTheme` has a new option `pageOpacity`, from 0 (white) to 1 (exactly your colour). The five
+  themes use 0.45. The theme builder has a slider for it, "Strength of the page".
+- **Soft colours have a contrast of at least 1.2 with the page,** without any line. Before, badges and alerts had 1.1 and a line.
+- **`bordered` is a prop now,** off by default, on Alert, Badge, Chip, ChipGroup, Avatar, AvatarGroup, Accordion and Calendar.
+- **Form fields, checkboxes, radios and switches keep their edge,** because WCAG asks for 3 to 1 there. Grey buttons lost theirs.
+- **Plain Cards and the columns of a plain Kanban get the panel** that Calendar and Accordion already had.
+- **Badge on an icon:** a ghost icon button is bigger than its icon, and you only see its background when you point at it. The badge sat on
+  the corner of that invisible background. Now it sits next to the icon.
+- **Graphite got a very light grey page,** so white cards stand out there too.
+
+**How it works:**
+
+- **Everything that already is a panel switches the panel off for what is in it,** such as a Card, a Dialog and a Popover. So a Calendar in
+  a Card has no extra space around it.
+- **`--nexa-color-behind` is the colour of the ring** around badges and stacked avatars: the page, or the card they are in. It was always
+  white.
+- **`checkContrast` checks white cards on the page too** (at least 1.08), and the soft colours at 1.2. A page that is almost white fails,
+  and the theme builder tells you to make it stronger.
+
+**Check:** the same script as in Step 78 measured all stories again, now with `bordered` off.

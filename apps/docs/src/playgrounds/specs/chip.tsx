@@ -13,6 +13,7 @@ export default {
     selectable: bool(true),
     removable: bool(false, null),
     disabled: bool(),
+    bordered: bool(),
   },
   always: ["selectable"],
   render: ({ label, removable, ...props }) => (

@@ -12,6 +12,7 @@ import { Play } from "../play.ng";
       [color]="args().color"
       [size]="args().size"
       [pill]="args().pill"
+      [bordered]="args().bordered"
       >{{ args().label }}</span
     >
   `,

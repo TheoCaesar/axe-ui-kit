@@ -47,6 +47,8 @@ export interface ChipLook {
   size?: ChipSize;
   /** Fully round ends, or slightly round corners like a tag. */
   shape?: ChipShape;
+  /** A thin line around a subtle chip, for a place where its colour alone is not enough. */
+  bordered?: boolean;
 }
 
 export interface ChipOptions extends ChipLook {
@@ -60,6 +62,7 @@ export const CHIP_DEFAULTS: ResolvedChipOptions = {
   color: "neutral",
   size: "md",
   shape: "pill",
+  bordered: false,
   disabled: false,
 };
 
@@ -88,6 +91,7 @@ export function getChipClassName(options: ChipOptions = {}, state: ChipState = {
     state.interactive && `${CHIP_CLASS}--interactive`,
     state.selected && `${CHIP_CLASS}--selected`,
     state.removable && `${CHIP_CLASS}--removable`,
+    o.bordered && `${CHIP_CLASS}--bordered`,
     o.disabled && `${CHIP_CLASS}--disabled`,
   );
 }

@@ -134,3 +134,14 @@ export const ArabicRightToLeft: Story = {
     </div>
   ),
 };
+
+/** Without and with `bordered`. You rarely need it: the colour is enough on most pages. */
+export const Bordered: Story = {
+  render: () => (
+    <div style={{ display: "flex", gap: 16, alignItems: "flex-start" }}>
+      {[false, true].map((bordered) => (
+        <Calendar key={String(bordered)} bordered={bordered} defaultValue={getToday()} />
+      ))}
+    </div>
+  ),
+};

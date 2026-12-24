@@ -49,7 +49,9 @@
 .nexa-badge--subtle {
   background: var(--_subtle-bg);
   color: var(--_subtle-fg);
-  border-color: color-mix(in srgb, currentColor var(--nexa-edge-soft), transparent);
+}
+.nexa-badge--subtle.nexa-badge--bordered {
+  border-color: color-mix(in srgb, currentColor 55%, transparent);
 }
 .nexa-badge--outline {
   border-color: currentColor;
@@ -132,8 +134,8 @@
   min-width: var(--_height);
   padding: 0 0.3125rem;
   border-radius: var(--nexa-radius-full);
-  /* A ring in the page colour separates the badge from what it sits on. */
-  box-shadow: 0 0 0 2px var(--nexa-color-surface);
+  /* A ring in the colour behind it separates the badge from what it sits on. */
+  box-shadow: 0 0 0 2px var(--nexa-color-behind, var(--nexa-color-page));
   pointer-events: none;
   transform: translate(calc(var(--_tx) * var(--_dir)), var(--_ty)) scale(var(--_scale));
   transition: transform var(--nexa-motion-duration-normal) var(--nexa-motion-easing);
@@ -163,6 +165,35 @@
 /* A round avatar's corner is empty; move the badge onto its edge (MUI uses 14%). */
 .nexa-badge--circular {
   --_offset: 14%;
+}
+
+/*
+ * A ghost icon button has no visible corner until you point at it. So the badge goes next to the icon in its middle, and
+ * a long number grows away from the icon.
+ */
+.nexa-badge-anchor:has(> .nexa-button--ghost.nexa-button--icon-only) > .nexa-badge--floating {
+  --_tx: 0%;
+  --_edge: calc(50% + 0.1875rem);
+  --_side: calc(50% - 0.5625rem);
+}
+.nexa-badge-anchor:has(> .nexa-button--ghost.nexa-button--icon-only) > .nexa-badge--dot {
+  --_edge: calc(50% + 0.25rem);
+}
+.nexa-badge-anchor:has(> .nexa-button--ghost.nexa-button--icon-only)
+  > :is(.nexa-badge--top-end, .nexa-badge--bottom-end) {
+  inset-inline: var(--_edge) auto;
+}
+.nexa-badge-anchor:has(> .nexa-button--ghost.nexa-button--icon-only)
+  > :is(.nexa-badge--top-start, .nexa-badge--bottom-start) {
+  inset-inline: auto var(--_edge);
+}
+.nexa-badge-anchor:has(> .nexa-button--ghost.nexa-button--icon-only)
+  > :is(.nexa-badge--top-end, .nexa-badge--top-start) {
+  top: var(--_side);
+}
+.nexa-badge-anchor:has(> .nexa-button--ghost.nexa-button--icon-only)
+  > :is(.nexa-badge--bottom-end, .nexa-badge--bottom-start) {
+  bottom: var(--_side);
 }
 
 /* "end" is on the left in right-to-left text, so the horizontal shift flips too. */

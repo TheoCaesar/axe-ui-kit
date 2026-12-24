@@ -155,3 +155,14 @@ export const ReactiveForm: Story = {
       <p>Value: {{ control.value }}</p>`,
   }),
 };
+
+export const Bordered: Story = {
+  render: () => ({
+    moduleMetadata: { imports: [NexaCalendar] },
+    template: `<div style="display: flex; gap: 16px; align-items: flex-start">
+      @for (bordered of [false, true]; track bordered) {
+        <nexa-calendar [bordered]="bordered" />
+      }
+    </div>`,
+  }),
+};

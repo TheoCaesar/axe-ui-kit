@@ -52,6 +52,8 @@ interface Choices {
   accent: string | null;
   neutral: string | null;
   page: string | null;
+  /** How strong the page colour is, in percent. */
+  pageOpacity: number;
   radius: number;
   pill: boolean;
   borders: ThemeBorders;
@@ -70,6 +72,7 @@ const START: Choices = {
   accent: "#c2410c",
   neutral: null,
   page: null,
+  pageOpacity: 100,
   radius: 0.5,
   pill: false,
   borders: "default",
@@ -99,6 +102,7 @@ function fromPreset(name: ThemePreset): Choices {
     accent: options.accent ?? null,
     neutral: options.neutral ?? null,
     page: options.page ?? null,
+    pageOpacity: Math.round((options.pageOpacity ?? 1) * 100),
     radius: options.radius ?? START.radius,
     pill: options.buttons === "pill",
     borders: options.borders ?? "default",
@@ -117,6 +121,7 @@ function toOptions(choices: Choices): ThemeOptions {
     ...(choices.accent && { accent: choices.accent }),
     ...(choices.neutral && { neutral: choices.neutral }),
     ...(choices.page && { page: choices.page }),
+    ...(choices.page && choices.pageOpacity < 100 && { pageOpacity: choices.pageOpacity / 100 }),
     ...(Object.values(choices.dark).some(Boolean) && { dark: choices.dark }),
     ...(choices.adjust && { adjust: true }),
     ...(choices.radius !== START.radius && { radius: choices.radius }),
@@ -262,6 +267,9 @@ function describe(color: string, on: string): string {
 function Contrast({ theme, onAdjust }: { theme: Theme; onAdjust: () => void }) {
   const checks = checkContrast(theme);
   const failed = checks.filter((check) => !check.passes);
+  // Only the page can be the cause, and the switch for a light colour doesn't help.
+  const cards = failed.filter((check) => check.color === "surface");
+  const lines = failed.filter((check) => check.color !== "surface");
   return (
     <div className="theme-builder__contrast">
       {failed.length === 0 ? (
@@ -273,11 +281,17 @@ function Contrast({ theme, onAdjust }: { theme: Theme; onAdjust: () => void }) {
         <Alert
           status="warning"
           role="status"
-          title="Text is readable, but thin lines and icons may be hard to see"
+          title={
+            lines.length > 0
+              ? "Text is readable, but thin lines and icons may be hard to see"
+              : "Cards are hard to tell from the page"
+          }
           action={
-            <Button size="sm" variant="secondary" onClick={onAdjust}>
-              Fix it
-            </Button>
+            lines.length > 0 && (
+              <Button size="sm" variant="secondary" onClick={onAdjust}>
+                Fix it
+              </Button>
+            )
           }
         >
           {failed
@@ -286,7 +300,7 @@ function Contrast({ theme, onAdjust }: { theme: Theme; onAdjust: () => void }) {
                 `${describe(check.color, check.on)}, ${check.theme} theme (${check.ratio.toFixed(1)} to 1)`,
             )
             .join(". ")}
-          .
+          .{cards.length > 0 && " Make the page stronger, or choose a darker colour for it."}
         </Alert>
       )}
       <details>
@@ -428,6 +442,19 @@ export function ThemeBuilder() {
           value={choices.page}
           onValueChange={(page) => change({ page, dark: { ...choices.dark, page: undefined } })}
         />
+        {choices.page && (
+          <Slider
+            label="Strength of the page"
+            size="sm"
+            min={10}
+            max={100}
+            step={5}
+            value={choices.pageOpacity}
+            onValueChange={(pageOpacity) => change({ pageOpacity })}
+            showValue
+            formatValue={(value) => `${value}%`}
+          />
+        )}
         <Slider
           label="Corners"
           size="sm"

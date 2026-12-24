@@ -128,7 +128,6 @@
   --_border: var(--nexa-color-border-control);
 }
 .nexa-pagination--subtle {
-  --_border: var(--nexa-color-border-filled);
   --_bg: var(--nexa-color-surface-muted);
 }
 .nexa-pagination--circle {

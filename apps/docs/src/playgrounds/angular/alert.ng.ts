@@ -13,6 +13,7 @@ import { Play } from "../play.ng";
         [status]="args().status"
         [variant]="args().variant"
         [closable]="closable"
+        [bordered]="args().bordered"
         >{{ args().message }}</nexa-alert
       >
     }

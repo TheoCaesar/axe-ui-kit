@@ -19,7 +19,7 @@
   --_bg: var(--_subtle-bg);
   --_fg: var(--_subtle-fg);
   --_icon: var(--_accent);
-  --_border: color-mix(in srgb, currentColor var(--nexa-edge-soft), transparent);
+  --_border: transparent;
 
   display: flex;
   align-items: flex-start;
@@ -138,12 +138,14 @@
   --_bg: var(--_accent);
   --_fg: var(--_solid-fg);
   --_icon: currentColor;
-  --_border: transparent;
 }
 .nexa-alert--outline {
   --_bg: transparent;
   --_border: var(--_accent);
   --_fg: var(--nexa-color-text);
+}
+.nexa-alert--subtle.nexa-alert--bordered {
+  --_border: color-mix(in srgb, currentColor 55%, transparent);
 }
 .nexa-alert--accent {
   border-width: 0;

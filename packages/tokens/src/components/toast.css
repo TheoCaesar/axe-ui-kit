@@ -233,7 +233,7 @@
   --_bg: linear-gradient(var(--_subtle-bg), var(--_subtle-bg)) var(--nexa-color-surface-raised);
   --_fg: var(--_subtle-fg);
   --_muted: var(--_subtle-fg);
-  --_border: color-mix(in srgb, currentColor var(--nexa-edge-soft), transparent);
+  --_border: transparent;
 }
 .nexa-toast--solid {
   --_bg: var(--_accent);

@@ -41,6 +41,8 @@ export interface AccordionOptions {
   variant?: AccordionVariant;
   size?: AccordionSize;
   chevronPosition?: AccordionChevronPosition;
+  /** A border around the variants "line" and "plain". The other two always have one. */
+  bordered?: boolean;
   /** Several items can be open at the same time. */
   multiple?: boolean;
   /** The last open item can be closed again. */
@@ -56,6 +58,7 @@ export const ACCORDION_DEFAULTS: ResolvedAccordionOptions = {
   variant: "line",
   size: "md",
   chevronPosition: "end",
+  bordered: false,
   multiple: false,
   collapsible: true,
   disabled: false,
@@ -77,6 +80,7 @@ export function getAccordionClassName(options: AccordionOptions = {}): string {
     `${ACCORDION_CLASS}--${o.variant}`,
     `${ACCORDION_CLASS}--${o.size}`,
     o.chevronPosition === "start" && `${ACCORDION_CLASS}--chevron-start`,
+    o.bordered && `${ACCORDION_CLASS}--bordered`,
   );
 }
 

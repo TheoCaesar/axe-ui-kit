@@ -93,7 +93,7 @@ describe("createTheme", () => {
 
   it("sets corners, density, numbers and font only when asked", () => {
     const plain = createTheme({ primary: "#0f766e" });
-    expect(Object.keys(plain.light)).toEqual(["color", "edge"]);
+    expect(Object.keys(plain.light)).toEqual(["color"]);
     expect(plain.numbers).toBe("normal");
     const { light } = createTheme({ primary: "#0f766e", radius: 0, density: "compact", font: "Inter" });
     expect(light.radius).toEqual({ sm: "0rem", md: "0rem", lg: "0rem" });
@@ -144,21 +144,45 @@ describe("standing out from the page", () => {
     return (name: string) => all[`--nexa-color-${name}`] ?? "";
   };
 
-  it("draws a clear line around badges, alerts and avatars in every ready-made theme", () => {
+  it("shows badges, alerts, avatars and cards without a border in every ready-made theme", () => {
     for (const [name, options] of Object.entries(themePresets)) {
       const theme = createTheme(options);
-      const part = parseFloat(theme.light.edge?.soft ?? "0") / 100;
       for (const mode of ["light", "dark"] as const) {
         const color = variables(theme, mode);
+        const page = color("page");
         for (const kind of ["primary", "accent", "success", "warning", "danger", "info"]) {
-          for (const page of [color("page"), color("surface")]) {
-            const { r, g, b } = parseColor(color(`${kind}-text`));
-            const line = flatten(`rgb(${r} ${g} ${b} / ${part})`, flatten(color(`${kind}-subtle`), page));
-            expect(contrastRatio(line, page), `${name} ${mode} ${kind}`).toBeGreaterThan(2.5);
-          }
+          const fill = flatten(color(`${kind}-subtle`), page);
+          expect(contrastRatio(fill, page), `${name} ${mode} ${kind}`).toBeGreaterThanOrEqual(1.2);
         }
+        expect(contrastRatio(color("panel"), page), `${name} ${mode} panel`).toBeGreaterThanOrEqual(1.08);
       }
     }
+  });
+
+  it("makes the page lighter with pageOpacity, and leaves it alone without", () => {
+    const pageOf = (pageOpacity?: number) => {
+      const { light } = createTheme({ primary: "#0369a1", page: "#80c0ff", pageOpacity });
+      return light.color?.page;
+    };
+    expect([pageOf(), pageOf(1), pageOf(0.5), pageOf(0)]).toEqual([
+      "#80c0ff",
+      "#80c0ff",
+      "#c0e0ff",
+      "#ffffff",
+    ]);
+  });
+
+  it("gives a panel only on a coloured page", () => {
+    const plain = createTheme({ primary: "#0369a1", page: "#ffffff" });
+    expect([plain.light.color?.panel, plain.light.space]).toEqual([undefined, undefined]);
+    const colored = createTheme({ primary: "#0369a1", page: "#dceefa", density: "compact" });
+    expect([colored.light.color?.panel, colored.light.space?.panel]).toEqual(["#ffffff", "0.6563rem"]);
+  });
+
+  it("tells about a page that is almost white, because cards disappear on it", () => {
+    expect(failures({ primary: "#0369a1", page: "#dceefa", pageOpacity: 0.2 })).toEqual([
+      expect.stringContaining("light: surface on page"),
+    ]);
   });
 
   it("finds a theme where things disappear", () => {
@@ -171,7 +195,7 @@ describe("standing out from the page", () => {
   });
 
   it("changes nothing without a theme", () => {
-    expect(tokens.edge).toEqual({ soft: "0%", panel: "0px" });
+    expect(tokens.space.panel).toBe("0rem");
     expect(tokens.color.panel).toBe("transparent");
     expect(tokens.color["border-filled"]).toBe("transparent");
   });

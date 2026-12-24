@@ -59,8 +59,6 @@
   --_bg: var(--nexa-color-secondary);
   --_bg-hover: var(--nexa-color-secondary-hover);
   --_fg: var(--nexa-color-secondary-contrast);
-  --_edge: var(--nexa-color-border-filled);
-  border-color: var(--_edge);
 }
 .nexa-button--ghost {
   --_bg: transparent;

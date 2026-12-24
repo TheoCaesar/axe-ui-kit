@@ -165,3 +165,16 @@ export const LongText: Story = {
     </div>
   ),
 };
+
+/** Without and with `bordered`. You rarely need it: the colour is enough on most pages. */
+export const Bordered: Story = {
+  render: () => (
+    <div style={{ display: "flex", gap: 16, alignItems: "flex-start" }}>
+      {[false, true].map((bordered) => (
+        <Chip key={String(bordered)} bordered={bordered} color="info">
+          Design
+        </Chip>
+      ))}
+    </div>
+  ),
+};

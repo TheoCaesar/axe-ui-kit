@@ -77,7 +77,7 @@
 /* The popover is its panel already. */
 .nexa-date-picker__popover .nexa-calendar {
   --nexa-color-panel: transparent;
-  --nexa-edge-panel: 0px;
+  --nexa-space-panel: 0rem;
 }
 .nexa-date-picker__panel {
   display: grid;

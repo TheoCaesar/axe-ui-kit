@@ -57,6 +57,9 @@
 }
 
 /* Looks */
+.nexa-navbar:not(.nexa-navbar--transparent) {
+  --nexa-color-behind: var(--nexa-color-surface);
+}
 .nexa-navbar--muted {
   --_bg: var(--nexa-color-surface-muted);
   --_muted: color-mix(in srgb, var(--nexa-color-text-muted) 80%, var(--nexa-color-text));

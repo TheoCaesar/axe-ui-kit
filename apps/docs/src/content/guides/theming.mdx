@@ -116,16 +116,19 @@ import "./theme.css";
 
 ### A coloured page
 
-On a page that isn't white, soft colours and grey fields can disappear. `createTheme` and the theme builder take care of it. When you
-write the CSS yourself, set these as well:
+On a page that isn't white, soft colours and grey fields can disappear. Keep the page lighter than the components on it, so they stand
+out by their colour. `createTheme` and the theme builder take care of it. When you write the CSS yourself, set these as well:
 
 | Variable | What it is for |
 | --- | --- |
 | `--nexa-color-page` | The page itself |
 | `--nexa-color-border-control` | The edges of fields, checkboxes, radios and switches. Aim for a contrast of 3 to 1 with the page |
-| `--nexa-color-border-filled` | The edge of "filled" fields and grey buttons. Without a theme there is none |
-| `--nexa-edge-soft` | The line around badges, chips, alerts and avatars, such as `55%` of their text colour. `0%` is no line |
-| `--nexa-color-panel` and `--nexa-edge-panel` | The background and the border (`1px`) of a Calendar, Accordion or List that is not in a card |
+| `--nexa-color-border-filled` | The edge of "filled" fields. Without a theme there is none |
+| `--nexa-color-panel` | The background of a Calendar, an Accordion, a plain Card and the columns of a plain Kanban that are not in a card |
+| `--nexa-space-panel` | The space around a Calendar with that background, such as `0.75rem` |
+
+Is the colour still not enough in some place, such as on a photo? Then add a thin line with
+`bordered`. Alert, Badge, Chip, ChipGroup, Avatar, AvatarGroup, Accordion and Calendar take it.
 
 Two variables have no default, because without them buttons and titles follow the rest: `--nexa-radius-button`, the corners of buttons
 only, and `--nexa-font-heading`, which you use in your own titles.
@@ -174,6 +177,7 @@ document.head.append(style);
 | `accent` | The second colour |
 | `neutral` | Gives the greys the tint of this colour |
 | `page` | The page behind the cards. The cards stay white |
+| `pageOpacity` | How strong that page is, from `0` (white) to `1` (exactly your colour). About `0.5` keeps the components in front |
 | `dark` | Own colours for the dark theme: `{ primary, accent, page }`. Without it, they are made for you |
 | `adjust` | `true` makes a very light colour darker, until it is easy to see on a white page |
 | `radius` | Corners, in rem |

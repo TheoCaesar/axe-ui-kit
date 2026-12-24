@@ -116,3 +116,23 @@ export const Controlled: Story = {
     );
   },
 };
+
+/** Without and with `bordered`. You rarely need it: the colour is enough on most pages. */
+export const Bordered: Story = {
+  render: () => (
+    <div style={{ display: "flex", gap: 16, alignItems: "flex-start" }}>
+      {[false, true].map((bordered) => (
+        <Accordion key={String(bordered)} bordered={bordered} style={{ width: 280 }}>
+          <AccordionItem value="a">
+            <AccordionTrigger>Can I return an item?</AccordionTrigger>
+            <AccordionContent>Yes, within 30 days.</AccordionContent>
+          </AccordionItem>
+          <AccordionItem value="b">
+            <AccordionTrigger>Is it free?</AccordionTrigger>
+            <AccordionContent>Yes.</AccordionContent>
+          </AccordionItem>
+        </Accordion>
+      ))}
+    </div>
+  ),
+};

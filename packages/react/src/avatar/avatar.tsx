@@ -12,8 +12,6 @@ import {
   type AvatarGroupOptions,
   type AvatarImageState,
   type AvatarOptions,
-  type AvatarShape,
-  type AvatarSize,
 } from "@nexa-ui/core";
 import {
   Children,
@@ -26,7 +24,7 @@ import {
   type Ref,
 } from "react";
 
-const AvatarGroupContext = createContext<{ size?: AvatarSize; shape?: AvatarShape } | null>(null);
+const AvatarGroupContext = createContext<Pick<AvatarOptions, "size" | "shape" | "bordered"> | null>(null);
 
 export interface AvatarProps extends AvatarOptions, Omit<HTMLAttributes<HTMLSpanElement>, "color"> {
   /** The person's name: the accessible name, and the source of initials and colour. */
@@ -56,6 +54,7 @@ export function Avatar({
   shape,
   color,
   status,
+  bordered,
   statusLabel,
   className,
   children,
@@ -63,7 +62,13 @@ export function Avatar({
   ...rest
 }: AvatarProps) {
   const group = useContext(AvatarGroupContext);
-  const options: AvatarOptions = { size: size ?? group?.size, shape: shape ?? group?.shape, color, status };
+  const options: AvatarOptions = {
+    size: size ?? group?.size,
+    shape: shape ?? group?.shape,
+    color,
+    status,
+    bordered: bordered ?? group?.bordered,
+  };
   const resolved = resolveAvatarOptions(options);
 
   // The load state belongs to one src; a new src starts over at "loading".
@@ -126,6 +131,7 @@ export function AvatarGroup({
   spacing,
   size,
   shape,
+  bordered,
   surplusLabel = (n) => `${n} more`,
   className,
   children,
@@ -135,14 +141,17 @@ export function AvatarGroup({
   const items = Children.toArray(children);
   const layout = getAvatarGroupLayout(items.length, max);
   return (
-    <AvatarGroupContext.Provider value={{ size, shape }}>
+    <AvatarGroupContext.Provider value={{ size, shape, bordered }}>
       <div {...rest} ref={ref} role="group" className={cx(getAvatarGroupClassName({ spacing }), className)}>
         {items.slice(0, layout.visible)}
         {layout.surplus > 0 && (
           <span
             role="img"
             aria-label={surplusLabel(layout.surplus)}
-            className={cx(getAvatarClassName({ size, shape, color: "neutral" }), "nexa-avatar--surplus")}
+            className={cx(
+              getAvatarClassName({ size, shape, color: "neutral", bordered }),
+              "nexa-avatar--surplus",
+            )}
           >
             <span aria-hidden="true">+{layout.surplus}</span>
           </span>

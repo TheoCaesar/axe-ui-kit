@@ -69,7 +69,7 @@ export type DatePickerProps = NativeProps &
   FloatingOptions &
   FieldProps &
   CalendarValueProps &
-  Omit<CalendarOptions, "mode" | "size" | "disabled" | "readOnly"> &
+  Omit<CalendarOptions, "mode" | "size" | "disabled" | "readOnly" | "bordered"> &
   Pick<CalendarProps, "defaultMonth" | "onMonthChange" | "renderDay"> & {
     /** How dates look in the field: `{ dateStyle: "medium" }`. Default: 12/22/2026, in the order of `locale`. */
     format?: Intl.DateTimeFormatOptions;

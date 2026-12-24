@@ -62,7 +62,7 @@
   border-color: var(--nexa-color-border);
 }
 .nexa-kanban--plain {
-  --_column-bg: transparent;
+  --_column-bg: var(--nexa-color-panel);
 }
 [data-nexa-theme="dark"] .nexa-kanban--outline,
 [data-nexa-theme="dark"] .nexa-kanban--plain {
@@ -215,7 +215,6 @@
   padding: 0.0625rem 0.4375rem;
   border-radius: var(--nexa-radius-full);
   background: var(--_label-bg);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor var(--nexa-edge-soft), transparent);
   color: var(--_label-fg);
   font-size: var(--nexa-font-size-xs);
 }

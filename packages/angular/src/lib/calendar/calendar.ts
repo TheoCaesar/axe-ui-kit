@@ -98,6 +98,8 @@ export abstract class NexaCalendarInputs extends NexaFormControl {
   readonly disabled = input(false, { transform: booleanAttribute });
   /** Can be looked through, not changed. */
   readonly readOnly = input(false, { transform: booleanAttribute });
+  /** A border around it, with some space. */
+  readonly bordered = input(false, { transform: booleanAttribute });
 
   /** "2026-12-22", a list of dates, or `{ start, end }`, depending on `mode`. Supports `[(value)]`. */
   // `any`: the type depends on `mode`, which a template can't express.
@@ -341,6 +343,7 @@ export class NexaCalendar extends NexaCalendarInputs {
     size: this.size(),
     disabled: this.disabled() || this.formDisabled(),
     readOnly: this.readOnly(),
+    bordered: this.bordered(),
   }));
   protected readonly state = linkedSignal<string, CalendarState>({
     source: () => this.dates().join(),

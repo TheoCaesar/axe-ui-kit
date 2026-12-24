@@ -52,6 +52,8 @@ export interface AvatarOptions {
   color?: AvatarColor | "auto";
   /** Presence dot. */
   status?: AvatarStatus | null;
+  /** A thin line around it, for a place where its colour alone is not enough. */
+  bordered?: boolean;
 }
 
 export interface ResolvedAvatarOptions {
@@ -59,6 +61,7 @@ export interface ResolvedAvatarOptions {
   shape: AvatarShape;
   color: AvatarColor | "auto";
   status: AvatarStatus | null;
+  bordered: boolean;
 }
 
 export const AVATAR_DEFAULTS: ResolvedAvatarOptions = {
@@ -66,6 +69,7 @@ export const AVATAR_DEFAULTS: ResolvedAvatarOptions = {
   shape: "circle",
   color: "auto",
   status: null,
+  bordered: false,
 };
 
 /** What "auto" picks from. Never change it: people would get another colour. */
@@ -129,6 +133,7 @@ export function getAvatarClassName(options: AvatarOptions = {}, name?: string | 
     `${AVATAR_CLASS}--${o.size}`,
     `${AVATAR_CLASS}--${o.shape}`,
     `${AVATAR_CLASS}--${color}`,
+    o.bordered && `${AVATAR_CLASS}--bordered`,
   );
 }
 
@@ -177,6 +182,7 @@ export interface AvatarGroupOptions {
   /** Applied to every avatar in the group. */
   size?: AvatarSize;
   shape?: AvatarShape;
+  bordered?: boolean;
 }
 
 export const AVATAR_GROUP_CLASS = "nexa-avatar-group";

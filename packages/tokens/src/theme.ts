@@ -23,6 +23,11 @@ export interface ThemeOptions {
   neutral?: string;
   /** The background of the page. Cards and fields stay white, so they stand out from it. */
   page?: string;
+  /**
+   * How strong `page` is, from 0 (white) to 1 (exactly your colour, the default). A light page lets the components stand
+   * out by their colour. In the dark theme it makes the tint of the page weaker.
+   */
+  pageOpacity?: number;
   /** Own colours for the dark theme. Without them, they are made from those of the light theme. */
   dark?: { primary?: string; accent?: string; page?: string };
   /**
@@ -72,12 +77,10 @@ type Mode = "light" | "dark";
 
 const TEXT = 4.5;
 const LINE = 3;
-/** Soft backgrounds against the page, so you can see where they begin. WCAG has no number for this. */
+/** Soft backgrounds against the page, so you can see where they begin without a border. WCAG has no number for this. */
 const FILL = 1.2;
-/** The same for the soft colours of badges and alerts. They have a line around them too. */
-const SOFT = 1.1;
-/** That line: half of the text colour, which is enough for a contrast of 3 to 1 in most themes. */
-const EDGE = { soft: "55%", panel: "1px" };
+/** White cards on the page. The page is the lightest tint, so this is less than for the soft backgrounds. */
+const CARD = 1.08;
 /** A little extra for coloured text, because buttons get a darker background when you point at them. */
 const COLORED_TEXT = 6;
 const DENSITY: Record<ThemeDensity, number> = { compact: 0.875, default: 1, comfortable: 1.125 };
@@ -206,6 +209,22 @@ const BORDERS: Record<Mode, Record<ThemeBorders, [number, number]>> = {
 /** The contrast they have at least, with everything they can be on. */
 const BORDER_CONTRAST: Record<ThemeBorders, number> = { soft: 1.3, default: 1.5, strong: LINE };
 
+/** The colour of the page, if the theme has one. */
+function pageOf(
+  options: ThemeOptions,
+  mode: Mode,
+  darkPage: (opacity: number) => string,
+): string | undefined {
+  const opacity = Math.min(1, Math.max(0, options.pageOpacity ?? 1));
+  if (mode === "dark") return options.dark?.page ?? (options.page && darkPage(opacity));
+  if (!options.page) return undefined;
+  const { r, g, b } = parseColor(options.page);
+  return flatten(`rgb(${r} ${g} ${b} / ${opacity})`, "#ffffff");
+}
+
+/** Has the page a colour of its own, so white cards stand out from it? */
+const isColored = (colors: Colors) => !!colors.page && colors.page !== (colors.surface ?? "#ffffff");
+
 /**
  * The greys, with a tint. They start from the lightness of the default greys, and move until each one is easy to tell
  * from the page and from the one below it: page, card, soft background, grey button.
@@ -220,7 +239,7 @@ function greys(options: ThemeOptions, mode: Mode): Colors {
   const move = (l: number, chroma: number, ratio: number, ...from: string[]) =>
     shift(at(l, chroma), step, apartFrom(ratio, ...from));
 
-  const given = mode === "light" ? options.page : (options.dark?.page ?? (options.page && grey(0.14, 0.03)));
+  const given = pageOf(options, mode, (opacity) => grey(0.14, 0.03 * opacity));
   const surface = mode === "light" ? "#ffffff" : given ? move(0.208, 0.042, FILL, given) : grey(0.208, 0.042);
   const page = given ? toHex(parseColor(given)) : surface;
   const raised = mode === "light" ? surface : move(0.27, 0.041, FILL, surface, page);
@@ -243,7 +262,7 @@ function greys(options: ThemeOptions, mode: Mode): Colors {
     ...(given && { page }),
     ...(mode === "dark" && { surface, "surface-raised": raised }),
     "surface-muted": muted,
-    panel: surface,
+    ...(given && page !== surface && { panel: surface }),
     secondary,
     "secondary-hover": secondaryHover,
     "secondary-contrast": move(mode === "light" ? 0.208 : 0.968, 0.02, TEXT, secondary, secondaryHover),
@@ -269,10 +288,12 @@ function statusShades(mode: Mode, page: Record<ColorName, string>): Colors {
   for (const name of STATUSES) {
     const { c, h } = toOklch(defaults[mode][`${name}-subtle`]);
     const subtle = softFill(
-      mode === "light" ? { l: 0.95, c: Math.min(c * 2, 0.1), h } : toOklch(defaults.dark[name]),
+      mode === "light"
+        ? { l: 0.95, c: Math.min(c * 2, name === "warning" ? 0.13 : 0.1), h }
+        : toOklch(defaults.dark[name]),
       mode,
       page,
-      SOFT,
+      FILL,
     );
     const behind = backgrounds(page).flatMap((one) => [one, flatten(subtle, one)]);
     colors[`${name}-subtle`] = subtle;
@@ -351,7 +372,7 @@ function colorsFor(mode: Mode, options: ThemeOptions): Colors {
 }
 
 export function createTheme(options: ThemeOptions): Theme {
-  const light: ThemeTokens = { color: colorsFor("light", options), edge: EDGE };
+  const light: ThemeTokens = { color: colorsFor("light", options) };
   const { radius } = options;
   if (radius !== undefined) {
     // Not rounder than this, or a checkbox looks like a radio button.
@@ -360,13 +381,16 @@ export function createTheme(options: ThemeOptions): Theme {
   if (options.buttons === "pill") light.radius = { ...light.radius, button: tokens.radius.full };
   const density = DENSITY[options.density ?? "default"];
   if (density !== 1) {
-    const steps = Object.entries(tokens.space).filter(([name]) => name !== "density");
+    const steps = Object.entries(tokens.space).filter(([name]) => !["density", "panel"].includes(name));
     const scaled = steps.map(([name, value]) => [name, rem(parseFloat(value) * density)]);
     light.space = { ...Object.fromEntries(scaled), density: String(density) };
   }
   if (options.font) light.font = { family: options.font };
   if (options.headingFont) light.font = { ...light.font, heading: options.headingFont };
   const dark: ThemeTokens = { color: colorsFor("dark", options) };
+  for (const one of [light, dark]) {
+    if (one.color?.panel) one.space = { ...one.space, panel: rem(0.75 * density) };
+  }
   if (options.shadows && options.shadows !== "default") {
     light.shadow = shadowsFor(options.shadows, options.primary, "light");
     dark.shadow = shadowsFor(options.shadows, options.primary, "dark");
@@ -437,7 +461,7 @@ export interface ContrastCheck {
   on: ColorName;
   /** From 1 to 21. */
   ratio: number;
-  /** What WCAG AA asks for: 4.5 for text, 3 for icons and the edges of fields. And 1.2 for soft backgrounds. */
+  /** What WCAG AA asks for: 4.5 for text, 3 for icons and the edges of fields. And 1.2 for soft backgrounds, 1.08 for cards. */
   needed: number;
   passes: boolean;
 }
@@ -470,10 +494,12 @@ export function checkContrast(theme: Theme): ContrastCheck[] {
     pairs.push(["border-control", on, LINE], ["border", on, FILL], ["danger", on, TEXT]);
     pairs.push(["surface-muted", on, FILL], ["secondary", on, FILL]);
     for (const fill of fills) {
-      if (theme.light.color?.accent || !fill.startsWith("accent")) pairs.push([fill, on, SOFT]);
+      if (theme.light.color?.accent || !fill.startsWith("accent")) pairs.push([fill, on, FILL]);
     }
   }
   for (const name of STATUSES) pairs.push([`${name}-text`, `${name}-subtle`, TEXT]);
+  // Cards, calendars and accordions without a border.
+  if (theme.light.color && isColored(theme.light.color)) pairs.push(["surface", "page", CARD]);
 
   return (["light", "dark"] as const).flatMap((mode) => {
     const colors = {

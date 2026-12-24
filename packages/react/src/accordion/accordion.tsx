@@ -77,6 +77,7 @@ export function Accordion({
   variant,
   size,
   chevronPosition,
+  bordered,
   multiple,
   collapsible,
   disabled,
@@ -88,7 +89,7 @@ export function Accordion({
   onKeyDown,
   ...rest
 }: AccordionProps) {
-  const options = { variant, size, chevronPosition, multiple, collapsible, disabled, headingLevel };
+  const options = { variant, size, chevronPosition, bordered, multiple, collapsible, disabled, headingLevel };
   const [open, setOpen] = useControllableState({ value, defaultValue, onChange: onValueChange });
   const context: AccordionContextValue = {
     options,

@@ -94,6 +94,8 @@ export class NexaAlert {
   readonly alertTitle = input<string>();
   readonly closable = input(false, { transform: booleanAttribute });
   readonly hideIcon = input(false, { transform: booleanAttribute });
+  /** A thin line around a subtle alert, for a place where its colour alone is not enough. */
+  readonly bordered = input(false, { transform: booleanAttribute });
   readonly closeLabel = input("Dismiss");
 
   /** Visibility; the close button sets it to false. Supports `[(open)]` and `(openChange)`. */
@@ -109,6 +111,7 @@ export class NexaAlert {
     role: this.alertRole(),
     closable: this.closable(),
     hideIcon: this.hideIcon(),
+    bordered: this.bordered(),
   }));
   protected readonly className = computed(() => getAlertClassName(this.options()));
   protected readonly attrs = computed(() => getAlertAttributes(this.options()));

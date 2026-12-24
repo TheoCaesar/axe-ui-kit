@@ -81,3 +81,16 @@ function AnnounceDemo() {
  * the event happens. With a screen reader on, pressing Save reads "Settings saved."
  */
 export const AnnouncedOnSave: Story = { render: () => <AnnounceDemo /> };
+
+/** Without and with `bordered`. You rarely need it: the colour is enough on most pages. */
+export const Bordered: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: 16 }}>
+      {[false, true].map((bordered) => (
+        <Alert key={String(bordered)} bordered={bordered} title="Heads up">
+          A new version is available.
+        </Alert>
+      ))}
+    </div>
+  ),
+};

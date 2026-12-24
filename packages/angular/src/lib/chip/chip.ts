@@ -50,6 +50,8 @@ export class NexaChipGroup {
   readonly color = input<ChipColor>();
   readonly size = input<ChipSize>();
   readonly shape = input<ChipShape>();
+  /** A thin line around all subtle chips. */
+  readonly bordered = input(false, { transform: booleanAttribute });
   readonly selection = input<ChipGroupSelection>();
   readonly allowEmpty = input(true, { transform: booleanAttribute });
   readonly overflow = input<ChipGroupOverflow>();
@@ -167,6 +169,8 @@ export class NexaChip {
   readonly color = input<ChipColor>();
   readonly size = input<ChipSize>();
   readonly shape = input<ChipShape>();
+  /** A thin line around a subtle chip, for a place where its colour alone is not enough. */
+  readonly bordered = input(false, { transform: booleanAttribute });
   readonly disabled = input(false, { transform: booleanAttribute });
   /** Makes the chip a button; listen to `(chipClick)`. */
   readonly clickable = input(false, { transform: booleanAttribute });
@@ -204,6 +208,7 @@ export class NexaChip {
         color: this.color() ?? this.group?.color(),
         size: this.size() ?? this.group?.size(),
         shape: this.shape() ?? this.group?.shape(),
+        bordered: this.bordered() || this.group?.bordered(),
         disabled: this.isDisabled(),
       },
       {

@@ -152,3 +152,14 @@ export const Scrolling: Story = {
     </div>`,
   }),
 };
+
+export const Bordered: Story = {
+  render: () => ({
+    moduleMetadata: { imports: [NEXA_CHIP] },
+    template: `<div style="display: flex; gap: 16px; align-items: flex-start">
+      @for (bordered of [false, true]; track bordered) {
+        <nexa-chip [bordered]="bordered" color="info">Design</nexa-chip>
+      }
+    </div>`,
+  }),
+};

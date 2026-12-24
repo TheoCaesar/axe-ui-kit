@@ -11,6 +11,7 @@ export default {
     status: oneOf(ALERT_STATUSES, "info"),
     variant: oneOf(ALERT_VARIANTS, "subtle"),
     closable: bool(),
+    bordered: bool(),
   },
   always: ["title"],
   // A new key brings the alert back after it was closed.

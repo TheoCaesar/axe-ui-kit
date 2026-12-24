@@ -50,7 +50,7 @@ export const tokens = {
     surface: "#ffffff",
     /** Background of "filled" fields and subtle areas. */
     "surface-muted": "#f1f5f9",
-    /** Behind a Calendar, Accordion or List that is not in a card. Without a theme, the page shows. */
+    /** Behind a Calendar, Accordion, plain Card or plain Kanban column that is not in a card. Without a theme, the page shows. */
     panel: "transparent",
     /** Background of floating things such as dialogs. */
     "surface-raised": "#ffffff",
@@ -59,7 +59,7 @@ export const tokens = {
     /** Edges of what you fill in or switch on: fields, checkboxes, switches. The same as border, until a theme sets it. */
     "border-control": "var(--nexa-color-border)",
     "border-control-hover": "var(--nexa-color-border-hover)",
-    /** The edge of "filled" fields and grey buttons. */
+    /** The edge of "filled" fields. */
     "border-filled": "transparent",
     /** The dimmed layer behind a modal dialog. */
     overlay: "rgb(15 23 42 / 0.55)",
@@ -76,13 +76,8 @@ export const tokens = {
     "6": "1.5rem",
     /** Fields, rows and bars multiply their height by this. */
     density: "1",
-  },
-  /** Lines that the default look doesn't have. A theme with a coloured page needs them. */
-  edge: {
-    /** Around soft backgrounds, such as those of badges and alerts: how much of the text colour is in the line. */
-    soft: "0%",
-    /** How wide the line around a panel is. */
-    panel: "0px",
+    /** Around a Calendar when it has a panel. */
+    panel: "0rem",
   },
   radius: { sm: "0.25rem", md: "0.5rem", lg: "0.75rem", full: "9999px" },
   font: {

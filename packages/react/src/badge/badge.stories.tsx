@@ -82,7 +82,7 @@ export const OnAnIcon: Story = {
     <div style={{ display: "flex", gap: 32 }}>
       {[3, 42, 150].map((n) => (
         <BadgeAnchor key={n} content={n} label={`${n} notifications`}>
-          <Button variant="ghost" aria-label="Notifications">
+          <Button iconOnly variant="ghost" aria-label="Notifications">
             <BellIcon />
           </Button>
         </BadgeAnchor>
@@ -137,3 +137,16 @@ function ToggleDemo() {
 
 /** Max 9 (shows "9+"); clearing to 0 animates the badge away. */
 export const MaxAndZero: Story = { render: () => <ToggleDemo /> };
+
+/** Without and with `bordered`. You rarely need it: the colour is enough on most pages. */
+export const Bordered: Story = {
+  render: () => (
+    <div style={{ display: "flex", gap: 16, alignItems: "flex-start" }}>
+      {[false, true].map((bordered) => (
+        <Badge key={String(bordered)} bordered={bordered} color="success">
+          Paid
+        </Badge>
+      ))}
+    </div>
+  ),
+};

@@ -139,19 +139,27 @@
 .nexa-accordion--line > .nexa-accordion__item {
   border-bottom: 1px solid var(--nexa-color-border);
 }
-/* A theme with a coloured page gives these two a panel. */
+/* A theme with a coloured page gives these two a panel. Without one, the space is 0 and the corners stay square. */
 .nexa-accordion--line,
 .nexa-accordion--plain {
-  border: var(--nexa-edge-panel) solid var(--nexa-color-border);
-  border-radius: var(--nexa-radius-md);
+  --_panel-radius: min(var(--nexa-radius-md), var(--nexa-space-panel) * 100);
+
+  border-radius: var(--_panel-radius);
   background: var(--nexa-color-panel);
 }
 .nexa-accordion--line > .nexa-accordion__item:last-child {
-  border-bottom-width: calc(1px - var(--nexa-edge-panel));
+  border-bottom-width: max(0px, 1px - var(--nexa-space-panel));
 }
-.nexa-accordion--line > .nexa-accordion__item:first-child > .nexa-accordion__heading,
-.nexa-accordion--line > .nexa-accordion__item:last-child > .nexa-accordion__heading {
-  border-radius: min(var(--nexa-radius-md), var(--nexa-edge-panel) * 100);
+.nexa-accordion--line > .nexa-accordion__item:is(:first-child, :last-child) > .nexa-accordion__heading {
+  border-radius: var(--_panel-radius);
+}
+.nexa-accordion--bordered:is(.nexa-accordion--line, .nexa-accordion--plain) {
+  --_panel-radius: var(--nexa-radius-md);
+
+  border: 1px solid var(--nexa-color-border);
+}
+.nexa-accordion--bordered.nexa-accordion--line > .nexa-accordion__item:last-child {
+  border-bottom-width: 0;
 }
 .nexa-accordion--contained {
   border: 1px solid var(--nexa-color-border);

@@ -156,7 +156,6 @@
 .nexa-toggle-group--segmented > .nexa-toggle--neutral[data-state="on"],
 .nexa-toggle-group--segmented > .nexa-toggle--neutral[data-state="on"]:hover:not(:disabled) {
   background: var(--nexa-color-surface);
-  border-color: var(--nexa-color-border-filled);
   box-shadow: var(--nexa-shadow-sm);
 }
 .nexa-toggle-group--segmented > .nexa-toggle--primary[data-state="on"],

@@ -45,6 +45,8 @@ export class NexaAccordion {
   readonly variant = input<AccordionVariant>();
   readonly size = input<AccordionSize>();
   readonly chevronPosition = input<AccordionChevronPosition>();
+  /** A border around the variants "line" and "plain". The other two always have one. */
+  readonly bordered = input(false, { transform: booleanAttribute });
   /** Several items can be open at the same time. */
   readonly multiple = input(false, { transform: booleanAttribute });
   /** The last open item can be closed again. */
@@ -61,6 +63,7 @@ export class NexaAccordion {
     variant: this.variant(),
     size: this.size(),
     chevronPosition: this.chevronPosition(),
+    bordered: this.bordered(),
     multiple: this.multiple(),
     collapsible: this.collapsible(),
     disabled: this.disabled(),

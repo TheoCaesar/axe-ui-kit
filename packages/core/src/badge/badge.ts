@@ -37,6 +37,8 @@ export interface BadgeOptions {
   size?: BadgeSize;
   /** Fully rounded ends. */
   pill?: boolean;
+  /** A thin line around a subtle badge, for a place where its colour alone is not enough. */
+  bordered?: boolean;
 }
 
 export type ResolvedBadgeOptions = Required<BadgeOptions>;
@@ -46,6 +48,7 @@ export const BADGE_DEFAULTS: ResolvedBadgeOptions = {
   color: "neutral",
   size: "md",
   pill: false,
+  bordered: false,
 };
 
 export const BADGE_CLASS = "nexa-badge";
@@ -63,6 +66,7 @@ export function getBadgeClassName(options: BadgeOptions = {}): string {
     `${BADGE_CLASS}--${o.color}`,
     `${BADGE_CLASS}--${o.size}`,
     o.pill && `${BADGE_CLASS}--pill`,
+    o.bordered && `${BADGE_CLASS}--bordered`,
   );
 }
 

@@ -50,9 +50,18 @@
   --_border: transparent;
   --_bg: var(--nexa-color-surface-muted);
 }
+/* Only its content. On the coloured page of a theme it gets a panel, so you can still see where it begins. */
 .nexa-card--plain {
   --_border: transparent;
-  --_bg: transparent;
+  --_bg: var(--nexa-color-panel);
+}
+/* What is in a card has the card as its panel already. */
+.nexa-card:not(.nexa-card--plain) {
+  --nexa-color-panel: transparent;
+  --nexa-space-panel: 0rem;
+}
+.nexa-card {
+  --nexa-color-behind: var(--nexa-color-surface);
 }
 
 /* The parts. Each brings the space above it, the last one also the space below. */

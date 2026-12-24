@@ -21,8 +21,7 @@
   gap: var(--_gap);
   width: max-content;
   /* A theme with a coloured page gives it a panel. Then it needs room around it too. */
-  padding: calc(var(--nexa-edge-panel) * 12);
-  border: var(--nexa-edge-panel) solid var(--nexa-color-border);
+  padding: var(--nexa-space-panel);
   border-radius: var(--nexa-radius-md);
   background: var(--nexa-color-panel);
   font-family: var(--nexa-font-family);
@@ -32,6 +31,10 @@
 /* Surfaces that float have the same colour as surface-muted in the dark theme, so mix a visible step. */
 [data-nexa-theme="dark"] .nexa-calendar {
   --_hover: color-mix(in srgb, var(--nexa-color-text) 12%, transparent);
+}
+.nexa-calendar--bordered {
+  padding: max(var(--nexa-space-panel), var(--nexa-space-3));
+  border: 1px solid var(--nexa-color-border);
 }
 .nexa-calendar--sm {
   --_cell: 1.875rem;

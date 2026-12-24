@@ -77,6 +77,7 @@ export function Chip({
   color,
   size,
   shape,
+  bordered,
   disabled: disabledProp,
   start,
   onClick,
@@ -113,6 +114,7 @@ export function Chip({
     color: color ?? look?.color,
     size: size ?? look?.size,
     shape: shape ?? look?.shape,
+    bordered: bordered ?? look?.bordered,
     disabled,
   };
   const content = (
@@ -215,6 +217,7 @@ export function ChipGroup({
   color,
   size,
   shape,
+  bordered,
   selection,
   allowEmpty,
   overflow,
@@ -237,13 +240,13 @@ export function ChipGroup({
 
   const context = useMemo<ChipGroupContextValue>(
     () => ({
-      look: { variant, color, size, shape },
+      look: { variant, color, size, shape, bordered },
       disabled,
       selectable: selection === "single" || selection === "multiple",
       value,
       toggle: (one) => setValue(toggleChipValue(value, one, { selection, allowEmpty })),
     }),
-    [variant, color, size, shape, disabled, selection, allowEmpty, value, setValue],
+    [variant, color, size, shape, bordered, disabled, selection, allowEmpty, value, setValue],
   );
   return (
     <ChipGroupContext value={context}>

@@ -52,6 +52,10 @@
 
 .nexa-dialog {
   --_width: 32rem;
+  /* It is the panel of what is inside. */
+  --nexa-color-panel: transparent;
+  --nexa-space-panel: 0rem;
+  --nexa-color-behind: var(--nexa-color-surface);
 
   position: relative;
   display: flex;
