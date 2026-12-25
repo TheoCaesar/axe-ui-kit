@@ -1,0 +1,24 @@
+---
+title: RateTicker
+description: Rates or prices with how much they changed.
+group: Finance
+react: [RateTicker]
+angular: [NexaRateTicker]
+types: [RateTickerItem]
+keywords: [stock, exchange rate, marquee, market, price]
+wide: true
+---
+
+"scroll" moves by itself, "row" you scroll yourself, and "grid" shows all at once. Rates of your server come in through `items`.
+
+## Examples
+
+### Press a rate
+
+<Example name="rate-ticker/press" wide />
+
+## Accessibility
+
+- It stops while you point at it or have the focus in it, and there is a button to pause it (WCAG 2.2.2).
+- With reduced motion it doesn't move. You scroll it yourself.
+- The arrows are read as "up" and "down".

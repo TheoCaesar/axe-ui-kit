@@ -1,0 +1,22 @@
+---
+title: MaskedNumber
+description: An account or card number with dots, that people can show and copy.
+group: Finance
+react: [MaskedNumber]
+angular: [NexaMaskedNumber]
+keywords: [iban, card number, hide, reveal, copy, secret]
+---
+
+The dots are only for the eyes of people nearby: the whole number is in the page. Leave digits out on your server when somebody may not see them.
+
+## Examples
+
+### Hide it again
+
+With `hideAfter` the number goes away by itself, here after five seconds.
+
+<Example name="masked-number/hide-after" />
+
+## Accessibility
+
+- Screen readers hear "ending in 4300", not twelve dots.

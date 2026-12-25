@@ -3192,3 +3192,99 @@ pnpm docs:dev
 ```
 
 Then change a colour in `packages/tokens/src/components/chart.css`: the page follows by itself.
+
+## Step 94. Batch 4, finance
+
+**What:** 28 components for apps about money, for React and Angular, each with stories, tests and a docs page. They have a group of their
+own, Finance, in Storybook and in the docs.
+
+| Part         | Components                                                          |
+| ------------ | ------------------------------------------------------------------- |
+| Money        | Amount, AmountInput, CurrencyPicker, ExchangeConverter, Flag        |
+| Accounts     | AccountCard, BankCard, MaskedNumber, AccountPicker, DescriptionList |
+| Transactions | TransactionList, TransactionDetails, StatementTable                 |
+| Payments     | TransferForm, PayeePicker, CardFields, AccountNumberInput           |
+| Security     | PinPad, TransactionApproval, SessionTimeout                         |
+| Compliance   | IdentityCheck, TermsAcceptance, ApprovalTrail                       |
+| Insights     | SpendingBreakdown, BudgetBar, LoanCalculator, Sparkline, RateTicker |
+
+**What they don't do:** they are screens only. Nothing is paid, checked or sent. Your app gets the answer of a person and asks its server.
+The docs say this at each component where it matters.
+
+**The order we built it in,** and the order to build it again:
+
+1. `packages/core/src/finance/`: everything that calculates or decides, without a screen, with its tests.
+2. `packages/tokens/src/components/`: `finance.css`, `bank-card.css` and `flag.css`.
+3. `packages/react/src/finance/`, then `packages/angular/src/lib/finance/`, with stories and tests.
+4. The docs: a page, a playground and one or two examples per component.
+
+After each change in the core, build it. React and Angular read its types from `dist`:
+
+```bash
+pnpm --filter @nexa-ui/core build
+```
+
+## Step 95. Money, numbers and flags
+
+- **An amount is written by the browser** (`Intl.NumberFormat`), so every language gets its own order, spaces and decimals. The currency
+  decides how many decimals: two for euros, none for yen.
+- **We calculate in whole cents.** In JavaScript `0.1 + 0.2` is not `0.3`. A statement or a loan table would be a cent off somewhere.
+- **An IBAN has two check digits.** The core moves the first four characters to the end, turns letters into numbers and divides by 97. The
+  rest must be 1. So one wrong character is always found. The lengths per country come from https://iban.com/structure.html.
+- **A card number has one check digit,** calculated in another way (Luhn). The first digits say which network it is.
+- **The cursor stays where it is** while the field moves the spaces. The core counts how many real characters are before the cursor.
+- **96 flags are drawn from simple shapes** in the core: stripes, crosses, circles and stars. No pictures to download. Small coats of arms
+  are left out. Another country shows its letters, and `src` takes a picture of your own.
+
+## Step 96. Built on what the kit already had
+
+`AmountInput` is a NumberInput, `CurrencyPicker` and `PayeePicker` are a Combobox, `AccountPicker` is a Select, `StatementTable` is a
+DataTable, `IdentityCheck` uses FileUpload and the Stepper, `SessionTimeout` is a Dialog, and the insights use the charts of batch 3. So
+the keyboard, the screen reader texts and the themes were there already.
+
+**The bank card** has eleven designs. The Untitled UI page gave the idea of many designs in some sizes. The drawing is our own: only CSS, no
+pictures. The text becomes black or white by itself, whatever colour you choose. The names Visa and Mastercard are plain text, because their
+logos need permission. There is a place for the real one.
+
+**Colours:** each box is `filled` by default, so it stands out from the page in every theme. `bordered` adds a line, and is off by default.
+
+## Step 97. No real codes in the examples
+
+GitGuardian looks for passwords in a repo, and flags them also when they are made up. So there is no PIN or one-time code in any example,
+story or test. In the examples every code is right, except one that begins with a zero. That is also how you see what a wrong code looks
+like. The card numbers and IBANs are the public test numbers of payment companies.
+
+## Step 98. Checking batch 4
+
+**What the checks found, and what changed:**
+
+- In Angular the PayeePicker had no label, and the names in the ApprovalTrail were too light. A script that lays the pictures of React and
+  Angular on top of each other found both.
+- In a page from right to left the minus stood behind the amount: "€42.80−". The amount decides its own direction now.
+- After a mistake in the TransferForm the focus stayed on the button. It goes to the first field with a mistake now.
+- "€1,831.10" was wider than the hole of the ring in the SpendingBreakdown.
+- In a grey theme the gradient of a bank card was one flat grey.
+
+**Check:**
+
+```bash
+pnpm turbo run build test lint check-types build-storybook --concurrency=3
+```
+
+If Angular says "Failed to start forks worker", the computer is too busy:
+
+```powershell
+$env:VITEST_MAX_WORKERS=3; pnpm --filter @nexa-ui/angular test
+```
+
+And in a real browser, in both frameworks: send a transfer, a wrong and a right code, the PIN pad with the keyboard, the terms with only the
+keyboard, the identity check with two pictures, the question before signing out, the cursor in the middle of a card number, right to left,
+a phone, and the ready-made themes in light and dark.
+
+See it yourself. Restart a Storybook that was already running, because it doesn't see new CSS files:
+
+```bash
+pnpm storybook:react
+pnpm storybook:angular
+pnpm docs:dev
+```

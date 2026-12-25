@@ -1,0 +1,29 @@
+---
+title: LoanCalculator
+description: What a loan costs, with a table of all repayments.
+group: Finance
+react: [LoanCalculator]
+angular: [NexaLoanCalculator]
+types: [LoanValue, LoanLimits]
+keywords: [mortgage, interest, amortization, annuity, credit, repayment]
+wide: true
+---
+
+"The same every month" is an annuity: at first most of it is interest. With "Less every month" you repay as much each month, and the interest goes down. `calculateLoan` from `@nexa-ui/core` does the same without a screen.
+
+## Examples
+
+### A mortgage
+
+`limits` says what people can choose.
+
+<Example name="loan-calculator/mortgage" wide />
+
+### It is not an offer
+
+It rounds every month to the cent and leaves out costs and taxes. The text at the bottom says so. Change it with `labels`, as the rules for this differ per country.
+
+## Accessibility
+
+- The result is read again after a change.
+- The chart has a table with the same numbers.

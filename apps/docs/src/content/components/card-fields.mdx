@@ -1,0 +1,29 @@
+---
+title: CardFields
+description: Number, date and security code of a card.
+group: Finance
+react: [CardFields]
+angular: [NexaCardFields]
+types: [CardValue]
+keywords: [credit card, payment, cvv, cvc, expiry, checkout]
+---
+
+It puts in the spaces, sees which network it is, and finds typing mistakes. Try the test number 4242 4242 4242 4242.
+
+## Examples
+
+### Real card numbers
+
+A real card number may only go to a server that is allowed to have it (PCI DSS). Most apps use the fields of their payment company, such as
+Stripe or Adyen. Use these for the look, for tests, or when you have that permission. Never save the security code.
+
+### Press "Pay"
+
+A field shows its own mistake when somebody leaves it. `showErrors` shows all of them, also of fields that are empty.
+
+<Example name="card-fields/pay" />
+
+## Accessibility
+
+- The browser can fill in the card (`autocomplete`).
+- The cursor stays where it is while the spaces move.

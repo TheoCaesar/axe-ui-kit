@@ -104,7 +104,47 @@ import {
   ScatterChart,
   WaterfallChart,
   WorkflowGraph,
+  AccountCard,
+  AccountNumberInput,
+  AccountPicker,
+  Amount,
+  AmountInput,
+  ApprovalTrail,
+  BankCard,
+  BudgetBar,
+  CardFields,
+  CurrencyPicker,
+  DescriptionItem,
+  DescriptionList,
+  ExchangeConverter,
+  Flag,
+  IdentityCheck,
+  LoanCalculator,
+  MaskedNumber,
+  PayeePicker,
+  PinPad,
+  RateTicker,
+  Sparkline,
+  SpendingBreakdown,
+  StatementTable,
+  TermsAcceptance,
+  TransactionApproval,
+  TransactionDetails,
+  TransactionList,
+  TransferForm,
 } from "@nexa-ui/react";
+import {
+  ACCOUNTS,
+  IBAN,
+  PAYEES,
+  RATES,
+  SPENDING,
+  TEST_CARD,
+  TICKER,
+  TODAY,
+  TRAIL,
+  TRANSACTIONS,
+} from "../examples/finance-data";
 import { hills } from "../examples/image/pictures";
 import type { CSSProperties, ReactNode } from "react";
 
@@ -126,6 +166,17 @@ const small = {
   tooltip: false,
   style: { width: 600, flex: "none", zoom: 0.4 },
 } as const;
+/** A whole screen, zoomed out. */
+const Small = ({
+  children,
+  zoom = 0.45,
+  width = 420,
+}: {
+  children: ReactNode;
+  zoom?: number;
+  width?: number;
+}) => <div style={{ width, flex: "none", zoom }}>{children}</div>;
+const nothing = () => {};
 const quarters = [
   { x: "Q1", a: 30, b: 18 },
   { x: "Q2", a: 24, b: 26 },
@@ -824,5 +875,170 @@ export const previews: Record<string, () => ReactNode> = {
         ]}
       />
     </div>
+  ),
+  amount: () => <Amount value={1234.56} currency="EUR" locale="en" size="xl" smallCents />,
+  flag: () => (
+    <div style={{ display: "flex", gap: 8 }}>
+      {["NL", "KE", "JP", "BR"].map((country) => (
+        <Flag key={country} country={country} size="lg" />
+      ))}
+    </div>
+  ),
+  "amount-input": () => (
+    <Wide>
+      <AmountInput fullWidth aria-label="Amount" locale="en" defaultValue={250} />
+    </Wide>
+  ),
+  "currency-picker": () => (
+    <Wide>
+      <CurrencyPicker fullWidth aria-label="Currency" locale="en" defaultValue="EUR" />
+    </Wide>
+  ),
+  "exchange-converter": () => (
+    <Small width={620} zoom={0.38}>
+      <ExchangeConverter variant="elevated" rates={RATES} locale="en" />
+    </Small>
+  ),
+  "masked-number": () => <MaskedNumber value={IBAN} />,
+  "description-list": () => (
+    <Wide>
+      <DescriptionList size="sm" divided>
+        <DescriptionItem label="To">Ada</DescriptionItem>
+        <DescriptionItem label="Amount">€250.00</DescriptionItem>
+      </DescriptionList>
+    </Wide>
+  ),
+  "account-card": () => (
+    <Small zoom={0.7} width={280}>
+      <AccountCard variant="elevated" account={ACCOUNTS[0]!} locale="en" />
+    </Small>
+  ),
+  "account-picker": () => (
+    <Small zoom={0.7} width={290}>
+      <AccountPicker fullWidth aria-label="From" locale="en" accounts={ACCOUNTS} defaultValue="daily" />
+    </Small>
+  ),
+  "payee-picker": () => (
+    <Small zoom={0.7} width={280}>
+      <PayeePicker fullWidth payees={PAYEES} showRecent />
+    </Small>
+  ),
+  "bank-card": () => (
+    <Small zoom={0.65} width={300}>
+      <BankCard design="aurora" bank="Nexa Bank" holder="Ada Lovelace" number={TEST_CARD} expiry="0528" />
+    </Small>
+  ),
+  "transaction-list": () => (
+    <Small>
+      <TransactionList variant="elevated" transactions={TRANSACTIONS.slice(0, 3)} today={TODAY} locale="en" />
+    </Small>
+  ),
+  "transaction-details": () => (
+    <Small zoom={0.42} width={360}>
+      <TransactionDetails variant="elevated" transaction={TRANSACTIONS[1]!} locale="en" />
+    </Small>
+  ),
+  "statement-table": () => (
+    <Small zoom={0.36} width={660}>
+      <StatementTable
+        transactions={TRANSACTIONS.slice(0, 3)}
+        openingBalance={1535}
+        currency="EUR"
+        locale="en"
+        pagination={false}
+      />
+    </Small>
+  ),
+  "card-fields": () => (
+    <Small zoom={0.65} width={320}>
+      <CardFields value={{ number: TEST_CARD, expiry: "0528", cvc: "", name: "" }} />
+    </Small>
+  ),
+  "account-number-input": () => (
+    <Small zoom={0.7} width={300}>
+      <AccountNumberInput fullWidth label="IBAN" value={IBAN} />
+    </Small>
+  ),
+  "pin-pad": () => (
+    <Small zoom={0.45} width={260}>
+      <PinPad size="sm" />
+    </Small>
+  ),
+  "transaction-approval": () => (
+    <Small zoom={0.45} width={380}>
+      <TransactionApproval variant="elevated" amount={250} currency="EUR" locale="en" onApprove={nothing} />
+    </Small>
+  ),
+  "session-timeout": () => (
+    <Panel>
+      <strong>Are you still there?</strong>
+      <div style={{ display: "flex", gap: 6, marginTop: 10 }}>
+        <Button size="sm" variant="secondary">
+          Sign out
+        </Button>
+        <Button size="sm">Stay</Button>
+      </div>
+    </Panel>
+  ),
+  "transfer-form": () => (
+    <Small zoom={0.32} width={460}>
+      <TransferForm
+        variant="elevated"
+        accounts={ACCOUNTS}
+        payees={PAYEES}
+        locale="en"
+        hideDate
+        onSubmit={nothing}
+      />
+    </Small>
+  ),
+  "identity-check": () => (
+    <Small zoom={0.42}>
+      <IdentityCheck variant="elevated" onSubmit={nothing} />
+    </Small>
+  ),
+  "terms-acceptance": () => (
+    <Small zoom={0.45}>
+      <TermsAcceptance variant="elevated" maxHeight={90} onAccept={nothing}>
+        <p>
+          This is an example, not a real agreement. Your own text goes here, with headings, lists and links.
+        </p>
+        <p>There is something to scroll through before you can agree.</p>
+      </TermsAcceptance>
+    </Small>
+  ),
+  "approval-trail": () => (
+    <Small zoom={0.5} width={340}>
+      <ApprovalTrail variant="elevated" entries={TRAIL.filter((one) => !one.note)} locale="en" />
+    </Small>
+  ),
+  "spending-breakdown": () => (
+    <Small zoom={0.45} width={380}>
+      <SpendingBreakdown
+        label="December"
+        chart="bar"
+        items={SPENDING.slice(0, 4)}
+        currency="EUR"
+        locale="en"
+      />
+    </Small>
+  ),
+  "budget-bar": () => (
+    <Wide>
+      <BudgetBar label="Groceries" spent={212} limit={400} currency="EUR" locale="en" />
+    </Wide>
+  ),
+  "loan-calculator": () => (
+    <Small zoom={0.33} width={660}>
+      <LoanCalculator variant="elevated" currency="EUR" locale="en" hideChart hideSchedule />
+    </Small>
+  ),
+  sparkline: () => (
+    <Sparkline data={[12, 14, 11, 16, 15, 19, 17, 22]} variant="area" style={{ width: 160, height: 48 }} />
+  ),
+  "rate-ticker": () => (
+    <Small zoom={0.55} width={400}>
+      <RateTicker variant="elevated" layout="grid" items={TICKER.slice(0, 4)} locale="en" />
+    </Small>
   ),
 };

@@ -1,0 +1,21 @@
+---
+title: Flag
+description: The flag of a country, next to its name or a currency.
+group: Finance
+react: [Flag]
+angular: [NexaFlag]
+keywords: [country, language, nation, currency]
+---
+
+The flags are drawn in the kit, so nothing has to load. They are simple: small coats of arms are left out, because you can't see them at this size. A country without a drawing shows its two letters; give it a picture of your own with `src`.
+
+## Examples
+
+### All flags
+
+<Example name="flag/all" wide />
+
+## Accessibility
+
+- Next to the name of the country the flag says nothing new, so screen readers skip it. Give it a `label` when it stands alone.
+- A flag is a country, not a language. For languages, write the name.

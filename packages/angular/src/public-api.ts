@@ -273,3 +273,36 @@ export {
   NexaWaterfallChart,
 } from "./lib/chart/charts";
 export { NexaWorkflowGraph } from "./lib/workflow-graph/workflow-graph";
+export { NexaAmount } from "./lib/finance/amount";
+export { NexaFlag } from "./lib/finance/flag";
+export { NexaAmountInput } from "./lib/finance/amount-input";
+export { NexaCurrencyPicker } from "./lib/finance/currency-picker";
+export { NexaExchangeConverter } from "./lib/finance/exchange-converter";
+export { NexaMaskedNumber } from "./lib/finance/masked-number";
+export { NEXA_DESCRIPTION_LIST, NexaDescriptionItem, NexaDescriptionList } from "./lib/finance/description-list";
+export { NexaAccountCard } from "./lib/finance/account-card";
+export { NexaAccountPicker } from "./lib/finance/account-picker";
+export { NexaPayeePicker } from "./lib/finance/payee-picker";
+export { NEXA_BANK_CARD, NexaBankCard, NexaBankCardLogo } from "./lib/finance/bank-card";
+export { NexaCategoryIcon } from "./lib/finance/transaction-icon";
+export {
+  NEXA_TRANSACTION_LIST,
+  NexaTransactionList,
+  NexaTransactionsEmpty,
+} from "./lib/finance/transaction-list";
+export { NexaTransactionDetails } from "./lib/finance/transaction-details";
+export { NexaStatementTable } from "./lib/finance/statement-table";
+export { NexaCardFields, type CardFieldsState } from "./lib/finance/card-fields";
+export { NexaAccountNumberInput } from "./lib/finance/account-number-input";
+export { NexaPinPad } from "./lib/finance/pin-pad";
+export { NexaTransactionApproval } from "./lib/finance/transaction-approval";
+export { NexaSessionTimeout } from "./lib/finance/session-timeout";
+export { NexaTransferForm } from "./lib/finance/transfer-form";
+export { NexaIdentityCheck } from "./lib/finance/identity-check";
+export { NexaTermsAcceptance } from "./lib/finance/terms-acceptance";
+export { NexaApprovalTrail } from "./lib/finance/approval-trail";
+export { NEXA_SPENDING_BREAKDOWN, NexaSpendingBreakdown } from "./lib/finance/spending-breakdown";
+export { NexaBudgetBar } from "./lib/finance/budget-bar";
+export { NexaLoanCalculator } from "./lib/finance/loan-calculator";
+export { NexaSparkline } from "./lib/finance/sparkline";
+export { NexaRateTicker } from "./lib/finance/rate-ticker";

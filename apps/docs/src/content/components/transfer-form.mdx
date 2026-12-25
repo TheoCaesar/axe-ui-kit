@@ -1,0 +1,29 @@
+---
+title: TransferForm
+description: Sends money in three steps, fill in, look at it once more, done.
+group: Finance
+react: [TransferForm]
+angular: [NexaTransferForm]
+types: [Transfer, TransferDraft, BankAccount, Payee]
+keywords: [payment, send, pay, wire, sepa, review, confirm]
+wide: true
+---
+
+It checks that everything is filled in and that there is enough on the account. <span class="for-react">`onSubmit`</span><span class="for-angular">`send` is a function that</span> gets the transfer. Return a promise, and the button shows that it is busy. The examples send nothing.
+
+## Examples
+
+### A fee, and something that goes wrong
+
+Throw an `Error` with a text, and people can read it and try again.
+
+<Example name="transfer-form/fails" wide />
+
+### Ask for a code
+
+Many banks ask for a one-time code after the review. Open a [TransactionApproval](../transaction-approval/) in <span class="for-react">`onSubmit`</span><span class="for-angular">`send`</span>, and finish the promise when it is approved.
+
+## Accessibility
+
+- After each step the focus goes to the heading of the next one.
+- Mistakes are next to their field, in words.

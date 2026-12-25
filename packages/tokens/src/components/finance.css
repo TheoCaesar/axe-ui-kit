@@ -1,0 +1,1436 @@
+/*
+ * Everything for banks and payments, except flags (flag.css) and cards
+ * (bank-card.css). Class names come from @nexa-ui/core (src/finance).
+ */
+
+/* ---------- The box they share ---------- */
+
+.nexa-finance-box,
+.nexa-finance-box *,
+.nexa-finance-box *::before,
+.nexa-finance-box *::after {
+  box-sizing: border-box;
+}
+.nexa-finance-box {
+  display: block;
+  --_box: var(--nexa-color-surface-muted);
+  --_line: color-mix(in srgb, var(--nexa-color-text) 14%, transparent);
+  /* Grey text needs a little more on a grey box. */
+  --_quiet: color-mix(in srgb, var(--nexa-color-text-muted) 75%, var(--nexa-color-text));
+
+  position: relative;
+  min-width: 0;
+  padding: var(--nexa-space-5);
+  border: 1px solid transparent;
+  border-radius: var(--nexa-radius-lg);
+  background: var(--_box);
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+  font-size: var(--nexa-font-size-sm);
+  line-height: 1.5;
+}
+.nexa-finance-box--elevated {
+  --_box: var(--nexa-color-surface-raised);
+  box-shadow: var(--nexa-shadow-md);
+}
+.nexa-finance-box--plain {
+  --_box: var(--nexa-color-panel);
+  padding: var(--nexa-space-panel);
+}
+.nexa-finance-box--bordered {
+  border-color: var(--nexa-color-border-hover);
+}
+/* What is in it has this box as its panel already. */
+.nexa-finance-box > * {
+  --nexa-color-panel: transparent;
+  --nexa-space-panel: 0rem;
+}
+/* Grey buttons on a grey box. */
+.nexa-finance-box--filled .nexa-button--secondary {
+  --_bg: var(--nexa-color-surface);
+  --_bg-hover: var(--nexa-color-secondary);
+  --_fg: var(--nexa-color-text);
+}
+
+.nexa-finance-title {
+  margin: 0;
+  font-size: var(--nexa-font-size-lg);
+  font-weight: var(--nexa-font-weight-semibold);
+  line-height: 1.35;
+}
+/* These only get the focus so that screen readers go on in the right place. */
+.nexa-finance-title:focus {
+  outline: none;
+}
+.nexa-finance-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--nexa-space-2);
+}
+.nexa-finance-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  overflow: hidden;
+  border-radius: var(--nexa-radius-full);
+  background: var(--nexa-color-primary);
+  color: var(--nexa-color-primary-contrast);
+}
+.nexa-finance-icon > svg {
+  width: 50%;
+  height: 50%;
+}
+.nexa-finance-icon > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.nexa-finance-icon--sm {
+  width: 2rem;
+  height: 2rem;
+}
+.nexa-finance-icon--category {
+  background: color-mix(in srgb, var(--nexa-category-color) 22%, var(--nexa-color-surface));
+  color: color-mix(in srgb, var(--nexa-category-color) 65%, var(--nexa-color-text));
+}
+.nexa-finance-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--nexa-space-3);
+  padding-block: var(--nexa-space-4);
+  text-align: center;
+}
+.nexa-finance-result p {
+  max-width: 28rem;
+  margin: 0;
+}
+.nexa-finance-result__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--nexa-radius-full);
+  background: var(--nexa-color-success);
+  color: var(--nexa-color-success-contrast);
+}
+.nexa-finance-result__icon > svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+.nexa-finance-result--checking .nexa-finance-result__icon {
+  background: var(--nexa-color-primary);
+  color: var(--nexa-color-primary-contrast);
+}
+.nexa-finance-result--rejected .nexa-finance-result__icon {
+  background: var(--nexa-color-danger);
+  color: var(--nexa-color-danger-contrast);
+}
+
+/* ---------- Amount ---------- */
+
+/* "plaintext": in a page that goes from right to left, the minus stays before the number. */
+.nexa-amount {
+  position: relative;
+  unicode-bidi: plaintext;
+  display: inline-block;
+  font-family: var(--nexa-font-family);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.nexa-amount--sm {
+  font-size: var(--nexa-font-size-sm);
+}
+.nexa-amount--lg {
+  font-size: 1.5rem;
+  font-weight: var(--nexa-font-weight-semibold);
+  line-height: 1.25;
+}
+.nexa-amount--xl {
+  font-size: 2.25rem;
+  font-weight: var(--nexa-font-weight-semibold);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.nexa-amount--positive {
+  color: var(--nexa-color-success-text);
+}
+.nexa-amount--negative {
+  color: var(--nexa-color-danger-text);
+}
+.nexa-amount--small-cents .nexa-amount__fraction,
+.nexa-amount--small-cents .nexa-amount__symbol {
+  font-size: 0.6em;
+}
+.nexa-amount--small-cents .nexa-amount__fraction {
+  vertical-align: 0.5em;
+}
+.nexa-amount--crossed .nexa-amount__shown {
+  text-decoration: line-through;
+}
+
+/* ---------- Currencies and exchange ---------- */
+
+.nexa-currency {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nexa-space-2);
+  min-width: 0;
+}
+.nexa-currency__code {
+  font-weight: var(--nexa-font-weight-semibold);
+}
+.nexa-currency__name {
+  overflow: hidden;
+  color: var(--nexa-color-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nexa-amount-input {
+  max-width: 100%;
+}
+/* The list of currencies in an amount field: no box of its own. */
+.nexa-amount-input .nexa-amount-input__currency.nexa-select {
+  min-width: 0;
+}
+.nexa-amount-input__currency {
+  margin-inline-end: calc(var(--nexa-space-3) * -1);
+}
+.nexa-amount-input .nexa-amount-input__currency .nexa-input__control {
+  min-height: 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--nexa-color-text);
+  box-shadow: none;
+}
+.nexa-amount-input .nexa-amount-input__currency .nexa-input__control:focus-within {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: -2px;
+}
+
+.nexa-exchange {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--nexa-space-3);
+}
+.nexa-exchange > .nexa-amount-input {
+  flex: 1 1 13rem;
+  width: auto;
+}
+.nexa-exchange__info {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  gap: var(--nexa-space-1) var(--nexa-space-4);
+  color: var(--_quiet);
+  font-variant-numeric: tabular-nums;
+}
+.nexa-exchange__info > :first-child {
+  color: var(--nexa-color-text);
+  font-weight: var(--nexa-font-weight-semibold);
+}
+
+/* ---------- Numbers ---------- */
+
+.nexa-masked-number {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nexa-space-1);
+  max-width: 100%;
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+}
+.nexa-masked-number__text {
+  direction: ltr;
+  min-width: 0;
+  margin-inline-end: var(--nexa-space-1);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.nexa-masked-number--bordered {
+  padding: var(--nexa-space-1) var(--nexa-space-2) var(--nexa-space-1) var(--nexa-space-3);
+  border: 1px solid var(--nexa-color-border-hover);
+  border-radius: var(--nexa-radius-md);
+}
+.nexa-account-number .nexa-input__native,
+.nexa-card-fields .nexa-input__native {
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+}
+.nexa-card-fields .nexa-card-fields__name .nexa-input__native {
+  direction: inherit;
+}
+[dir="rtl"] .nexa-account-number .nexa-input__native,
+[dir="rtl"] .nexa-card-fields .nexa-input__native {
+  text-align: end;
+}
+.nexa-account-number__right {
+  position: relative;
+  display: inline-flex;
+  color: var(--nexa-color-success-text);
+}
+.nexa-account-number__right > svg {
+  width: 1.25em;
+  height: 1.25em;
+}
+.nexa-card-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--nexa-space-4) var(--nexa-space-3);
+  align-items: start;
+}
+.nexa-card-fields .nexa-input {
+  min-width: 0;
+}
+.nexa-card-fields__number,
+.nexa-card-fields__name {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Accounts and payees ---------- */
+
+.nexa-account {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexa-space-4);
+}
+.nexa-account__header {
+  display: flex;
+  align-items: center;
+  gap: var(--nexa-space-3);
+}
+.nexa-account__heading {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+.nexa-account__name {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: var(--nexa-font-size-md);
+  font-weight: var(--nexa-font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nexa-account__number,
+.nexa-payee__detail,
+.nexa-exchange__info > * {
+  unicode-bidi: plaintext;
+}
+.nexa-account__number,
+.nexa-account__available {
+  position: relative;
+  color: var(--_quiet);
+}
+.nexa-account__money {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--nexa-space-4);
+}
+.nexa-account__chart {
+  flex: 0 1 8rem;
+  min-width: 3rem;
+  height: 2.5rem;
+}
+.nexa-account__chart > * {
+  width: 100%;
+  height: 100%;
+}
+.nexa-account__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nexa-space-2);
+}
+/* The name is the button, and it covers the card. What you can press besides that lies on top. */
+.nexa-account__link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-family: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.nexa-account__link::after {
+  position: absolute;
+  inset: -1px;
+  border-radius: var(--nexa-radius-lg);
+  content: "";
+}
+.nexa-account__link:focus-visible {
+  outline: none;
+}
+.nexa-account__link:focus-visible::after {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 2px;
+}
+.nexa-account__link:disabled {
+  cursor: not-allowed;
+}
+.nexa-account__action,
+.nexa-account__footer {
+  position: relative;
+  z-index: 1;
+}
+.nexa-account--pressable {
+  transition: background-color var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
+}
+.nexa-account--pressable:has(.nexa-account__link:hover:not(:disabled)) {
+  background: color-mix(in srgb, var(--_box), var(--nexa-color-primary) 12%);
+}
+.nexa-account--selected {
+  border-color: var(--nexa-color-primary);
+  box-shadow: 0 0 0 1px var(--nexa-color-primary);
+}
+
+.nexa-account-option,
+.nexa-payee {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--nexa-space-3);
+  min-width: 0;
+  text-align: start;
+}
+.nexa-account-option__text,
+.nexa-payee__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.35;
+}
+.nexa-account-option__name,
+.nexa-account-option__detail,
+.nexa-payee__name,
+.nexa-payee__detail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nexa-account-option__detail,
+.nexa-payee__detail {
+  color: var(--nexa-color-text-muted);
+  font-size: var(--nexa-font-size-xs);
+}
+.nexa-account-option__balance {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--nexa-font-weight-medium);
+}
+
+.nexa-payee-picker {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--nexa-space-2);
+  min-width: 16rem;
+  max-width: 100%;
+  font-family: var(--nexa-font-family);
+}
+.nexa-payee-picker--full-width {
+  display: flex;
+  min-width: 0;
+}
+.nexa-payee-picker__quick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nexa-space-1);
+}
+.nexa-payee-picker__person {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--nexa-space-1);
+  width: 4.25rem;
+  padding: var(--nexa-space-2) var(--nexa-space-1);
+  border: 1px solid transparent;
+  border-radius: var(--nexa-radius-md);
+  background: transparent;
+  color: var(--nexa-color-text);
+  font: inherit;
+  font-size: var(--nexa-font-size-xs);
+  cursor: pointer;
+}
+.nexa-payee-picker__person > span:last-child {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nexa-payee-picker__person:hover:not(:disabled) {
+  background: var(--nexa-color-secondary);
+  color: var(--nexa-color-secondary-contrast);
+}
+.nexa-payee-picker__person[aria-pressed="true"] {
+  border-color: var(--nexa-color-primary);
+  background: var(--nexa-color-primary-subtle);
+  color: var(--nexa-color-primary-text);
+}
+.nexa-payee-picker__person:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 1px;
+}
+.nexa-payee-picker__person:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Initials without a colour of their own are grey, and would disappear on a grey box. */
+.nexa-payee .nexa-avatar,
+.nexa-payee-picker .nexa-avatar,
+.nexa-trail .nexa-avatar {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--nexa-color-text) 14%, transparent);
+}
+
+/* ---------- Description list ---------- */
+
+.nexa-description-list,
+.nexa-description-list * {
+  box-sizing: border-box;
+}
+.nexa-description-list {
+  --_gap: var(--nexa-space-2);
+  --_columns: 1;
+
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(
+      max(min(14rem, 100%), calc((100% - (var(--_columns) - 1) * var(--nexa-space-6)) / var(--_columns))),
+      1fr
+    )
+  );
+  column-gap: var(--nexa-space-6);
+  margin: 0;
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+  font-size: var(--nexa-font-size-sm);
+  line-height: 1.5;
+}
+.nexa-description-list--sm {
+  --_gap: var(--nexa-space-1);
+  font-size: var(--nexa-font-size-xs);
+}
+.nexa-description-list--lg {
+  --_gap: var(--nexa-space-3);
+  font-size: var(--nexa-font-size-md);
+}
+.nexa-description-list--columns-2 {
+  --_columns: 2;
+}
+.nexa-description-list--columns-3 {
+  --_columns: 3;
+}
+.nexa-description-list__item {
+  display: flex;
+  gap: var(--nexa-space-1) var(--nexa-space-4);
+  min-width: 0;
+  padding-block: var(--_gap);
+}
+.nexa-description-list__item--wide {
+  grid-column: 1 / -1;
+}
+.nexa-description-list__label {
+  color: var(--_quiet, var(--nexa-color-text-muted));
+}
+.nexa-description-list__value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--nexa-space-1);
+  min-width: 0;
+  margin: 0;
+  font-weight: var(--nexa-font-weight-medium);
+}
+.nexa-description-list__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.nexa-description-list__hint {
+  flex-basis: 100%;
+  color: var(--_quiet, var(--nexa-color-text-muted));
+  font-size: var(--nexa-font-size-xs);
+  font-weight: normal;
+  overflow-wrap: anywhere;
+}
+.nexa-description-list--between .nexa-description-list__item {
+  justify-content: space-between;
+}
+.nexa-description-list--between .nexa-description-list__value {
+  justify-content: flex-end;
+  text-align: end;
+}
+.nexa-description-list--side .nexa-description-list__label {
+  flex: 0 0 min(10rem, 40%);
+}
+.nexa-description-list--side .nexa-description-list__value {
+  flex: 1;
+}
+.nexa-description-list--stacked .nexa-description-list__item {
+  flex-direction: column;
+}
+.nexa-description-list--divided .nexa-description-list__item:not(:last-child) {
+  border-bottom: 1px solid var(--_line, var(--nexa-color-border));
+}
+.nexa-description-list--striped .nexa-description-list__item {
+  padding-inline: var(--nexa-space-3);
+}
+.nexa-description-list--striped .nexa-description-list__item:nth-child(odd) {
+  border-radius: var(--nexa-radius-sm);
+  background: color-mix(in srgb, var(--nexa-color-text) 7%, transparent);
+}
+
+/* ---------- Transactions ---------- */
+
+.nexa-transactions {
+  padding: var(--nexa-space-3);
+}
+.nexa-transactions__day + .nexa-transactions__day {
+  margin-top: var(--nexa-space-3);
+}
+.nexa-transactions__heading {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--nexa-space-3);
+  padding: var(--nexa-space-1) var(--nexa-space-2);
+  color: var(--_quiet);
+}
+.nexa-transactions__heading h3 {
+  margin: 0;
+  font-size: var(--nexa-font-size-xs);
+  font-weight: var(--nexa-font-weight-semibold);
+  line-height: 1.6;
+}
+.nexa-transactions__total {
+  position: relative;
+  display: inline-flex;
+  gap: var(--nexa-space-2);
+  font-size: var(--nexa-font-size-xs);
+}
+.nexa-transactions--sticky .nexa-transactions__heading {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  border-radius: var(--nexa-radius-sm);
+  background: var(--_box);
+}
+.nexa-transactions--sticky.nexa-finance-box--plain .nexa-transactions__heading {
+  background: var(--nexa-color-surface);
+}
+.nexa-transactions__list,
+.nexa-spending__list,
+.nexa-ticker__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nexa-transaction {
+  display: flex;
+  align-items: center;
+  gap: var(--nexa-space-3);
+  width: 100%;
+  padding: var(--nexa-space-2);
+  border: 0;
+  border-radius: var(--nexa-radius-md);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+.nexa-transaction__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.nexa-transaction__title {
+  overflow: hidden;
+  font-weight: var(--nexa-font-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nexa-transaction__detail {
+  overflow: hidden;
+  color: var(--_quiet);
+  font-size: var(--nexa-font-size-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nexa-transaction__end {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.125rem;
+  font-weight: var(--nexa-font-weight-medium);
+}
+.nexa-transaction--pressable,
+.nexa-spending__row--pressable,
+.nexa-ticker__item--pressable {
+  cursor: pointer;
+}
+.nexa-transaction--pressable:hover,
+.nexa-spending__row--pressable:hover,
+.nexa-ticker__item--pressable:hover {
+  background: color-mix(in srgb, var(--nexa-color-text) 8%, transparent);
+}
+.nexa-transaction--pressable:focus-visible,
+.nexa-spending__row--pressable:focus-visible,
+.nexa-ticker__item--pressable:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: -2px;
+}
+.nexa-transaction.nexa-transaction--selected,
+.nexa-spending__row[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--nexa-color-primary) 18%, transparent);
+}
+
+.nexa-transaction-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexa-space-4);
+}
+.nexa-transaction-details__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--nexa-space-2);
+  text-align: center;
+}
+.nexa-transaction-details__title {
+  font-size: var(--nexa-font-size-md);
+  font-weight: var(--nexa-font-weight-medium);
+}
+.nexa-transaction-details__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--nexa-space-2);
+}
+.nexa-transaction-details__brand {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--nexa-space-3);
+  padding-bottom: var(--nexa-space-3);
+  border-bottom: 2px dashed var(--_line);
+  font-weight: var(--nexa-font-weight-semibold);
+}
+/* Torn off at the bottom, as paper from a printer. */
+.nexa-transaction-details--receipt {
+  --_tooth: 0.75rem;
+
+  max-width: 24rem;
+  padding-bottom: calc(var(--nexa-space-5) + var(--_tooth));
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / var(--_tooth) 100%;
+}
+.nexa-transaction-details--receipt.nexa-finance-box--bordered {
+  border-block-end: 0;
+}
+@media print {
+  .nexa-transaction-details__actions {
+    display: none;
+  }
+}
+
+.nexa-statement {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexa-space-4);
+  min-width: 0;
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+}
+.nexa-statement__summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--nexa-space-3);
+  margin: 0;
+}
+.nexa-statement__summary > div {
+  padding: var(--nexa-space-3) var(--nexa-space-4);
+  border-radius: var(--nexa-radius-md);
+  background: var(--nexa-color-surface-muted);
+}
+.nexa-statement__summary dt {
+  color: color-mix(in srgb, var(--nexa-color-text-muted) 75%, var(--nexa-color-text));
+  font-size: var(--nexa-font-size-xs);
+}
+.nexa-statement__summary dd {
+  margin: 0;
+  font-size: var(--nexa-font-size-lg);
+  font-weight: var(--nexa-font-weight-semibold);
+}
+
+/* ---------- Payments and safety ---------- */
+
+.nexa-transfer__fields,
+.nexa-transfer .nexa-stepper__panel:not([hidden]),
+.nexa-identity .nexa-stepper__panel:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexa-space-4);
+}
+.nexa-transfer__start {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.nexa-identity__hint {
+  margin: 0;
+  color: var(--_quiet);
+}
+.nexa-identity__files {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: var(--nexa-space-4);
+}
+.nexa-identity .nexa-stepper + .nexa-finance-actions {
+  margin-top: var(--nexa-space-5);
+}
+
+.nexa-pin-pad,
+.nexa-pin-pad * {
+  box-sizing: border-box;
+}
+.nexa-pin-pad {
+  --_key: 4rem;
+
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--nexa-space-3);
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+}
+.nexa-pin-pad--sm {
+  --_key: 3rem;
+}
+.nexa-pin-pad--lg {
+  --_key: 5rem;
+}
+.nexa-pin-pad__label {
+  font-weight: var(--nexa-font-weight-semibold);
+}
+.nexa-pin-pad__dots {
+  display: flex;
+  gap: var(--nexa-space-3);
+}
+.nexa-pin-pad__dot {
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 2px solid var(--nexa-color-border-control-hover);
+  border-radius: var(--nexa-radius-full);
+}
+.nexa-pin-pad__dot[data-filled] {
+  border-color: var(--nexa-color-primary);
+  background: var(--nexa-color-primary);
+}
+.nexa-pin-pad--error .nexa-pin-pad__dots {
+  animation: nexa-pin-shake 320ms var(--nexa-motion-easing);
+}
+.nexa-pin-pad--error .nexa-pin-pad__dot {
+  border-color: var(--nexa-color-danger);
+}
+.nexa-pin-pad--error .nexa-pin-pad__dot[data-filled] {
+  background: var(--nexa-color-danger);
+}
+.nexa-pin-pad__error {
+  /* Always this high, so the keys don't jump away from your finger. */
+  min-height: 1.5em;
+  color: var(--nexa-color-danger-text);
+  font-size: var(--nexa-font-size-sm);
+  text-align: center;
+}
+.nexa-pin-pad__keys {
+  display: grid;
+  grid-template-columns: repeat(3, var(--_key));
+  gap: var(--nexa-space-3);
+}
+.nexa-pin-pad__key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--_key);
+  height: var(--_key);
+  padding: 0;
+  border: 0;
+  border-radius: var(--nexa-radius-full);
+  background: var(--nexa-color-secondary);
+  color: var(--nexa-color-secondary-contrast);
+  font: inherit;
+  font-size: calc(var(--_key) * 0.4);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+.nexa-pin-pad__key:hover:not(:disabled) {
+  background: var(--nexa-color-secondary-hover);
+}
+.nexa-pin-pad__key:active:not(:disabled) {
+  background: var(--nexa-color-primary);
+  color: var(--nexa-color-primary-contrast);
+}
+.nexa-pin-pad__key:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 2px;
+}
+.nexa-pin-pad__key--plain {
+  background: transparent;
+  color: var(--nexa-color-text);
+}
+.nexa-pin-pad__key > svg {
+  width: 1em;
+  height: 1em;
+}
+.nexa-pin-pad--disabled .nexa-pin-pad__key,
+.nexa-pin-pad__key--plain:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.nexa-pin-pad__extra {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+@keyframes nexa-pin-shake {
+  25% {
+    transform: translateX(-0.5rem);
+  }
+  50% {
+    transform: translateX(0.4rem);
+  }
+  75% {
+    transform: translateX(-0.25rem);
+  }
+}
+
+.nexa-approval,
+.nexa-terms,
+.nexa-trail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexa-space-4);
+}
+.nexa-approval {
+  max-width: 26rem;
+}
+.nexa-approval__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--nexa-space-2);
+  text-align: center;
+}
+.nexa-approval__form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--nexa-space-4);
+}
+.nexa-approval__more {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--nexa-space-2);
+}
+
+.nexa-session {
+  display: flex;
+  align-items: center;
+  gap: var(--nexa-space-4);
+}
+.nexa-session .nexa-dialog__description {
+  margin: 0;
+}
+
+.nexa-terms__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--nexa-space-1) var(--nexa-space-3);
+}
+.nexa-terms__version,
+.nexa-terms__hint {
+  margin: 0;
+  color: var(--_quiet);
+}
+.nexa-terms__progress {
+  height: 0.25rem;
+  margin-bottom: calc(var(--nexa-space-3) * -1);
+  overflow: hidden;
+  border-radius: var(--nexa-radius-full);
+  background: var(--_line);
+}
+.nexa-terms__progress > span {
+  display: block;
+  height: 100%;
+  transform: scaleX(var(--nexa-terms-part, 0));
+  transform-origin: left;
+  background: var(--nexa-color-primary);
+}
+[dir="rtl"] .nexa-terms__progress > span {
+  transform-origin: right;
+}
+.nexa-terms__text {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--nexa-space-4);
+  border-radius: var(--nexa-radius-md);
+  background: var(--nexa-color-surface);
+}
+.nexa-terms__text:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 2px;
+}
+.nexa-terms__text > :first-child {
+  margin-top: 0;
+}
+.nexa-terms__text > :last-child {
+  margin-bottom: 0;
+}
+
+.nexa-trail__who {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nexa-space-2);
+}
+.nexa-trail__action {
+  font-weight: normal;
+}
+.nexa-trail__role,
+.nexa-trail__note {
+  display: block;
+}
+.nexa-trail__note {
+  margin-top: var(--nexa-space-1);
+}
+
+/* ---------- Insights ---------- */
+
+.nexa-spending {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nexa-space-4) var(--nexa-space-6);
+}
+.nexa-spending--bar,
+.nexa-spending--none {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+}
+/* An amount is longer than the numbers this ring was made for. */
+.nexa-spending__donut .nexa-chart__svg .nexa-chart__center-value {
+  font-size: 20px;
+}
+.nexa-spending__donut {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+.nexa-spending__list {
+  flex: 2 1 16rem;
+  min-width: 0;
+}
+.nexa-spending__total {
+  display: flex;
+  flex-direction: column;
+}
+.nexa-spending__total > span:first-child {
+  color: var(--_quiet);
+}
+.nexa-spending__bar {
+  display: flex;
+  gap: 2px;
+  height: 0.875rem;
+  overflow: hidden;
+  border-radius: var(--nexa-radius-full);
+}
+.nexa-spending__bar > span {
+  flex-basis: 0;
+  min-width: 3px;
+}
+.nexa-spending__row {
+  display: flex;
+  align-items: center;
+  gap: var(--nexa-space-3);
+  width: 100%;
+  padding: var(--nexa-space-2);
+  border: 0;
+  border-radius: var(--nexa-radius-md);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+.nexa-spending__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.nexa-spending__name {
+  overflow: hidden;
+  font-weight: var(--nexa-font-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nexa-spending__share {
+  position: relative;
+  color: var(--_quiet);
+  font-size: var(--nexa-font-size-xs);
+}
+.nexa-spending__change--more {
+  color: var(--nexa-color-danger-text);
+}
+.nexa-spending__change--less {
+  color: var(--nexa-color-success-text);
+}
+
+.nexa-budget,
+.nexa-budget * {
+  box-sizing: border-box;
+}
+.nexa-budget {
+  --_bar: var(--nexa-budget-color, var(--nexa-color-primary));
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexa-space-1);
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+  font-size: var(--nexa-font-size-sm);
+  line-height: 1.5;
+}
+.nexa-budget--near {
+  --_bar: var(--nexa-color-warning);
+}
+.nexa-budget--over {
+  --_bar: var(--nexa-color-danger);
+}
+.nexa-budget__top {
+  display: flex;
+  align-items: center;
+  gap: var(--nexa-space-2);
+}
+.nexa-budget__icon {
+  display: inline-flex;
+}
+.nexa-budget__icon > svg {
+  width: 1.25em;
+  height: 1.25em;
+}
+.nexa-budget__label {
+  flex: 1;
+  min-width: 0;
+  font-weight: var(--nexa-font-weight-medium);
+}
+.nexa-budget__status {
+  font-variant-numeric: tabular-nums;
+}
+.nexa-budget--near .nexa-budget__status {
+  color: var(--nexa-color-warning-text);
+  font-weight: var(--nexa-font-weight-semibold);
+}
+.nexa-budget--over .nexa-budget__status {
+  color: var(--nexa-color-danger-text);
+  font-weight: var(--nexa-font-weight-semibold);
+}
+.nexa-budget__track {
+  position: relative;
+  height: 0.625rem;
+  border-radius: var(--nexa-radius-full);
+  background: color-mix(in srgb, var(--nexa-color-text) 18%, transparent);
+}
+.nexa-budget--compact .nexa-budget__track {
+  height: 0.375rem;
+}
+.nexa-budget__bar {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-radius: inherit;
+  background: var(--_bar);
+  transition: inline-size var(--nexa-motion-duration-normal) var(--nexa-motion-easing);
+}
+.nexa-budget__mark {
+  position: absolute;
+  inset-block: -0.1875rem;
+  width: 2px;
+  margin-inline-start: -1px;
+  background: var(--nexa-color-text);
+}
+.nexa-budget__amounts {
+  color: color-mix(in srgb, var(--nexa-color-text-muted) 80%, var(--nexa-color-text));
+  font-size: var(--nexa-font-size-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.nexa-loan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexa-space-5);
+}
+.nexa-loan__top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nexa-space-5);
+}
+.nexa-loan__fields {
+  display: flex;
+  flex: 2 1 16rem;
+  flex-direction: column;
+  gap: var(--nexa-space-4);
+  min-width: 0;
+}
+.nexa-loan__fields .nexa-slider {
+  width: 100%;
+}
+.nexa-loan__fields .nexa-toggle-group {
+  flex-wrap: wrap;
+  align-self: flex-start;
+}
+.nexa-loan__rate {
+  display: flex;
+  justify-content: space-between;
+}
+.nexa-loan__result {
+  display: flex;
+  flex: 1 1 14rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--nexa-space-1);
+  padding: var(--nexa-space-5);
+  border-radius: var(--nexa-radius-md);
+  background: var(--nexa-color-primary);
+  color: var(--nexa-color-primary-contrast);
+}
+.nexa-loan__sums {
+  margin: var(--nexa-space-2) 0;
+}
+.nexa-loan__sums > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--nexa-space-3);
+}
+.nexa-loan__sums dd {
+  margin: 0;
+  font-weight: var(--nexa-font-weight-semibold);
+}
+.nexa-loan__schedule {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--nexa-space-3);
+}
+.nexa-loan__schedule > .nexa-data-table,
+.nexa-loan__schedule > nexa-data-table {
+  width: 100%;
+}
+.nexa-loan__note {
+  margin: 0;
+  color: var(--_quiet);
+  font-size: var(--nexa-font-size-xs);
+}
+
+.nexa-sparkline {
+  position: relative;
+  display: inline-block;
+  width: 5rem;
+  height: 1.5rem;
+  color: var(--nexa-sparkline-color, var(--nexa-color-primary));
+  vertical-align: middle;
+}
+.nexa-sparkline > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.nexa-sparkline path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.nexa-sparkline .nexa-sparkline__area {
+  fill: currentColor;
+  opacity: 0.18;
+  stroke: none;
+}
+.nexa-sparkline .nexa-sparkline__dot {
+  stroke-width: 6;
+}
+.nexa-sparkline .nexa-sparkline__baseline {
+  opacity: 0.6;
+  stroke: var(--nexa-color-text-muted);
+  stroke-dasharray: 3 3;
+  stroke-linecap: butt;
+  stroke-width: 1;
+}
+.nexa-sparkline__bar {
+  fill: currentColor;
+}
+.nexa-sparkline__bar--negative {
+  fill: var(--nexa-color-danger);
+}
+
+.nexa-ticker {
+  display: flex;
+  align-items: center;
+  gap: var(--nexa-space-2);
+  padding: var(--nexa-space-2);
+}
+.nexa-ticker__view {
+  flex: 1;
+  min-width: 0;
+  border-radius: var(--nexa-radius-sm);
+}
+.nexa-ticker--row .nexa-ticker__view {
+  overflow-x: auto;
+}
+.nexa-ticker__view:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+}
+.nexa-ticker__track {
+  display: flex;
+}
+.nexa-ticker__list {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--nexa-space-2);
+}
+.nexa-ticker__item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nexa-space-2);
+  padding: var(--nexa-space-1) var(--nexa-space-3);
+  border: 0;
+  border-radius: var(--nexa-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.nexa-ticker__label {
+  font-weight: var(--nexa-font-weight-semibold);
+}
+.nexa-ticker__change--up {
+  color: var(--nexa-color-success-text);
+}
+.nexa-ticker__change--down {
+  color: var(--nexa-color-danger-text);
+}
+.nexa-ticker__change > [aria-hidden] {
+  margin-inline-end: 0.25em;
+  font-size: 0.7em;
+}
+.nexa-ticker--scroll .nexa-ticker__view {
+  overflow: hidden;
+  mask: linear-gradient(90deg, #0000, #000 1.5rem calc(100% - 1.5rem), #0000);
+}
+/* Two lists behind each other, both at least as wide as the view, so there is never a hole. */
+.nexa-ticker--scroll .nexa-ticker__list {
+  justify-content: space-around;
+  min-width: 100%;
+  padding-inline-end: var(--nexa-space-2);
+  animation: nexa-ticker var(--nexa-ticker-duration, 40s) linear infinite;
+}
+[dir="rtl"] .nexa-ticker--scroll .nexa-ticker__list {
+  animation-direction: reverse;
+  translate: 100%;
+}
+.nexa-ticker--paused .nexa-ticker__list,
+.nexa-ticker__view:is(:hover, :focus-within) .nexa-ticker__list {
+  animation-play-state: paused;
+}
+.nexa-ticker--grid .nexa-ticker__track {
+  display: block;
+}
+.nexa-ticker--grid .nexa-ticker__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(11rem, 100%), 1fr));
+}
+.nexa-ticker--grid .nexa-ticker__item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  width: 100%;
+  padding: var(--nexa-space-2) var(--nexa-space-3);
+  text-align: start;
+}
+.nexa-ticker--grid .nexa-ticker__value {
+  grid-row: 2;
+  grid-column: 1;
+  font-size: var(--nexa-font-size-md);
+}
+@keyframes nexa-ticker {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexa-ticker--scroll .nexa-ticker__view {
+    overflow-x: auto;
+    mask: none;
+  }
+  .nexa-ticker--scroll .nexa-ticker__list {
+    animation: none;
+    translate: none;
+  }
+  .nexa-ticker--scroll .nexa-ticker__list[aria-hidden],
+  .nexa-ticker__pause {
+    display: none;
+  }
+  .nexa-pin-pad--error .nexa-pin-pad__dots {
+    animation: none;
+  }
+  .nexa-budget__bar {
+    transition: none;
+  }
+}
+
+/* ---------- Angular ---------- */
+
+/* The element around a field that is made of another field. */
+.nexa-finance-field {
+  display: inline-flex;
+  flex-direction: column;
+  min-width: 12rem;
+  max-width: 100%;
+}
+.nexa-finance-field--full-width {
+  display: flex;
+  width: 100%;
+}
+/* Angular always renders these; hide them when nothing was put in. */
+.nexa-account__action:empty,
+.nexa-account__chart:empty,
+.nexa-account__footer:empty,
+.nexa-transaction-details__actions:empty,
+.nexa-transaction-details__brand > span:empty {
+  display: none;
+}
+.nexa-budget__icon:empty {
+  display: none;
+}

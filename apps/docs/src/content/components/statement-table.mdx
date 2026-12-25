@@ -1,0 +1,22 @@
+---
+title: StatementTable
+description: A bank statement with a running balance.
+group: Finance
+react: [StatementTable]
+angular: [NexaStatementTable]
+types: [Transaction]
+keywords: [account, balance, export, csv, data table]
+wide: true
+---
+
+It is a [DataTable](../data-table/), so people can sort, search and export. The balance is that of the moment of the payment, also when the rows are in another order. Payments that failed or were cancelled are left out.
+
+## Examples
+
+### A column of your own
+
+<Example name="statement-table/column" wide />
+
+## Accessibility
+
+- The same as for [DataTable](../data-table/).

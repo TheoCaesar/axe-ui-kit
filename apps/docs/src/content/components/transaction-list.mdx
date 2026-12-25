@@ -1,0 +1,24 @@
+---
+title: TransactionList
+description: Payments, grouped by day.
+group: Finance
+react: [TransactionList]
+angular: [NEXA_TRANSACTION_LIST]
+angularApi: [NexaTransactionList, NexaTransactionsEmpty, NexaCategoryIcon]
+types: [Transaction]
+keywords: [history, activity, bank, statement, feed]
+wide: true
+---
+
+The kit knows the usual categories, such as groceries and transport, each with an icon and a colour. For one of your own, draw the icon with <span class="for-react">`renderIcon`</span><span class="for-angular">`nexaCategoryIcon`</span>.
+
+## Examples
+
+### Open one
+
+<Example name="transaction-list/open" wide />
+
+## Accessibility
+
+- Every day is a part with its own heading, so screen readers can jump from day to day.
+- A payment that failed has a line through it and a label, not only another colour.

@@ -1,0 +1,63 @@
+/*
+ * Flags. Class names come from @nexa-ui/core (getFlagClassName).
+ * As high as a capital letter with a little room, so a flag fits in any line of text.
+ */
+.nexa-flag {
+  --_flag: 1em;
+
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: calc(var(--_flag) * 1.5);
+  height: var(--_flag);
+  overflow: hidden;
+  border-radius: 0.125em;
+  background: var(--nexa-color-secondary);
+  color: var(--nexa-color-secondary-contrast);
+  vertical-align: -0.125em;
+}
+.nexa-flag--sm {
+  --_flag: 0.875em;
+}
+.nexa-flag--lg {
+  --_flag: 1.75rem;
+}
+.nexa-flag--xl {
+  --_flag: 3rem;
+}
+.nexa-flag--square,
+.nexa-flag--circle {
+  width: var(--_flag);
+}
+.nexa-flag--circle {
+  border-radius: var(--nexa-radius-full);
+}
+/* A white flag on a white page has no edge, so there is always a very thin one, inside. */
+.nexa-flag {
+  position: relative;
+}
+.nexa-flag::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(127 127 127 / 0.35);
+  content: "";
+}
+.nexa-flag--bordered::after {
+  box-shadow: inset 0 0 0 1px var(--nexa-color-border-hover);
+}
+.nexa-flag > svg,
+.nexa-flag > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.nexa-flag__code {
+  font-family: var(--nexa-font-family);
+  font-size: calc(var(--_flag) * 0.6);
+  font-weight: var(--nexa-font-weight-semibold);
+  line-height: 1;
+}

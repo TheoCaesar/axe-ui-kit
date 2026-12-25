@@ -1,0 +1,23 @@
+---
+title: ExchangeConverter
+description: From one currency to another, with the rate and the fee.
+group: Finance
+react: [ExchangeConverter]
+angular: [NexaExchangeConverter]
+keywords: [rate, currency, convert, foreign, travel]
+wide: true
+---
+
+People can fill in either side. `rates` says what one unit of the same currency is worth in all others, so every pair can be calculated: `{ EUR: 1, USD: 1.08, GBP: 0.85 }`. You keep them up to date.
+
+## Examples
+
+### With a fee
+
+The fee goes off before the exchange. When somebody fills in what the other gets, it is calculated back.
+
+<Example name="exchange-converter/fee" wide />
+
+## Accessibility
+
+- The rate and the fee are read again after a change.

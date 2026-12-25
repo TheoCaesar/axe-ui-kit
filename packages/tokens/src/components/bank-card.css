@@ -1,0 +1,329 @@
+/*
+ * Payment cards. Class names come from @nexa-ui/core (getBankCard).
+ *
+ * The card is a container, and its text is a part of its width. So everything
+ * grows along: `em` on the card is always the same part of the card.
+ */
+.nexa-bank-card,
+.nexa-bank-card *,
+.nexa-bank-card *::before,
+.nexa-bank-card *::after {
+  box-sizing: border-box;
+}
+.nexa-bank-card {
+  display: block;
+  /* The colour of the card, a second one for patterns, and the text on it. */
+  --_card: var(--nexa-color-primary);
+  --_on: var(--nexa-color-primary-contrast);
+  /* Black, white and grey have no other hue, so those get a bit lighter or darker instead. */
+  --_step: calc(l + (0.5 - l) * 0.35 * clamp(0, (0.03 - c) * 1000, 1));
+  --_second: oklch(from var(--_card) var(--_step) c calc(h + 45));
+  --_art: none;
+
+  container-type: inline-size;
+  position: relative;
+  width: 20rem;
+  max-width: 100%;
+  aspect-ratio: 1.586;
+  font-family: var(--nexa-font-family);
+  perspective: 60rem;
+}
+.nexa-bank-card--sm {
+  width: 15rem;
+}
+.nexa-bank-card--lg {
+  width: 25rem;
+}
+.nexa-bank-card--full {
+  width: 100%;
+}
+
+.nexa-bank-card__inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 500ms var(--nexa-motion-easing);
+}
+.nexa-bank-card--flipped .nexa-bank-card__inner {
+  transform: rotateY(180deg);
+}
+.nexa-bank-card__face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25em;
+  overflow: hidden;
+  border-radius: 0.9em;
+  background: var(--_art), var(--_card);
+  color: var(--_on);
+  font-size: 5cqi;
+  line-height: 1.3;
+  backface-visibility: hidden;
+  box-shadow: var(--nexa-shadow-md);
+  /* What you can't see is gone for the mouse and for screen readers, half way round. */
+  transition: visibility 0s linear 250ms;
+}
+.nexa-bank-card__face[aria-hidden="true"] {
+  visibility: hidden;
+}
+.nexa-bank-card__back {
+  padding-inline: 0;
+  transform: rotateY(180deg);
+}
+.nexa-bank-card--bordered .nexa-bank-card__face {
+  border: 1px solid color-mix(in srgb, var(--_on) 45%, transparent);
+}
+
+/* The parts of the front */
+.nexa-bank-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1em;
+  /* Room for the button that turns it. */
+  min-height: 1.5em;
+}
+.nexa-bank-card__bank {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 1.1em;
+  font-weight: var(--nexa-font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nexa-bank-card__kind {
+  flex-shrink: 0;
+  font-size: 0.8em;
+  font-weight: var(--nexa-font-weight-medium);
+}
+.nexa-bank-card:has(.nexa-bank-card__flip) .nexa-bank-card__kind {
+  margin-inline-end: 1.75rem;
+}
+.nexa-bank-card__middle {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.6em;
+}
+.nexa-bank-card__chip {
+  position: relative;
+  width: 2.5em;
+  height: 1.9em;
+  border-radius: 0.35em;
+  background:
+    linear-gradient(#0000 47%, #7a5b1f88 47% 53%, #0000 53%),
+    linear-gradient(90deg, #0000 32%, #7a5b1f88 32% 36%, #0000 36% 64%, #7a5b1f88 64% 68%, #0000 68%),
+    linear-gradient(135deg, #f3dc9b, #c89b41 60%, #e9ca7d);
+}
+.nexa-bank-card__chip::after {
+  position: absolute;
+  inset: 24% 30%;
+  border: 0.06em solid #7a5b1f88;
+  border-radius: 0.25em;
+  background: #e3c373;
+  content: "";
+}
+.nexa-bank-card__contactless svg {
+  display: block;
+  width: 1.5em;
+  height: 1.5em;
+}
+.nexa-bank-card__number {
+  direction: ltr;
+  margin-bottom: 0.5em;
+  font-size: 1.2em;
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--nexa-font-weight-medium);
+  letter-spacing: 0.06em;
+  text-align: start;
+  white-space: nowrap;
+}
+[dir="rtl"] .nexa-bank-card__number {
+  text-align: end;
+}
+.nexa-bank-card__bottom {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.2em;
+  font-size: 0.85em;
+}
+.nexa-bank-card__field {
+  min-width: 0;
+  white-space: nowrap;
+}
+.nexa-bank-card__field:first-child:not(:has(.nexa-bank-card__caption)) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nexa-bank-card__caption {
+  font-size: 0.8em;
+}
+.nexa-bank-card__mark {
+  display: flex;
+  flex-shrink: 0;
+  margin-inline-start: auto;
+}
+.nexa-bank-card__mark > img,
+.nexa-bank-card__mark > svg {
+  display: block;
+  height: 1.8em;
+}
+.nexa-bank-card__network {
+  font-size: 1.25em;
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* The back */
+.nexa-bank-card__strip {
+  height: 2.6em;
+  margin-top: 0.4em;
+  background: #15171c;
+}
+.nexa-bank-card__signature {
+  display: flex;
+  justify-content: flex-end;
+  margin: 1em 1.25em auto;
+  background: repeating-linear-gradient(-45deg, #ececec 0 0.3em, #dcdcdc 0.3em 0.6em);
+}
+.nexa-bank-card__cvc {
+  min-width: 3em;
+  padding: 0.3em 0.6em;
+  background: #fff;
+  color: #15171c;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.nexa-bank-card__back .nexa-bank-card__bottom {
+  padding-inline: 1.45em;
+}
+
+/* Turn around */
+.nexa-bank-card__flip {
+  position: absolute;
+  inset-block-start: 0.6rem;
+  inset-inline-end: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--nexa-radius-full);
+  background: color-mix(in srgb, var(--_on) 18%, transparent);
+  color: var(--_on);
+  cursor: pointer;
+}
+.nexa-bank-card__flip:hover {
+  background: color-mix(in srgb, var(--_on) 32%, transparent);
+}
+.nexa-bank-card__flip:focus-visible {
+  outline: 2px solid var(--_on);
+  outline-offset: 2px;
+}
+.nexa-bank-card__flip svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Blocked for now */
+.nexa-bank-card--frozen .nexa-bank-card__inner {
+  filter: grayscale(0.85) opacity(0.55);
+}
+.nexa-bank-card__frozen {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.8rem;
+  transform: translate(-50%, -50%);
+  border-radius: var(--nexa-radius-full);
+  background: var(--nexa-color-surface-raised);
+  color: var(--nexa-color-text);
+  font-size: var(--nexa-font-size-sm);
+  font-weight: var(--nexa-font-weight-semibold);
+  box-shadow: var(--nexa-shadow-md);
+}
+.nexa-bank-card__frozen svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--nexa-color-info);
+}
+
+/* Designs */
+.nexa-bank-card--accent {
+  --_card: var(--nexa-color-accent);
+  --_on: var(--nexa-color-accent-contrast);
+}
+.nexa-bank-card--dark {
+  --_card: #17191f;
+  --_on: #f6f6f4;
+}
+.nexa-bank-card--light {
+  --_card: #e4e1d8;
+  --_on: #17191f;
+}
+.nexa-bank-card--metal {
+  --_card: #b9bec6;
+  --_on: #15181d;
+  --_art:
+    linear-gradient(115deg, #fff0 20%, #ffffffa6 38%, #fff0 52%, #ffffff66 78%, #fff0),
+    repeating-linear-gradient(90deg, #0000 0 2px, #00000009 2px 3px);
+}
+.nexa-bank-card--glass {
+  --_card: color-mix(in srgb, var(--nexa-color-primary) 22%, transparent);
+  --_on: var(--nexa-color-text);
+  --_art: linear-gradient(130deg, color-mix(in srgb, var(--nexa-color-surface) 55%, transparent), #fff0 60%);
+}
+.nexa-bank-card--glass .nexa-bank-card__face {
+  border: 1px solid color-mix(in srgb, var(--nexa-color-primary) 45%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow: none;
+}
+/* Your own colour. The text on it becomes black or white, whichever is easier to read. */
+.nexa-bank-card--custom {
+  --_card: var(--nexa-bank-card-color);
+  --_on: oklch(from var(--nexa-bank-card-color) clamp(0.16, (0.62 - l) * 1000, 1) 0 h);
+}
+.nexa-bank-card--custom.nexa-bank-card--glass {
+  --_card: color-mix(in srgb, var(--nexa-bank-card-color) 25%, transparent);
+  --_on: var(--nexa-color-text);
+}
+
+/* Patterns, made with the colours above. */
+.nexa-bank-card--gradient {
+  --_art: linear-gradient(125deg, var(--_card) 15%, var(--_second));
+}
+.nexa-bank-card--aurora {
+  --_art:
+    radial-gradient(60% 90% at 90% 0%, oklch(from var(--_card) var(--_step) c calc(h + 70) / 0.9), #0000),
+    radial-gradient(70% 90% at 0% 100%, oklch(from var(--_card) var(--_step) c calc(h - 50) / 0.9), #0000);
+}
+.nexa-bank-card--waves {
+  --_ring: color-mix(in srgb, var(--_on) 11%, #0000);
+  --_art:
+    radial-gradient(circle at 100% 115%, var(--_ring) 0 28%, #0000 28.4%),
+    radial-gradient(circle at 100% 115%, var(--_ring) 0 48%, #0000 48.4%),
+    radial-gradient(circle at 100% 115%, var(--_ring) 0 68%, #0000 68.4%);
+}
+.nexa-bank-card--stripe {
+  --_art: linear-gradient(90deg, #0000 72%, color-mix(in srgb, var(--_on) 16%, #0000) 72%);
+}
+[dir="rtl"] .nexa-bank-card--stripe {
+  --_art: linear-gradient(-90deg, #0000 72%, color-mix(in srgb, var(--_on) 16%, #0000) 72%);
+}
+.nexa-bank-card--band {
+  --_art: linear-gradient(#0000 60%, color-mix(in srgb, var(--_on) 16%, #0000) 60%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexa-bank-card__inner,
+  .nexa-bank-card__face {
+    transition: none;
+  }
+}

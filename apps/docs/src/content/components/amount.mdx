@@ -1,0 +1,30 @@
+---
+title: Amount
+description: Money, written the way people do in that language.
+group: Finance
+react: [Amount]
+angular: [NexaAmount]
+keywords: [money, currency, price, balance, hide, euro, dollar]
+---
+
+`value` is in the main unit: 12.5 is €12.50. The currency decides the decimals, so yen has none.
+
+## Examples
+
+### Hide the balance
+
+For on the train. Screen readers hear "Hidden amount", not the number.
+
+<Example name="amount/hide" />
+
+### In and out
+
+`sign="always"` puts a plus before money in, and `color="income"` makes it green. Money out stays black: most lines of a bank account are
+money out, and a red list looks like something is wrong.
+
+<Example name="amount/in-and-out" />
+
+## Accessibility
+
+- It is read as one text, such as "-€12.50", also when the cents are small.
+- The plus and minus are always there, so the meaning doesn't depend on the colour.

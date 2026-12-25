@@ -1,0 +1,24 @@
+---
+title: PinPad
+description: Big keys for a PIN.
+group: Finance
+react: [PinPad]
+angular: [NexaPinPad]
+keywords: [code, security, unlock, keypad, login]
+---
+
+It only collects the digits. Check them on your server, and count the wrong ones there.
+
+## Examples
+
+### Check it
+
+Here every PIN is right, except one that begins with a zero.
+
+<Example name="pin-pad/check" />
+
+## Accessibility
+
+- The number keys and Backspace work too, when the focus is on one of the keys.
+- Screen readers hear how many digits there are, never which ones.
+- With `shuffle` the digits change places. That is safer in public, but harder for people who don't see the screen well. Let them choose.

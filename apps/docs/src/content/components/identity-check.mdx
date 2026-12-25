@@ -1,0 +1,25 @@
+---
+title: IdentityCheck
+description: Asks for photos of a passport or ID card, step by step.
+group: Finance
+react: [IdentityCheck]
+angular: [NexaIdentityCheck]
+types: [IdentityDocument]
+keywords: [kyc, passport, verification, onboarding, selfie, document]
+wide: true
+---
+
+It asks for one side of a passport and both sides of a card. Any picture works here, and it stays in your browser. Your app sends the photos and does the real check, or a company that does this for you.
+
+## Examples
+
+### Rejected
+
+Say why with `reason`, so that people know what to do better.
+
+<Example name="identity-check/rejected" wide />
+
+## Accessibility
+
+- After each step the focus goes to the next heading, and the result is read when it changes.
+- Not everybody can take a photo. Offer another way too, such as a visit to an office.

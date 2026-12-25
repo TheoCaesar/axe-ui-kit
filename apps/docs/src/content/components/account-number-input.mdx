@@ -1,0 +1,26 @@
+---
+title: AccountNumberInput
+description: A field for an IBAN or another account number, that finds typing mistakes.
+group: Finance
+react: [AccountNumberInput]
+angular: [NexaAccountNumberInput]
+keywords: [iban, bank account, sort code, transfer]
+---
+
+An IBAN has two check digits. One wrong character, or two that changed places, is found before the payment is sent. It doesn't know if the account exists: only a bank does.
+
+## Examples
+
+### Only some countries
+
+<Example name="account-number-input/countries" />
+
+### Other numbers
+
+For a number without check digits, say how many `digits` it has.
+
+<Example name="account-number-input/account" />
+
+## Accessibility
+
+- The mistake shows when somebody leaves the field, not while they type.

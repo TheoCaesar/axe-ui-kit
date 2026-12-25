@@ -1,0 +1,22 @@
+---
+title: AmountInput
+description: A field for an amount of money, with the right sign and decimals.
+group: Finance
+react: [AmountInput]
+angular: [NexaAmountInput]
+keywords: [money, price, currency, field, balance]
+---
+
+It is a [NumberInput](../number-input/) that knows money.
+
+## Examples
+
+### Choose the currency, and not more than you have
+
+With `currencies` people choose one in the field. With `available` the field says what there is, and more than that is an error.
+
+<Example name="amount-input/available" />
+
+## Accessibility
+
+- The symbol of the currency is only a picture. Say it in the label when it isn't clear, such as "Amount in euros".

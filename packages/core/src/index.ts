@@ -47,6 +47,7 @@ export * from "./event-calendar/attach";
 export * from "./event-calendar/event-calendar";
 export * from "./feedback-prompt/feedback-prompt";
 export * from "./file-upload/file-upload";
+export * from "./finance/index";
 export * from "./floating-action-button/floating-action-button";
 export * from "./form-field/form-field";
 export * from "./image/image";

@@ -1,0 +1,25 @@
+---
+title: TransactionApproval
+description: Says what will be paid, and asks for a one-time code.
+group: Finance
+react: [TransactionApproval]
+angular: [NexaTransactionApproval]
+keywords: [otp, 2fa, sca, confirm, sms, verify]
+---
+
+Show the amount and who gets it next to the code, so people see what they say yes to. <span class="for-react">`onApprove`</span><span class="for-angular">`approve` is a function that</span> gets the code; return `false` when it is wrong. In the example every code is right, except one that begins with a zero.
+
+## Examples
+
+### In a dialog
+
+<Example name="transaction-approval/dialog" />
+
+### Your server decides
+
+This is only the screen. Your server makes the code, checks it, counts the wrong ones and lets it expire. `maxAttempts` and `expiresIn` tell people about it, but don't protect anything.
+
+## Accessibility
+
+- People can paste the code, and a phone can fill it in from the message.
+- The clock before a new code isn't read every second.

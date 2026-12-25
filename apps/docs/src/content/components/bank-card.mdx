@@ -1,0 +1,29 @@
+---
+title: BankCard
+description: A payment card with a front and a back, in eleven designs.
+group: Finance
+react: [BankCard]
+angular: [NEXA_BANK_CARD]
+angularApi: [NexaBankCard, NexaBankCardLogo]
+keywords: [credit card, debit, visa, mastercard, wallet, freeze]
+---
+
+Give it only the last four digits when you can. The name of the network is plain text: with a contract you can put the real logo there (<span class="for-react">`logo`</span><span class="for-angular">`nexaBankCardLogo`</span>).
+
+## Examples
+
+### Designs
+
+"brand" and "accent" come from your theme. With `color` the card gets any other colour, and the text becomes black or white by itself.
+
+<Example name="bank-card/designs" wide />
+
+### Freeze
+
+<Example name="bank-card/freeze" />
+
+## Accessibility
+
+- Screen readers hear "Visa ending in 4242", and that it is frozen.
+- The side you don't see is hidden from screen readers too.
+- With reduced motion the card doesn't turn, but changes at once.

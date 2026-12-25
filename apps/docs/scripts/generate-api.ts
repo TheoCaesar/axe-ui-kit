@@ -203,7 +203,7 @@ for (const { name: exported, symbol } of [...getExports(reactTypes), ...getExpor
   if (
     node &&
     ts.isInterfaceDeclaration(node) &&
-    /Column|Option$|State$|Preset$|Content$|Input$|Mark$|Swatch$|Slot$|Move$|^FabAction$|^TourStep$|^(PieSlice|GaugeRange|ActivityRing|HeatmapCell|WaterfallStep|Candle|BulletItem|BoxPlotItem|ScatterPoint|ChartPointInfo)$/.test(
+    /Column|Option$|State$|Preset$|Content$|Input$|Mark$|Swatch$|Slot$|Move$|^FabAction$|^TourStep$|^(PieSlice|GaugeRange|ActivityRing|HeatmapCell|WaterfallStep|Candle|BulletItem|BoxPlotItem|ScatterPoint|ChartPointInfo|BankAccount|Payee|Transaction|SpendingItem|RateTickerItem|TrailEntry|IdentityDocument|TransferDraft|Transfer|LoanLimits|LoanValue|CardValue)$/.test(
       exported,
     )
   )

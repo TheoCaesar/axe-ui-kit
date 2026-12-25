@@ -1,0 +1,31 @@
+---
+title: SessionTimeout
+description: 'Asks "Are you still there?" before it signs somebody out.'
+group: Finance
+react: [SessionTimeout]
+angular: [NexaSessionTimeout]
+keywords: [idle, inactivity, logout, sign out, security]
+---
+
+Put it once in your app, for people who are signed in. Moving the mouse, typing, scrolling and touching start the clock again.
+
+## Examples
+
+### Try it
+
+Press the button, and don't move for five seconds.
+
+<Example name="session-timeout/try" />
+
+### More than one tab
+
+Give it a `storageKey`, and what people do in one tab counts for the others too.
+
+### Your server decides
+
+Your server has to end the session as well. This only makes sure that nobody is surprised. Use <span class="for-react">`onStay`</span><span class="for-angular">`(stayed)`</span> to keep the session on your server.
+
+## Accessibility
+
+- WCAG 2.2.1 asks for at least 20 seconds to answer. So don't make `warning` shorter.
+- The time is read every ten seconds, not every second.

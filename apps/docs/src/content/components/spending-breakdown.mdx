@@ -1,0 +1,25 @@
+---
+title: SpendingBreakdown
+description: Where the money went, per category.
+group: Finance
+react: [SpendingBreakdown]
+angular: [NEXA_SPENDING_BREAKDOWN]
+angularApi: [NexaSpendingBreakdown, NexaCategoryIcon]
+types: [SpendingItem]
+keywords: [budget, categories, insights, donut, expenses, analysis]
+wide: true
+---
+
+`getSpendingByCategory(transactions)` from `@nexa-ui/core` makes the list of `items` from payments. Give an item the amount of `previous` month too, and it says how much that changed.
+
+## Examples
+
+### Choose one, in your own colours
+
+Every item can have a `color`: one of the theme (1 to 8), or any other.
+
+<Example name="spending-breakdown/choose" wide />
+
+## Accessibility
+
+- The list next to the chart has all the numbers.
