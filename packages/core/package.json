@@ -1,6 +1,6 @@
 {
   "name": "@nexa-ui/core",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Framework-agnostic, headless logic for nexa-ui components. No framework dependencies.",
   "keywords": [
     "headless",

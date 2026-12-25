@@ -1,5 +1,83 @@
 # @nexa-ui/react
 
+## 0.3.0
+
+### Minor Changes
+
+- 09e0155: Add a second brand colour, `accent`: `color="accent"` on Avatar, Badge, Button, Chip, EventCalendar, Kanban, Progress, Rating, Slider,
+  Spinner, Switch, Timeline and ToggleGroup. It looks like `primary` until a theme sets it.
+- 826706b: Building blocks for apps:
+
+  - Fields: PhoneInput, CascadingSelect, ChoiceCards, InputGroup.
+  - Lists: FilterBar, SortableList, NotificationsPanel.
+  - Around the page: PageHeader, Toolbar, MegaMenu, BottomNavigation, Splitter.
+  - ConfirmDialog, where you type a word before something is deleted.
+  - Layout and text: Stack, Row, Grid, Container, AspectRatio, Text, Heading, Highlight.
+
+  TagsInput can show its tags below the field with `tagsPosition="below"`.
+
+  DataTable has `filterDisplay="none"`, for when a FilterBar does the filtering.
+
+  Input, Select, Combobox and Button join together by themselves inside an InputGroup.
+
+- d2912e9: New prop `bordered` on Alert, Badge, Chip, ChipGroup, Avatar, AvatarGroup, Accordion and Calendar: a thin line, for a place where the
+  colour alone is not enough. It is off by default. A BadgeAnchor around a ghost icon button now puts the badge next to the icon, not on
+  the invisible corner of the button.
+- b292187: Charts and measures, drawn by nexa-ui itself:
+
+  - Everyday charts: LineChart, AreaChart, BarChart, ColumnChart, PieChart, DonutChart.
+  - Measures: Gauge, ActivityGauge, and `valuePosition` on Progress, for a value at the end, below, or in a label that moves along.
+  - Advanced charts: RadarChart, ScatterChart, BubbleChart, Heatmap, WaterfallChart, CandlestickChart, BulletChart, BoxPlot.
+  - WorkflowGraph: steps as boxes joined by lines.
+
+  Every chart has details on hover, tap and keyboard, a legend, optional patterns, and its values as a table. Themes have eight chart
+  colours, `--nexa-color-chart-1` to `-8`. `createTheme` takes your own with `charts`.
+
+  Change the colours of one chart with `colors`, of one value with `colorBy` on its series, or let people choose with `colorMenu`: a menu on
+  the chart with our own color picker and a way back. `pickedColors` is what they chose, so you can save it.
+
+- 0e96994: 28 components for apps about money:
+
+  - Money: Amount, AmountInput, CurrencyPicker, ExchangeConverter, Flag.
+  - Accounts: AccountCard, BankCard, MaskedNumber, AccountPicker, DescriptionList.
+  - Transactions: TransactionList, TransactionDetails, StatementTable.
+  - Payments: TransferForm, PayeePicker, CardFields, AccountNumberInput.
+  - Security: PinPad, TransactionApproval, SessionTimeout.
+  - Compliance: IdentityCheck, TermsAcceptance, ApprovalTrail.
+  - Insights: SpendingBreakdown, BudgetBar, LoanCalculator, Sparkline, RateTicker.
+
+  BankCard has a second colour and an eye that shows the number, short amounts can have K or k, and long currency lists are in groups.
+
+  StatementTable has every option of the DataTable, with filters on a period and on amounts.
+
+  These are screens only. Your app and your server do the real payments and checks. `@nexa-ui/core` has the parts without a screen too, such
+  as `formatMoney`, `getIbanProblem` and `calculateLoan`.
+
+- af3f3e5: CircularProgress can be half a circle: `shape="half"`. It has the same colours, values and texts as the circle.
+- b0efe16: New components, the utilities:
+
+  - Scrolling: ScrollToTop, ReadingProgress, InfiniteScroll, StickyBar, Scrollspy, ScrollArea.
+  - Small parts: Link, LinkButton (Angular: `<a nexaButton>`), BackButton, CloseButton, MoreButton, FloatingActionButton, CopyButton,
+    StoreButton, Kbd, Loader, StatusIndicator, Collapsible, TruncatedText, ShowMore, SkipLink, VisuallyHidden.
+  - Time and numbers: RelativeTime, Countdown, AnimatedNumber.
+  - States of an app: ThemeSwitch, SiteBanner, OfflineBanner, CookieNotice, LoadingOverlay, ErrorPage, Tour.
+  - Content: InlineEdit, Image, FeedbackPrompt.
+
+  React also has the hooks `useTheme` and `useOnline`. Angular has `injectTheme` and `injectOnline`.
+
+### Patch Changes
+
+- Updated dependencies [09e0155]
+- Updated dependencies [826706b]
+- Updated dependencies [d2912e9]
+- Updated dependencies [b292187]
+- Updated dependencies [09e0155]
+- Updated dependencies [0e96994]
+- Updated dependencies [af3f3e5]
+- Updated dependencies [b0efe16]
+  - @nexa-ui/core@0.3.0
+  - @nexa-ui/tokens@0.3.0
+
 ## 0.2.0
 
 ### Minor Changes
