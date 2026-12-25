@@ -1,0 +1,42 @@
+---
+title: PhoneInput
+description: A phone number with its country, for the whole world.
+group: Inputs
+react: [PhoneInput]
+angular: [NexaPhoneInput]
+keywords: [telephone, mobile, international, country code, flag, e164]
+---
+
+People type the number the way they know it. Your app always gets the same: `+31612345678`.
+
+## Examples
+
+### What your app gets
+
+The 0 in front goes away when somebody leaves the field. Typing or pasting `+44` changes the country.
+
+<Example name="phone-input/value" />
+
+### In a form
+
+The field tells about a number that is too short or too long after somebody leaves it, and not while they are still typing.
+<span class="for-react">`onValueChange` also gives what is wrong.</span><span class="for-angular">`phoneValidator` does the same check for your form.</span>
+
+<Example name="phone-input/form" />
+
+The check looks at the length only. To be sure that a number exists, send a message to it.
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Enter</kbd> on the country | Opens the list, with a search field |
+| <kbd>↑</kbd> <kbd>↓</kbd> | Moves through the countries |
+| <kbd>Enter</kbd> | Chooses one, and goes to the number |
+| <kbd>Escape</kbd> | Closes the list |
+
+## Accessibility
+
+- The button with the flag says the country and its code: "Country: Netherlands +31".
+- The browser knows it is a phone number, and can fill it in. A phone shows the number keys.
+- The names of the countries come from the browser, in the language of `locale`.

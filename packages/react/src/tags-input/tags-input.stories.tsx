@@ -1,4 +1,4 @@
-import { INPUT_SIZES, INPUT_VARIANTS } from "@nexa-ui/core";
+import { INPUT_SIZES, INPUT_VARIANTS, TAGS_POSITIONS } from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { TagsInput } from "./tags-input";
 
@@ -13,6 +13,7 @@ const meta = {
     defaultValue: ["React", "Angular"],
     variant: "outline",
     size: "md",
+    tagsPosition: "inside",
     clearable: false,
     addOnBlur: false,
     allowDuplicates: false,
@@ -23,6 +24,7 @@ const meta = {
     fullWidth: false,
   },
   argTypes: {
+    tagsPosition: { control: "inline-radio", options: TAGS_POSITIONS },
     variant: { control: "inline-radio", options: INPUT_VARIANTS },
     size: { control: "inline-radio", options: INPUT_SIZES },
   },
@@ -34,6 +36,8 @@ type Story = StoryObj<typeof meta>;
 export const Outline: Story = {};
 export const Filled: Story = { args: { variant: "filled" } };
 export const Underline: Story = { args: { variant: "underline" } };
+/** The field keeps its height, however many tags there are. */
+export const TagsBelow: Story = { args: { tagsPosition: "below" } };
 export const Empty: Story = { args: { defaultValue: [] } };
 export const Limit: Story = { args: { max: 3, clearable: true } };
 export const Invalid: Story = { args: { defaultValue: [], invalid: true, required: true } };

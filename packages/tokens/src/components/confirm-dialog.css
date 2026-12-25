@@ -1,0 +1,54 @@
+/*
+ * ConfirmDialog styles. The dialog itself is styled by dialog.css.
+ */
+
+.nexa-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexa-space-3);
+}
+.nexa-confirm__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--nexa-radius-full);
+  background: var(--nexa-color-danger-subtle);
+  color: var(--nexa-color-danger-text);
+}
+.nexa-confirm__icon--warning {
+  background: var(--nexa-color-warning-subtle);
+  color: var(--nexa-color-warning-text);
+}
+.nexa-confirm__icon--primary {
+  background: var(--nexa-color-primary-subtle);
+  color: var(--nexa-color-primary-text);
+}
+.nexa-confirm__icon > svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.nexa-confirm__consequences {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexa-space-1);
+  margin: 0;
+  padding: var(--nexa-space-3) var(--nexa-space-3) var(--nexa-space-3) 2rem;
+  border-radius: var(--nexa-radius-md);
+  background: color-mix(in srgb, var(--nexa-color-text) 6%, transparent);
+  font-size: var(--nexa-font-size-sm);
+}
+[dir="rtl"] .nexa-confirm__consequences {
+  padding-inline: 2rem var(--nexa-space-3);
+}
+.nexa-confirm__phrase {
+  font-weight: var(--nexa-font-weight-semibold);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.nexa-confirm__error {
+  margin: 0;
+  color: var(--nexa-color-danger-text);
+  font-size: var(--nexa-font-size-sm);
+}

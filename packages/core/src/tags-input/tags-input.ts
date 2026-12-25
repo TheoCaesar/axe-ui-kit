@@ -18,6 +18,7 @@ import { Keys } from "../utils/keys";
  *           button.nexa-tags-input__remove    named "Remove" plus the tag
  *         input.nexa-input__native
  *       button.nexa-tags-input__clear         when clearable
+ *     div.nexa-tags-input__items              here with tagsPosition="below"
  *     div.nexa-input__footer                  helper or error text, and the count
  *     span.nexa-tags-input__status            role="status": what was added or removed, for screen readers
  *
@@ -35,7 +36,12 @@ export interface TagsInputOptions {
   fullWidth?: boolean;
   /** Shows a × that removes all tags. */
   clearable?: boolean;
+  /** "below": the tags are under the field, so the field keeps its height. */
+  tagsPosition?: TagsPosition;
 }
+
+export const TAGS_POSITIONS = ["inside", "below"] as const;
+export type TagsPosition = (typeof TAGS_POSITIONS)[number];
 
 export interface TagsInputRules {
   /** No more than this many tags. */
@@ -84,7 +90,11 @@ export const TAGS_INPUT_CLASS = "nexa-tags-input";
 export const TAGS_INPUT_DELIMITERS: readonly string[] = [","];
 
 export function getTagsInputClassName(options: TagsInputOptions = {}): string {
-  return cx(getInputClassName(options), TAGS_INPUT_CLASS);
+  return cx(
+    getInputClassName(options),
+    TAGS_INPUT_CLASS,
+    options.tagsPosition === "below" && `${TAGS_INPUT_CLASS}--below`,
+  );
 }
 
 /** Splits text at the delimiters and at new lines. */

@@ -7,9 +7,11 @@ import {
   getInputNativeAttributes,
   isInputClearVisible,
   showsInputError,
+  getGroupedInputOptions,
   type InputOptions,
 } from "@nexa-ui/core";
 import {
+  use,
   useId,
   useRef,
   type ChangeEvent,
@@ -18,6 +20,7 @@ import {
   type ReactNode,
   type Ref,
 } from "react";
+import { InputGroupContext } from "../input-group/context";
 import { mergeRefs } from "../utils/merge-refs";
 import { useControllableState } from "../utils/use-controllable-state";
 
@@ -89,18 +92,25 @@ export function Input({
   ref,
   ...rest
 }: InputProps) {
-  const options: InputOptions = {
-    variant,
-    size,
-    disabled,
-    readOnly,
-    required,
-    invalid,
-    loading,
-    clearable,
-    showCount,
-    fullWidth,
-  };
+  const group = use(InputGroupContext);
+  const options: InputOptions = getGroupedInputOptions(
+    {
+      variant,
+      size,
+      disabled,
+      readOnly,
+      required,
+      invalid,
+      loading,
+      clearable,
+      showCount,
+      fullWidth,
+    },
+    group?.options,
+  );
+  // The label of an InputGroup belongs to the field that has no name of its own.
+  const named =
+    group && label == null && !id && !rest["aria-label"] && !rest["aria-labelledby"] ? group : null;
   const [value, setValue] = useControllableState({
     value: valueProp,
     defaultValue,
@@ -110,7 +120,7 @@ export function Input({
 
   const baseId = useId();
   const ids = getInputIds(baseId);
-  if (id) ids.input = id;
+  if (id ?? named?.id) ids.input = (id ?? named?.id)!;
 
   const countText = showCount ? getInputCountText(value, maxLength) : null;
   const parts = { helperText: helperText != null, errorText: errorText != null, count: countText != null };
@@ -142,7 +152,7 @@ export function Input({
       {label != null && (
         <label className="nexa-input__label" id={ids.label} htmlFor={ids.input}>
           {label}
-          {required && (
+          {options.required && (
             <span className="nexa-input__required" aria-hidden="true">
               *
             </span>
@@ -154,7 +164,7 @@ export function Input({
         <input
           {...rest}
           {...native}
-          aria-describedby={cx(native["aria-describedby"], ariaDescribedBy) || undefined}
+          aria-describedby={cx(native["aria-describedby"], named?.describedBy, ariaDescribedBy) || undefined}
           ref={mergeRefs(inputRef, ref)}
           className={cx("nexa-input__native", inputClassName)}
           value={value}

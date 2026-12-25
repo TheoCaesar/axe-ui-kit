@@ -1,0 +1,46 @@
+---
+title: SortableList
+description: A list that people can put in another order, with a mouse, a finger or the keyboard.
+group: Display
+react: [SortableList]
+angular: [NEXA_SORTABLE_LIST]
+angularApi: [NexaSortableList]
+types: [SortableMove]
+keywords: [drag and drop, reorder, sort, draggable, playlist, priority, rank]
+---
+
+For cards in columns there is the Kanban.
+
+## Examples
+
+### Numbers and buttons
+
+`moveButtons` adds arrows, for people who can't drag. `numbered` makes it an `<ol>`.
+
+<Example name="sortable-list/buttons" />
+
+### Your own rows
+
+With `handle="none"` the whole row can be dragged. On a touch screen people hold it for a moment first, so scrolling still works.
+
+<Example name="sortable-list/own-rows" />
+
+### A grid
+
+<Example name="sortable-list/grid" wide />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Goes to the dots of a row |
+| <kbd>Space</kbd> or <kbd>Enter</kbd> | Picks it up, and puts it down |
+| <kbd>↑</kbd> <kbd>↓</kbd> | Moves it. In a grid also to the side |
+| <kbd>Home</kbd> <kbd>End</kbd> | Moves it to the start or the end |
+| <kbd>Escape</kbd> | Puts it back |
+
+## Accessibility
+
+- Screen readers hear how it works, and after each move the new place: "Design, place 2 of 3".
+- After a move the focus stays on the same row.
+- Everything that dragging does can be done with the keyboard, and with buttons.

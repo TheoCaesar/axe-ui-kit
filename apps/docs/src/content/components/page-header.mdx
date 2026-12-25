@@ -1,0 +1,34 @@
+---
+title: PageHeader
+description: "The top of a page: title, where you are, what it is about and what you can do."
+group: Layout
+react: [PageHeader]
+angular: [NEXA_PAGE_HEADER]
+angularApi: [NexaPageHeader]
+keywords: [title bar, page title, actions, heading, breadcrumb, profile header, hero]
+wide: true
+---
+
+It goes below the Navbar. In a small window the buttons go below the title.
+
+## Examples
+
+### Everything at once
+
+<Example name="page-header/full" wide />
+
+### Back
+
+<span class="for-react">`onBack` makes it a button, and `backHref` a link.</span><span class="for-angular">`(back)` tells that it was pressed. With `backHref` it is a link.</span>
+
+<Example name="page-header/back" wide />
+
+### A profile
+
+<Example name="page-header/profile" wide />
+
+## Accessibility
+
+- The title is the `<h1>` of the page. Change that with `headingLevel`.
+- While `loading`, screen readers hear that it is busy.
+- With `sticky` it stays at the top while scrolling. Keep it small then, so there is room left for people who zoom in.

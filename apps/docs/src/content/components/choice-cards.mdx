@@ -1,0 +1,46 @@
+---
+title: ChoiceCards
+description: Large cards to choose one, or more, from. For plans, delivery and settings.
+group: Inputs
+react: [ChoiceCards, ChoiceCard]
+angular: [NEXA_CHOICE_CARDS]
+angularApi: [NexaChoiceCards, NexaChoiceCard]
+keywords: [radio cards, checkbox cards, plan picker, pricing, tiles, selectable]
+wide: true
+---
+
+Real radio buttons, or checkboxes with `multiple`, that look like cards. The whole card can be pressed.
+
+## Examples
+
+### Next to each other
+
+Cards go below each other on their own when there is little room.
+
+<Example name="choice-cards/plans" wide />
+
+### More than one
+
+With `max`, the others can't be chosen any more when there are enough.
+
+<Example name="choice-cards/multiple" wide />
+
+### More in a card
+
+What you put inside a card goes below its description.
+
+<Example name="choice-cards/details" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Goes to the chosen card. With `multiple`: to each card |
+| <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> | Chooses another one |
+| <kbd>Space</kbd> | Chooses a card, or not, with `multiple` |
+
+## Accessibility
+
+- They are real `<input>` elements in a `<fieldset>`, with `label` as its name. So they work in every form.
+- The description belongs to its card, and screen readers read it after the name.
+- The chosen card has a mark too, not only a colour.

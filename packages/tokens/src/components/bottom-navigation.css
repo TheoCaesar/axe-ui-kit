@@ -1,0 +1,231 @@
+/*
+ * BottomNavigation styles. Class names come from @nexa-ui/core
+ * (getBottomNavigationClassName).
+ */
+
+.nexa-bottom-nav,
+.nexa-bottom-nav *,
+.nexa-bottom-nav *::before,
+.nexa-bottom-nav *::after {
+  box-sizing: border-box;
+}
+.nexa-bottom-nav {
+  --_bg: var(--nexa-color-surface-raised);
+  --_fg: color-mix(in srgb, var(--nexa-color-text-muted) 75%, var(--nexa-color-text));
+  --_on: var(--nexa-color-primary-text);
+  --_pill: var(--nexa-color-primary-subtle);
+  --_height: 4rem;
+  --_focus: var(--nexa-color-focus);
+  --_edge: transparent;
+
+  display: block;
+  width: 100%;
+  border-top: 1px solid var(--_edge);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--nexa-font-family);
+  font-size: var(--nexa-font-size-xs);
+  line-height: 1.25;
+  transition:
+    transform var(--nexa-motion-duration-normal) var(--nexa-motion-easing),
+    visibility var(--nexa-motion-duration-normal);
+}
+.nexa-bottom-nav--elevated {
+  box-shadow: 0 -2px 16px -4px rgb(15 23 42 / 0.2);
+}
+.nexa-bottom-nav--filled {
+  --_bg: var(--nexa-color-surface-muted);
+}
+.nexa-bottom-nav--primary {
+  --_bg: var(--nexa-color-primary);
+  --_fg: var(--nexa-color-primary-contrast);
+  --_on: var(--nexa-color-primary-contrast);
+  --_pill: color-mix(in srgb, var(--nexa-color-primary-contrast) 24%, transparent);
+  --_focus: var(--nexa-color-primary-contrast);
+}
+.nexa-bottom-nav--bordered {
+  --_edge: var(--nexa-color-border-hover);
+}
+.nexa-bottom-nav--sm {
+  --_height: 3.25rem;
+}
+.nexa-bottom-nav--lg {
+  --_height: 4.75rem;
+
+  font-size: var(--nexa-font-size-sm);
+}
+/* On phones without a home button, the bar goes on below the buttons. */
+.nexa-bottom-nav--fixed,
+.nexa-bottom-nav--sticky {
+  position: fixed;
+  z-index: calc(var(--nexa-z-overlay) - 100);
+  bottom: 0;
+  inset-inline: 0;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.nexa-bottom-nav--sticky {
+  position: sticky;
+}
+.nexa-bottom-nav--absolute {
+  position: absolute;
+  z-index: 10;
+  bottom: 0;
+  inset-inline: 0;
+}
+.nexa-bottom-nav--static {
+  position: relative;
+}
+.nexa-bottom-nav--floating {
+  width: auto;
+  max-width: 28rem;
+  margin: 0 auto var(--nexa-space-3);
+  border: 1px solid var(--_edge);
+  border-radius: calc(var(--nexa-radius-lg) * 1.5);
+}
+.nexa-bottom-nav--floating:is(.nexa-bottom-nav--fixed, .nexa-bottom-nav--absolute) {
+  inset-inline: var(--nexa-space-3);
+}
+.nexa-bottom-nav--floating.nexa-bottom-nav--fixed {
+  margin-bottom: calc(var(--nexa-space-3) + env(safe-area-inset-bottom, 0px));
+  padding-bottom: 0;
+}
+.nexa-bottom-nav--floating.nexa-bottom-nav--elevated {
+  box-shadow: var(--nexa-shadow-lg);
+}
+.nexa-bottom-nav[data-hidden]:not(:focus-within) {
+  transform: translateY(calc(100% + 2rem));
+  visibility: hidden;
+}
+
+.nexa-bottom-nav__items {
+  display: flex;
+  max-width: 36rem;
+  min-height: var(--_height);
+  margin: 0 auto;
+  padding: 0 var(--nexa-space-1);
+  list-style: none;
+}
+.nexa-bottom-nav__items > * {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+}
+.nexa-bottom-nav__item {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: var(--nexa-space-1);
+  border: 0;
+  border-radius: var(--nexa-radius-md);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--nexa-font-weight-medium);
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.nexa-bottom-nav__item:hover {
+  color: var(--nexa-color-text);
+}
+.nexa-bottom-nav--primary .nexa-bottom-nav__item:hover {
+  color: var(--_fg);
+}
+.nexa-bottom-nav .nexa-bottom-nav__item[aria-current] {
+  color: var(--_on);
+  font-weight: var(--nexa-font-weight-semibold);
+}
+.nexa-bottom-nav__item:focus-visible {
+  outline: 2px solid var(--_focus);
+  outline-offset: -3px;
+}
+.nexa-bottom-nav__item:is(:disabled, [aria-disabled="true"]) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.nexa-bottom-nav__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.25rem;
+  height: 1.875rem;
+  border-radius: var(--nexa-radius-full);
+  transition: background-color var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
+}
+.nexa-bottom-nav__icon svg:not([width]) {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+.nexa-bottom-nav--indicator-pill [aria-current] > .nexa-bottom-nav__icon {
+  background: var(--_pill);
+}
+.nexa-bottom-nav--indicator-line [aria-current]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 2rem;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: currentColor;
+}
+.nexa-bottom-nav__label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nexa-bottom-nav--labels-never .nexa-bottom-nav__label,
+.nexa-bottom-nav--labels-active :not([aria-current]) > .nexa-bottom-nav__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+/* The one thing you do most, in the middle and a little higher. */
+.nexa-bottom-nav__item--raised > .nexa-bottom-nav__icon {
+  width: 3.25rem;
+  height: 3.25rem;
+  margin-top: -1.5rem;
+  background: var(--nexa-color-primary);
+  box-shadow: var(--nexa-shadow-md);
+  color: var(--nexa-color-primary-contrast);
+}
+.nexa-bottom-nav--primary .nexa-bottom-nav__item--raised > .nexa-bottom-nav__icon {
+  background: var(--nexa-color-primary-contrast);
+  color: var(--nexa-color-primary);
+}
+@media (width >= 40rem) {
+  .nexa-bottom-nav--above-sm {
+    display: none;
+  }
+}
+@media (width >= 48rem) {
+  .nexa-bottom-nav--above-md {
+    display: none;
+  }
+}
+@media (width >= 64rem) {
+  .nexa-bottom-nav--above-lg {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .nexa-bottom-nav__item[aria-current] {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nexa-bottom-nav {
+    transition: none;
+  }
+}

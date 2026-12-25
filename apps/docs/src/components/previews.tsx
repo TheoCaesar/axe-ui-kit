@@ -2,59 +2,111 @@ import {
   Accordion,
   AccordionItem,
   AccordionTrigger,
+  AccountCard,
+  AccountNumberInput,
+  AccountPicker,
+  ActivityGauge,
   Alert,
+  Amount,
+  AmountInput,
   AnimatedNumber,
+  ApprovalTrail,
+  AreaChart,
   Avatar,
   AvatarGroup,
   BackButton,
   Badge,
+  BankCard,
+  BarChart,
+  BottomNavigation,
+  BottomNavigationItem,
+  BoxPlot,
   Breadcrumb,
+  BubbleChart,
+  BudgetBar,
+  BulletChart,
   Button,
   ButtonGroup,
   Calendar,
+  CandlestickChart,
   Card,
+  CardBody,
   CardDescription,
+  CardFooter,
+  CardFields,
   CardHeader,
   CardTitle,
+  CascadingSelect,
   Checkbox,
   Chip,
+  ChoiceCard,
+  ChoiceCards,
   CloseButton,
   CodeInput,
   Collapsible,
   ColorPicker,
+  ColumnChart,
   Combobox,
   CopyButton,
   Countdown,
+  CurrencyPicker,
   DatePicker,
   DateRangePicker,
+  DescriptionItem,
+  DescriptionList,
   Divider,
+  DonutChart,
   EmptyState,
   EventCalendar,
+  ExchangeConverter,
   FeedbackPrompt,
   FileUpload,
+  FilterBar,
+  Flag,
   FloatingActionButton,
   FormField,
+  Gauge,
+  Grid,
+  Heatmap,
+  IdentityCheck,
   InlineEdit,
   Input,
+  InputGroup,
+  InputGroupText,
   Kanban,
   Kbd,
+  LineChart,
   Link,
   List,
   ListItem,
   Loader,
+  LoanCalculator,
+  MaskedNumber,
+  MegaMenuGroup,
+  MegaMenuGroups,
+  MegaMenuLink,
   MoreButton,
   Navbar,
   NavbarBrand,
   NavbarLink,
   NavbarNav,
+  NotificationsPanel,
   NumberInput,
+  PageHeader,
   Pagination,
   PasswordInput,
+  PayeePicker,
+  PhoneInput,
+  PieChart,
+  PinPad,
   Progress,
+  RadarChart,
   Radio,
   RadioGroup,
+  RateTicker,
   Rating,
   ReadingProgress,
+  ScatterChart,
   ScrollArea,
   Scrollspy,
   Select,
@@ -66,8 +118,14 @@ import {
   SiteBanner,
   Skeleton,
   Slider,
+  SortableList,
+  Sparkline,
+  SpendingBreakdown,
   Spinner,
+  Splitter,
+  SplitterPanel,
   Stat,
+  StatementTable,
   StatusIndicator,
   Step,
   Stepper,
@@ -78,6 +136,7 @@ import {
   TabsList,
   TabsTrigger,
   TagsInput,
+  TermsAcceptance,
   Textarea,
   ThemeSwitch,
   Timeline,
@@ -85,54 +144,18 @@ import {
   TimePicker,
   ToggleGroup,
   ToggleGroupItem,
-  TreeView,
-  TruncatedText,
-  ActivityGauge,
-  AreaChart,
-  BarChart,
-  BoxPlot,
-  BubbleChart,
-  BulletChart,
-  CandlestickChart,
-  ColumnChart,
-  DonutChart,
-  Gauge,
-  Heatmap,
-  LineChart,
-  PieChart,
-  RadarChart,
-  ScatterChart,
-  WaterfallChart,
-  WorkflowGraph,
-  AccountCard,
-  AccountNumberInput,
-  AccountPicker,
-  Amount,
-  AmountInput,
-  ApprovalTrail,
-  BankCard,
-  BudgetBar,
-  CardFields,
-  CurrencyPicker,
-  DescriptionItem,
-  DescriptionList,
-  ExchangeConverter,
-  Flag,
-  IdentityCheck,
-  LoanCalculator,
-  MaskedNumber,
-  PayeePicker,
-  PinPad,
-  RateTicker,
-  Sparkline,
-  SpendingBreakdown,
-  StatementTable,
-  TermsAcceptance,
+  Toolbar,
+  ToolbarSeparator,
   TransactionApproval,
   TransactionDetails,
   TransactionList,
   TransferForm,
+  TreeView,
+  TruncatedText,
+  WaterfallChart,
+  WorkflowGraph,
 } from "@nexa-ui/react";
+import { ICONS, NOTIFICATIONS, ORDERS, ORDER_COLUMNS, PLACES, STEPS } from "../examples/app-data";
 import {
   ACCOUNTS,
   IBAN,
@@ -1039,6 +1062,148 @@ export const previews: Record<string, () => ReactNode> = {
   "rate-ticker": () => (
     <Small zoom={0.55} width={400}>
       <RateTicker variant="elevated" layout="grid" items={TICKER.slice(0, 4)} locale="en" />
+    </Small>
+  ),
+  "filter-bar": () => (
+    <Small zoom={0.6} width={420}>
+      <FilterBar
+        variant="filled"
+        columns={ORDER_COLUMNS}
+        data={ORDERS}
+        pinned={["status"]}
+        defaultState={{ filters: { status: ["Open"] } }}
+      />
+    </Small>
+  ),
+  "phone-input": () => (
+    <Wide>
+      <PhoneInput aria-label="Phone" defaultValue="+31612345678" />
+    </Wide>
+  ),
+  "cascading-select": () => (
+    <Wide>
+      <CascadingSelect aria-label="Place" options={PLACES} defaultValue={["be", "gnt"]} />
+    </Wide>
+  ),
+  "choice-cards": () => (
+    <Wide>
+      <ChoiceCards aria-label="Plan" size="sm" defaultValue="team">
+        <ChoiceCard value="start" title="Start" />
+        <ChoiceCard value="team" title="Team" />
+      </ChoiceCards>
+    </Wide>
+  ),
+  "input-group": () => (
+    <Wide>
+      <InputGroup aria-label="Website">
+        <InputGroupText>https://</InputGroupText>
+        <Input aria-label="Website" placeholder="acme" />
+      </InputGroup>
+    </Wide>
+  ),
+  "sortable-list": () => (
+    <Wide>
+      <SortableList
+        aria-label="Steps"
+        size="sm"
+        defaultItems={STEPS.map(({ value, label }) => ({ value, label }))}
+      />
+    </Wide>
+  ),
+  "notifications-panel": () => (
+    <Small zoom={0.5} width={380}>
+      <NotificationsPanel
+        variant="elevated"
+        defaultItems={NOTIFICATIONS.slice(0, 2)}
+        tabs={false}
+        today="2026-12-24"
+        locale="en"
+      />
+    </Small>
+  ),
+  splitter: () => (
+    <div style={{ width: 200, height: 90 }}>
+      <Splitter bordered handle="grip">
+        <SplitterPanel label="Left" defaultSize={35} />
+        <SplitterPanel />
+      </Splitter>
+    </div>
+  ),
+  layout: () => (
+    <Grid columns={3} gap="sm" style={{ width: 180 }}>
+      {["1", "2", "3", "4", "5", "6"].map((name) => (
+        <Card key={name} size="sm">
+          <CardBody>{name}</CardBody>
+        </Card>
+      ))}
+    </Grid>
+  ),
+  "page-header": () => (
+    <Small zoom={0.6} width={380}>
+      <PageHeader
+        headingLevel={3}
+        title="Invoices"
+        description="Sent this year"
+        actions={<Button>New</Button>}
+      />
+    </Small>
+  ),
+  toolbar: () => (
+    <Small zoom={0.8} width={250}>
+      <Toolbar aria-label="Text" fit variant="elevated">
+        <Button>Undo</Button>
+        <ToolbarSeparator />
+        <Button>Bold</Button>
+        <Button>Italic</Button>
+      </Toolbar>
+    </Small>
+  ),
+  "mega-menu": () => (
+    <Small zoom={0.6} width={360}>
+      <Card size="sm" variant="elevated">
+        <CardBody>
+          <MegaMenuGroups style={{ gridTemplateColumns: "1fr 1fr" }}>
+            <MegaMenuGroup heading="Build">
+              <MegaMenuLink description="Buttons and forms">UI kit</MegaMenuLink>
+            </MegaMenuGroup>
+            <MegaMenuGroup heading="Learn">
+              <MegaMenuLink description="Step by step">Guides</MegaMenuLink>
+            </MegaMenuGroup>
+          </MegaMenuGroups>
+        </CardBody>
+      </Card>
+    </Small>
+  ),
+  "bottom-navigation": () => (
+    <Small zoom={0.7} width={300}>
+      <BottomNavigation aria-label="Main" position="static" floating defaultValue="home">
+        {(["home", "search", "mail"] as const).map((name) => (
+          <BottomNavigationItem
+            key={name}
+            value={name}
+            icon={
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden="true">
+                <path d={ICONS[name]} />
+              </svg>
+            }
+          >
+            {name[0]!.toUpperCase() + name.slice(1)}
+          </BottomNavigationItem>
+        ))}
+      </BottomNavigation>
+    </Small>
+  ),
+  "confirm-dialog": () => (
+    <Small zoom={0.6} width={340}>
+      <Card variant="elevated">
+        <CardHeader>
+          <CardTitle>Delete this project?</CardTitle>
+          <CardDescription>Type acme to confirm</CardDescription>
+        </CardHeader>
+        <CardFooter>
+          <Button color="danger">Delete</Button>
+        </CardFooter>
+      </Card>
     </Small>
   ),
 };

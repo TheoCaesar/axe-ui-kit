@@ -1,0 +1,198 @@
+/*
+ * SortableList styles. Class names come from @nexa-ui/core (getSortableListClassName).
+ */
+
+.nexa-sortable,
+.nexa-sortable *,
+.nexa-sortable *::before,
+.nexa-sortable *::after {
+  box-sizing: border-box;
+}
+.nexa-sortable {
+  --_item: var(--nexa-color-surface-muted);
+  --_edge: transparent;
+  --_shadow: none;
+  --_py: var(--nexa-space-3);
+  --_px: var(--nexa-space-3);
+  --_gap: var(--nexa-space-2);
+
+  position: relative;
+  display: block;
+  min-width: 0;
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+  font-size: var(--nexa-font-size-sm);
+  line-height: 1.45;
+}
+.nexa-sortable--elevated {
+  --_item: var(--nexa-color-surface-raised);
+  --_shadow: var(--nexa-shadow-sm), 0 0 0 1px color-mix(in srgb, var(--nexa-color-text) 5%, transparent);
+}
+.nexa-sortable--plain {
+  --_item: transparent;
+  --_gap: 0rem;
+}
+.nexa-sortable--bordered {
+  --_edge: var(--nexa-color-border-hover);
+}
+.nexa-sortable--sm {
+  --_py: var(--nexa-space-2);
+  --_px: var(--nexa-space-2);
+}
+.nexa-sortable--lg {
+  --_py: var(--nexa-space-4);
+  --_px: var(--nexa-space-4);
+
+  font-size: var(--nexa-font-size-md);
+}
+.nexa-sortable__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--_gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nexa-sortable--grid .nexa-sortable__list {
+  display: grid;
+  grid-template-columns: var(--nexa-sortable-columns, repeat(auto-fill, minmax(min(100%, 11rem), 1fr)));
+  gap: var(--nexa-space-3);
+}
+.nexa-sortable__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--nexa-space-3);
+  min-width: 0;
+  margin: 0;
+  padding: calc(var(--_py) * var(--nexa-space-density, 1)) var(--_px);
+  border: 1px solid var(--_edge);
+  border-radius: var(--nexa-radius-md);
+  background: var(--_item);
+  box-shadow: var(--_shadow);
+}
+.nexa-sortable--handle-end .nexa-sortable__handle {
+  order: 5;
+}
+.nexa-sortable--handle-none:not(.nexa-sortable--disabled) .nexa-sortable__item[tabindex] {
+  cursor: grab;
+}
+.nexa-sortable__item:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 2px;
+}
+.nexa-sortable__handle,
+.nexa-sortable__move,
+.nexa-sortable__remove {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--nexa-radius-sm);
+  background: none;
+  color: color-mix(in srgb, var(--nexa-color-text-muted) 75%, var(--nexa-color-text));
+  cursor: pointer;
+}
+.nexa-sortable__handle {
+  cursor: grab;
+  touch-action: none;
+}
+.nexa-sortable :is(.nexa-sortable__handle, .nexa-sortable__move, .nexa-sortable__remove) > svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.nexa-sortable
+  :is(.nexa-sortable__handle, .nexa-sortable__move, .nexa-sortable__remove):hover:not(
+    :disabled,
+    [aria-disabled="true"]
+  ) {
+  background: color-mix(in srgb, var(--nexa-color-text) 9%, transparent);
+  color: var(--nexa-color-text);
+}
+.nexa-sortable :is(.nexa-sortable__handle, .nexa-sortable__move, .nexa-sortable__remove):focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 1px;
+}
+.nexa-sortable
+  :is(.nexa-sortable__handle, .nexa-sortable__move, .nexa-sortable__remove):is(
+    :disabled,
+    [aria-disabled="true"]
+  ) {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.nexa-sortable__number {
+  min-width: 1.5em;
+  color: color-mix(in srgb, var(--nexa-color-text-muted) 75%, var(--nexa-color-text));
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--nexa-font-weight-semibold);
+  text-align: center;
+}
+.nexa-sortable__content {
+  flex: 1;
+  min-width: 0;
+}
+.nexa-sortable__label {
+  display: block;
+  font-weight: var(--nexa-font-weight-medium);
+  overflow-wrap: anywhere;
+}
+.nexa-sortable__description {
+  display: block;
+  color: color-mix(in srgb, var(--nexa-color-text-muted) 75%, var(--nexa-color-text));
+  font-size: 0.92em;
+}
+.nexa-sortable__moves {
+  display: inline-flex;
+}
+.nexa-sortable__empty {
+  margin: 0;
+  padding: var(--nexa-space-5);
+  border-radius: var(--nexa-radius-md);
+  background: var(--nexa-color-surface-muted);
+  color: color-mix(in srgb, var(--nexa-color-text-muted) 75%, var(--nexa-color-text));
+  text-align: center;
+}
+.nexa-sortable__item[data-disabled] .nexa-sortable__content,
+.nexa-sortable--disabled .nexa-sortable__content {
+  opacity: 0.6;
+}
+
+/* Where it will land… */
+.nexa-sortable__item[data-dragging="pointer"] {
+  border: 1px dashed var(--nexa-color-primary);
+  background: var(--nexa-color-primary-subtle);
+  box-shadow: none;
+}
+.nexa-sortable__item[data-dragging="pointer"] > * {
+  visibility: hidden;
+}
+/* …picked up with the keyboard… */
+.nexa-sortable__item[data-dragging="keyboard"] {
+  border-color: var(--nexa-color-primary);
+  background: var(--nexa-color-primary-subtle);
+  color: var(--nexa-color-primary-text);
+  box-shadow: var(--nexa-shadow-md);
+}
+/* …and the picture under the pointer. */
+.nexa-sortable > [data-ghost] {
+  position: fixed;
+  z-index: var(--nexa-z-overlay);
+  top: 0;
+  left: 0;
+  margin: 0;
+  list-style: none;
+  background: var(--nexa-color-surface-raised);
+  box-shadow: var(--nexa-shadow-lg);
+  pointer-events: none;
+}
+.nexa-sortable[data-dragging],
+.nexa-sortable[data-dragging] * {
+  cursor: grabbing;
+  user-select: none;
+}

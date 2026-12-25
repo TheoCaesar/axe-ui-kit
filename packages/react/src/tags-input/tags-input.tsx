@@ -78,6 +78,7 @@ export function TagsInput({
   invalid,
   fullWidth,
   clearable,
+  tagsPosition = "inside",
   max,
   delimiters,
   allowDuplicates,
@@ -125,6 +126,7 @@ export function TagsInput({
     invalid: invalid || !!refusal,
     fullWidth,
     clearable,
+    tagsPosition,
   };
   const inputRef = useRef<HTMLInputElement>(null);
   const mergedRef = useMemo(() => mergeRefs(inputRef, ref), [ref]);
@@ -203,8 +205,57 @@ export function TagsInput({
     if (!(event.target as HTMLElement).closest("button, input")) inputRef.current?.focus();
   };
 
+  const below = tagsPosition === "below";
+  const tagList = tags.map((tag, index) => (
+    // The same tag can be there twice.
+    <span className="nexa-tags-input__tag" key={`${tag}-${index}`}>
+      <span className="nexa-tags-input__tag-label">{tag}</span>
+      {!readOnly && (
+        <button
+          type="button"
+          className="nexa-tags-input__remove"
+          tabIndex={-1}
+          data-index={index}
+          aria-label={`${texts.remove} ${tag}`}
+          disabled={disabled}
+          onClick={() => remove(index)}
+        >
+          <PathIcon d={LISTBOX_CLEAR_ICON_PATH} />
+        </button>
+      )}
+    </span>
+  ));
+  const textField = (
+    <input
+      autoComplete="off"
+      {...rest}
+      {...native}
+      type="text"
+      ref={mergedRef}
+      className="nexa-input__native"
+      // Only the browser's own check needs a text here; with tags it is fine to be empty.
+      required={required && tags.length === 0}
+      aria-describedby={cx(native["aria-describedby"], ariaDescribedBy) || undefined}
+      placeholder={tags.length === 0 || tagsPosition === "below" ? placeholder : undefined}
+      value={text}
+      onChange={(event) => {
+        const next = event.target.value;
+        if (hasTagDelimiter(next, delimiters)) add(next);
+        else {
+          setText(next);
+          setRefusal("");
+        }
+      }}
+      onPaste={handlePaste}
+      onBlur={(event) => {
+        onBlur?.(event);
+        if (addOnBlur && text.trim() && document.activeElement !== event.currentTarget) add(text);
+      }}
+    />
+  );
+
   return (
-    <div className={cx(getTagsInputClassName(options), className)}>
+    <div className={cx(getTagsInputClassName(options), className)} ref={itemsRef}>
       {label != null && (
         <label className="nexa-input__label" id={ids.label} htmlFor={ids.input}>
           {label}
@@ -217,52 +268,9 @@ export function TagsInput({
       )}
       <div className="nexa-input__control" onClick={handleControlClick}>
         {prefix != null && <span className="nexa-input__prefix">{prefix}</span>}
-        <div className="nexa-tags-input__items" ref={itemsRef} onKeyDown={handleKeyDown}>
-          {tags.map((tag, index) => (
-            // The same tag can be there twice.
-            <span className="nexa-tags-input__tag" key={`${tag}-${index}`}>
-              <span className="nexa-tags-input__tag-label">{tag}</span>
-              {!readOnly && (
-                <button
-                  type="button"
-                  className="nexa-tags-input__remove"
-                  tabIndex={-1}
-                  data-index={index}
-                  aria-label={`${texts.remove} ${tag}`}
-                  disabled={disabled}
-                  onClick={() => remove(index)}
-                >
-                  <PathIcon d={LISTBOX_CLEAR_ICON_PATH} />
-                </button>
-              )}
-            </span>
-          ))}
-          <input
-            autoComplete="off"
-            {...rest}
-            {...native}
-            type="text"
-            ref={mergedRef}
-            className="nexa-input__native"
-            // Only the browser's own check needs a text here; with tags it is fine to be empty.
-            required={required && tags.length === 0}
-            aria-describedby={cx(native["aria-describedby"], ariaDescribedBy) || undefined}
-            placeholder={tags.length === 0 ? placeholder : undefined}
-            value={text}
-            onChange={(event) => {
-              const next = event.target.value;
-              if (hasTagDelimiter(next, delimiters)) add(next);
-              else {
-                setText(next);
-                setRefusal("");
-              }
-            }}
-            onPaste={handlePaste}
-            onBlur={(event) => {
-              onBlur?.(event);
-              if (addOnBlur && text.trim() && document.activeElement !== event.currentTarget) add(text);
-            }}
-          />
+        <div className="nexa-tags-input__items" onKeyDown={handleKeyDown}>
+          {!below && tagList}
+          {textField}
         </div>
         {clearable && !locked && tags.length > 0 && (
           <button type="button" className="nexa-tags-input__clear" aria-label={texts.clear} onClick={clear}>
@@ -270,6 +278,11 @@ export function TagsInput({
           </button>
         )}
       </div>
+      {below && tags.length > 0 && (
+        <div className="nexa-tags-input__items" onKeyDown={handleKeyDown}>
+          {tagList}
+        </div>
+      )}
       {(showError || helperText != null || countText !== null) && (
         <div className="nexa-input__footer">
           {showError ? (

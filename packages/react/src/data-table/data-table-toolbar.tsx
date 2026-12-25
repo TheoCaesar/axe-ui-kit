@@ -48,7 +48,7 @@ export function DataTableToolbar<T>({
   onExport,
   children,
 }: DataTableToolbarProps<T>) {
-  const filtered = getActiveFilters(state).length > 0;
+  const filtered = options.filterDisplay !== "none" && getActiveFilters(state).length > 0;
   const { showSearch, showColumns, showDensity, showExport } = options;
   const visible = columns.filter(({ id }) => !state.hidden.includes(id) && !state.groupBy.includes(id));
   const hideable = columns.filter((column) => getColumnAbilities(column, options).hide);

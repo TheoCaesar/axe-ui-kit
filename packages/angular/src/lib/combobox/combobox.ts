@@ -43,7 +43,7 @@ import { optionalNumber } from "../utils/floating";
     @if (label()) {
       <label class="nexa-input__label" [id]="ids().label" [for]="ids().input">
         {{ label() }}
-        @if (isRequired()) {
+        @if (field().required) {
           <span class="nexa-input__required" aria-hidden="true">*</span>
         }
       </label>
@@ -95,6 +95,7 @@ import { optionalNumber } from "../utils/floating";
           [attr.aria-controls]="attrs()['aria-controls'] ?? null"
           [attr.aria-activedescendant]="attrs()['aria-activedescendant'] ?? null"
           [attr.aria-label]="label() ? null : (ariaLabel() ?? null)"
+          [attr.aria-labelledby]="groupLabel()"
           [attr.aria-describedby]="attrs()['aria-describedby'] ?? null"
           [attr.aria-invalid]="attrs()['aria-invalid'] ?? null"
           [attr.aria-required]="attrs()['aria-required'] ?? null"
@@ -152,7 +153,7 @@ import { optionalNumber } from "../utils/floating";
         [values]="values()"
         [activeIndex]="activeIndex()"
         [multiple]="multiple()"
-        [size]="size()"
+        [size]="field().size"
         [matchTriggerWidth]="matchTriggerWidth()"
         [status]="loading() ? loadingText() : items().length === 0 ? emptyText() : null"
         [query]="query() ?? ''"

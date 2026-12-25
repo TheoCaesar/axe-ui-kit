@@ -40,6 +40,7 @@ import {
 } from "@nexa-ui/core";
 import { isFocusVisible, repairFocus } from "../utils/dom";
 import { NexaFloatingInputs } from "../utils/floating";
+import { FRESH_CONTEXT } from "../utils/fresh-context";
 
 /**
  * A small panel next to its trigger, for content people interact with. Moved
@@ -58,6 +59,7 @@ import { NexaFloatingInputs } from "../utils/floating";
  */
 @Component({
   selector: "nexa-popover",
+  providers: [FRESH_CONTEXT],
   host: { style: "display: contents" },
   template: `
     @if (open()) {

@@ -1,0 +1,160 @@
+/*
+ * PageHeader styles. Class names come from @nexa-ui/core (getPageHeaderClassName).
+ * The box is in surface.css.
+ */
+
+.nexa-page-header {
+  --_title: 1.75rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexa-space-3);
+}
+.nexa-page-header--sm {
+  --_title: 1.25rem;
+}
+.nexa-page-header--lg {
+  --_title: 2.25rem;
+}
+.nexa-page-header--sticky {
+  position: sticky;
+  z-index: calc(var(--nexa-z-overlay) - 110);
+  top: var(--nexa-page-header-top, 0px);
+}
+/* The page would shine through. */
+.nexa-page-header--sticky.nexa-surface--plain {
+  --_box: var(--nexa-color-page);
+
+  padding-block: var(--nexa-space-3);
+}
+.nexa-page-header__cover {
+  height: var(--nexa-page-header-cover, 9rem);
+  margin: calc(var(--_pad) * -1) calc(var(--_pad) * -1) 0;
+  overflow: hidden;
+  border-radius: calc(var(--nexa-radius-lg) - 1px) calc(var(--nexa-radius-lg) - 1px) 0 0;
+  background: var(--nexa-color-primary-subtle);
+}
+.nexa-surface--plain > .nexa-page-header__cover {
+  border-radius: var(--nexa-radius-lg);
+}
+.nexa-page-header__cover > * {
+  min-height: 100%;
+}
+.nexa-page-header__cover > :is(img, picture, video) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.nexa-page-header
+  :is(
+    .nexa-page-header__cover,
+    .nexa-page-header__nav,
+    .nexa-page-header__media,
+    .nexa-page-header__badges,
+    .nexa-page-header__meta,
+    .nexa-page-header__actions,
+    .nexa-page-header__below
+  ):empty {
+  display: none;
+}
+.nexa-page-header__back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nexa-space-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--nexa-radius-sm);
+  background: none;
+  color: var(--_quiet);
+  font: inherit;
+  font-weight: var(--nexa-font-weight-medium);
+  text-decoration: none;
+  cursor: pointer;
+}
+.nexa-page-header__back:hover {
+  color: var(--nexa-color-text);
+}
+.nexa-page-header__back:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 2px;
+}
+.nexa-page-header__back > svg {
+  width: 1rem;
+  height: 1rem;
+}
+[dir="rtl"] .nexa-page-header__back > svg {
+  transform: scaleX(-1);
+}
+.nexa-page-header__main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--nexa-space-3) var(--nexa-space-4);
+}
+.nexa-page-header__media {
+  flex-shrink: 0;
+}
+.nexa-page-header__text {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+.nexa-page-header__title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nexa-space-1) var(--nexa-space-3);
+}
+.nexa-page-header__title {
+  min-width: 0;
+  margin: 0;
+  font-size: var(--_title);
+  font-weight: var(--nexa-font-weight-semibold);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.nexa-page-header__badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--nexa-space-2);
+}
+.nexa-page-header__description {
+  max-width: 44rem;
+  margin: var(--nexa-space-1) 0 0;
+  color: var(--_quiet);
+  font-size: var(--nexa-font-size-md);
+}
+.nexa-page-header--sm .nexa-page-header__description {
+  font-size: var(--nexa-font-size-sm);
+}
+.nexa-page-header__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nexa-space-1) var(--nexa-space-4);
+  margin-top: var(--nexa-space-2);
+  color: var(--_quiet);
+}
+.nexa-page-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nexa-space-2);
+}
+.nexa-page-header--center .nexa-page-header__main {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.nexa-page-header--center .nexa-page-header__text {
+  flex-basis: auto;
+}
+.nexa-page-header--center
+  :is(.nexa-page-header__title-row, .nexa-page-header__meta, .nexa-page-header__actions) {
+  justify-content: center;
+}
+.nexa-page-header--center .nexa-page-header__description {
+  margin-inline: auto;
+}

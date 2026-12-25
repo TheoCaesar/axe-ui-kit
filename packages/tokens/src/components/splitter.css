@@ -1,0 +1,190 @@
+/*
+ * Splitter styles. Class names come from @nexa-ui/core (getSplitterClassName).
+ * Every panel has its size in percent as `flex-grow`, in --nexa-splitter-size.
+ */
+
+.nexa-splitter,
+.nexa-splitter__panels,
+.nexa-splitter__panel,
+.nexa-splitter__separator {
+  box-sizing: border-box;
+}
+.nexa-splitter {
+  container-type: size;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: var(--nexa-splitter-min-height, 12rem);
+  overflow: hidden;
+  border-radius: var(--nexa-radius-lg);
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+}
+.nexa-splitter--bordered {
+  border: 1px solid var(--nexa-color-border-hover);
+}
+.nexa-splitter__panels {
+  --_line: color-mix(in srgb, var(--nexa-color-text) 16%, transparent);
+
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+.nexa-splitter--vertical > .nexa-splitter__panels {
+  flex-direction: column;
+}
+.nexa-splitter__panel {
+  /* The size as a basis too: then padding doesn't make a panel larger. */
+  flex: var(--nexa-splitter-size, 1) 1 calc(var(--nexa-splitter-size, 0) * 1%);
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+.nexa-splitter__panel[data-collapsed="empty"] {
+  padding: 0 !important;
+  visibility: hidden;
+}
+.nexa-splitter__panels[data-resizing] .nexa-splitter__panel {
+  /* An iframe would take the pointer away. */
+  pointer-events: none;
+  user-select: none;
+}
+
+.nexa-splitter__separator {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 1px;
+  background: var(--_line);
+  outline: none;
+  cursor: col-resize;
+  touch-action: none;
+  transition: background-color var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
+}
+/* Easier to grab than it looks. */
+.nexa-splitter__separator::before {
+  content: "";
+  position: absolute;
+  inset: 0 -0.375rem;
+}
+/* The coloured line while it is used. */
+.nexa-splitter__separator::after {
+  content: "";
+  position: absolute;
+  inset: 0 -1px;
+  background: transparent;
+  transition: background-color var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
+}
+.nexa-splitter__separator:is(:hover, [data-active]):not([aria-disabled="true"])::after,
+.nexa-splitter__separator:focus-visible::after {
+  background: var(--nexa-color-primary);
+}
+.nexa-splitter__separator:focus-visible::after {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 1px;
+}
+.nexa-splitter--gap > .nexa-splitter__panels > .nexa-splitter__separator {
+  width: var(--nexa-space-3);
+  background: transparent;
+}
+.nexa-splitter--gap > .nexa-splitter__panels > .nexa-splitter__separator::after {
+  inset: 0 calc(50% - 1.5px);
+  border-radius: var(--nexa-radius-full);
+}
+.nexa-splitter__grip {
+  position: relative;
+  z-index: 1;
+  display: none;
+  flex-shrink: 0;
+  width: 0.375rem;
+  height: 2rem;
+  border-radius: var(--nexa-radius-full);
+  background: var(--nexa-color-border-hover);
+}
+.nexa-splitter--grip > .nexa-splitter__panels > .nexa-splitter__separator > .nexa-splitter__grip {
+  display: block;
+}
+.nexa-splitter__separator:is(:hover, [data-active], :focus-visible):not([aria-disabled="true"])
+  > .nexa-splitter__grip {
+  background: var(--nexa-color-primary);
+}
+
+.nexa-splitter--vertical > .nexa-splitter__panels > .nexa-splitter__separator {
+  width: auto;
+  height: 1px;
+  cursor: row-resize;
+}
+.nexa-splitter--vertical > .nexa-splitter__panels > .nexa-splitter__separator::before {
+  inset: -0.375rem 0;
+}
+.nexa-splitter--vertical > .nexa-splitter__panels > .nexa-splitter__separator::after {
+  inset: -1px 0;
+}
+.nexa-splitter--vertical.nexa-splitter--gap > .nexa-splitter__panels > .nexa-splitter__separator {
+  height: var(--nexa-space-3);
+}
+.nexa-splitter--vertical.nexa-splitter--gap > .nexa-splitter__panels > .nexa-splitter__separator::after {
+  inset: calc(50% - 1.5px) 0;
+}
+.nexa-splitter--vertical > .nexa-splitter__panels > .nexa-splitter__separator > .nexa-splitter__grip {
+  width: 2rem;
+  height: 0.375rem;
+}
+.nexa-splitter__separator[aria-disabled="true"] {
+  cursor: default;
+}
+
+/* Below each other when there is no room. A container query can't read its width from a variable. */
+@container (width < 30rem) {
+  .nexa-splitter--stack-sm > .nexa-splitter__panels {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .nexa-splitter--stack-sm > .nexa-splitter__panels > .nexa-splitter__panel {
+    flex: none;
+    min-width: 0 !important;
+    max-width: none !important;
+    visibility: visible;
+  }
+  .nexa-splitter--stack-sm > .nexa-splitter__panels > .nexa-splitter__separator {
+    display: none;
+  }
+}
+@container (width < 40rem) {
+  .nexa-splitter--stack-md > .nexa-splitter__panels {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .nexa-splitter--stack-md > .nexa-splitter__panels > .nexa-splitter__panel {
+    flex: none;
+    min-width: 0 !important;
+    max-width: none !important;
+    visibility: visible;
+  }
+  .nexa-splitter--stack-md > .nexa-splitter__panels > .nexa-splitter__separator {
+    display: none;
+  }
+}
+@container (width < 56rem) {
+  .nexa-splitter--stack-lg > .nexa-splitter__panels {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .nexa-splitter--stack-lg > .nexa-splitter__panels > .nexa-splitter__panel {
+    flex: none;
+    min-width: 0 !important;
+    max-width: none !important;
+    visibility: visible;
+  }
+  .nexa-splitter--stack-lg > .nexa-splitter__panels > .nexa-splitter__separator {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .nexa-splitter__separator {
+    background: CanvasText;
+  }
+}

@@ -1,0 +1,37 @@
+---
+title: NotificationsPanel
+description: What happened while somebody was away, and a bell for the navbar.
+group: Feedback
+react: [NotificationsPanel, NotificationsButton]
+angular: [NEXA_NOTIFICATIONS]
+angularApi: [NexaNotificationsPanel, NexaNotificationsButton]
+types: [NotificationItem]
+keywords: [inbox, bell, alerts, activity, unread, news, updates]
+---
+
+For a short message right after somebody did something, use a Toast.
+
+## Examples
+
+### The bell
+
+It shows how many are new, and opens the panel.
+
+<Example name="notifications-panel/bell" wide />
+
+### Tabs of your own, and buttons
+
+Give a notification a `category`, and add a tab for it. Pressing one marks it as read.
+
+<Example name="notifications-panel/tabs" />
+
+### Older ones
+
+<span class="for-react">With `onLoadMore`, a button at the end asks for more.</span><span class="for-angular">With `hasMore`, a button at the end asks for more with `(loadMore)`.</span> Show `loading` until they are there.
+
+## Accessibility
+
+- The panel is a region with a name, and each day has a heading.
+- An unread one starts with "New:" for screen readers. The dot is a button that marks it as read or unread.
+- The bell says how many are new: "Notifications, 2 unread".
+- After removing one, the focus goes to the title of the panel, so nobody gets lost.

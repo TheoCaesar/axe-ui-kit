@@ -25,6 +25,7 @@ import {
   type ToggleSize,
   type ToggleVariant,
 } from "@nexa-ui/core";
+import { IN_TOOLBAR } from "../toolbar/context";
 import { NexaFormControl } from "../utils/form-control";
 
 /**
@@ -112,6 +113,8 @@ export class NexaToggleGroup extends NexaFormControl {
     super();
     const element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const destroyRef = inject(DestroyRef);
+    // In a toolbar the arrow keys go through the whole bar.
+    if (inject(IN_TOOLBAR, { optional: true })) return;
     afterNextRender(() =>
       destroyRef.onDestroy(
         attachToggleGroup(

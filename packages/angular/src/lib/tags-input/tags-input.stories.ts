@@ -1,4 +1,4 @@
-import { INPUT_SIZES, INPUT_VARIANTS } from "@nexa-ui/core";
+import { INPUT_SIZES, INPUT_VARIANTS, TAGS_POSITIONS } from "@nexa-ui/core";
 import type { Meta, StoryObj } from "@analogjs/storybook-angular";
 import { NexaTagsInput } from "./tags-input";
 
@@ -17,6 +17,7 @@ type Args = {
   invalid: boolean;
   fullWidth: boolean;
   clearable: boolean;
+  tagsPosition: (typeof TAGS_POSITIONS)[number];
   addOnBlur: boolean;
   allowDuplicates: boolean;
 };
@@ -38,17 +39,19 @@ const meta: Meta<Args> = {
     invalid: false,
     fullWidth: false,
     clearable: false,
+    tagsPosition: "inside",
     addOnBlur: false,
     allowDuplicates: false,
   },
   argTypes: {
+    tagsPosition: { control: "inline-radio", options: TAGS_POSITIONS },
     variant: { control: "inline-radio", options: INPUT_VARIANTS },
     size: { control: "inline-radio", options: INPUT_SIZES },
   },
   render: (args) => ({
     props: args,
     moduleMetadata: { imports: [NexaTagsInput] },
-    template: `<nexa-tags-input [label]="label" [helperText]="helperText" [errorText]="errorText" [placeholder]="placeholder" [value]="value" [max]="max" [variant]="variant" [size]="size" [disabled]="disabled" [readOnly]="readOnly" [required]="required" [invalid]="invalid" [fullWidth]="fullWidth" [clearable]="clearable" [addOnBlur]="addOnBlur" [allowDuplicates]="allowDuplicates" />`,
+    template: `<nexa-tags-input [label]="label" [helperText]="helperText" [errorText]="errorText" [placeholder]="placeholder" [value]="value" [max]="max" [variant]="variant" [size]="size" [disabled]="disabled" [readOnly]="readOnly" [required]="required" [invalid]="invalid" [fullWidth]="fullWidth" [clearable]="clearable" [tagsPosition]="tagsPosition" [addOnBlur]="addOnBlur" [allowDuplicates]="allowDuplicates" />`,
   }),
 };
 
@@ -58,6 +61,8 @@ type Story = StoryObj<Args>;
 export const Outline: Story = {};
 export const Filled: Story = { args: { variant: "filled" } };
 export const Underline: Story = { args: { variant: "underline" } };
+/** The field keeps its height, however many tags there are. */
+export const TagsBelow: Story = { args: { tagsPosition: "below" } };
 export const Empty: Story = { args: { value: [] } };
 export const Limit: Story = { args: { max: 3, clearable: true } };
 export const Invalid: Story = { args: { value: [], invalid: true, required: true } };
@@ -81,7 +86,7 @@ export const Sizes: Story = {
     moduleMetadata: { imports: [NexaTagsInput] },
     template: `<div style="display: grid; gap: 16px; justify-items: start">
       @for (one of sizes; track one) {
-        <nexa-tags-input [errorText]="errorText" [placeholder]="placeholder" [value]="value" [max]="max" [variant]="variant" [disabled]="disabled" [readOnly]="readOnly" [required]="required" [invalid]="invalid" [fullWidth]="fullWidth" [clearable]="clearable" [addOnBlur]="addOnBlur" [allowDuplicates]="allowDuplicates" [size]="one" [label]="'Size ' + one" />
+        <nexa-tags-input [errorText]="errorText" [placeholder]="placeholder" [value]="value" [max]="max" [variant]="variant" [disabled]="disabled" [readOnly]="readOnly" [required]="required" [invalid]="invalid" [fullWidth]="fullWidth" [clearable]="clearable" [tagsPosition]="tagsPosition" [addOnBlur]="addOnBlur" [allowDuplicates]="allowDuplicates" [size]="one" [label]="'Size ' + one" />
       }
     </div>`,
   }),

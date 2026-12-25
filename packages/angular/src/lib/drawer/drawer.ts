@@ -22,6 +22,7 @@ import {
   type DrawerPlacement,
   type DrawerSize,
 } from "@nexa-ui/core";
+import { FRESH_CONTEXT } from "../utils/fresh-context";
 import {
   NexaDialogBase,
   NexaDialogBody,
@@ -46,7 +47,7 @@ import {
  */
 @Component({
   selector: "nexa-drawer",
-  providers: [{ provide: NexaDialogBase, useExisting: forwardRef(() => NexaDrawer) }],
+  providers: [{ provide: NexaDialogBase, useExisting: forwardRef(() => NexaDrawer) }, FRESH_CONTEXT],
   template: `
     @if (open()) {
       <div

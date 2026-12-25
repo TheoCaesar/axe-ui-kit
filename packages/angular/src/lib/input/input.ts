@@ -15,6 +15,7 @@ import {
 import { type ControlValueAccessor, NgControl, Validators } from "@angular/forms";
 import {
   createId,
+  getGroupedInputOptions,
   getInputClassName,
   getInputCountText,
   getInputIds,
@@ -26,6 +27,7 @@ import {
   type InputSize,
   type InputVariant,
 } from "@nexa-ui/core";
+import { INPUT_GROUP } from "../input-group/context";
 
 /**
  * Text field. Works three ways:
@@ -48,7 +50,7 @@ import {
     @if (label()) {
       <label class="nexa-input__label" [id]="ids.label" [for]="resolvedInputId()">
         {{ label() }}
-        @if (isRequired()) {
+        @if (options().required) {
           <span class="nexa-input__required" aria-hidden="true">*</span>
         }
       </label>
@@ -150,7 +152,14 @@ export class NexaInput implements ControlValueAccessor, DoCheck {
   readonly cleared = output<void>();
 
   protected readonly ids = getInputIds(createId("nexa-input"));
-  protected readonly resolvedInputId = computed(() => this.inputId() ?? this.ids.input);
+  private readonly group = inject(INPUT_GROUP, { optional: true });
+  /** The label of an input group belongs to the field that has no name of its own. */
+  private readonly named = computed(() =>
+    this.label() || this.ariaLabel() || this.inputId() ? null : this.group,
+  );
+  protected readonly resolvedInputId = computed(
+    () => this.inputId() ?? this.named()?.inputId ?? this.ids.input,
+  );
 
   // State that comes from Angular forms rather than from inputs.
   private readonly formDisabled = signal(false);
@@ -161,7 +170,10 @@ export class NexaInput implements ControlValueAccessor, DoCheck {
 
   protected readonly isRequired = computed(() => this.required() || this.controlRequired());
 
-  protected readonly options = computed<InputOptions>(() => ({
+  protected readonly options = computed<InputOptions>(() =>
+    getGroupedInputOptions(this.own(), this.group?.options()),
+  );
+  private readonly own = computed<InputOptions>(() => ({
     variant: this.variant(),
     size: this.size(),
     disabled: this.disabled() || this.formDisabled(),
@@ -188,7 +200,10 @@ export class NexaInput implements ControlValueAccessor, DoCheck {
     getInputNativeAttributes(this.options(), { ...this.ids, input: this.resolvedInputId() }, this.parts()),
   );
   protected readonly describedBy = computed(
-    () => [this.nativeAttrs()["aria-describedby"], this.ariaDescribedBy()].filter(Boolean).join(" ") || null,
+    () =>
+      [this.nativeAttrs()["aria-describedby"], this.named()?.describedBy(), this.ariaDescribedBy()]
+        .filter(Boolean)
+        .join(" ") || null,
   );
   protected readonly showError = computed(() => showsInputError(this.options(), this.parts()));
   protected readonly clearVisible = computed(() => isInputClearVisible(this.options(), this.value()));

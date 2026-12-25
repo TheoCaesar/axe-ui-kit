@@ -40,6 +40,7 @@ import {
   type DialogScrollBehavior,
   type DialogSize,
 } from "@nexa-ui/core";
+import { FRESH_CONTEXT } from "../utils/fresh-context";
 
 /**
  * Everything a dialog does, without its looks: open state, focus, scroll
@@ -249,7 +250,7 @@ export abstract class NexaDialogBase {
  */
 @Component({
   selector: "nexa-dialog",
-  providers: [{ provide: NexaDialogBase, useExisting: forwardRef(() => NexaDialog) }],
+  providers: [{ provide: NexaDialogBase, useExisting: forwardRef(() => NexaDialog) }, FRESH_CONTEXT],
   template: `
     @if (open()) {
       <div

@@ -44,6 +44,7 @@ import {
 import { createPortal } from "react-dom";
 import { Button, type ButtonProps } from "../button/button";
 import { isFocusVisible, labelByTrigger, repairFocus } from "../utils/dom";
+import { FreshContext } from "../utils/fresh-context";
 import { PathIcon } from "../utils/icon";
 import { mergeRefs } from "../utils/merge-refs";
 import { Slot } from "../utils/slot";
@@ -250,7 +251,12 @@ export interface PopoverContentProps
 export function PopoverContent({ container, ...props }: PopoverContentProps) {
   const { open } = usePopoverContext("PopoverContent");
   if (!open || typeof document === "undefined") return null;
-  return createPortal(<PopoverPanel {...props} />, container ?? document.body);
+  return createPortal(
+    <FreshContext>
+      <PopoverPanel {...props} />
+    </FreshContext>,
+    container ?? document.body,
+  );
 }
 
 /** Lives only while the popover is open, so mount = open and unmount = close. */

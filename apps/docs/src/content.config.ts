@@ -10,6 +10,7 @@ export const GROUPS = [
   "Feedback",
   "Overlays",
   "Navigation",
+  "Layout",
 ] as const;
 
 /** One page per component: src/content/components/<name>.mdx. */

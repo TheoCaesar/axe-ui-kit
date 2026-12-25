@@ -1,0 +1,167 @@
+/*
+ * CascadingSelect styles. The field is styled by input.css and select.css.
+ */
+
+.nexa-cascade,
+.nexa-cascade *,
+.nexa-cascade *::before,
+.nexa-cascade *::after {
+  box-sizing: border-box;
+}
+.nexa-cascade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: var(--nexa-z-overlay);
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  min-width: min(var(--nexa-anchor-width, 12rem), 100%);
+  max-width: var(--nexa-available-width, 100vw);
+  overflow: hidden;
+  border: 1px solid var(--nexa-color-border);
+  border-radius: var(--nexa-radius-md);
+  background: var(--nexa-color-surface-raised);
+  box-shadow: var(--nexa-shadow-md);
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+  font-size: var(--nexa-font-size-md);
+  line-height: 1.4;
+  animation: nexa-listbox-in var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
+}
+.nexa-cascade--sm {
+  font-size: var(--nexa-font-size-sm);
+}
+.nexa-cascade--lg {
+  font-size: var(--nexa-font-size-lg);
+}
+.nexa-cascade--drill,
+.nexa-cascade[data-searching] {
+  width: max(var(--nexa-anchor-width, 16rem), 16rem);
+}
+.nexa-cascade__search {
+  flex: none;
+  margin: var(--nexa-space-2) var(--nexa-space-2) 0;
+  padding: var(--nexa-space-2) var(--nexa-space-3);
+  border: 0;
+  border-radius: var(--nexa-radius-sm);
+  background: color-mix(in srgb, var(--nexa-color-text) 7%, transparent);
+  color: inherit;
+  font: inherit;
+}
+.nexa-cascade__search:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: -1px;
+}
+.nexa-cascade__search::placeholder {
+  color: var(--nexa-color-text-muted);
+  opacity: 1;
+}
+.nexa-cascade__columns {
+  display: flex;
+  overflow-x: auto;
+}
+.nexa-cascade__column {
+  position: relative;
+  flex: 1 0 auto;
+  width: max-content;
+  min-width: 11rem;
+  max-width: 18rem;
+  max-height: min(18rem, calc(var(--nexa-available-height, 100vh) - 4rem));
+  padding: var(--nexa-space-1);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.nexa-cascade__column + .nexa-cascade__column {
+  border-inline-start: 1px solid var(--nexa-color-border);
+}
+.nexa-cascade--drill .nexa-cascade__column,
+.nexa-cascade[data-searching] .nexa-cascade__column {
+  flex: 1 1 100%;
+  width: 100%;
+  max-width: none;
+}
+.nexa-cascade__back {
+  display: flex;
+  align-items: center;
+  gap: var(--nexa-space-2);
+  margin: var(--nexa-space-1) var(--nexa-space-1) 0;
+  padding: var(--nexa-space-2);
+  border: 0;
+  border-radius: var(--nexa-radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--nexa-font-weight-semibold);
+  text-align: start;
+  cursor: pointer;
+}
+.nexa-cascade__back:hover {
+  background: color-mix(in srgb, var(--nexa-color-text) 7%, transparent);
+}
+.nexa-cascade__option {
+  display: flex;
+  align-items: center;
+  gap: var(--nexa-space-2);
+  padding: var(--nexa-space-2);
+  border-radius: var(--nexa-radius-sm);
+  cursor: pointer;
+  user-select: none;
+}
+.nexa-cascade--sm .nexa-cascade__option {
+  padding-block: var(--nexa-space-1);
+}
+/* The way to where you are… */
+.nexa-cascade__option[data-open] {
+  background: color-mix(in srgb, var(--nexa-color-text) 6%, transparent);
+}
+/* …where you are… */
+.nexa-cascade__option[data-active] {
+  background: color-mix(in srgb, var(--nexa-color-text) 12%, transparent);
+}
+/* …and what is chosen. */
+.nexa-cascade__option[data-chosen] {
+  color: var(--nexa-color-primary-text);
+  font-weight: var(--nexa-font-weight-medium);
+}
+.nexa-cascade__option[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.nexa-cascade__text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.nexa-cascade__description {
+  display: block;
+  color: var(--nexa-color-text-muted);
+  font-size: var(--nexa-font-size-xs);
+  font-weight: 400;
+}
+.nexa-cascade :is(.nexa-cascade__option, .nexa-cascade__back) > svg {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+}
+.nexa-cascade__next {
+  color: var(--nexa-color-text-muted);
+}
+[dir="rtl"] .nexa-cascade :is(.nexa-cascade__next, .nexa-cascade__back > svg) {
+  transform: scaleX(-1);
+}
+.nexa-cascade__status {
+  padding: var(--nexa-space-2);
+  color: var(--nexa-color-text-muted);
+}
+@media (forced-colors: active) {
+  .nexa-cascade__option[data-active] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nexa-cascade {
+    animation: none;
+  }
+}

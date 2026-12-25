@@ -98,6 +98,12 @@ describe("<DataTable>", () => {
     expect(names()).toHaveLength(3);
   });
 
+  it("leaves the filters to a FilterBar", () => {
+    setup({ filterDisplay: "none", defaultState: { filters: { name: "o" } } });
+    expect(names()).toEqual(["Cleo", "Bo"]);
+    expect(screen.queryByRole("button", { name: /filter/i })).toBeNull();
+  });
+
   it("filters from a row below the header", () => {
     setup({ filterDisplay: "row" });
     fireEvent.change(screen.getByRole("textbox", { name: "Filter Name" }), { target: { value: "o" } });

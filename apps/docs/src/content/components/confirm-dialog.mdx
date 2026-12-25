@@ -1,0 +1,38 @@
+---
+title: ConfirmDialog
+description: Asks before something that can't be undone. People can have to type a word first.
+group: Overlays
+react: [ConfirmDialog]
+angular: [NEXA_CONFIRM_DIALOG]
+angularApi: [NexaConfirmDialog]
+keywords: [delete, danger, are you sure, type to confirm, alert dialog, prompt]
+---
+
+Ask for a `phrase` only for the things that hurt most, such as deleting a project. For the rest a question is enough, and an "Undo" in a
+Toast is often nicer.
+
+## Examples
+
+### It waits for your server
+
+<span class="for-react">When `onConfirm` returns a promise</span><span class="for-angular">When the function in `[action]` returns a promise</span>, the dialog stays open until it is done. Give back a text, and people see what went wrong.
+Try it twice: the first time it fails.
+
+<Example name="confirm-dialog/server" />
+
+### Only a question
+
+<Example name="confirm-dialog/question" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Enter</kbd> in the field | Confirms, when the word is right |
+| <kbd>Escape</kbd> | Cancels |
+
+## Accessibility
+
+- It is an `alertdialog`, so screen readers read the title and the text at once.
+- The focus starts in the field, or on "Cancel" when there is no field. So nobody confirms by accident.
+- A press next to the dialog doesn't close it.

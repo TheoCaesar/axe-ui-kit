@@ -3329,3 +3329,86 @@ pnpm turbo run build test lint check-types build-storybook --concurrency=3
 - **StatementTable** already was a DataTable, but Angular passed on only half of the options. Now both have all of them: drag, pin and
   resize columns, only the rows scroll, a filter row, totals, groups and selection. The columns have filters: a period, text and amounts.
   `hideFilters` takes them away.
+
+## Step 101. Batch 5: building blocks for apps
+
+**What:** 15 things that almost every app needs: a filter bar, a phone number field, a list you can sort by dragging, panels you can resize, a
+cascading select, a mega menu, a notifications panel, a page header, a toolbar, choice cards, helpers for layout and text, a navigation at
+the bottom of a phone, a dialog where you type a word to confirm, fields joined to a dropdown or a button, and tags below the field.
+
+**Why:** the kit had the small parts, but every new app still had to build the same larger parts around them.
+
+**The order it was built in.** Every part has one place, so the same order works for your own component:
+
+1. The behaviour in `packages/core/src/<name>/`, with tests. No React and no Angular in here. Export it from `packages/core/src/index.ts`.
+2. The styles in `packages/tokens/src/components/<name>.css`, only with `--nexa-…` variables. The build finds new files by itself.
+3. The React component in `packages/react/src/<name>/`. Export it from `packages/react/src/index.ts`.
+4. The Angular component in `packages/angular/src/lib/<name>/`. Export it from `packages/angular/src/public-api.ts`.
+5. A story next to both, with the same story names, so that you can lay them next to each other.
+6. A page in `apps/docs/src/content/components/<name>.mdx`, with a playground in `src/playgrounds`, examples in `src/examples/<name>`, and a
+   small picture in `src/components/previews.tsx`.
+
+React, Angular and the docs read the built core and styles. So build those first, and again after each change in them:
+
+```bash
+pnpm --filter @nexa-ui/core build
+pnpm --filter @nexa-ui/tokens build
+```
+
+There is a new group "Layout" in the menu of the docs. The groups are in `apps/docs/src/content.config.ts`.
+
+## Step 102. How the 15 work
+
+- **FilterBar** has no filters of its own. It takes the columns and the state of the DataTable, so the two always agree. For another kind of
+  list, `filterRows(rows, columns, state)` gives what is left. `filterDisplay="none"` is new on the DataTable: it takes away the filter
+  buttons that the table has itself.
+- **PhoneInput** gives one value, such as "+31612345678", whatever people type or paste. The cursor stays where it was when the spaces move.
+  The rules per country are a short list in the core. They check the length only. Whether a number exists, only a text message can tell.
+- **SortableList** uses the dragging of the Kanban board. With the keyboard: Space, the arrow keys, Space. `moveButtons` adds up and down
+  buttons, for people who can't drag.
+- **Splitter** keeps sizes in percent, so they stay right when the window changes. Smallest and largest sizes can be in pixels as well.
+  `storageKey` remembers them in the browser.
+- **CascadingSelect** takes the same tree as the TreeSelect. On a phone it shows one level at a time.
+- **MegaMenu** is for in a Navbar. In a narrow bar it folds open in place.
+- **Toolbar** is one stop for the Tab key. The arrow keys go from button to button. What doesn't fit goes behind a button with three dots.
+- **BottomNavigation** keeps room for the line at the bottom of an iPhone.
+- **ConfirmDialog**: `action` can return a promise. The dialog waits, and shows the error when it fails.
+- **InputGroup** tells the fields inside that they are joined, with a context in React and `INPUT_GROUP` in Angular. That is how one label and
+  one error reach all of them. A dropdown list or a dialog is outside the group again, although it is opened from inside.
+- **Layout**: Stack, Row, Grid, Container, AspectRatio, Text, Heading and Highlight. In Angular they are directives, so you put them on your
+  own element: `<section nexaStack gap="4">`.
+
+**Colours:** these components stand out by colour. `bordered` adds a line, and is off by default.
+
+## Step 103. Checking batch 5
+
+The most useful check: the same story of React and Angular next to each other in one picture. Then a script that clicks, drags and types the
+same in both. **What it found, and what changed:**
+
+- A MegaMenu over the whole width was as small as its button. It looked for the nearest `<nav>`, and that is only the list of links. It
+  looks for the Navbar first now.
+- A PageHeader that has to stay on top scrolled away, and the FilterBar had no space between its rows. The file with the shared box
+  (`surface.css`) comes last, so it won from the component. Its layout rules are in `:where()` now. That has no weight, so a component always wins.
+- Padding on a panel of the Splitter made the panel wider than its size said.
+- The label of ChoiceCards had no space below it in React. A `<legend>` doesn't follow the gap of a flex box.
+- With a FilterBar above a DataTable there were two "Clear filters" buttons. That is why `filterDisplay="none"` exists.
+- Angular writes comments in empty places, so `:not(:has(> *))` also hid places with only text. `:empty` is the right one.
+  - A panel of the Splitter that was closed, and had padding of its own, still showed a strip.
+- Three ChoiceCards next to each other were too narrow on a phone. `columns` is the most there can be now: where a column would be narrower
+  than 7rem, there are fewer. The grid of the SortableList does the same.
+- Tried as well, without finding anything new: dark mode, right to left, and the cursor in the middle of a phone number.
+
+**Check:**
+
+```bash
+pnpm turbo run build test lint check-types build-storybook --concurrency=3
+pnpm docs:build
+```
+
+See it yourself. Restart a Storybook that was already running, because it doesn't see new CSS files:
+
+```bash
+pnpm storybook:react
+pnpm storybook:angular
+pnpm docs:dev
+```

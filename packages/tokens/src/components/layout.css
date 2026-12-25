@@ -1,0 +1,337 @@
+/*
+ * Layout and text helpers. Class names come from @nexa-ui/core (src/layout).
+ */
+
+/* ---------- Space ---------- */
+
+.nexa-gap--none {
+  --_gap: 0px;
+}
+.nexa-gap--xs {
+  --_gap: var(--nexa-space-1);
+}
+.nexa-gap--sm {
+  --_gap: var(--nexa-space-2);
+}
+.nexa-gap--md {
+  --_gap: var(--nexa-space-4);
+}
+.nexa-gap--lg {
+  --_gap: var(--nexa-space-6);
+}
+.nexa-gap--xl {
+  --_gap: calc(var(--nexa-space-4) * 2);
+}
+.nexa-gap--2xl {
+  --_gap: calc(var(--nexa-space-4) * 3);
+}
+.nexa-align--start {
+  align-items: flex-start;
+}
+.nexa-justify--start {
+  justify-content: flex-start;
+}
+.nexa-align--center {
+  align-items: center;
+}
+.nexa-justify--center {
+  justify-content: center;
+}
+.nexa-align--end {
+  align-items: flex-end;
+}
+.nexa-justify--end {
+  justify-content: flex-end;
+}
+.nexa-align--stretch {
+  align-items: stretch;
+}
+.nexa-align--baseline {
+  align-items: baseline;
+}
+.nexa-justify--between {
+  justify-content: space-between;
+}
+.nexa-justify--around {
+  justify-content: space-around;
+}
+.nexa-justify--evenly {
+  justify-content: space-evenly;
+}
+
+/* ---------- Stack and Row ---------- */
+
+.nexa-stack {
+  --_flow: column;
+
+  display: flex;
+  flex-direction: var(--_flow);
+  gap: var(--_gap);
+  box-sizing: border-box;
+  min-width: 0;
+}
+.nexa-stack--row {
+  --_flow: row;
+}
+.nexa-stack--row-reverse {
+  --_flow: row-reverse;
+}
+.nexa-stack--column-reverse {
+  --_flow: column-reverse;
+}
+.nexa-stack--wrap {
+  flex-wrap: wrap;
+}
+.nexa-stack--grow > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+/* A line in the middle of the space. */
+.nexa-stack--divided {
+  --_rule: 1px solid color-mix(in srgb, var(--nexa-color-text) 16%, transparent);
+}
+.nexa-stack--divided > * + * {
+  padding-top: var(--_gap);
+  border-top: var(--_rule);
+}
+.nexa-stack--divided:is(.nexa-stack--row, .nexa-stack--row-reverse) > * + * {
+  padding-top: 0;
+  padding-inline-start: var(--_gap);
+  border-top: 0;
+  border-inline-start: var(--_rule);
+}
+@media (width < 40rem) {
+  .nexa-stack--below-sm {
+    --_flow: column;
+
+    align-items: stretch;
+  }
+  .nexa-stack--divided.nexa-stack--below-sm:is(.nexa-stack--row, .nexa-stack--row-reverse) > * + * {
+    padding-top: var(--_gap);
+    padding-inline-start: 0;
+    border-top: var(--_rule);
+    border-inline-start: 0;
+  }
+}
+@media (width < 48rem) {
+  .nexa-stack--below-md {
+    --_flow: column;
+
+    align-items: stretch;
+  }
+  .nexa-stack--divided.nexa-stack--below-md:is(.nexa-stack--row, .nexa-stack--row-reverse) > * + * {
+    padding-top: var(--_gap);
+    padding-inline-start: 0;
+    border-top: var(--_rule);
+    border-inline-start: 0;
+  }
+}
+@media (width < 64rem) {
+  .nexa-stack--below-lg {
+    --_flow: column;
+
+    align-items: stretch;
+  }
+  .nexa-stack--divided.nexa-stack--below-lg:is(.nexa-stack--row, .nexa-stack--row-reverse) > * + * {
+    padding-top: var(--_gap);
+    padding-inline-start: 0;
+    border-top: var(--_rule);
+    border-inline-start: 0;
+  }
+}
+
+/* ---------- Grid ---------- */
+
+.nexa-grid {
+  display: grid;
+  grid-template-columns: var(--nexa-grid-columns, repeat(auto-fill, minmax(min(100%, 15rem), 1fr)));
+  gap: var(--_gap);
+  box-sizing: border-box;
+  min-width: 0;
+}
+.nexa-grid > * {
+  min-width: 0;
+}
+
+/* ---------- Container ---------- */
+
+.nexa-container {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--_max, 64rem);
+  margin-inline: auto;
+}
+.nexa-container--sm {
+  --_max: 40rem;
+}
+.nexa-container--md {
+  --_max: 48rem;
+}
+.nexa-container--lg {
+  --_max: 64rem;
+}
+.nexa-container--xl {
+  --_max: 80rem;
+}
+.nexa-container--full {
+  --_max: none;
+}
+.nexa-container--padded {
+  padding-inline: clamp(var(--nexa-space-4), 4vw, calc(var(--nexa-space-4) * 2));
+}
+
+/* ---------- AspectRatio ---------- */
+
+.nexa-aspect-ratio {
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: var(--nexa-aspect-ratio, 16 / 9);
+  overflow: hidden;
+}
+.nexa-aspect-ratio > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.nexa-aspect-ratio > :is(img, video) {
+  object-fit: cover;
+}
+
+/* ---------- Text ---------- */
+
+.nexa-text,
+.nexa-heading {
+  box-sizing: border-box;
+  margin: 0;
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+}
+.nexa-text {
+  line-height: 1.55;
+}
+.nexa-heading {
+  font-weight: var(--nexa-font-weight-semibold);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+.nexa-text--xs {
+  font-size: var(--nexa-font-size-xs);
+}
+.nexa-text--sm {
+  font-size: var(--nexa-font-size-sm);
+}
+.nexa-text--md {
+  font-size: var(--nexa-font-size-md);
+}
+.nexa-text--lg {
+  font-size: var(--nexa-font-size-lg);
+}
+.nexa-text--xl {
+  font-size: 1.25rem;
+}
+.nexa-heading--xs {
+  font-size: var(--nexa-font-size-sm);
+}
+.nexa-heading--sm {
+  font-size: var(--nexa-font-size-md);
+}
+.nexa-heading--md {
+  font-size: var(--nexa-font-size-lg);
+}
+.nexa-heading--lg {
+  font-size: 1.375rem;
+}
+.nexa-heading--xl {
+  font-size: 1.75rem;
+}
+.nexa-heading--2xl {
+  font-size: 2.25rem;
+}
+.nexa-heading--3xl {
+  font-size: 3rem;
+}
+.nexa-text--default {
+  color: var(--nexa-color-text);
+}
+.nexa-text--muted {
+  color: var(--nexa-color-text-muted);
+}
+.nexa-text--inherit {
+  color: inherit;
+}
+.nexa-text--primary {
+  color: var(--nexa-color-primary-text);
+}
+.nexa-text--accent {
+  color: var(--nexa-color-accent-text);
+}
+.nexa-text--success {
+  color: var(--nexa-color-success-text);
+}
+.nexa-text--warning {
+  color: var(--nexa-color-warning-text);
+}
+.nexa-text--danger {
+  color: var(--nexa-color-danger-text);
+}
+.nexa-text--info {
+  color: var(--nexa-color-info-text);
+}
+.nexa-text--align-start {
+  text-align: start;
+}
+.nexa-text--align-center {
+  text-align: center;
+}
+.nexa-text--align-end {
+  text-align: end;
+}
+.nexa-text--align-justify {
+  text-align: justify;
+}
+.nexa-text--normal {
+  font-weight: 400;
+}
+.nexa-text--medium {
+  font-weight: var(--nexa-font-weight-medium);
+}
+.nexa-text--semibold {
+  font-weight: var(--nexa-font-weight-semibold);
+}
+.nexa-text--bold {
+  font-weight: 700;
+}
+.nexa-text--truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nexa-text--clamp {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--nexa-text-lines, 2);
+}
+.nexa-text--balance {
+  text-wrap: balance;
+}
+.nexa-text--tabular {
+  font-variant-numeric: tabular-nums;
+}
+.nexa-text--italic {
+  font-style: italic;
+}
+.nexa-text--mono {
+  font-family: ui-monospace, "Cascadia Code", Menlo, Consolas, monospace;
+}
+.nexa-highlight {
+  padding-inline: 0.1em;
+  border-radius: 0.2em;
+  background: var(--nexa-color-warning-subtle);
+  box-decoration-break: clone;
+  color: var(--nexa-color-warning-text);
+}

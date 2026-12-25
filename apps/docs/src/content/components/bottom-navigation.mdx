@@ -1,0 +1,36 @@
+---
+title: BottomNavigation
+description: The three to five main places of an app, at the bottom of a phone.
+group: Navigation
+react: [BottomNavigation, BottomNavigationItem]
+angular: [NEXA_BOTTOM_NAVIGATION]
+angularApi: [NexaBottomNavigation, NexaBottomNavigationItem]
+keywords: [tab bar, mobile navigation, bottom bar, app bar, dock]
+---
+
+It stays at the bottom of the window. Use `hideAbove="md"` to show it only on a phone, with a Navbar or Sidebar on larger screens.
+
+Give your page the same space at the bottom, so nothing is behind the bar: `padding-bottom: 5rem`.
+
+## Examples
+
+### A button in the middle
+
+<Example name="bottom-navigation/raised" />
+
+### Goes away while reading
+
+With `hideOnScroll` it slides away on the way down, and comes back on the way up.
+
+<Example name="bottom-navigation/scroll" />
+
+### With links
+
+<span class="for-react">With `href` an item is a link. For your router: `as={<Link to="/" />}`.</span><span class="for-angular">Put `nexaBottomNavigationItem` on an `<a>`, with `routerLink` or `href`.</span>
+
+## Accessibility
+
+- It is a `<nav>`, so give it an `aria-label`. The current place has `aria-current="page"`.
+- With `showLabels="never"` the names are still there for screen readers. With names it is clearer for everybody.
+- Give a `badge` a `badgeLabel`, such as "3 new".
+- It leaves room for the line at the bottom of an iPhone.

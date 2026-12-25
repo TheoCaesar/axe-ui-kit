@@ -55,7 +55,7 @@ export class NexaSelectValue {
     @if (label()) {
       <span class="nexa-input__label" [id]="ids().label" (click)="focus()">
         {{ label() }}
-        @if (isRequired()) {
+        @if (field().required) {
           <span class="nexa-input__required" aria-hidden="true">*</span>
         }
       </span>
@@ -73,7 +73,7 @@ export class NexaSelectValue {
         [attr.aria-controls]="attrs()['aria-controls'] ?? null"
         [attr.aria-activedescendant]="attrs()['aria-activedescendant'] ?? null"
         [attr.aria-label]="label() ? null : (ariaLabel() ?? null)"
-        [attr.aria-labelledby]="attrs()['aria-labelledby'] ?? null"
+        [attr.aria-labelledby]="attrs()['aria-labelledby'] ?? groupLabel()"
         [attr.aria-describedby]="attrs()['aria-describedby'] ?? null"
         [attr.aria-invalid]="attrs()['aria-invalid'] ?? null"
         [attr.aria-required]="attrs()['aria-required'] ?? null"
@@ -137,7 +137,7 @@ export class NexaSelectValue {
         [values]="values()"
         [activeIndex]="activeIndex()"
         [multiple]="multiple()"
-        [size]="size()"
+        [size]="field().size"
         [matchTriggerWidth]="matchTriggerWidth()"
         [status]="loading() ? loadingText() : items().length === 0 ? emptyText() : null"
         [optionTemplate]="optionTemplate()?.template"

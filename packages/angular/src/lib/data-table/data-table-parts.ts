@@ -559,7 +559,9 @@ export class NexaDataTableToolbar<T> {
   protected readonly icons = DATA_TABLE_ICON_PATHS;
   protected readonly clearIcon = LISTBOX_CLEAR_ICON_PATH;
   protected readonly sizes = DATA_TABLE_SIZES;
-  protected readonly filtered = computed(() => getActiveFilters(this.state()).length > 0);
+  protected readonly filtered = computed(
+    () => this.options().filterDisplay !== "none" && getActiveFilters(this.state()).length > 0,
+  );
   protected readonly visible = computed(() => {
     const { showSearch, showColumns, showDensity, showExport } = this.options();
     return showSearch || showColumns || showDensity || showExport || this.filtered() || !!this.template();

@@ -148,8 +148,8 @@ export interface DataTableOptions {
   paginationPosition?: DataTablePaginationPosition;
   /** "split" puts the rows per page at the start and the page buttons at the end. */
   paginationAlign?: PaginationAlign;
-  /** Filters behind a button in the header, or always visible below it. */
-  filterDisplay?: "popover" | "row";
+  /** Filters behind a button in the header, or always visible below it. "none": a FilterBar has them. */
+  filterDisplay?: "popover" | "row" | "none";
   /** Draw only the rows in view, for thousands of rows. Its rows always scroll, as with `scrollBody`; all rows get the same height. */
   virtual?: boolean;
   /** A footer with the `aggregate` of every column over all matching rows. */

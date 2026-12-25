@@ -567,7 +567,7 @@ export class NexaDataTable<T> {
   readonly paginationAlign = input<PaginationAlign>();
   readonly pageSizeOptions = input<readonly number[]>(DATA_TABLE_PAGE_SIZES);
   /** Filters behind a button in the header, or always visible below it. */
-  readonly filterDisplay = input<"popover" | "row">();
+  readonly filterDisplay = input<"popover" | "row" | "none">();
   /** Draw only the rows in view. Its rows always scroll, as with `scrollBody`; doesn't work with `nexaTableDetail`. */
   readonly virtual = input(false, { transform: booleanAttribute });
   readonly showTotals = input(false, { transform: booleanAttribute });

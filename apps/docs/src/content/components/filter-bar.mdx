@@ -1,0 +1,42 @@
+---
+title: FilterBar
+description: Search, filters and saved views above a table or a list.
+group: Inputs
+react: [FilterBar]
+angular: [NexaFilterBar]
+types: [FilterBarView, DataTableColumn, DataTableState]
+keywords: [search bar, facets, query, saved views, table toolbar, filter chips]
+wide: true
+---
+
+It has the same columns and the same state as the DataTable. So put one state in both, and they work together.
+`filterDisplay="none"` on the DataTable takes away its own filter buttons.
+
+## Examples
+
+### Above a table
+
+Press "Filter" and choose one. It becomes a chip that you can change or remove.
+
+<Example name="filter-bar/table" wide />
+
+### Saved views, and a list of your own
+
+`filterRows` from `@nexa-ui/core` gives the rows that are left. Then you can show them any way you like.
+
+<Example name="filter-bar/views" wide />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Moves through the search field, the filters and the buttons |
+| <kbd>Enter</kbd> on a filter | Opens it |
+| <kbd>Escape</kbd> | Closes it, and the focus goes back |
+
+## Accessibility
+
+- It is a `search` region, so screen readers can jump to it.
+- A chip says the name and the value: "Status: Open".
+- With `count`, screen readers hear how many rows are left after each change.
+- When a filter goes away, the focus goes to the "Filter" button.

@@ -1,0 +1,38 @@
+---
+title: Toolbar
+description: Buttons, toggles and menus together, for an editor or above a list.
+group: Layout
+react: [Toolbar, ToolbarGroup, ToolbarSeparator, ToolbarSpacer, ToolbarText]
+angular: [NEXA_TOOLBAR]
+angularApi: [NexaToolbar]
+keywords: [action bar, editor, formatting, button bar, overflow]
+wide: true
+---
+
+The buttons in it take the size of the bar, and are `ghost` unless you say otherwise.
+
+## Examples
+
+### Little room
+
+`overflow="more"` puts what doesn't fit behind three dots. It can also go on to a next line (`wrap`), or scroll sideways (`scroll`).
+
+<Example name="toolbar/overflow" />
+
+### Next to a drawing
+
+<Example name="toolbar/vertical" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Goes to the bar once, and then on to the page |
+| <kbd>←</kbd> <kbd>→</kbd> | Moves through the buttons. In a vertical bar <kbd>↑</kbd> <kbd>↓</kbd> |
+| <kbd>Home</kbd> <kbd>End</kbd> | Goes to the first or the last |
+
+## Accessibility
+
+- Give the bar an `aria-label`, such as "Text".
+- The bar remembers which button you were at.
+- A text field in the bar keeps its own place in the Tab order, because it needs the arrow keys itself.

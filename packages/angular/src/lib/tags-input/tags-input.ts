@@ -1,6 +1,7 @@
+import { NgTemplateOutlet } from "@angular/common";
 import {
   Component,
-  type ElementRef,
+  ElementRef,
   Injector,
   afterNextRender,
   booleanAttribute,
@@ -28,6 +29,7 @@ import {
   type RejectedTag,
   type TagsInputLabels,
   type TagsInputRules,
+  type TagsPosition,
 } from "@nexa-ui/core";
 import { FIELD_LABEL, NexaBoxField } from "../utils/field";
 import { optionalNumber } from "../utils/floating";
@@ -42,30 +44,15 @@ import { NexaPathIcon } from "../utils/icon";
  */
 @Component({
   selector: "nexa-tags-input",
-  imports: [NexaPathIcon],
+  imports: [NexaPathIcon, NgTemplateOutlet],
   host: { "[class]": "className()" },
   template: `
     ${FIELD_LABEL}
     <div class="nexa-input__control" (click)="onControlClick($event)">
       <span class="nexa-input__prefix"><ng-content select="[nexaPrefix]" /></span>
-      <div class="nexa-tags-input__items" #items (keydown)="onKeyDown($event)">
-        @for (tag of value(); track $index) {
-          <span class="nexa-tags-input__tag">
-            <span class="nexa-tags-input__tag-label">{{ tag }}</span>
-            @if (!readOnly()) {
-              <button
-                type="button"
-                class="nexa-tags-input__remove"
-                tabindex="-1"
-                [attr.data-index]="$index"
-                [attr.aria-label]="texts().remove + ' ' + tag"
-                [disabled]="native().disabled"
-                (click)="remove($index)"
-              >
-                <svg nexaPathIcon [d]="clearPath" />
-              </button>
-            }
-          </span>
+      <div class="nexa-tags-input__items" (keydown)="onKeyDown($event)">
+        @if (tagsPosition() === "inside") {
+          <ng-container [ngTemplateOutlet]="tagList" />
         }
         <input
           #input
@@ -80,7 +67,9 @@ import { NexaPathIcon } from "../utils/icon";
           [attr.aria-invalid]="native()['aria-invalid'] ?? null"
           [attr.aria-describedby]="describedBy()"
           [attr.aria-label]="ariaLabel() ?? null"
-          [attr.placeholder]="value().length === 0 ? (placeholder() ?? null) : null"
+          [attr.placeholder]="
+            value().length === 0 || tagsPosition() === 'below' ? (placeholder() ?? null) : null
+          "
           (input)="onInput()"
           (paste)="onPaste($event)"
           (blur)="onBlur()"
@@ -97,6 +86,31 @@ import { NexaPathIcon } from "../utils/icon";
         </button>
       }
     </div>
+    @if (tagsPosition() === "below" && value().length > 0) {
+      <div class="nexa-tags-input__items" (keydown)="onKeyDown($event)">
+        <ng-container [ngTemplateOutlet]="tagList" />
+      </div>
+    }
+    <ng-template #tagList>
+      @for (tag of value(); track $index) {
+        <span class="nexa-tags-input__tag">
+          <span class="nexa-tags-input__tag-label">{{ tag }}</span>
+          @if (!readOnly()) {
+            <button
+              type="button"
+              class="nexa-tags-input__remove"
+              tabindex="-1"
+              [attr.data-index]="$index"
+              [attr.aria-label]="texts().remove + ' ' + tag"
+              [disabled]="native().disabled"
+              (click)="remove($index)"
+            >
+              <svg nexaPathIcon [d]="clearPath" />
+            </button>
+          }
+        </span>
+      }
+    </ng-template>
     @if (showError() || helperText() || countText() !== null) {
       <div class="nexa-input__footer">
         @if (showError()) {
@@ -120,6 +134,8 @@ import { NexaPathIcon } from "../utils/icon";
 export class NexaTagsInput extends NexaBoxField {
   /** Shows a × that removes all tags. */
   readonly clearable = input(false, { transform: booleanAttribute });
+  /** "inside": before the text. "below": under the field, for many or long tags. */
+  readonly tagsPosition = input<TagsPosition>("inside");
   /** No more than this many tags. */
   readonly max = input(undefined, { transform: optionalNumber });
   /** Characters that end a tag, next to Enter. Default: a comma. */
@@ -144,7 +160,7 @@ export class NexaTagsInput extends NexaBoxField {
   protected readonly text = signal("");
   protected readonly status = signal("");
   private readonly input = viewChild.required<ElementRef<HTMLInputElement>>("input");
-  private readonly items = viewChild.required<ElementRef<HTMLElement>>("items");
+  private readonly items = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly injector = inject(Injector);
 
   private readonly rules = computed<TagsInputRules>(() => ({
@@ -155,7 +171,9 @@ export class NexaTagsInput extends NexaBoxField {
     transform: this.transform(),
   }));
   protected readonly texts = computed(() => resolveOptions(TAGS_INPUT_LABELS, this.labels()));
-  protected readonly className = computed(() => getTagsInputClassName(this.field()));
+  protected readonly className = computed(() =>
+    getTagsInputClassName({ ...this.field(), tagsPosition: this.tagsPosition() }),
+  );
   protected readonly countText = computed(() => getTagsCountText(this.value().length, this.max()));
 
   focus(): void {
@@ -219,7 +237,7 @@ export class NexaTagsInput extends NexaBoxField {
     // While choosing a word in Japanese or Chinese, Enter belongs to the keyboard.
     if (event.defaultPrevented || this.locked() || event.isComposing) return;
     const input = this.input().nativeElement;
-    const items = this.items().nativeElement;
+    const items = this.items;
     const index = Number((event.target as HTMLElement).dataset["index"] ?? -1);
     const view = items.ownerDocument.defaultView;
     const action = getTagsInputKeyAction(event, {
@@ -242,7 +260,7 @@ export class NexaTagsInput extends NexaBoxField {
 
   private focusAt(index: number): void {
     if (index === -1) this.focus();
-    else this.items().nativeElement.querySelectorAll<HTMLElement>(".nexa-tags-input__remove")[index]?.focus();
+    else this.items.querySelectorAll<HTMLElement>(".nexa-tags-input__remove")[index]?.focus();
   }
 
   private add(words: string): void {

@@ -1,0 +1,51 @@
+---
+title: MegaMenu
+description: A wide panel with groups of links, below a button in the navbar.
+group: Navigation
+react: [MegaMenu, MegaMenuGroups, MegaMenuGroup, MegaMenuLink, MegaMenuAside]
+angular: [NEXA_MEGA_MENU]
+angularApi: [NexaMegaMenu, NexaMegaMenuGroup, NexaMegaMenuLink, NexaMegaMenuAside]
+keywords: [dropdown navigation, flyout, navigation menu, submenu, header]
+wide: true
+---
+
+For a short list of links, a Menu in the Navbar is enough.
+
+## Examples
+
+### With news next to it
+
+<Example name="mega-menu/aside" wide />
+
+### Opens with the mouse
+
+`openOn="hover"` opens it when somebody points at the button. A click, a finger and the keyboard still work.
+
+<Example name="mega-menu/hover" wide />
+
+### A small screen
+
+When the Navbar gets narrow, the panel opens between the links. You don't have to do anything for that.
+
+<Example name="mega-menu/narrow" />
+
+### With a router
+
+<span class="for-react">Give the link of your router to `as`: `<MegaMenuLink as={<Link to="/kit" />}>UI kit</MegaMenuLink>`.</span><span class="for-angular">Put `routerLink` on the same element: `<a nexaMegaMenuLink routerLink="/kit">UI kit</a>`.</span>
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Enter</kbd> or <kbd>Space</kbd> | Opens and closes the panel |
+| <kbd>↓</kbd> on the button | Goes to the first link |
+| <kbd>↑</kbd> <kbd>↓</kbd> | Moves through the links |
+| <kbd>Tab</kbd> | Goes through everything, and closes the panel after the last one |
+| <kbd>Escape</kbd> | Closes it, and goes back to the button |
+
+## Accessibility
+
+- It is a button that says whether it is open, and lists of links with a heading. It is not a `menu`: that role is for commands, and
+  screen readers would hide the headings.
+- `active` tells which page somebody is on.
+- With the mouse there is a short wait, so the panel doesn't open or close by accident.

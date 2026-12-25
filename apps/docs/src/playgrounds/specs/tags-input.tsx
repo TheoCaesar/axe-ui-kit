@@ -1,4 +1,4 @@
-import { INPUT_SIZES, INPUT_VARIANTS } from "@nexa-ui/core";
+import { INPUT_SIZES, INPUT_VARIANTS, TAGS_POSITIONS } from "@nexa-ui/core";
 import { TagsInput } from "@nexa-ui/react";
 import { bool, number, oneOf, text } from "../controls";
 import type { PlaygroundSpec } from "../playground";
@@ -10,6 +10,7 @@ export default {
     max: number(5, 1, 10),
     variant: oneOf(INPUT_VARIANTS, "outline"),
     size: oneOf(INPUT_SIZES, "md"),
+    tagsPosition: oneOf(TAGS_POSITIONS, "inside"),
     clearable: bool(),
     addOnBlur: bool(),
     invalid: bool(),

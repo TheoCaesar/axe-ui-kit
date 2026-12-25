@@ -1,0 +1,31 @@
+---
+title: InputGroup
+description: Fields, texts, a dropdown and buttons, joined into one.
+group: Inputs
+react: [InputGroup, InputGroupText]
+angular: [NEXA_INPUT_GROUP]
+angularApi: [NexaInputGroup]
+keywords: [addon, joined, prepend, append, currency, subscribe, url field]
+---
+
+The group has the label, the texts below and the size. The fields and buttons in it follow.
+
+## Examples
+
+### With a dropdown
+
+A field without a name of its own takes the label of the group. Give the dropdown an `aria-label`<span class="for-react"></span><span class="for-angular"> (`ariaLabel`)</span>.
+
+<Example name="input-group/dropdown" />
+
+### With a button
+
+<Example name="input-group/button" />
+
+Put a Menu or a Popover that belongs to a button outside the group. The group makes the corners of its first and last part round.
+
+## Accessibility
+
+- It is a `group` with the label of the field.
+- The helper text and the error belong to the field, so screen readers read them there.
+- Every part keeps its own place in the Tab order.

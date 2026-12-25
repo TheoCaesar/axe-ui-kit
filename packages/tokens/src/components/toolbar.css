@@ -1,0 +1,98 @@
+/*
+ * Toolbar styles. Class names come from @nexa-ui/core (getToolbarClassName).
+ * The box is in surface.css.
+ */
+
+.nexa-toolbar {
+  --_gap: var(--nexa-space-1);
+
+  display: flex;
+  align-items: flex-start;
+  gap: var(--_gap);
+  max-width: 100%;
+}
+.nexa-toolbar:is(.nexa-surface--filled, .nexa-surface--elevated, .nexa-surface--bordered) {
+  --_pad: var(--nexa-space-1);
+}
+.nexa-toolbar--lg {
+  --_gap: var(--nexa-space-2);
+}
+.nexa-toolbar--fit {
+  width: fit-content;
+}
+.nexa-toolbar__items {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--_gap);
+  min-width: 0;
+}
+.nexa-toolbar--wrap .nexa-toolbar__items,
+.nexa-toolbar--expanded .nexa-toolbar__items {
+  flex-wrap: wrap;
+}
+.nexa-toolbar--scroll .nexa-toolbar__items {
+  /* Room for the focus ring. */
+  margin: -3px;
+  padding: 3px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.nexa-toolbar--more .nexa-toolbar__items {
+  position: relative;
+}
+.nexa-toolbar:is(.nexa-toolbar--scroll, .nexa-toolbar--more) .nexa-toolbar__items > * {
+  flex-shrink: 0;
+}
+.nexa-toolbar__items > [data-toolbar-hidden] {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+}
+.nexa-toolbar--vertical,
+.nexa-toolbar--vertical .nexa-toolbar__items {
+  flex-direction: column;
+}
+.nexa-toolbar--vertical {
+  width: fit-content;
+}
+.nexa-toolbar--vertical .nexa-toolbar__items {
+  align-items: stretch;
+}
+.nexa-toolbar__group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+}
+.nexa-toolbar--vertical .nexa-toolbar__group {
+  flex-direction: column;
+  align-items: stretch;
+}
+.nexa-toolbar__separator {
+  flex: none;
+  align-self: stretch;
+  width: 1px;
+  min-height: 1.25rem;
+  margin: var(--nexa-space-1);
+  background: var(--_line);
+}
+.nexa-toolbar--vertical .nexa-toolbar__separator {
+  width: auto;
+  height: 1px;
+  min-height: 0;
+}
+.nexa-toolbar__spacer {
+  flex: 1 !important;
+}
+.nexa-toolbar__text {
+  padding-inline: var(--nexa-space-2);
+  color: var(--_quiet);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.nexa-toolbar .nexa-input {
+  min-width: 0;
+}
+.nexa-toolbar__more[hidden] {
+  display: none;
+}

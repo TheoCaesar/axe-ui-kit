@@ -104,3 +104,13 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* The tags below the field: the field keeps its height. */
+.nexa-tags-input--below > .nexa-tags-input__items {
+  flex: none;
+  gap: var(--nexa-space-2);
+  padding-block: var(--nexa-space-1) 0;
+}
+.nexa-tags-input--below > .nexa-tags-input__items:empty {
+  display: none;
+}

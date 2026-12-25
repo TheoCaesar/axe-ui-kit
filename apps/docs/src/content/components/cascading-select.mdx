@@ -1,0 +1,48 @@
+---
+title: CascadingSelect
+description: Choose step by step, such as a country, a region and a city.
+group: Inputs
+react: [CascadingSelect]
+angular: [NexaCascadingSelect]
+types: [CascadeOption]
+keywords: [cascader, nested select, dependent dropdown, tree select, category, hierarchy]
+---
+
+The value is a list, from the first step to the last: `["nl", "nh", "ams"]`. On a phone it shows one step at a time.
+
+## Examples
+
+### Search through all steps
+
+<Example name="cascading-select/search" />
+
+### Steps from a server
+
+Give an option `hasChildren` in place of `children`, and `loadChildren` gets them when somebody goes there. When that fails, going there
+again tries again.
+
+<Example name="cascading-select/loading" />
+
+### Any step
+
+With `anyLevel`, "Netherlands" can be the answer too. The first press opens it, the second one chooses it.
+
+<Example name="cascading-select/any-level" />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Enter</kbd> or <kbd>↓</kbd> | Opens it |
+| <kbd>↑</kbd> <kbd>↓</kbd> | Moves in one step |
+| <kbd>→</kbd> | Goes to the next step |
+| <kbd>←</kbd> | Goes back a step |
+| <kbd>Enter</kbd> | Chooses |
+| <kbd>Escape</kbd> | Closes it |
+
+Typing a letter goes to an option that starts with it.
+
+## Accessibility
+
+- It is a combobox with a tree. Screen readers hear the level, and whether an option has more.
+- The arrow keys to the side are the other way around in a language that is written from right to left.

@@ -63,7 +63,7 @@ class Host {
   readonly isRowSelectable = signal<(row: Person) => boolean>(() => true);
   readonly getRowLabel = (row: Person) => row.name;
   readonly getSubRows = signal<((row: Person) => Person[] | undefined) | undefined>(undefined);
-  readonly filterDisplay = signal<"popover" | "row">("popover");
+  readonly filterDisplay = signal<"popover" | "row" | "none">("popover");
   readonly features = signal(false);
   readonly virtual = signal(false);
   readonly manual = signal<DataTableManual>(false);
@@ -260,6 +260,16 @@ describe("NexaDataTable", () => {
     expect(names()).toEqual(["Cleo", "Bo"]);
     await type(get("Filter Age: Max", "input"), "35");
     expect(names()).toEqual(["Bo"]);
+  });
+
+  it("leaves the filters to a FilterBar", async () => {
+    await setup(Host, (host) => {
+      host.filterDisplay.set("none");
+      host.state.set({ filters: { name: "o" } });
+    });
+    expect(names()).toEqual(["Cleo", "Bo"]);
+    expect(document.body.textContent).not.toContain("Clear filters");
+    expect(document.querySelector('[aria-label^="Filter"]')).toBeNull();
   });
 
   it("pages, and keeps the row in view when the page size changes", async () => {

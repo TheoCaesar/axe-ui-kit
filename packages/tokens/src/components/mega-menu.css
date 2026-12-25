@@ -1,0 +1,212 @@
+/*
+ * MegaMenu styles. Class names come from @nexa-ui/core (getMegaMenuPanelClassName).
+ */
+
+.nexa-mega-menu,
+.nexa-mega-menu *,
+.nexa-mega-menu *::before,
+.nexa-mega-menu *::after {
+  box-sizing: border-box;
+}
+.nexa-mega-menu {
+  list-style: none;
+}
+.nexa-mega-menu__trigger.nexa-navbar__link:is(:hover, [aria-expanded="true"]) {
+  color: var(--_fg, var(--nexa-color-text));
+}
+/* Outside a Navbar the button has no colours to follow. */
+.nexa-mega-menu__trigger {
+  font-family: var(--nexa-font-family);
+}
+.nexa-mega-menu__trigger:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 2px;
+}
+.nexa-mega-menu__chevron {
+  transition: rotate var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
+}
+.nexa-mega-menu__trigger[aria-expanded="true"] > .nexa-mega-menu__chevron {
+  rotate: 180deg;
+}
+
+.nexa-mega-menu__panel {
+  --_quiet: color-mix(in srgb, var(--nexa-color-text-muted) 75%, var(--nexa-color-text));
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: var(--nexa-z-overlay);
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--nexa-space-2));
+  max-height: var(--nexa-available-height, 80vh);
+  overflow-y: auto;
+  border: 1px solid transparent;
+  border-radius: var(--nexa-radius-lg);
+  background: var(--nexa-color-surface-raised);
+  box-shadow: var(--nexa-shadow-lg);
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+  font-size: var(--nexa-font-size-sm);
+  line-height: 1.45;
+  text-align: start;
+  white-space: normal;
+  animation: nexa-popover-in var(--nexa-motion-duration-fast) var(--nexa-motion-easing);
+}
+.nexa-mega-menu__panel--full {
+  width: var(--nexa-anchor-width, 100%);
+}
+.nexa-mega-menu__panel--sm {
+  width: 24rem;
+}
+.nexa-mega-menu__panel--md {
+  width: 40rem;
+}
+.nexa-mega-menu__panel--lg {
+  width: 56rem;
+}
+.nexa-mega-menu__panel--bordered {
+  border-color: var(--nexa-color-border-hover);
+}
+/* In the menu of a narrow Navbar. */
+.nexa-mega-menu__panel--inline {
+  position: static;
+  width: auto;
+  max-width: none;
+  max-height: none;
+  margin-block: var(--nexa-space-1) var(--nexa-space-2);
+  background: var(--nexa-color-surface-muted);
+  box-shadow: none;
+  animation: none;
+}
+.nexa-mega-menu__content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nexa-space-5);
+  padding: var(--nexa-space-5);
+}
+.nexa-mega-menu__panel--inline .nexa-mega-menu__content {
+  padding: var(--nexa-space-3);
+}
+.nexa-mega-menu__groups {
+  display: grid;
+  flex: 1 1 18rem;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(
+      min(100%, max(12rem, (100% - var(--nexa-space-5) * (var(--_columns, 3) - 1)) / var(--_columns, 3))),
+      1fr
+    )
+  );
+  gap: var(--nexa-space-5);
+  align-content: start;
+  min-width: 0;
+}
+.nexa-mega-menu__panel--auto .nexa-mega-menu__groups {
+  min-width: min(calc(var(--_columns, 3) * 14rem), 100%);
+}
+.nexa-mega-menu__group {
+  display: block;
+  min-width: 0;
+}
+.nexa-mega-menu__heading {
+  margin: 0 0 var(--nexa-space-1);
+  padding-inline: var(--nexa-space-3);
+  color: var(--_quiet);
+  font-size: var(--nexa-font-size-xs);
+  font-weight: var(--nexa-font-weight-semibold);
+}
+.nexa-mega-menu__links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nexa-mega-menu__links > * {
+  display: block;
+  margin: 0;
+}
+.nexa-mega-menu__link {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--nexa-space-3);
+  width: 100%;
+  margin: 0;
+  padding: var(--nexa-space-2) var(--nexa-space-3);
+  border: 0;
+  border-radius: var(--nexa-radius-md);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+.nexa-mega-menu__link:hover {
+  background: color-mix(in srgb, var(--nexa-color-text) 7%, transparent);
+}
+.nexa-mega-menu__link:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: -2px;
+}
+.nexa-mega-menu__link[aria-current="page"] {
+  background: var(--nexa-color-primary-subtle);
+  color: var(--nexa-color-primary-text);
+}
+.nexa-mega-menu__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--nexa-radius-md);
+  background: var(--nexa-color-primary-subtle);
+  color: var(--nexa-color-primary-text);
+}
+.nexa-mega-menu__icon:empty {
+  display: none;
+}
+.nexa-mega-menu__icon > svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.nexa-mega-menu__text {
+  min-width: 0;
+}
+.nexa-mega-menu__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nexa-space-2);
+  font-weight: var(--nexa-font-weight-medium);
+}
+.nexa-mega-menu__description {
+  display: block;
+  color: var(--_quiet);
+}
+.nexa-mega-menu__aside {
+  display: block;
+  flex: 0 1 17rem;
+  min-width: min(14rem, 100%);
+  padding: var(--nexa-space-4);
+  border-radius: var(--nexa-radius-md);
+  background: color-mix(in srgb, var(--nexa-color-text) 5%, transparent);
+}
+.nexa-mega-menu__aside--start {
+  order: -1;
+}
+.nexa-mega-menu__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nexa-space-3);
+  padding: var(--nexa-space-3) var(--nexa-space-5);
+  background: color-mix(in srgb, var(--nexa-color-text) 5%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .nexa-mega-menu__panel {
+    animation: none;
+  }
+}

@@ -12,6 +12,7 @@ import { Play } from "../play.ng";
       [max]="args().max"
       [variant]="args().variant"
       [size]="args().size"
+      [tagsPosition]="args().tagsPosition"
       [clearable]="args().clearable"
       [addOnBlur]="args().addOnBlur"
       [invalid]="args().invalid"

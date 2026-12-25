@@ -1,0 +1,61 @@
+/*
+ * The box around larger parts of an app: page header, toolbar, filter bar,
+ * notifications. Class names come from @nexa-ui/core (getSurfaceClassName).
+ */
+
+.nexa-surface,
+.nexa-surface *,
+.nexa-surface *::before,
+.nexa-surface *::after {
+  box-sizing: border-box;
+}
+/* No weight, so that a component can choose another layout, whatever the order of the files. */
+:where(.nexa-surface) {
+  position: relative;
+  display: block;
+  font-size: var(--nexa-font-size-sm);
+}
+.nexa-surface {
+  --_box: var(--nexa-color-surface-muted);
+  --_line: color-mix(in srgb, var(--nexa-color-text) 14%, transparent);
+  --_hover: color-mix(in srgb, var(--nexa-color-text) 7%, transparent);
+  /* Grey text needs a little more on a grey box. */
+  --_quiet: color-mix(in srgb, var(--nexa-color-text-muted) 75%, var(--nexa-color-text));
+  --_pad: var(--nexa-space-5);
+
+  min-width: 0;
+  padding: var(--_pad);
+  border: 1px solid transparent;
+  border-radius: var(--nexa-radius-lg);
+  background: var(--_box);
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+  line-height: 1.5;
+}
+.nexa-surface--elevated {
+  --_box: var(--nexa-color-surface-raised);
+
+  box-shadow: var(--nexa-shadow-md);
+}
+.nexa-surface--plain {
+  --_box: var(--nexa-color-panel);
+  --_pad: var(--nexa-space-panel);
+}
+.nexa-surface--bordered {
+  border-color: var(--nexa-color-border-hover);
+}
+/* A line needs room around what is in it. */
+.nexa-surface--plain.nexa-surface--bordered {
+  --_pad: var(--nexa-space-4);
+}
+/* What is in it has this box as its panel already. */
+.nexa-surface > * {
+  --nexa-color-panel: transparent;
+  --nexa-space-panel: 0rem;
+}
+/* Grey buttons on a grey box. */
+.nexa-surface--filled .nexa-button--secondary {
+  --_bg: var(--nexa-color-surface);
+  --_bg-hover: var(--nexa-color-secondary);
+  --_fg: var(--nexa-color-text);
+}

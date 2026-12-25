@@ -1,0 +1,47 @@
+---
+title: Splitter
+description: Panels with a line between them that people can move.
+group: Layout
+react: [Splitter, SplitterPanel]
+angular: [NEXA_SPLITTER]
+angularApi: [NexaSplitter, NexaSplitterPanel]
+keywords: [resizable panels, split view, resize, pane, divider, columns]
+wide: true
+---
+
+It fills its parent, so give the parent a height.
+
+## Examples
+
+### A panel that can be closed
+
+Pull it nearly shut, or press Enter on the line. `min="160px"` keeps it at 160 pixels or more, also in a small window. A number is percent.
+
+<Example name="splitter/collapsible" wide />
+
+### Inside each other
+
+<Example name="splitter/nested" wide />
+
+### Remember the sizes
+
+With `storageKey` the browser remembers them. On a phone, `stackBelow="md"` puts the panels below each other, without the lines.
+
+<Example name="splitter/remember" wide />
+
+## Keyboard
+
+| Key | What it does |
+| --- | --- |
+| <kbd>Tab</kbd> | Goes to a line |
+| <kbd>←</kbd> <kbd>→</kbd> or <kbd>↑</kbd> <kbd>↓</kbd> | Moves it. With <kbd>Shift</kbd> in larger steps |
+| <kbd>Home</kbd> <kbd>End</kbd> | As small, or as large, as it can be |
+| <kbd>Enter</kbd> | Closes and opens a `collapsible` panel |
+
+A double-click on the line puts the first sizes back.
+
+## Accessibility
+
+- Each line is a `separator` with a value, so screen readers hear the size.
+- Give every panel but the last a `label`: "Resize Files".
+- The line is thin, but the area you can grab is wider.

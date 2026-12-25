@@ -1,4 +1,5 @@
 import {
+  getGroupedInputOptions,
   COMBOBOX_CREATE_VALUE,
   LISTBOX_CHEVRON_ICON_PATH,
   LISTBOX_CLEAR_ICON_PATH,
@@ -21,6 +22,7 @@ import {
   type ListboxOption,
 } from "@nexa-ui/core";
 import {
+  use,
   useId,
   useMemo,
   useRef,
@@ -39,6 +41,7 @@ import {
   type ListboxValueProps,
   type RenderOption,
 } from "../listbox/listbox";
+import { InputGroupContext } from "../input-group/context";
 import { PathIcon } from "../utils/icon";
 import { mergeRefs } from "../utils/merge-refs";
 import { useControllableState } from "../utils/use-controllable-state";
@@ -160,19 +163,23 @@ export function Combobox<T extends ListboxOption = ListboxOption>({
   ref,
   ...rest
 }: ComboboxProps<T>) {
-  const field: ComboboxOptions = {
-    variant,
-    size,
-    disabled,
-    readOnly,
-    required,
-    invalid,
-    loading,
-    clearable,
-    fullWidth,
-    multiple,
-    creatable,
-  };
+  const group = use(InputGroupContext);
+  const field: ComboboxOptions = getGroupedInputOptions(
+    {
+      variant,
+      size,
+      disabled,
+      readOnly,
+      required,
+      invalid,
+      loading,
+      clearable,
+      fullWidth,
+      multiple,
+      creatable,
+    },
+    group?.options,
+  );
   const locked = isSelectLocked(field);
   const [values, setValues] = useListboxValues({
     multiple,
@@ -197,7 +204,10 @@ export function Combobox<T extends ListboxOption = ListboxOption>({
 
   const baseId = useId();
   const ids = getSelectIds(baseId);
-  if (id) ids.input = id;
+  // The label of an InputGroup belongs to the field that has no name of its own.
+  const named =
+    group && label == null && !id && !rest["aria-label"] && !rest["aria-labelledby"] ? group : null;
+  if (id ?? named?.id) ids.input = (id ?? named?.id)!;
   const parts = { helperText: helperText != null, errorText: errorText != null };
 
   const labelOf = (value: string) =>
@@ -295,7 +305,7 @@ export function Combobox<T extends ListboxOption = ListboxOption>({
       errorText={errorText}
       showError={showsInputError(field, parts)}
       required={required}
-      disabled={disabled}
+      disabled={field.disabled}
       name={name}
       values={values}
     >
@@ -324,6 +334,7 @@ export function Combobox<T extends ListboxOption = ListboxOption>({
             type="text"
             {...rest}
             {...getComboboxInputAttributes(field, baseId, ids, { open, activeIndex }, parts)}
+            {...(named?.describedBy && { "aria-describedby": named.describedBy })}
             ref={mergedRef}
             className="nexa-input__native"
             placeholder={multiple && values.length > 0 ? undefined : placeholder}
@@ -381,7 +392,7 @@ export function Combobox<T extends ListboxOption = ListboxOption>({
           values={values}
           activeIndex={activeIndex}
           multiple={multiple}
-          size={size}
+          size={field.size}
           matchTriggerWidth={matchTriggerWidth}
           status={loading ? loadingText : items.length === 0 ? emptyText : null}
           query={query ?? ""}

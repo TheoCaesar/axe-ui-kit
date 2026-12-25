@@ -25,6 +25,7 @@ import {
   LISTBOX_CHEVRON_ICON_PATH,
   LISTBOX_CLEAR_ICON_PATH,
   createId,
+  getGroupedInputOptions,
   getListboxAttributes,
   getListboxClassName,
   getOptionAttributes,
@@ -45,6 +46,7 @@ import {
   type ListboxOption,
   type SelectOptions,
 } from "@nexa-ui/core";
+import { INPUT_GROUP } from "../input-group/context";
 import { NexaFloatingInputs, optionalNumber } from "../utils/floating";
 
 /**
@@ -313,7 +315,15 @@ export abstract class NexaListboxField extends NexaFloatingInputs implements Con
 
   protected readonly values = computed(() => toListboxValues(this.value()));
   protected readonly isRequired = computed(() => this.required() || this.controlRequired());
-  protected readonly field = computed<SelectOptions>(() => ({
+  private readonly group = inject(INPUT_GROUP, { optional: true });
+  /** In an input group: its label, for a field without a name of its own. */
+  protected readonly groupLabel = computed(() =>
+    this.label() || this.ariaLabel() ? null : (this.group?.labelId() ?? null),
+  );
+  protected readonly field = computed<SelectOptions>(() =>
+    getGroupedInputOptions(this.own(), this.group?.options()),
+  );
+  private readonly own = computed<SelectOptions>(() => ({
     variant: this.variant(),
     size: this.size(),
     disabled: this.disabled() || this.formDisabled(),

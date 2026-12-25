@@ -1,0 +1,94 @@
+/*
+ * PhoneInput styles. The field is styled by input.css and the list of
+ * countries by listbox.css; this is the button with the flag.
+ */
+
+.nexa-phone .nexa-input__control {
+  padding-inline-start: 0;
+}
+.nexa-phone__country {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-self: stretch;
+  align-items: center;
+  gap: var(--nexa-space-2);
+  margin: 0;
+  padding: 0 var(--nexa-space-2) 0 var(--_px);
+  border: 0;
+  border-inline-end: 1px solid color-mix(in srgb, var(--nexa-color-text) 14%, transparent);
+  border-start-start-radius: calc(var(--nexa-radius-md) - 1px);
+  border-end-start-radius: calc(var(--nexa-radius-md) - 1px);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+[dir="rtl"] .nexa-phone__country {
+  padding: 0 var(--_px) 0 var(--nexa-space-2);
+}
+.nexa-phone__country:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--nexa-color-text) 6%, transparent);
+}
+.nexa-phone__country:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: -2px;
+}
+.nexa-phone__country:disabled {
+  cursor: inherit;
+}
+.nexa-phone__country > svg:last-child {
+  width: 1em;
+  height: 1em;
+  color: var(--nexa-color-text-muted);
+}
+.nexa-phone__code,
+.nexa-phone .nexa-input__native {
+  direction: ltr;
+}
+[dir="rtl"] .nexa-phone .nexa-input__native {
+  text-align: end;
+}
+
+/* The list of countries */
+.nexa-phone__panel.nexa-popover {
+  width: 20rem;
+  padding: var(--nexa-space-2);
+}
+.nexa-phone__panel .nexa-popover__body {
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+.nexa-phone__search {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: var(--nexa-space-2) var(--nexa-space-3);
+  border: 0;
+  border-radius: var(--nexa-radius-sm);
+  background: color-mix(in srgb, var(--nexa-color-text) 7%, transparent);
+  color: inherit;
+  font: inherit;
+  font-size: var(--nexa-font-size-md);
+}
+.nexa-phone__search:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: -1px;
+}
+.nexa-phone__search::placeholder {
+  color: var(--nexa-color-text-muted);
+  opacity: 1;
+}
+.nexa-phone__list {
+  position: relative;
+  max-height: min(16rem, calc(var(--nexa-available-height, 100vh) - 5rem));
+  margin-top: var(--nexa-space-2);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.nexa-phone__option-code {
+  color: var(--nexa-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}

@@ -279,7 +279,11 @@ export { NexaAmountInput } from "./lib/finance/amount-input";
 export { NexaCurrencyPicker } from "./lib/finance/currency-picker";
 export { NexaExchangeConverter } from "./lib/finance/exchange-converter";
 export { NexaMaskedNumber } from "./lib/finance/masked-number";
-export { NEXA_DESCRIPTION_LIST, NexaDescriptionItem, NexaDescriptionList } from "./lib/finance/description-list";
+export {
+  NEXA_DESCRIPTION_LIST,
+  NexaDescriptionItem,
+  NexaDescriptionList,
+} from "./lib/finance/description-list";
 export { NexaAccountCard } from "./lib/finance/account-card";
 export { NexaAccountPicker } from "./lib/finance/account-picker";
 export { NexaPayeePicker } from "./lib/finance/payee-picker";
@@ -306,3 +310,74 @@ export { NexaBudgetBar } from "./lib/finance/budget-bar";
 export { NexaLoanCalculator } from "./lib/finance/loan-calculator";
 export { NexaSparkline } from "./lib/finance/sparkline";
 export { NexaRateTicker } from "./lib/finance/rate-ticker";
+export {
+  NEXA_BOTTOM_NAVIGATION,
+  NexaBottomNavigation,
+  NexaBottomNavigationIcon,
+  NexaBottomNavigationItem,
+} from "./lib/bottom-navigation/bottom-navigation";
+export { NexaCascadingSelect } from "./lib/cascading-select/cascading-select";
+export {
+  NEXA_CHOICE_CARDS,
+  NexaChoiceCard,
+  NexaChoiceCardEnd,
+  NexaChoiceCardMedia,
+  NexaChoiceCards,
+} from "./lib/choice-cards/choice-cards";
+export {
+  NEXA_CONFIRM_DIALOG,
+  NexaConfirmDialog,
+  NexaConfirmDialogIcon,
+  NexaConfirmDialogTrigger,
+} from "./lib/confirm-dialog/confirm-dialog";
+export { NexaFilterBar } from "./lib/filter-bar/filter-bar";
+export { NEXA_INPUT_GROUP, NexaInputGroup, NexaInputGroupText } from "./lib/input-group/input-group";
+export {
+  NEXA_LAYOUT,
+  NexaAspectRatio,
+  NexaContainer,
+  NexaGrid,
+  NexaGridItem,
+  NexaHeading,
+  NexaHighlight,
+  NexaRow,
+  NexaStack,
+  NexaText,
+} from "./lib/layout/layout";
+export {
+  NEXA_MEGA_MENU,
+  NexaMegaMenu,
+  NexaMegaMenuAside,
+  NexaMegaMenuFooter,
+  NexaMegaMenuGroup,
+  NexaMegaMenuGroups,
+  NexaMegaMenuIcon,
+  NexaMegaMenuLink,
+} from "./lib/mega-menu/mega-menu";
+export {
+  NEXA_NOTIFICATIONS,
+  NexaNotificationText,
+  NexaNotificationsButton,
+  NexaNotificationsPanel,
+  type NotificationActionEvent,
+} from "./lib/notifications-panel/notifications-panel";
+export {
+  NEXA_PAGE_HEADER,
+  NexaPageHeader,
+  NexaPageHeaderAction,
+  NexaPageHeaderBadge,
+  NexaPageHeaderCover,
+  NexaPageHeaderMedia,
+  NexaPageHeaderMeta,
+} from "./lib/page-header/page-header";
+export { NexaPhoneInput, phoneValidator } from "./lib/phone-input/phone-input";
+export { NEXA_SORTABLE_LIST, NexaSortableItem, NexaSortableList } from "./lib/sortable-list/sortable-list";
+export { NEXA_SPLITTER, NexaSplitter, NexaSplitterPanel } from "./lib/splitter/splitter";
+export {
+  NEXA_TOOLBAR,
+  NexaToolbar,
+  NexaToolbarGroup,
+  NexaToolbarSeparator,
+  NexaToolbarSpacer,
+  NexaToolbarText,
+} from "./lib/toolbar/toolbar";

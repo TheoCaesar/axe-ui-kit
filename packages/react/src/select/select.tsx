@@ -1,4 +1,5 @@
 import {
+  getGroupedInputOptions,
   LISTBOX_CHEVRON_ICON_PATH,
   LISTBOX_CLEAR_ICON_PATH,
   createTypeahead,
@@ -21,6 +22,7 @@ import {
   type SelectOptions,
 } from "@nexa-ui/core";
 import {
+  use,
   useId,
   useMemo,
   useRef,
@@ -39,6 +41,7 @@ import {
   type RenderOption,
 } from "../listbox/listbox";
 import { PathIcon } from "../utils/icon";
+import { InputGroupContext } from "../input-group/context";
 import { mergeRefs } from "../utils/merge-refs";
 import { useControllableState } from "../utils/use-controllable-state";
 
@@ -142,18 +145,11 @@ export function Select<T extends ListboxOption = ListboxOption>({
   ref,
   ...rest
 }: SelectProps<T>) {
-  const field: SelectOptions = {
-    variant,
-    size,
-    disabled,
-    readOnly,
-    required,
-    invalid,
-    loading,
-    clearable,
-    fullWidth,
-    multiple,
-  };
+  const group = use(InputGroupContext);
+  const field: SelectOptions = getGroupedInputOptions(
+    { variant, size, disabled, readOnly, required, invalid, loading, clearable, fullWidth, multiple },
+    group?.options,
+  );
   const [values, setValues] = useListboxValues({
     multiple,
     value: valueProp,
@@ -232,7 +228,7 @@ export function Select<T extends ListboxOption = ListboxOption>({
       errorText={errorText}
       showError={showsInputError(field, parts)}
       required={required}
-      disabled={disabled}
+      disabled={field.disabled}
       name={name}
       values={values}
     >
@@ -241,6 +237,9 @@ export function Select<T extends ListboxOption = ListboxOption>({
         <div
           {...rest}
           {...getSelectTriggerAttributes(field, baseId, ids, { open, activeIndex }, parts)}
+          {...(group &&
+            !parts.label &&
+            !rest["aria-label"] && { "aria-labelledby": rest["aria-labelledby"] ?? group.labelId })}
           ref={mergedRef}
           className="nexa-select__trigger"
           onKeyDown={handleKeyDown}
@@ -288,7 +287,7 @@ export function Select<T extends ListboxOption = ListboxOption>({
           values={values}
           activeIndex={activeIndex}
           multiple={multiple}
-          size={size}
+          size={field.size}
           matchTriggerWidth={matchTriggerWidth}
           status={loading ? loadingText : items.length === 0 ? emptyText : null}
           renderOption={renderOption}

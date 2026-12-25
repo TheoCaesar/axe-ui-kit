@@ -1,0 +1,111 @@
+/*
+ * InputGroup styles. Class names come from @nexa-ui/core (getInputGroupClassName).
+ * The parts overlap by the width of their border.
+ */
+
+.nexa-input-group,
+.nexa-input-group__row,
+.nexa-input-group__text {
+  box-sizing: border-box;
+}
+.nexa-input-group {
+  --_height: calc(2.5rem * var(--nexa-space-density, 1));
+
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--nexa-space-1);
+  width: 24rem;
+  max-width: 100%;
+  color: var(--nexa-color-text);
+  font-family: var(--nexa-font-family);
+}
+.nexa-input-group--sm {
+  --_height: calc(2rem * var(--nexa-space-density, 1));
+}
+.nexa-input-group--lg {
+  --_height: calc(3rem * var(--nexa-space-density, 1));
+}
+.nexa-input-group--full-width {
+  display: flex;
+  width: 100%;
+}
+.nexa-input-group__row {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+}
+.nexa-input-group__row > * {
+  position: relative;
+}
+.nexa-input-group__row > * + * {
+  margin-inline-start: -1px;
+}
+.nexa-input-group .nexa-input-group__row > .nexa-input {
+  display: flex;
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+}
+/* A dropdown next to a text field is as wide as its text. */
+.nexa-input-group .nexa-input-group__row > .nexa-select:not(:only-child) {
+  flex: 0 0 auto;
+}
+.nexa-input-group__row .nexa-input__control {
+  flex: 1;
+}
+/* What has the focus shows all of its line. */
+.nexa-input-group__row > :focus-within,
+.nexa-input-group__row > :focus-visible {
+  z-index: 1;
+}
+.nexa-input-group__row > :not(:first-child) > .nexa-input__control,
+.nexa-input-group__row > :is(.nexa-button, .nexa-input-group__text):not(:first-child) {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+.nexa-input-group__row > :not(:last-child) > .nexa-input__control,
+.nexa-input-group__row > :is(.nexa-button, .nexa-input-group__text):not(:last-child) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.nexa-input-group__row > .nexa-button {
+  flex-shrink: 0;
+}
+.nexa-input-group__row > .nexa-button--ghost {
+  border-color: var(--nexa-color-border-control);
+}
+.nexa-input-group__text {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--nexa-space-2);
+  min-height: var(--_height);
+  padding-inline: var(--nexa-space-3);
+  border: 1px solid var(--nexa-color-border-control);
+  border-radius: var(--nexa-radius-md);
+  background: var(--nexa-color-surface-muted);
+  color: color-mix(in srgb, var(--nexa-color-text-muted) 75%, var(--nexa-color-text));
+  font-size: var(--nexa-font-size-md);
+  white-space: nowrap;
+}
+.nexa-input-group--sm .nexa-input-group__text {
+  font-size: var(--nexa-font-size-sm);
+}
+.nexa-input-group--lg .nexa-input-group__text {
+  font-size: var(--nexa-font-size-lg);
+}
+.nexa-input-group__text > svg {
+  width: 1.125em;
+  height: 1.125em;
+}
+.nexa-input-group--filled .nexa-input-group__text {
+  border-color: var(--nexa-color-border-filled);
+  background: var(--nexa-color-secondary);
+  color: var(--nexa-color-secondary-contrast);
+}
+.nexa-input-group--invalid .nexa-input-group__text {
+  border-color: var(--nexa-color-danger);
+}
+.nexa-input-group--disabled .nexa-input-group__text {
+  opacity: 0.55;
+}

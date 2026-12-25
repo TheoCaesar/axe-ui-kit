@@ -1,0 +1,51 @@
+---
+title: Layout and text
+description: Stack, Row, Grid, Container, AspectRatio, Text, Heading and Highlight.
+group: Layout
+react: [Stack, Row, Grid, GridItem, Container, AspectRatio, Text, Heading, Highlight]
+angular: [NEXA_LAYOUT]
+angularApi: [NexaStack, NexaRow, NexaGrid, NexaGridItem, NexaContainer, NexaAspectRatio, NexaText, NexaHeading, NexaHighlight]
+keywords: [flex, spacing, gap, columns, typography, title, truncate, line clamp, mark, visually hidden, box]
+wide: true
+---
+
+Small helpers for the space between things. The gaps and sizes come from your theme.
+
+<span class="for-react">Each one takes `as` for another element: `<Stack as="ul">`.</span><span class="for-angular">They are attributes, so you choose the element: `<ul nexaStack>`. Some inputs have a longer name than in React, such as `alignItems` and `textSize`, because `align` and `size` already mean something in HTML.</span>
+
+## Examples
+
+### Columns that fit
+
+`minWidth` gives as many columns as fit. `columns` gives a number that you choose.
+
+<Example name="layout/grid" wide />
+
+### Next to each other, or below
+
+`stackBelow="sm"` puts them below each other in a small window.
+
+<Example name="layout/row" wide />
+
+### Text
+
+`lines` stops a text after so many lines. How a heading looks and its level are two different things: choose the level for the order of the
+page, and `size`<span class="for-react"></span><span class="for-angular"> (`textSize`)</span> for the looks.
+
+<Example name="layout/text" />
+
+### Found words
+
+<Example name="layout/highlight" />
+
+### A fixed shape
+
+<Example name="layout/ratio" />
+
+To hide something from the screen but not from screen readers, there is <span class="for-react">`VisuallyHidden`</span><span class="for-angular">`nexaVisuallyHidden`</span>, on the page of SkipLink.
+
+## Accessibility
+
+- Use one `<h1>` per page, and don't skip a level.
+- Keep the order in the code the same as on the screen. `row-reverse` changes only what you see.
+- Highlight uses `<mark>`, and works for capitals and accents: "cafe" finds "Café".

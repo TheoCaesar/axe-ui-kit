@@ -34,6 +34,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { Button, type ButtonProps } from "../button/button";
+import { FreshContext } from "../utils/fresh-context";
 import { mergeRefs } from "../utils/merge-refs";
 import { useControllableState } from "../utils/use-controllable-state";
 import { useRegistry } from "../utils/use-registry";
@@ -153,7 +154,12 @@ export interface DialogContentProps extends DialogOptions, Omit<HTMLAttributes<H
 export function DialogContent({ container, ...props }: DialogContentProps) {
   const { open } = useDialogContext("DialogContent");
   if (!open || typeof document === "undefined") return null;
-  return createPortal(<DialogPanel {...props} />, container ?? document.body);
+  return createPortal(
+    <FreshContext>
+      <DialogPanel {...props} />
+    </FreshContext>,
+    container ?? document.body,
+  );
 }
 
 /**

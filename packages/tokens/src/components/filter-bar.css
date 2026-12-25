@@ -1,0 +1,164 @@
+/*
+ * FilterBar styles. Class names come from @nexa-ui/core (getFilterBarClassName).
+ * The box is in surface.css.
+ */
+
+.nexa-filter-bar {
+  --_height: calc(2.25rem * var(--nexa-space-density, 1));
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexa-space-3);
+}
+.nexa-filter-bar--sm {
+  --_height: calc(2rem * var(--nexa-space-density, 1));
+}
+.nexa-filter-bar--lg {
+  --_height: calc(2.75rem * var(--nexa-space-density, 1));
+
+  font-size: var(--nexa-font-size-md);
+}
+.nexa-filter-bar:is(.nexa-surface--filled, .nexa-surface--elevated) {
+  --_pad: var(--nexa-space-3);
+}
+.nexa-filter-bar__views,
+.nexa-filter-bar__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nexa-space-2);
+}
+.nexa-filter-bar__search.nexa-input {
+  flex: 0 1 16rem;
+  min-width: min(12rem, 100%);
+}
+.nexa-filter-bar__search .nexa-input__control {
+  min-height: var(--_height);
+}
+
+.nexa-filter-bar__view,
+.nexa-filter-bar__edit,
+.nexa-filter-bar__remove,
+.nexa-filter-bar__add,
+.nexa-filter-bar__clear {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nexa-space-1);
+  min-height: var(--_height);
+  margin: 0;
+  padding: 0 var(--nexa-space-3);
+  border: 0;
+  border-radius: var(--nexa-radius-md);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--nexa-font-weight-medium);
+  cursor: pointer;
+}
+.nexa-filter-bar
+  :is(
+    .nexa-filter-bar__view,
+    .nexa-filter-bar__edit,
+    .nexa-filter-bar__remove,
+    .nexa-filter-bar__add,
+    .nexa-filter-bar__clear
+  ):focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 1px;
+}
+.nexa-filter-bar :is(.nexa-filter-bar__edit, .nexa-filter-bar__remove, .nexa-filter-bar__add) > svg {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Saved filters */
+.nexa-filter-bar__view {
+  min-height: calc(var(--_height) - 0.25rem);
+  border-radius: var(--nexa-radius-full);
+  color: var(--_quiet);
+}
+.nexa-filter-bar__view:hover {
+  background: var(--_hover);
+  color: var(--nexa-color-text);
+}
+.nexa-filter-bar__view[aria-pressed="true"] {
+  background: var(--nexa-color-primary-subtle);
+  color: var(--nexa-color-primary-text);
+}
+
+/* A filter: soft while it does nothing, coloured while it does. */
+.nexa-filter-bar__filter {
+  display: inline-flex;
+  max-width: 100%;
+  border-radius: var(--nexa-radius-md);
+  background: var(--nexa-color-surface-muted);
+}
+.nexa-filter-bar.nexa-surface--filled .nexa-filter-bar__filter {
+  background: var(--nexa-color-surface);
+}
+[data-nexa-theme="dark"] .nexa-filter-bar.nexa-surface--elevated .nexa-filter-bar__filter {
+  background: color-mix(in srgb, var(--nexa-color-text) 10%, transparent);
+}
+.nexa-filter-bar .nexa-filter-bar__filter[data-active] {
+  background: var(--nexa-color-primary-subtle);
+  color: var(--nexa-color-primary-text);
+}
+.nexa-filter-bar__edit {
+  min-width: 0;
+}
+.nexa-filter-bar__edit > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.nexa-filter-bar__edit:hover,
+.nexa-filter-bar__remove:hover,
+.nexa-filter-bar__edit[aria-expanded="true"] {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.nexa-filter-bar__edit:has(+ .nexa-filter-bar__remove) {
+  padding-inline-end: var(--nexa-space-2);
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.nexa-filter-bar__remove {
+  padding-inline: var(--nexa-space-2);
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+.nexa-filter-bar__add {
+  color: var(--_quiet);
+}
+.nexa-filter-bar__add:hover,
+.nexa-filter-bar__add[aria-expanded="true"] {
+  background: var(--_hover);
+  color: var(--nexa-color-text);
+}
+.nexa-filter-bar__clear {
+  padding-inline: var(--nexa-space-2);
+  color: var(--nexa-color-primary-text);
+}
+.nexa-filter-bar__clear:hover {
+  text-decoration: underline;
+}
+.nexa-filter-bar__count {
+  color: var(--_quiet);
+  font-variant-numeric: tabular-nums;
+}
+.nexa-filter-bar__end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nexa-space-2);
+  margin-inline-start: auto;
+}
+.nexa-filter-bar__end:empty {
+  display: none;
+}
+/* In the popover of a filter. */
+.nexa-filter-bar__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexa-space-3);
+}

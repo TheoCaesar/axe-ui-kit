@@ -20,6 +20,7 @@ import {
   type HTMLAttributes,
   type Ref,
 } from "react";
+import { ToolbarContext } from "../toolbar/context";
 import { mergeRefs } from "../utils/merge-refs";
 import { useControllableState } from "../utils/use-controllable-state";
 import { useLatest } from "../utils/use-latest";
@@ -123,16 +124,18 @@ export function ToggleGroup({
   const groupRef = useRef<HTMLDivElement>(null);
   const merged = useMemo(() => mergeRefs(groupRef, ref), [ref]);
   const latest = useLatest(options);
+  const inToolbar = useContext(ToolbarContext);
 
   useEffect(() => {
     const group = groupRef.current;
-    if (!group) return;
+    // In a Toolbar the arrow keys go through the whole bar.
+    if (!group || inToolbar) return;
     return attachToggleGroup(
       group,
       () => latest.current,
       () => getComputedStyle(group).direction === "rtl",
     );
-  }, [latest]);
+  }, [latest, inToolbar]);
 
   const context = useMemo(
     () => ({

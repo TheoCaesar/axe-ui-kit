@@ -1,0 +1,315 @@
+/*
+ * NotificationsPanel styles. Class names come from @nexa-ui/core
+ * (getNotificationsClassName). The box is in surface.css.
+ */
+
+.nexa-notifications {
+  --_px: var(--nexa-space-4);
+
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--nexa-notifications-width, 28rem);
+  max-height: var(--nexa-notifications-height, none);
+  padding: 0;
+  overflow: hidden;
+}
+.nexa-notifications--sm {
+  --_px: var(--nexa-space-3);
+}
+.nexa-notifications__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--nexa-space-1) var(--nexa-space-2);
+  padding: var(--nexa-space-4) var(--_px) var(--nexa-space-2);
+}
+.nexa-notifications__title {
+  margin: 0;
+  font-size: var(--nexa-font-size-lg);
+  font-weight: var(--nexa-font-weight-semibold);
+  line-height: 1.35;
+}
+.nexa-notifications__title:focus {
+  outline: none;
+}
+.nexa-notifications__all,
+.nexa-notifications__more {
+  margin: 0;
+  padding: var(--nexa-space-1) var(--nexa-space-2);
+  border: 0;
+  border-radius: var(--nexa-radius-sm);
+  background: none;
+  color: var(--nexa-color-primary-text);
+  font: inherit;
+  font-weight: var(--nexa-font-weight-medium);
+  cursor: pointer;
+}
+.nexa-notifications__all {
+  margin-inline-start: auto;
+}
+.nexa-notifications :is(.nexa-notifications__all, .nexa-notifications__more):hover {
+  background: var(--_hover);
+}
+.nexa-notifications button:focus-visible,
+.nexa-notifications a:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: 1px;
+}
+.nexa-notifications__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nexa-space-1);
+  padding: 0 var(--_px) var(--nexa-space-2);
+}
+.nexa-notifications__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nexa-space-1);
+  margin: 0;
+  padding: var(--nexa-space-1) var(--nexa-space-3);
+  border: 0;
+  border-radius: var(--nexa-radius-full);
+  background: none;
+  color: var(--_quiet);
+  font: inherit;
+  font-weight: var(--nexa-font-weight-medium);
+  cursor: pointer;
+}
+.nexa-notifications__tab:hover {
+  background: var(--_hover);
+  color: var(--nexa-color-text);
+}
+.nexa-notifications__tab[aria-pressed="true"] {
+  background: var(--nexa-color-primary-subtle);
+  color: var(--nexa-color-primary-text);
+}
+.nexa-notifications__tab-count {
+  font-variant-numeric: tabular-nums;
+}
+.nexa-notifications__body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding-bottom: var(--nexa-space-2);
+  overflow-y: auto;
+}
+.nexa-notifications__body:focus-visible {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: -2px;
+}
+.nexa-notifications__day-title {
+  margin: 0;
+  padding: var(--nexa-space-2) var(--_px) var(--nexa-space-1);
+  color: var(--_quiet);
+  font-size: var(--nexa-font-size-xs);
+  font-weight: var(--nexa-font-weight-semibold);
+}
+.nexa-notifications__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0;
+  padding: 0 calc(var(--_px) - var(--nexa-space-2));
+  list-style: none;
+}
+.nexa-notification {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--nexa-space-3);
+  margin: 0;
+  padding: var(--nexa-space-3) var(--nexa-space-2);
+  border-radius: var(--nexa-radius-md);
+}
+.nexa-notifications--sm .nexa-notification {
+  padding-block: var(--nexa-space-2);
+}
+/* New: a soft colour and a dot, so colour is not the only sign. */
+.nexa-notification[data-unread] {
+  background: color-mix(in srgb, var(--nexa-color-primary) 9%, transparent);
+}
+.nexa-notification:has(.nexa-notification__open:hover) {
+  background: var(--_hover);
+}
+.nexa-notification[data-unread]:has(.nexa-notification__open:hover) {
+  background: color-mix(in srgb, var(--nexa-color-primary) 15%, transparent);
+}
+.nexa-notification__media {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.nexa-notification__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--nexa-radius-full);
+  background: var(--nexa-color-surface);
+  color: var(--_quiet);
+}
+.nexa-notification__icon > svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.nexa-notification__icon--primary {
+  background: var(--nexa-color-primary-subtle);
+  color: var(--nexa-color-primary-text);
+}
+.nexa-notification__icon--accent {
+  background: var(--nexa-color-accent-subtle);
+  color: var(--nexa-color-accent-text);
+}
+.nexa-notification__icon--success {
+  background: var(--nexa-color-success-subtle);
+  color: var(--nexa-color-success-text);
+}
+.nexa-notification__icon--warning {
+  background: var(--nexa-color-warning-subtle);
+  color: var(--nexa-color-warning-text);
+}
+.nexa-notification__icon--danger {
+  background: var(--nexa-color-danger-subtle);
+  color: var(--nexa-color-danger-text);
+}
+.nexa-notification__icon--info {
+  background: var(--nexa-color-info-subtle);
+  color: var(--nexa-color-info-text);
+}
+.nexa-notification__main {
+  flex: 1;
+  min-width: 0;
+}
+.nexa-notification__title {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  overflow-wrap: anywhere;
+  text-align: start;
+  text-decoration: none;
+}
+.nexa-notification[data-unread] .nexa-notification__title {
+  font-weight: var(--nexa-font-weight-semibold);
+}
+.nexa-notification__open {
+  cursor: pointer;
+}
+/* The whole row can be pressed. */
+.nexa-notification__open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--nexa-radius-md);
+}
+.nexa-notification__open:focus-visible {
+  outline: none !important;
+}
+.nexa-notification__open:focus-visible::after {
+  outline: 2px solid var(--nexa-color-focus);
+  outline-offset: -2px;
+}
+.nexa-notification__description {
+  margin: 0;
+  color: var(--_quiet);
+  overflow-wrap: anywhere;
+}
+.nexa-notification__time {
+  color: var(--_quiet);
+  font-size: var(--nexa-font-size-xs);
+}
+.nexa-notification__actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--nexa-space-2);
+  margin-top: var(--nexa-space-2);
+}
+.nexa-notification__tools {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-shrink: 0;
+}
+.nexa-notification__tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--nexa-radius-sm);
+  background: none;
+  color: var(--_quiet);
+  cursor: pointer;
+}
+.nexa-notification__tool:hover {
+  background: var(--_hover);
+  color: var(--nexa-color-text);
+}
+.nexa-notification__tool > svg {
+  width: 1rem;
+  height: 1rem;
+}
+/* Filled is new, open is read. */
+.nexa-notification__dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 2px solid var(--nexa-color-border-hover);
+  border-radius: var(--nexa-radius-full);
+}
+.nexa-notification[data-unread] .nexa-notification__dot {
+  border-color: var(--nexa-color-primary);
+  background: var(--nexa-color-primary);
+}
+.nexa-notifications__loading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nexa-space-4);
+  padding: var(--nexa-space-3) var(--_px);
+}
+.nexa-notifications__loading-row {
+  display: flex;
+  gap: var(--nexa-space-3);
+}
+.nexa-notifications__loading-row > :last-child {
+  flex: 1;
+}
+.nexa-notifications__more {
+  display: block;
+  margin: var(--nexa-space-2) auto 0;
+}
+.nexa-notifications__footer {
+  padding: var(--nexa-space-3) var(--_px);
+  background: color-mix(in srgb, var(--nexa-color-text) 4%, transparent);
+}
+.nexa-notifications__footer:empty {
+  display: none;
+}
+
+/* The bell */
+.nexa-notifications-popover.nexa-popover {
+  width: 25rem;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--nexa-radius-lg);
+}
+.nexa-notifications-popover > .nexa-popover__body {
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+}
+.nexa-notifications-popover .nexa-notifications {
+  max-width: none;
+  max-height: min(34rem, calc(var(--nexa-available-height, 100vh) - 2px));
+  border-radius: 0;
+}
