@@ -1,4 +1,4 @@
-import { getFormattedCaret } from "@nexa-ui/core";
+import { cleanTyped, getFormattedCaret } from "@nexa-ui/core";
 import { useLayoutEffect, useMemo, useRef } from "react";
 import { Input, type InputProps } from "../input/input";
 import { mergeRefs } from "../utils/merge-refs";
@@ -37,8 +37,8 @@ export function FormattedInput({
       value={shown}
       onChange={(event) => {
         const field = event.target;
-        const next = clean(field.value);
         const deleting = (event.nativeEvent as InputEvent).inputType?.startsWith("delete") ?? false;
+        const next = cleanTyped(field.value, shown, clean, deleting);
         const at = getFormattedCaret(
           field.value,
           field.selectionStart ?? field.value.length,

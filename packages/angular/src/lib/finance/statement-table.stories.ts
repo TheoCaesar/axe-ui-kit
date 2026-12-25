@@ -16,6 +16,25 @@ type Story = StoryObj;
 
 export const Default: Story = {};
 export const SearchAndExport: Story = { args: { showSearch: true, showExport: true } };
+/** Everything of the DataTable: drag, pin and resize columns, filter on a period, and only the rows scroll. */
+export const AllOptions: Story = {
+  args: {
+    reorderable: true,
+    resizable: true,
+    pinnable: true,
+    columnMenu: true,
+    scrollBody: true,
+    showSearch: true,
+    showColumns: true,
+    showExport: true,
+    showTotals: true,
+  },
+};
+/** The date is pinned at the start and the balance at the end. Make the window small, and scroll sideways. */
+export const PinnedColumns: Story = {
+  args: { pinnable: true, columnMenu: true, state: { pinned: { start: ["date"], end: ["balance"] } } },
+};
+export const FiltersInARow: Story = { args: { filterDisplay: "row" } };
 export const OnlyTheTable: Story = { args: { hideSummary: true } };
 export const AnExtraColumn: Story = {
   args: {

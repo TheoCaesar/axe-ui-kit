@@ -11,7 +11,17 @@ wide: true
 
 It is a [DataTable](../data-table/), so people can sort, search and export. The balance is that of the moment of the payment, also when the rows are in another order. Payments that failed or were cancelled are left out.
 
+Every option of the DataTable works here too. People can filter on a period, on text and on an amount. `reorderable`, `resizable` and
+`pinnable` let them arrange the columns, `scrollBody` lets only the rows scroll, and `showTotals` adds up what is left after a filter. The
+totals above the table are always about the whole statement.
+
 ## Examples
+
+### Pin, drag and filter
+
+The date stays at the start and the balance at the end while the rest scrolls sideways.
+
+<Example name="statement-table/arrange" wide />
 
 ### A column of your own
 

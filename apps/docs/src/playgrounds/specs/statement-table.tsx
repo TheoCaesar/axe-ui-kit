@@ -1,10 +1,25 @@
 import { StatementTable } from "@nexa-ui/react";
 import { TRANSACTIONS } from "../../examples/finance-data";
-import { bool } from "../controls";
+import { bool, oneOf } from "../controls";
 import type { PlaygroundSpec } from "../playground";
 
 export default {
-  controls: { hideSummary: bool(), showSearch: bool(), showExport: bool(true), striped: bool() },
+  controls: {
+    hideSummary: bool(),
+    showSearch: bool(),
+    showExport: bool(true),
+    filterDisplay: oneOf(["popover", "row"], "popover"),
+    reorderable: bool(),
+    resizable: bool(),
+    pinnable: bool(),
+    columnMenu: bool(),
+    scrollBody: bool(),
+    showColumns: bool(),
+    showTotals: bool(),
+    groupable: bool(),
+    hideFilters: bool(),
+    striped: bool(),
+  },
   always: ["showExport"],
   wide: true,
   render: (props) => (

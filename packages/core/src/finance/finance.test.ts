@@ -11,6 +11,8 @@ import {
   checkTransfer,
   cleanAccountInput,
   cleanExpiry,
+  cleanTyped,
+  formatExpiry,
   createSessionTimer,
   formatCardNumber,
   formatMoney,
@@ -189,6 +191,14 @@ describe("cards", () => {
     expect(["0528", "05/28", "5/28", "05 / 2028", "528"].map(cleanExpiry)).toEqual(Array(5).fill("0528"));
     expect(cleanExpiry("1")).toBe("1");
     expect(cleanExpiry("12")).toBe("12");
+    expect(["1", "12", "05", "122"].map(formatExpiry)).toEqual(["1", "12/", "05/", "12/2"]);
+    // The slash is there already, but typing it is fine too.
+    expect([cleanExpiry("12//"), cleanExpiry("1/"), cleanExpiry("0/")]).toEqual(["12", "01", "0"]);
+    expect(cleanTyped("12", "12/", cleanExpiry, true)).toBe("1");
+    expect(cleanTyped("1/", "12/", cleanExpiry, true)).toBe("1");
+    expect(cleanTyped("1/", "1", cleanExpiry, false)).toBe("01");
+    expect(getFormattedCaret("12/", 3, "12/", true)).toBe(3);
+    expect(cleanTyped("12/2", "12/28", cleanExpiry, true)).toBe("122");
   });
   it("checks everything", () => {
     const now = new Date(2026, 11, 24);

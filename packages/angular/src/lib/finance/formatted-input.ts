@@ -10,7 +10,7 @@ import {
   output,
   viewChild,
 } from "@angular/core";
-import { getFormattedCaret, getInputClassName } from "@nexa-ui/core";
+import { cleanTyped, getFormattedCaret, getInputClassName } from "@nexa-ui/core";
 import { FIELD_FOOTER, FIELD_LABEL, NexaBoxField } from "../utils/field";
 
 /** A field that puts spaces in what you type, and keeps the cursor in its place. Only used inside the kit. */
@@ -72,9 +72,9 @@ export class NexaFormattedInput extends NexaBoxField {
   }
   protected onInput(event: Event): void {
     const field = this.input().nativeElement;
-    const next = this.clean()(field.value);
-    const text = this.format()(next);
     const deleting = (event as InputEvent).inputType?.startsWith("delete") ?? false;
+    const next = cleanTyped(field.value, this.shown(), this.clean(), deleting);
+    const text = this.format()(next);
     const at = getFormattedCaret(field.value, field.selectionStart ?? field.value.length, text, deleting);
     const show = () => {
       // Also when the value stays the same, such as after removing only a space.

@@ -14,6 +14,16 @@ import { Play } from "../play.ng";
     [hideSummary]="args().hideSummary"
     [showSearch]="args().showSearch"
     [showExport]="args().showExport"
+    [filterDisplay]="args().filterDisplay"
+    [reorderable]="args().reorderable"
+    [resizable]="args().resizable"
+    [pinnable]="args().pinnable"
+    [columnMenu]="args().columnMenu"
+    [scrollBody]="args().scrollBody"
+    [showColumns]="args().showColumns"
+    [showTotals]="args().showTotals"
+    [groupable]="args().groupable"
+    [hideFilters]="args().hideFilters"
     [striped]="args().striped"
   />`,
 })

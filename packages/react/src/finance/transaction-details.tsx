@@ -81,12 +81,13 @@ export function TransactionDetails({
           size="xl"
           smallCents
           sign={receipt ? "never" : "always"}
-          crossed={stopped}
+          color={stopped ? "muted" : "none"}
         />
         <span className="nexa-transaction-details__title">{one.title}</span>
         <Badge variant="subtle" color={TRANSACTION_STATUS_COLORS[status]}>
           {texts.statuses[status]}
         </Badge>
+        {stopped && <span className="nexa-transaction-details__note">{texts.notMoved}</span>}
       </div>
       <DescriptionList divided>
         <DescriptionItem label={texts.date}>

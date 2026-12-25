@@ -163,6 +163,9 @@
 .nexa-amount--negative {
   color: var(--nexa-color-danger-text);
 }
+.nexa-amount--muted {
+  color: color-mix(in srgb, var(--nexa-color-text-muted) 75%, var(--nexa-color-text));
+}
 .nexa-amount--small-cents .nexa-amount__fraction,
 .nexa-amount--small-cents .nexa-amount__symbol {
   font-size: 0.6em;
@@ -170,8 +173,17 @@
 .nexa-amount--small-cents .nexa-amount__fraction {
   vertical-align: 0.5em;
 }
+/* One straight line. `text-decoration` would jump up and down with the small cents. */
 .nexa-amount--crossed .nexa-amount__shown {
-  text-decoration: line-through;
+  position: relative;
+}
+.nexa-amount--crossed .nexa-amount__shown::after {
+  position: absolute;
+  inset: 54% -0.1em auto;
+  height: max(1px, 0.05em);
+  border-radius: var(--nexa-radius-full);
+  background: currentcolor;
+  content: "";
 }
 
 /* ---------- Currencies and exchange ---------- */
@@ -711,6 +723,10 @@
   font-size: var(--nexa-font-size-md);
   font-weight: var(--nexa-font-weight-medium);
 }
+.nexa-transaction-details__note {
+  color: var(--_quiet);
+  font-size: var(--nexa-font-size-sm);
+}
 .nexa-transaction-details__actions {
   display: flex;
   flex-wrap: wrap;
@@ -1038,6 +1054,9 @@
 /* An amount is longer than the numbers this ring was made for. */
 .nexa-spending__donut .nexa-chart__svg .nexa-chart__center-value {
   font-size: 20px;
+}
+.nexa-spending > .nexa-empty-state {
+  flex: 1;
 }
 .nexa-spending__donut {
   flex: 1 1 14rem;

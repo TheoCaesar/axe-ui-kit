@@ -3316,3 +3316,16 @@ pnpm docs:dev
 ```bash
 pnpm turbo run build test lint check-types build-storybook --concurrency=3
 ```
+
+## Step 100. Finance, after the second try-out
+
+- **CardFields:** the slash comes right after the second digit of the month. It came with the third digit, so people thought they had to
+  type it, and then nothing happened. Typing "/" works too: "5/" becomes "05/". Backspace after the slash takes the digit before it along,
+  because the slash alone would come back at once.
+- **SpendingBreakdown:** the empty state is in the middle.
+- **TransactionDetails and TransactionList:** a payment that failed or was cancelled has no line through the amount any more. The line
+  jumped up and down with the small cents, and made the number hard to read. The amount is grey now, with the badge, and the details say
+  "No money was moved." For this, Amount has `color="muted"`. `crossed` still exists, and draws one straight line.
+- **StatementTable** already was a DataTable, but Angular passed on only half of the options. Now both have all of them: drag, pin and
+  resize columns, only the rows scroll, a filter row, totals, groups and selection. The columns have filters: a period, text and amounts.
+  `hideFilters` takes them away.

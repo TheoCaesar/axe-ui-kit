@@ -132,8 +132,8 @@ export function formatMoney(value: number, format: MoneyFormat): string {
 
 export const AMOUNT_SIZES = ["inherit", "sm", "md", "lg", "xl"] as const;
 export type AmountSize = (typeof AMOUNT_SIZES)[number];
-export const AMOUNT_COLORS = ["none", "income", "both"] as const;
-/** "income" makes money that comes in green, as most banks do. "both" makes money that goes out red as well. */
+export const AMOUNT_COLORS = ["none", "income", "both", "muted"] as const;
+/** "income" makes money that comes in green, as most banks do. "both" makes money that goes out red as well. "muted" is grey, for money that didn't move. */
 export type AmountColor = (typeof AMOUNT_COLORS)[number];
 
 export interface AmountOptions {
@@ -143,7 +143,7 @@ export interface AmountOptions {
   smallCents?: boolean;
   /** Dots in place of the amount, for when somebody is looking over your shoulder. */
   hidden?: boolean;
-  /** A line through it, for a payment that was cancelled. */
+  /** A line through it, for an old price. For a payment that failed, `color="muted"` is easier to read. */
   crossed?: boolean;
 }
 export const AMOUNT_DEFAULTS: Required<AmountOptions> = {
@@ -173,11 +173,13 @@ export function getAmountView(
   const o = resolveOptions(AMOUNT_DEFAULTS, options);
   const rounded = roundMoney(value, format.currency);
   const tone =
-    o.hidden || o.color === "none" || rounded === 0
-      ? undefined
-      : rounded > 0
-        ? "positive"
-        : o.color === "both" && "negative";
+    o.color === "muted"
+      ? "muted"
+      : o.hidden || o.color === "none" || rounded === 0
+        ? undefined
+        : rounded > 0
+          ? "positive"
+          : o.color === "both" && "negative";
   return {
     className: cx(
       AMOUNT_CLASS,

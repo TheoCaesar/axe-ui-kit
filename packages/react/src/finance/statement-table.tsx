@@ -24,6 +24,8 @@ export interface StatementTableProps extends Omit<
   columns?: readonly DataTableColumnDef<StatementRow>[];
   /** Leaves out the totals above the table. */
   hideSummary?: boolean;
+  /** No filter buttons in the header. */
+  hideFilters?: boolean;
   statementLabels?: Partial<StatementLabels>;
   /** Texts of the table itself. */
   labels?: DataTableProps<StatementRow>["labels"];
@@ -31,7 +33,7 @@ export interface StatementTableProps extends Omit<
 
 /**
  * A bank statement: money in, money out, and the balance after each one. It is a DataTable, so it takes all options of
- * that one too.
+ * that one too: filters, columns to drag, pin or resize, rows that scroll, and so on.
  *
  *   <StatementTable transactions={december} openingBalance={1200} currency="EUR" showSearch showExport />
  */
@@ -41,6 +43,7 @@ export function StatementTable({
   currency,
   columns: extra,
   hideSummary,
+  hideFilters,
   statementLabels,
   locale,
   className,
@@ -55,8 +58,9 @@ export function StatementTable({
   );
   const columns = useMemo(() => {
     const [date, description, ...money] = getStatementColumns(currency, locale, statementLabels);
-    return [date!, description!, ...(extra ?? []), ...money];
-  }, [currency, locale, statementLabels, extra]);
+    const all = [date!, description!, ...(extra ?? []), ...money];
+    return hideFilters ? all.map((one) => ({ ...one, filter: undefined })) : all;
+  }, [currency, locale, statementLabels, extra, hideFilters]);
   const totals = [
     [texts.opening, statement.opening],
     [texts.moneyIn, statement.moneyIn],
@@ -79,6 +83,7 @@ export function StatementTable({
       )}
       <DataTable<StatementRow>
         getRowId={(row) => row.id}
+        getRowLabel={(row) => row.title}
         exportName="statement.csv"
         {...rest}
         aria-label={caption == null ? (ariaLabel ?? texts.title) : ariaLabel}

@@ -1,6 +1,6 @@
 import type { BadgeColor } from "../badge/badge";
 import { addDays, getToday, toISODate, type ISODate } from "../calendar/dates";
-import type { DataTableColumn } from "../data-table/types";
+import type { DataTableColumn, DataTableRange } from "../data-table/types";
 import type { ChartColor } from "../chart/types";
 import { addMoney, formatMoney } from "./money";
 
@@ -103,6 +103,8 @@ export interface TransactionLabels {
   status: string;
   reference: string;
   copyReference: string;
+  /** Below a payment that failed or was cancelled. */
+  notMoved: string;
 }
 export const TRANSACTION_LABELS: TransactionLabels = {
   today: "Today",
@@ -125,6 +127,7 @@ export const TRANSACTION_LABELS: TransactionLabels = {
   status: "Status",
   reference: "Reference",
   copyReference: "Copy the reference",
+  notMoved: "No money was moved.",
 };
 export const TRANSACTION_STATUS_COLORS: Record<TransactionStatus, BadgeColor> = {
   completed: "success",
@@ -296,6 +299,11 @@ export function getStatementColumns(
   const texts = { ...STATEMENT_LABELS, ...labels };
   const money = (value: unknown) =>
     typeof value === "number" ? formatMoney(value, { currency, locale }) : "";
+  const sum = (values: unknown[]) =>
+    addMoney(
+      values.filter((one): one is number => typeof one === "number"),
+      currency,
+    );
   return [
     {
       id: "date",
@@ -310,12 +318,20 @@ export function getStatementColumns(
       width: 130,
       minWidth: 120,
       searchable: false,
+      filter: "date",
+      filterFn: (value, filter) => {
+        const { min, max } = filter as DataTableRange;
+        const day = getTransactionDay(String(value));
+        return (!min || day >= String(min)) && (!max || day <= String(max));
+      },
     },
     {
       id: "description",
       header: texts.description,
       accessor: (row) => [row.title, row.description].filter(Boolean).join(", "),
       minWidth: 160,
+      filter: "text",
+      groupable: false,
     },
     {
       id: "out",
@@ -325,6 +341,9 @@ export function getStatementColumns(
       align: "end",
       width: 130,
       searchable: false,
+      filter: "number",
+      groupable: false,
+      aggregate: sum,
     },
     {
       id: "in",
@@ -334,6 +353,9 @@ export function getStatementColumns(
       align: "end",
       width: 130,
       searchable: false,
+      filter: "number",
+      groupable: false,
+      aggregate: sum,
     },
     {
       id: "balance",
@@ -343,6 +365,8 @@ export function getStatementColumns(
       align: "end",
       width: 140,
       searchable: false,
+      filter: "number",
+      groupable: false,
     },
   ];
 }

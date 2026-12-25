@@ -5,9 +5,12 @@ import {
   getStatementColumns,
   type DataTableColumn,
   type DataTableLabels,
+  type DataTablePaginationPosition,
+  type DataTableSelection,
   type DataTableSize,
   type DataTableState,
   type DataTableVariant,
+  type PaginationAlign,
   type StatementLabels,
   type StatementRow,
   type Transaction,
@@ -17,7 +20,8 @@ import { optionalNumber } from "../utils/floating";
 import { NexaAmount } from "./amount";
 
 /**
- * A bank statement: money in, money out, and the balance after each one. It is a DataTable, with the same options.
+ * A bank statement: money in, money out, and the balance after each one. It is a DataTable, with the same
+ * options: filters, columns to drag, pin or resize, rows that scroll, and so on.
  *
  *   <nexa-statement-table [transactions]="december" openingBalance="1200" currency="EUR" showSearch showExport />
  */
@@ -50,7 +54,25 @@ import { NexaAmount } from "./amount";
       [gridLines]="gridLines()"
       [hover]="hover()"
       [maxHeight]="maxHeight()"
+      [stickyHeader]="stickyHeader()"
+      [scrollBody]="scrollBody()"
+      [truncate]="truncate()"
       [sortable]="sortable()"
+      [multiSort]="multiSort()"
+      [resizable]="resizable()"
+      [reorderable]="reorderable()"
+      [pinnable]="pinnable()"
+      [hideable]="hideable()"
+      [groupable]="groupable()"
+      [selection]="selection()"
+      [isRowSelectable]="isRowSelectable()"
+      [getRowLabel]="getRowLabel()"
+      [getRowClassName]="getRowClassName()"
+      [filterDisplay]="filterDisplay()"
+      [virtual]="virtual()"
+      [showTotals]="showTotals()"
+      [paginationPosition]="paginationPosition()"
+      [paginationAlign]="paginationAlign()"
       [pagination]="pagination()"
       [pageSizeOptions]="pageSizeOptions()"
       [columnMenu]="columnMenu()"
@@ -76,6 +98,8 @@ export class NexaStatementTable {
   readonly columns = input<ReadonlyArray<DataTableColumn<StatementRow>>>([]);
   /** Leaves out the totals above the table. */
   readonly hideSummary = input(false, { transform: booleanAttribute });
+  /** No filter buttons in the header. */
+  readonly hideFilters = input(false, { transform: booleanAttribute });
   readonly statementLabels = input<Partial<StatementLabels>>();
   readonly locale = input<string>();
 
@@ -91,7 +115,32 @@ export class NexaStatementTable {
   readonly gridLines = input(false, { transform: booleanAttribute });
   readonly hover = input(true, { transform: booleanAttribute });
   readonly maxHeight = input<number | string>();
+  readonly stickyHeader = input(true, { transform: booleanAttribute });
+  /** Only the rows scroll. "parent" makes the table as high as the element around it. */
+  readonly scrollBody = input<boolean | "parent", unknown>(false, {
+    transform: (value) => (value === "parent" ? value : booleanAttribute(value)),
+  });
+  readonly truncate = input(false, { transform: booleanAttribute });
   readonly sortable = input(true, { transform: booleanAttribute });
+  readonly multiSort = input(true, { transform: booleanAttribute });
+  readonly resizable = input(false, { transform: booleanAttribute });
+  /** Drag headers to another place. */
+  readonly reorderable = input(false, { transform: booleanAttribute });
+  readonly pinnable = input(false, { transform: booleanAttribute });
+  readonly hideable = input(true, { transform: booleanAttribute });
+  /** Per day. */
+  readonly groupable = input(false, { transform: booleanAttribute });
+  readonly selection = input<DataTableSelection>();
+  readonly isRowSelectable = input<(row: StatementRow) => boolean>(() => true);
+  readonly getRowLabel = input<(row: StatementRow) => string>((row) => row.title);
+  readonly getRowClassName = input<(row: StatementRow) => string | undefined>();
+  /** Filters behind a button in the header, or always visible below it. */
+  readonly filterDisplay = input<"popover" | "row">();
+  readonly virtual = input(false, { transform: booleanAttribute });
+  /** A footer with all money in and out of the rows that match. */
+  readonly showTotals = input(false, { transform: booleanAttribute });
+  readonly paginationPosition = input<DataTablePaginationPosition>();
+  readonly paginationAlign = input<PaginationAlign>();
   readonly pagination = input(true, { transform: booleanAttribute });
   readonly pageSizeOptions = input<readonly number[]>([10, 25, 50, 100]);
   readonly columnMenu = input(false, { transform: booleanAttribute });
@@ -115,7 +164,8 @@ export class NexaStatementTable {
       this.locale(),
       this.statementLabels(),
     );
-    return [date!, description!, ...this.columns(), ...money];
+    const all = [date!, description!, ...this.columns(), ...money];
+    return this.hideFilters() ? all.map((one) => ({ ...one, filter: undefined })) : all;
   });
   protected readonly totals = computed(() => {
     const [texts, statement] = [this.texts(), this.statement()];

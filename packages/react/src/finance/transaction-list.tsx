@@ -153,8 +153,7 @@ export function TransactionList({
                         currency={one.currency}
                         locale={locale}
                         sign="always"
-                        color={one.status === "failed" || one.status === "cancelled" ? "none" : "income"}
-                        crossed={one.status === "failed" || one.status === "cancelled"}
+                        color={one.status === "failed" || one.status === "cancelled" ? "muted" : "income"}
                         hidden={hideAmounts}
                       />
                       {one.status && one.status !== "completed" && (

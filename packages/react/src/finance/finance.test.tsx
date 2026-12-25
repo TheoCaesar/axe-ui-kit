@@ -264,6 +264,24 @@ describe("transactions", () => {
     expect(within(table).queryByText(/Pixel Shop/)).toBeNull();
     expect(within(table).getByText("€555.00")).toBeTruthy();
   });
+  it("filters a statement on a period, and adds up what is left", () => {
+    const filters = { date: { min: "2026-12-24", max: "2026-12-24" } };
+    const statement = { transactions: TRANSACTIONS, openingBalance: 1535, currency: "EUR", locale: "en" };
+    const { container, rerender } = render(<StatementTable {...statement} showTotals state={{ filters }} />);
+    expect(container.querySelectorAll("tbody tr")).toHaveLength(2);
+    expect(container.querySelector("tfoot")?.textContent).toContain("€");
+    expect(button(/Filter.*Date/)).toBeTruthy();
+    rerender(<StatementTable {...statement} hideFilters />);
+    expect(screen.queryByRole("button", { name: /Filter/ })).toBeNull();
+  });
+  it("puts the slash in the date right after the month", () => {
+    render(<CardFields />);
+    const field = screen.getByLabelText("Expiry date") as HTMLInputElement;
+    fireEvent.change(field, { target: { value: "12" } });
+    expect(field.value).toBe("12/");
+    fireEvent.input(field, { target: { value: "12" }, inputType: "deleteContentBackward" });
+    expect(field.value).toBe("1");
+  });
 });
 
 describe("payments and safety", () => {

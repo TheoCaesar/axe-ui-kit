@@ -50,12 +50,15 @@ import { NexaTransactionIcon } from "./transaction-icon";
         [currency]="transaction().currency"
         [locale]="locale()"
         [sign]="receipt() ? 'never' : 'always'"
-        [crossed]="status() === 'failed' || status() === 'cancelled'"
+        [color]="stopped() ? 'muted' : 'none'"
       />
       <span class="nexa-transaction-details__title">{{ transaction().title }}</span>
       <span nexaBadge variant="subtle" [color]="statusColors[status()]">{{
         texts().statuses[status()]
       }}</span>
+      @if (stopped()) {
+        <span class="nexa-transaction-details__note">{{ texts().notMoved }}</span>
+      }
     </div>
     <dl nexaDescriptionList divided>
       <div nexaDescriptionItem [label]="texts().date">{{ date() }}</div>
@@ -103,6 +106,7 @@ export class NexaTransactionDetails extends NexaFinanceBox {
   protected readonly statusColors = TRANSACTION_STATUS_COLORS;
   protected readonly texts = computed(() => getTransactionLabels(this.labels()));
   protected readonly status = computed(() => this.transaction().status ?? "completed");
+  protected readonly stopped = computed(() => ["failed", "cancelled"].includes(this.status()));
   protected readonly date = computed(() => getTransactionDate(this.transaction().date, this.locale()));
   protected readonly category = computed(() => {
     const { category } = this.transaction();

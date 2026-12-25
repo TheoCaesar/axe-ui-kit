@@ -17,5 +17,7 @@
 
 BankCard has a second colour and an eye that shows the number, short amounts can have K or k, and long currency lists are in groups.
 
+StatementTable has every option of the DataTable, with filters on a period and on amounts.
+
 These are screens only. Your app and your server do the real payments and checks. `@nexa-ui/core` has the parts without a screen too, such
 as `formatMoney`, `getIbanProblem` and `calculateLoan`.

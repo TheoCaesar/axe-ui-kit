@@ -220,6 +220,31 @@ describe("accounts and cards", () => {
     show(NexaBankCard, { number: "4242", revealable: true });
     expect(root.querySelector("button")).toBeNull();
   });
+  it("puts the slash in the date right after the month", async () => {
+    show(NexaCardFields);
+    const field = root.querySelector<HTMLInputElement>('input[autocomplete="cc-exp"]')!;
+    const type = async (value: string, inputType: string) => {
+      field.value = value;
+      field.dispatchEvent(new InputEvent("input", { inputType, bubbles: true }));
+      await settle();
+    };
+    await type("12", "insertText");
+    expect(field.value).toBe("12/");
+    await type("12", "deleteContentBackward");
+    expect(field.value).toBe("1");
+  });
+  it("filters a statement on a period, and adds up what is left", () => {
+    show(NexaStatementTable, {
+      transactions: TRANSACTIONS,
+      openingBalance: 1535,
+      currency: "EUR",
+      locale: "en",
+      showTotals: true,
+      state: { filters: { date: { min: "2026-12-24", max: "2026-12-24" } } },
+    });
+    expect(root.querySelectorAll("tbody tr")).toHaveLength(2);
+    expect(root.querySelector("tfoot")?.textContent).toContain("€");
+  });
   it("turns a bank card around", () => {
     const card = show(NexaBankCard, { number: TEST_CARD, flippable: true });
     expect(root.getAttribute("aria-label")).toBe("Visa ending in 4242");

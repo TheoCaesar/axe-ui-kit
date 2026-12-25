@@ -50,8 +50,7 @@ export class NexaTransactionsEmpty {}
           [value]="one.amount"
           [currency]="one.currency"
           [locale]="locale()"
-          [color]="isStopped(one) ? 'none' : 'income'"
-          [crossed]="isStopped(one)"
+          [color]="isStopped(one) ? 'muted' : 'income'"
           [hideAmount]="hideAmounts()"
         />
         @if (getStatus(one); as status) {

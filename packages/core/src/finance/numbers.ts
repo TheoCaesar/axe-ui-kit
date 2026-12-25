@@ -197,15 +197,17 @@ export function formatCardNumber(number: string): string {
 /** "0528" becomes "05/28", and "5" becomes "05". */
 export const cleanExpiry = (text: string): string => {
   const [first = "", second] = text.split(/[/\s.-]+/);
-  const digits = second !== undefined && first.length === 1 ? `0${first}${second}` : text.replace(/\D/g, "");
+  const digits =
+    second !== undefined && /^[1-9]$/.test(first) ? `0${first}${second}` : text.replace(/\D/g, "");
   const padded = /^[2-9]/.test(digits) ? `0${digits}` : digits;
   // Browsers may fill in "05/2028".
   return padded.length === 6 && padded.slice(2, 4) === "20"
     ? padded.slice(0, 2) + padded.slice(4)
     : padded.slice(0, 4);
 };
+/** The slash comes right after the month, so nobody wonders if they have to type it. */
 export const formatExpiry = (value: string): string =>
-  value.length > 2 ? `${value.slice(0, 2)}/${value.slice(2)}` : value;
+  value.length >= 2 ? `${value.slice(0, 2)}/${value.slice(2)}` : value;
 export const getCvcLength = (number: string): number => {
   const network = getCardNetwork(number);
   return (network && NETWORKS[network].cvc) ?? 3;
@@ -292,13 +294,30 @@ export function getFormattedCaret(
   deleting: boolean,
   kept: RegExp = /[a-z0-9]/i,
 ): number {
-  if (caret >= typed.length && !deleting) return formatted.length;
+  if (caret >= typed.length) return formatted.length;
   let count = [...typed.slice(0, caret)].filter((char) => kept.test(char)).length;
   let at = 0;
   while (at < formatted.length && count > 0) if (kept.test(formatted[at++]!)) count--;
   // Typing goes on after the space, deleting stays before it.
   if (!deleting) while (at < formatted.length && !kept.test(formatted[at]!)) at++;
   return at;
+}
+
+/**
+ * What is typed, without the spaces and slashes. Removing a "/" at the end takes the digit before it along, because the
+ * "/" would come back at once.
+ */
+export function cleanTyped(
+  typed: string,
+  shown: string,
+  clean: (text: string) => string,
+  deleting: boolean,
+): string {
+  if (!deleting) return clean(typed);
+  const onlyTheSign = shown.length === typed.length + 1 && shown.startsWith(typed);
+  if (onlyTheSign && !/[a-z0-9]/i.test(shown.at(-1)!)) return clean(typed.slice(0, -1));
+  // "1/" is what is left of "12/", and not somebody who types January.
+  return clean(typed.replace(/[^a-z0-9]+$/i, ""));
 }
 
 // ---------- Hiding ----------
