@@ -11,7 +11,7 @@ import {
 } from "@nexa-ui/core";
 import { NexaPathIcon } from "../utils/icon";
 import { NexaAmount } from "./amount";
-import { NexaFinanceBox } from "./finance-base";
+import { NexaFinanceBox, optionalBoolean } from "./finance-base";
 
 /**
  * An account with its balance.
@@ -71,6 +71,8 @@ import { NexaFinanceBox } from "./finance-base";
           [value]="account().balance"
           [currency]="account().currency"
           [locale]="locale()"
+          [compact]="shortAmounts()"
+          [uppercase]="uppercase()"
           [hideAmount]="hideBalance()"
           [hiddenLabel]="hiddenLabel()"
         />
@@ -81,6 +83,8 @@ import { NexaFinanceBox } from "./finance-base";
               [value]="account().available"
               [currency]="account().currency"
               [locale]="locale()"
+              [compact]="shortAmounts()"
+              [uppercase]="uppercase()"
               [hideAmount]="hideBalance()"
               [hiddenLabel]="hiddenLabel()"
             />
@@ -97,6 +101,10 @@ export class NexaAccountCard extends NexaFinanceBox {
   /** Dots in place of the money. */
   readonly hideBalance = input(false, { transform: booleanAttribute });
   readonly hiddenLabel = input(AMOUNT_HIDDEN_LABEL);
+  /** €1.2K in place of €1,200. */
+  readonly shortAmounts = input(false, { transform: booleanAttribute });
+  /** Letter of a short amount: K and M, or with `false` k and m. Default: as the language writes it. */
+  readonly uppercase = input(undefined, { transform: optionalBoolean });
   /** Makes the whole card a button. Other buttons on it keep working. */
   readonly pressable = input(false, { transform: booleanAttribute });
   /** Makes the whole card a link. */

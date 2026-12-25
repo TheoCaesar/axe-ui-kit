@@ -10,6 +10,8 @@ export default {
     color: color(),
     elapsed: number(0, 0, 1, 0.05),
     compact: bool(),
+    shortAmounts: bool(),
+    uppercase: bool(true),
   },
   always: ["label", "spent", "limit"],
   wide: true,

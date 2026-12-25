@@ -26,6 +26,8 @@ export function BudgetBar({
   warnAt,
   elapsed,
   locale,
+  shortAmounts,
+  uppercase,
   label,
   icon,
   color,
@@ -36,7 +38,10 @@ export function BudgetBar({
   ...rest
 }: BudgetBarProps) {
   const id = useId();
-  const view = getBudget({ spent, limit, currency, warnAt, elapsed, locale }, labels);
+  const view = getBudget(
+    { spent, limit, currency, warnAt, elapsed, locale, shortAmounts, uppercase },
+    labels,
+  );
   return (
     <div
       {...rest}

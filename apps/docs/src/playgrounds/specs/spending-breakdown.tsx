@@ -9,6 +9,8 @@ export default {
     variant: oneOf(FINANCE_VARIANTS, "filled"),
     bordered: bool(),
     chart: oneOf(["donut", "bar", "none"], "donut"),
+    shortAmounts: bool(),
+    uppercase: bool(true),
   },
   wide: true,
   render: (props) => (

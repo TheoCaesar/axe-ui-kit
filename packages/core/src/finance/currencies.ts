@@ -41,12 +41,82 @@ export interface CurrencyOption extends ListboxOption {
   symbol: string;
 }
 
-/** Options for a Select or Combobox. You can search them by code, name, symbol and country. */
+export const CURRENCY_GROUPS = ["continent", "letter", "major", "none"] as const;
+/** "major" is: the eight that are traded most, and the others. */
+export type CurrencyGroup = (typeof CURRENCY_GROUPS)[number];
+export interface CurrencyGroupLabels {
+  africa: string;
+  asia: string;
+  europe: string;
+  northAmerica: string;
+  oceania: string;
+  southAmerica: string;
+  major: string;
+  other: string;
+}
+export const CURRENCY_GROUP_LABELS: CurrencyGroupLabels = {
+  africa: "Africa",
+  asia: "Asia",
+  europe: "Europe",
+  northAmerica: "North America",
+  oceania: "Oceania",
+  southAmerica: "South America",
+  major: "Major currencies",
+  other: "Other currencies",
+};
+/** A shorter list has no headings, unless you ask for them. */
+const GROUPED_FROM = 11;
+const MAJOR = ["USD", "EUR", "JPY", "GBP", "CHF", "CAD", "AUD", "NZD"];
+
+export const CONTINENTS = ["africa", "asia", "europe", "northAmerica", "oceania", "southAmerica"] as const;
+export type Continent = (typeof CONTINENTS)[number];
+/** The names are in our labels: Chrome doesn't know them, though `Intl.DisplayNames` should. */
+const CONTINENT_COUNTRIES: Record<Continent, string> = {
+  africa: "AO BF BI BJ BW CD CF CG CI CM CV DJ DZ EG ER ET GA GH GM GN GQ GW KE KM LR LS LY MA MG ML MR MU MW MZ NA NE NG RW SC SD SL SN SO SS ST SZ TD TG TN TZ UG ZA ZM ZW",
+  asia:
+    "AE AF AM AZ BD BH BN BT CN GE HK ID IL IN IQ IR JO JP KG KH KP KR KW KZ LA LB LK MM MN MO MV MY NP OM PH PK PS QA SA SG SY TH TJ TL TM TR TW UZ VN YE",
+  europe: "AL BA BG BY CH CZ DK EU FO GB GI HR HU IS LT LV MD MK NO PL RO RS RU SE UA",
+  northAmerica: "AG AI AW BB BM BS BZ CA CR CU CW DM DO GD GL GT HN HT JM KN KY LC MX NI PA PR SV SX TT US VC VG VI",
+  oceania: "AU CK FJ KI NC NR NZ PF PG SB TO TV VU WS",
+  southAmerica: "AR BO BR CL CO EC FK GY PE PY SR UY VE",
+}; // prettier-ignore
+/** Shared by several countries, so the first letters are not a country. */
+const SHARED_CONTINENT: Record<string, Continent> = { XPF: "oceania", XCD: "northAmerica" };
+
+/** Undefined when we don't know it. */
+export function getCurrencyContinent(currency: string): Continent | undefined {
+  const country = getCurrencyCountry(currency);
+  return (
+    SHARED_CONTINENT[currency] ??
+    CONTINENTS.find((one) => CONTINENT_COUNTRIES[one].split(" ").includes(country))
+  );
+}
+
+export interface CurrencyListOptions {
+  /** Default: "continent" for more than ten currencies, and else "none". */
+  groupBy?: CurrencyGroup;
+  labels?: Partial<CurrencyGroupLabels>;
+}
+
+/**
+ * Options for a Select or Combobox. You can search them by code, name, symbol, country and continent. In groups they
+ * are in the order of the alphabet, and without groups in your order.
+ */
 export function getCurrencyOptions(
   currencies: readonly string[] = COMMON_CURRENCIES,
   locale?: string,
+  { groupBy = currencies.length < GROUPED_FROM ? "none" : "continent", labels }: CurrencyListOptions = {},
 ): CurrencyOption[] {
-  return currencies.map((value) => {
+  const texts = { ...CURRENCY_GROUP_LABELS, ...labels };
+  const options = currencies.map((value) => {
+    const place = getCurrencyContinent(value);
+    const continent = place && texts[place];
+    const group = {
+      continent: continent ?? texts.other,
+      letter: value.slice(0, 1),
+      major: MAJOR.includes(value) ? texts.major : texts.other,
+      none: undefined,
+    }[groupBy];
     const country = getCurrencyCountry(value);
     const symbol = getCurrencySymbol(value, locale);
     return {
@@ -55,9 +125,16 @@ export function getCurrencyOptions(
       description: getCurrencyName(value, locale),
       country,
       symbol,
-      keywords: [getCurrencyName(value, locale), symbol, getCountryName(country, locale)],
+      group,
+      keywords: [getCurrencyName(value, locale), symbol, getCountryName(country, locale), continent ?? ""],
     };
   });
+  if (groupBy === "none") return options;
+  // What has no place of its own comes last, and the major ones come first.
+  const rank = ({ group }: CurrencyOption) => (group === texts.major ? 0 : group === texts.other ? 2 : 1);
+  return options.sort(
+    (a, b) => rank(a) - rank(b) || a.group!.localeCompare(b.group!, locale) || a.value.localeCompare(b.value),
+  );
 }
 
 /** What one unit is worth in the others, all from the same base: `{ EUR: 1, USD: 1.08, GBP: 0.85 }`. */

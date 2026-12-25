@@ -196,6 +196,30 @@ describe("accounts and cards", () => {
     expect(button("Daily account").getAttribute("aria-pressed")).toBe("true");
     expect(root.textContent).not.toContain("2,480");
   });
+  it("writes short amounts with a large or a small letter", () => {
+    const budget = {
+      label: "Rent",
+      spent: 1800,
+      limit: 2500,
+      currency: "EUR",
+      locale: "en",
+      shortAmounts: true,
+    };
+    show(NexaBudgetBar, { ...budget, uppercase: true });
+    expect(root.textContent).toContain("€1.8K");
+    show(NexaBudgetBar, { ...budget, uppercase: false });
+    expect(root.textContent).toContain("€1.8k");
+  });
+  it("shows the whole number of a card with the eye", () => {
+    show(NexaBankCard, { number: TEST_CARD, revealable: true, secondaryColor: "#f59e0b" });
+    click("Show the number");
+    expect(root.textContent).toContain("4242 4242 4242 4242");
+    click("Hide the number");
+    expect(root.textContent).not.toContain("4242 4242 4242 4242");
+    expect(root.className).toContain("nexa-bank-card--two-colors");
+    show(NexaBankCard, { number: "4242", revealable: true });
+    expect(root.querySelector("button")).toBeNull();
+  });
   it("turns a bank card around", () => {
     const card = show(NexaBankCard, { number: TEST_CARD, flippable: true });
     expect(root.getAttribute("aria-label")).toBe("Visa ending in 4242");

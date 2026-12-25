@@ -63,4 +63,4 @@ export const HideTheBalance: Story = {
     );
   },
 };
-export const Compact: Story = { args: { value: 1_250_000, compact: true, size: "lg" } };
+export const Compact: Story = { args: { value: 1_250_000, compact: true, uppercase: true, size: "lg" } };

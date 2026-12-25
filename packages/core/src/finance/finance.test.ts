@@ -1,5 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  getCurrencyContinent,
+  type CardNetwork,
+  type CurrencyGroup,
   EMPTY_CARD,
   EMPTY_TRANSFER,
   FLAG_COUNTRIES,
@@ -85,6 +88,31 @@ describe("money", () => {
     expect(getAmountView(5, eur, { color: "income" }).className).toContain("--positive");
     expect(getAmountView(-5, eur, { color: "income" }).className).not.toContain("--negative");
     expect(getAmountView(-5, eur, { color: "both" }).className).toContain("--negative");
+  });
+  it("writes the letter of a short amount large or small, but leaves words alone", () => {
+    const short = (value: number, uppercase?: boolean, locale = "en") =>
+      formatMoney(value, { currency: "EUR", locale, compact: true, uppercase });
+    expect(short(1_250_000, false)).toBe("€1.3m");
+    expect(short(3400, false)).toBe("€3.4k");
+    expect(short(3400, true)).toBe("€3.4K");
+    expect(short(1_250_000, true, "de")).toContain("Mio.");
+  });
+  it("puts currencies in groups when the list is long", () => {
+    const groups = (groupBy?: CurrencyGroup) => [
+      ...new Set(getCurrencyOptions(undefined, "en", { groupBy }).map((one) => one.group)),
+    ];
+    expect(groups()).toEqual(["Africa", "Asia", "Europe", "North America", "Oceania", "South America"]);
+    expect(groups("major")).toEqual(["Major currencies", "Other currencies"]);
+    expect(groups("letter").slice(0, 3)).toEqual(["A", "B", "C"]);
+    expect(groups("none")).toEqual([undefined]);
+    expect(getCurrencyOptions(["USD", "EUR"], "en").map((one) => one.value)).toEqual(["USD", "EUR"]);
+    expect(getCurrencyOptions(["KES"], "en")[0]!.keywords).toContain("Africa");
+    expect(getCurrencyContinent("XOF")).toBe("africa");
+    const dutch = getCurrencyOptions(["EUR"], "nl", { groupBy: "continent", labels: { europe: "Europa" } });
+    expect(dutch[0]!.group).toBe("Europa");
+  });
+  it("draws a card with a network it doesn't know", () => {
+    expect(getBankCard({ number: "4242", network: "0" as CardNetwork }).label).toBe("Card ending in 4242");
   });
   it("knows the currencies and goes through the base for a rate", () => {
     const [euro, franc] = getCurrencyOptions(["EUR", "XOF"], "en");

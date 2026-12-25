@@ -3288,3 +3288,31 @@ pnpm storybook:react
 pnpm storybook:angular
 pnpm docs:dev
 ```
+
+## Step 99. Finance, after the first try-out
+
+**Two bugs in BankCard:**
+
+- Choosing a network made the card disappear. The controls listed the places in the list ("0", "1") and not the names ("visa"), because
+  `CARD_NETWORKS` became a list later on. The controls are right now, and a card with a network it doesn't know is drawn without a name,
+  in place of breaking the page.
+- A frozen card disappeared when it was turned around. A CSS `filter` makes an element flat, and a flat card has no back. The filter is on
+  the two sides now, and not on the box that turns.
+- With all networks to choose from, "American Express" ran over the date. A name of two words takes two lines now.
+
+**New:**
+
+- BankCard: `revealable` puts an eye next to the number. It appears when you point at the number or reach it with the keyboard, and it is
+  always there on a touch screen. `revealed` can be controlled from outside.
+- BankCard: `secondaryColor` is for the other parts of a design: the end of the gradient, the glow, the waves, the stripe, the band, and a
+  line at the bottom of the other designs. What stands on it gets its own black or white.
+- `uppercase` decides about K and M, or k and m, in short amounts. It is on Amount (with `compact`), and on AccountCard, BudgetBar and
+  SpendingBreakdown (with the new `shortAmounts`). Lists, receipts and forms always show the exact amount.
+- CurrencyPicker: `groupBy` is "continent", "letter", "major" or "none". More than ten currencies are grouped by continent by themselves.
+  Chrome doesn't know the names of continents, so those are in `groupLabels`, and you can translate them there. AmountInput and ExchangeConverter have `groupCurrencies`.
+
+**Check:**
+
+```bash
+pnpm turbo run build test lint check-types build-storybook --concurrency=3
+```

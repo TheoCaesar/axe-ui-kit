@@ -14,6 +14,8 @@ import { Play } from "../play.ng";
     [color]="args().color"
     [elapsed]="args().elapsed"
     [compact]="args().compact"
+    [shortAmounts]="args().shortAmounts"
+    [uppercase]="args().uppercase"
   />`,
 })
 export default class PlayBudgetBar extends Play {}

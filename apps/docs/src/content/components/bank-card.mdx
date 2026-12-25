@@ -18,6 +18,21 @@ Give it only the last four digits when you can. The name of the network is plain
 
 <Example name="bank-card/designs" wide />
 
+### Two colours
+
+`secondaryColor` is for the other parts: the end of the gradient, the glow of the aurora, the waves, the stripe and the band. The other
+designs get a line at the bottom. What stands on it gets its own black or white.
+
+<Example name="bank-card/two-colors" wide />
+
+### Show the whole number
+
+With `revealable` an eye appears when people point at the number. On a phone it is always there. It needs the whole number, so only give
+it to people who may see it. To load the number first, or to ask for a code, use `revealed` with
+<span class="for-react">`onRevealedChange`</span><span class="for-angular">`(revealedChange)`</span>.
+
+<Example name="bank-card/reveal" />
+
 ### Freeze
 
 <Example name="bank-card/freeze" />
@@ -25,5 +40,6 @@ Give it only the last four digits when you can. The name of the network is plain
 ## Accessibility
 
 - Screen readers hear "Visa ending in 4242", and that it is frozen.
+- The eye has a name, and you can reach it with the keyboard.
 - The side you don't see is hidden from screen readers too.
 - With reduced motion the card doesn't turn, but changes at once.

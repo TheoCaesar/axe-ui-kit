@@ -56,4 +56,4 @@ export const HideTheBalance: Story = {
     template: `<div style="display: grid; gap: 16px"><nexa-amount ${bind(args)} [hideAmount]="hide" /><nexa-switch [(checked)]="hide">Hide my balance</nexa-switch></div>`,
   }),
 };
-export const Compact: Story = { args: { value: 1_250_000, compact: true, size: "lg" } };
+export const Compact: Story = { args: { value: 1_250_000, compact: true, uppercase: true, size: "lg" } };

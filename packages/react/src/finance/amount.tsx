@@ -29,6 +29,7 @@ export function Amount({
   sign,
   decimals,
   compact,
+  uppercase,
   currencyDisplay,
   size,
   color,
@@ -41,7 +42,7 @@ export function Amount({
 }: AmountProps) {
   const view = getAmountView(
     value,
-    { currency, locale, sign, decimals, compact, currencyDisplay },
+    { currency, locale, sign, decimals, compact, uppercase, currencyDisplay },
     { size, color, smallCents, hidden, crossed },
     hiddenLabel,
   );

@@ -25,6 +25,10 @@ export interface BankCardProps
   logo?: ReactNode;
   hideChip?: boolean;
   hideContactless?: boolean;
+  /** An eye next to the number, that shows the whole number. You see it when you point at the number. */
+  revealable?: boolean;
+  defaultRevealed?: boolean;
+  onRevealedChange?: (revealed: boolean) => void;
   /** A button on the card that turns it around. */
   flippable?: boolean;
   defaultFlipped?: boolean;
@@ -42,11 +46,15 @@ export function BankCard({
   number,
   expiry,
   network,
-  revealed,
+  revealed: revealedProp,
+  defaultRevealed = false,
+  onRevealedChange,
+  revealable,
   cvc,
   design,
   size,
   color,
+  secondaryColor,
   frozen,
   bordered,
   holder,
@@ -69,9 +77,14 @@ export function BankCard({
     defaultValue: defaultFlipped,
     onChange: onFlippedChange,
   });
+  const [revealed, setRevealed] = useControllableState({
+    value: revealedProp,
+    defaultValue: defaultRevealed,
+    onChange: onRevealedChange,
+  });
   const view = getBankCard(
     { number, expiry, network, revealed, cvc },
-    { design, size, color, frozen, flipped, bordered },
+    { design, size, color, secondaryColor, frozen, flipped, bordered },
     labels,
   );
   const mark = logo ?? <span className="nexa-bank-card__network">{view.networkName}</span>;
@@ -81,7 +94,13 @@ export function BankCard({
       aria-label={view.label}
       {...rest}
       className={cx(view.className, className)}
-      style={{ ...(color ? { "--nexa-bank-card-color": color } : {}), ...style } as CSSProperties}
+      style={
+        {
+          ...(color ? { "--nexa-bank-card-color": color } : {}),
+          ...(secondaryColor ? { "--nexa-bank-card-secondary": secondaryColor } : {}),
+          ...style,
+        } as CSSProperties
+      }
     >
       <div className="nexa-bank-card__inner">
         <div className="nexa-bank-card__face nexa-bank-card__front" aria-hidden={flipped || undefined}>
@@ -97,8 +116,18 @@ export function BankCard({
               </span>
             )}
           </div>
-          <div className="nexa-bank-card__number" aria-hidden="true">
-            {view.number}
+          <div className="nexa-bank-card__number">
+            <span aria-hidden="true">{view.number}</span>
+            {revealable && view.canReveal && (
+              <button
+                type="button"
+                className="nexa-bank-card__reveal"
+                aria-label={view.revealLabel}
+                onClick={() => setRevealed(!revealed)}
+              >
+                <PathIcon d={view.revealIconPath} />
+              </button>
+            )}
           </div>
           <div className="nexa-bank-card__bottom">
             {holder && (

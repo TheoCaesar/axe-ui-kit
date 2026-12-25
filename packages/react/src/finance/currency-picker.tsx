@@ -1,4 +1,11 @@
-import { COMMON_CURRENCIES, cx, getCurrencyOptions, type CurrencyOption } from "@nexa-ui/core";
+import {
+  COMMON_CURRENCIES,
+  cx,
+  getCurrencyOptions,
+  type CurrencyGroup,
+  type CurrencyGroupLabels,
+  type CurrencyOption,
+} from "@nexa-ui/core";
 import { useMemo } from "react";
 import { Combobox, type ComboboxProps } from "../combobox/combobox";
 import { Select, type SelectProps } from "../select/select";
@@ -18,6 +25,10 @@ export interface CurrencyPickerProps extends Shared<ComboboxProps<CurrencyOption
   onValueChange?: (value: string | null) => void;
   /** Such as "nl". Default: the language of the browser. */
   locale?: string;
+  /** Headings in the list. Default: "continent" for more than ten currencies, and else "none". */
+  groupBy?: CurrencyGroup;
+  /** Other words for the headings, such as `{ europe: "Europa" }`. */
+  groupLabels?: Partial<CurrencyGroupLabels>;
   /** No flags. */
   hideFlags?: boolean;
 }
@@ -43,11 +54,16 @@ export function CurrencyPicker({
   defaultValue = null,
   onValueChange,
   locale,
+  groupBy,
+  groupLabels,
   hideFlags,
   className,
   ...rest
 }: CurrencyPickerProps) {
-  const options = useMemo(() => getCurrencyOptions(currencies, locale), [currencies, locale]);
+  const options = useMemo(
+    () => getCurrencyOptions(currencies, locale, { groupBy, labels: groupLabels }),
+    [currencies, locale, groupBy, groupLabels],
+  );
   const [value, setValue] = useControllableState<string | null>({
     value: valueProp,
     defaultValue,
@@ -71,16 +87,21 @@ export function CurrencyPicker({
 export function CompactCurrencyPicker({
   currencies,
   locale,
+  groupBy,
   value,
   onValueChange,
   ...rest
 }: Pick<SelectProps, "size" | "disabled" | "readOnly" | "aria-label"> & {
   currencies: readonly string[];
   locale?: string;
+  groupBy?: CurrencyGroup;
   value: string;
   onValueChange: (value: string) => void;
 }) {
-  const options = useMemo(() => getCurrencyOptions(currencies, locale), [currencies, locale]);
+  const options = useMemo(
+    () => getCurrencyOptions(currencies, locale, { groupBy }),
+    [currencies, locale, groupBy],
+  );
   return (
     <Select<CurrencyOption>
       {...rest}

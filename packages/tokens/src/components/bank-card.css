@@ -19,6 +19,11 @@
   --_step: calc(l + (0.5 - l) * 0.35 * clamp(0, (0.03 - c) * 1000, 1));
   --_second: oklch(from var(--_card) var(--_step) c calc(h + 45));
   --_art: none;
+  /* Patterns start at the end of a line of text: right, or left in a language that goes from right to left. */
+  --_end: 100%;
+  --_start: 0%;
+  --_turn: 1;
+  --_edge: linear-gradient(#0000, #0000);
 
   container-type: inline-size;
   position: relative;
@@ -55,7 +60,7 @@
   padding: 1.25em;
   overflow: hidden;
   border-radius: 0.9em;
-  background: var(--_art), var(--_card);
+  background: var(--_edge), var(--_art), var(--_card);
   color: var(--_on);
   font-size: 5cqi;
   line-height: 1.3;
@@ -130,6 +135,10 @@
   height: 1.5em;
 }
 .nexa-bank-card__number {
+  display: flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.4em;
   direction: ltr;
   margin-bottom: 0.5em;
   font-size: 1.2em;
@@ -139,8 +148,47 @@
   text-align: start;
   white-space: nowrap;
 }
+/* The eye comes on the other side, so the number stays at the edge. */
 [dir="rtl"] .nexa-bank-card__number {
-  text-align: end;
+  flex-direction: row-reverse;
+}
+/* It takes no room above and below, so the card looks the same with and without it. */
+.nexa-bank-card__reveal {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-block: -0.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--nexa-radius-full);
+  background: color-mix(in srgb, currentcolor 18%, transparent);
+  color: inherit;
+  cursor: pointer;
+}
+.nexa-bank-card__reveal:hover {
+  background: color-mix(in srgb, currentcolor 32%, transparent);
+}
+.nexa-bank-card__reveal:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+}
+.nexa-bank-card__reveal svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+/* Only with a mouse. A finger can't point, so there it is always visible. */
+@media (hover: hover) {
+  .nexa-bank-card__reveal {
+    opacity: 0;
+    transition: opacity 150ms var(--nexa-motion-easing);
+  }
+  .nexa-bank-card__number:hover .nexa-bank-card__reveal,
+  .nexa-bank-card__reveal:focus-visible {
+    opacity: 1;
+  }
 }
 .nexa-bank-card__bottom {
   display: flex;
@@ -170,6 +218,10 @@
   height: 1.8em;
 }
 .nexa-bank-card__network {
+  /* "American Express" takes two lines, and the second one goes up, so nothing else moves. */
+  width: min-content;
+  margin-block-start: -1em;
+  text-align: end;
   font-size: 1.25em;
   font-style: italic;
   font-weight: 800;
@@ -230,7 +282,8 @@
 }
 
 /* Blocked for now */
-.nexa-bank-card--frozen .nexa-bank-card__inner {
+/* Not on the inner box: a filter there makes it flat, and then the back is gone. */
+.nexa-bank-card--frozen .nexa-bank-card__face {
   filter: grayscale(0.85) opacity(0.55);
 }
 .nexa-bank-card__frozen {
@@ -319,6 +372,78 @@
 }
 .nexa-bank-card--band {
   --_art: linear-gradient(#0000 60%, color-mix(in srgb, var(--_on) 16%, #0000) 60%);
+}
+
+/* A second colour. What stands on it gets its own black or white. */
+[dir="rtl"] .nexa-bank-card--two-colors {
+  --_end: 0%;
+  --_start: 100%;
+  --_turn: -1;
+}
+.nexa-bank-card--two-colors {
+  --_second: var(--nexa-bank-card-secondary);
+  --_on-second: oklch(from var(--nexa-bank-card-secondary) clamp(0.16, (0.62 - l) * 1000, 1) 0 h);
+  --_edge: linear-gradient(to top, var(--_second) 0.7em, #0000 0.7em);
+}
+.nexa-bank-card--two-colors:is(
+  .nexa-bank-card--gradient,
+  .nexa-bank-card--aurora,
+  .nexa-bank-card--waves,
+  .nexa-bank-card--stripe,
+  .nexa-bank-card--band
+) {
+  --_edge: linear-gradient(#0000, #0000);
+}
+.nexa-bank-card--two-colors.nexa-bank-card--gradient {
+  --_art: linear-gradient(calc(45deg * var(--_turn)), var(--_card) 56%, var(--_second) 82%);
+}
+.nexa-bank-card--two-colors.nexa-bank-card--aurora {
+  --_art:
+    radial-gradient(65% 95% at var(--_end) 0%, var(--_second) 25%, #0000),
+    radial-gradient(70% 90% at var(--_start) 100%, color-mix(in oklab, var(--_second) 45%, #0000), #0000);
+}
+.nexa-bank-card--two-colors.nexa-bank-card--waves {
+  --_art:
+    radial-gradient(circle at var(--_end) 115%, var(--_second) 0 28%, #0000 28.4%),
+    radial-gradient(
+      circle at var(--_end) 115%,
+      color-mix(in srgb, var(--_second) 35%, #0000) 0 41%,
+      #0000 41.4%
+    ),
+    radial-gradient(
+      circle at var(--_end) 115%,
+      color-mix(in srgb, var(--_second) 16%, #0000) 0 55%,
+      #0000 55.4%
+    );
+}
+.nexa-bank-card--two-colors.nexa-bank-card--stripe {
+  --_art: linear-gradient(calc(90deg * var(--_turn)), #0000 72%, var(--_second) 72%);
+}
+.nexa-bank-card--two-colors.nexa-bank-card--band {
+  --_art: linear-gradient(#0000 60%, var(--_second) 60%);
+}
+.nexa-bank-card--two-colors:is(.nexa-bank-card--waves, .nexa-bank-card--stripe) .nexa-bank-card__mark,
+.nexa-bank-card--two-colors:is(.nexa-bank-card--gradient, .nexa-bank-card--aurora, .nexa-bank-card--stripe)
+  .nexa-bank-card__kind,
+.nexa-bank-card--two-colors.nexa-bank-card--band
+  :is(.nexa-bank-card__front .nexa-bank-card__number, .nexa-bank-card__bottom) {
+  color: var(--_on-second);
+}
+.nexa-bank-card--two-colors:is(.nexa-bank-card--gradient, .nexa-bank-card--aurora, .nexa-bank-card--stripe)
+  .nexa-bank-card__flip {
+  --_on: var(--_on-second);
+}
+/* The eye can stand on the edge of two colours, so it brings its own. */
+.nexa-bank-card--two-colors .nexa-bank-card__reveal {
+  background: color-mix(in srgb, var(--_on) 18%, var(--_card));
+  color: var(--_on);
+}
+/* These colours leave less room for the name. */
+.nexa-bank-card--two-colors.nexa-bank-card--waves .nexa-bank-card__network {
+  font-size: 1em;
+}
+.nexa-bank-card--two-colors.nexa-bank-card--stripe .nexa-bank-card__network {
+  font-size: 0.85em;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -451,14 +451,19 @@ export interface BudgetInput {
   /** How much of the week or month is over, from 0 to 1. Shows a mark to compare with. */
   elapsed?: number;
   locale?: string;
+  /** €1.2K in place of €1,200. */
+  shortAmounts?: boolean;
+  /** Letter of a short amount: K and M, or with `false` k and m. */
+  uppercase?: boolean;
 }
 export function getBudget(input: BudgetInput, labels: Partial<BudgetLabels> = {}) {
-  const { spent, limit, currency, warnAt = 0.8, elapsed, locale } = input;
+  const { spent, limit, currency, warnAt = 0.8, elapsed, locale, shortAmounts, uppercase } = input;
   const texts = { ...BUDGET_LABELS, ...labels };
   const part = limit > 0 ? spent / limit : spent > 0 ? Infinity : 0;
   const state: BudgetState = part > 1 ? "over" : part >= warnAt ? "near" : "ok";
   const left = addMoney([limit, -spent], currency);
-  const money = (value: number) => formatMoney(value, { currency, locale, decimals: "auto" });
+  const money = (value: number) =>
+    formatMoney(value, { currency, locale, decimals: "auto", compact: shortAmounts, uppercase });
   const status = left < 0 ? texts.over(money(-left)) : texts.left(money(left));
   const passed =
     elapsed === undefined

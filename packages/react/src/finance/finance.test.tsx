@@ -117,6 +117,45 @@ describe("accounts and cards", () => {
     expect(onSelect).toHaveBeenCalledOnce();
     expect(document.body.textContent).not.toContain("2,480");
   });
+  it("writes short amounts with a large or a small letter", () => {
+    const budget = {
+      label: "Rent",
+      spent: 1800,
+      limit: 2500,
+      currency: "EUR",
+      locale: "en",
+      shortAmounts: true,
+    };
+    const { container, rerender } = render(<BudgetBar {...budget} uppercase />);
+    expect(container.textContent).toContain("€1.8K");
+    rerender(<BudgetBar {...budget} uppercase={false} />);
+    expect(container.textContent).toContain("€1.8k");
+    const items = [{ category: "travel", amount: 3400 }];
+    rerender(
+      <SpendingBreakdown
+        label="Spent"
+        items={items}
+        currency="EUR"
+        locale="en"
+        shortAmounts
+        uppercase={false}
+      />,
+    );
+    expect(container.textContent).toContain("€3.4k");
+  });
+  it("shows the whole number of a card with the eye", () => {
+    const onRevealedChange = vi.fn();
+    const { rerender } = render(
+      <BankCard number={TEST_CARD} revealable onRevealedChange={onRevealedChange} />,
+    );
+    fireEvent.click(button("Show the number"));
+    expect(onRevealedChange).toHaveBeenCalledWith(true);
+    expect(screen.getByText("4242 4242 4242 4242")).toBeTruthy();
+    fireEvent.click(button("Hide the number"));
+    expect(screen.queryByText("4242 4242 4242 4242")).toBeNull();
+    rerender(<BankCard number="4242" revealable />);
+    expect(screen.queryByRole("button")).toBeNull();
+  });
   it("turns a bank card around", () => {
     const { container } = render(<BankCard number={TEST_CARD} flippable />);
     expect(screen.getByRole("group", { name: "Visa ending in 4242" })).toBeTruthy();

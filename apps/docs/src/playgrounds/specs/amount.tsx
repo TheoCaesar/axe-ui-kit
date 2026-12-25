@@ -13,6 +13,7 @@ export default {
     color: oneOf(AMOUNT_COLORS, "none"),
     smallCents: bool(),
     compact: bool(),
+    uppercase: bool(true),
     hidden: bool(false, "hideAmount"),
     crossed: bool(),
   },

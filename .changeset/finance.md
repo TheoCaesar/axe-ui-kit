@@ -15,5 +15,7 @@
 - Compliance: IdentityCheck, TermsAcceptance, ApprovalTrail.
 - Insights: SpendingBreakdown, BudgetBar, LoanCalculator, Sparkline, RateTicker.
 
+BankCard has a second colour and an eye that shows the number, short amounts can have K or k, and long currency lists are in groups.
+
 These are screens only. Your app and your server do the real payments and checks. `@nexa-ui/core` has the parts without a screen too, such
 as `formatMoney`, `getIbanProblem` and `calculateLoan`.

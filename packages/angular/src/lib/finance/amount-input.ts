@@ -1,5 +1,11 @@
 import { Component, computed, input, model, viewChild } from "@angular/core";
-import { formatMoney, getCurrencyDecimals, getCurrencyOptions, getCurrencySymbol } from "@nexa-ui/core";
+import {
+  formatMoney,
+  getCurrencyDecimals,
+  getCurrencyOptions,
+  getCurrencySymbol,
+  type CurrencyGroup,
+} from "@nexa-ui/core";
 import { NexaOption } from "../listbox/listbox";
 import { NexaNumberInput } from "../number-input/number-input";
 import { NexaSelect, NexaSelectValue } from "../select/select";
@@ -72,6 +78,8 @@ export class NexaAmountInput extends NexaWrappedField {
   readonly currency = model("EUR");
   /** Lets people choose one of these in the field. */
   readonly currencies = input<readonly string[]>();
+  /** Headings in the list. Default: "continent" for more than ten currencies, and else "none". */
+  readonly groupCurrencies = input<CurrencyGroup>();
   /** What can be spent. Shown below the field, and more than this is an error. */
   readonly available = input(undefined, { transform: optionalNumber });
   /** Text before that amount. */
@@ -91,7 +99,9 @@ export class NexaAmountInput extends NexaWrappedField {
   private readonly inner = viewChild.required(NexaNumberInput);
   protected readonly decimals = computed(() => getCurrencyDecimals(this.currency()));
   protected readonly symbol = computed(() => getCurrencySymbol(this.currency(), this.locale()));
-  protected readonly options = computed(() => getCurrencyOptions(this.currencies() ?? [], this.locale()));
+  protected readonly options = computed(() =>
+    getCurrencyOptions(this.currencies() ?? [], this.locale(), { groupBy: this.groupCurrencies() }),
+  );
   protected readonly tooMuch = computed(() => {
     const [value, available] = [this.value(), this.available()];
     return available !== undefined && value !== null && value > available;

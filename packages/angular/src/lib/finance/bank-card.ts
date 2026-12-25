@@ -44,6 +44,7 @@ export class NexaBankCardLogo {
     "[class]": "view().className",
     "[attr.aria-label]": "view().label",
     "[style.--nexa-bank-card-color]": "color() || null",
+    "[style.--nexa-bank-card-secondary]": "secondaryColor() || null",
   },
   template: `
     <ng-template #mark>
@@ -71,7 +72,19 @@ export class NexaBankCardLogo {
             <span class="nexa-bank-card__contactless"><svg nexaPathIcon [d]="contactlessPath" /></span>
           }
         </div>
-        <div class="nexa-bank-card__number" aria-hidden="true">{{ view().number }}</div>
+        <div class="nexa-bank-card__number">
+          <span aria-hidden="true">{{ view().number }}</span>
+          @if (revealable() && view().canReveal) {
+            <button
+              type="button"
+              class="nexa-bank-card__reveal"
+              [attr.aria-label]="view().revealLabel"
+              (click)="revealed.set(!revealed())"
+            >
+              <svg nexaPathIcon [d]="view().revealIconPath" />
+            </button>
+          }
+        </div>
         <div class="nexa-bank-card__bottom">
           @if (holder()) {
             <span class="nexa-bank-card__field">
@@ -126,8 +139,10 @@ export class NexaBankCard {
   readonly expiry = input<string>();
   /** Default: found from the number, when that is whole. */
   readonly network = input<CardNetwork>();
-  /** Shows the whole number and the security code. */
-  readonly revealed = input(false, { transform: booleanAttribute });
+  /** Shows the whole number and the security code. Supports `[(revealed)]`. */
+  readonly revealed = model(false);
+  /** An eye next to the number, that shows the whole number. You see it when you point at the number. */
+  readonly revealable = input(false, { transform: booleanAttribute });
   readonly cvc = input<string>();
   /** Name of the person. */
   readonly holder = input<string>();
@@ -140,6 +155,8 @@ export class NexaBankCard {
   readonly size = input<BankCardSize>();
   /** Another colour for the card. The text becomes black or white by itself. */
   readonly color = input<string>();
+  /** For the other parts: the end of the gradient, the glow, the waves, the stripe, the band, or a line below. */
+  readonly secondaryColor = input<string>();
   /** Blocked for now: grey, with a label. */
   readonly frozen = input(false, { transform: booleanAttribute });
   readonly bordered = input(false, { transform: booleanAttribute });
@@ -168,6 +185,7 @@ export class NexaBankCard {
         design: this.design(),
         size: this.size(),
         color: this.color(),
+        secondaryColor: this.secondaryColor(),
         frozen: this.frozen(),
         flipped: this.flipped(),
         bordered: this.bordered(),

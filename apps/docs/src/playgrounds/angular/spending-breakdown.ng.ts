@@ -14,6 +14,8 @@ import { Play } from "../play.ng";
     [variant]="args().variant"
     [bordered]="args().bordered"
     [chart]="args().chart"
+    [shortAmounts]="args().shortAmounts"
+    [uppercase]="args().uppercase"
   />`,
 })
 export default class PlaySpendingBreakdown extends Play {

@@ -11,6 +11,7 @@ import { Play } from "../play.ng";
       fullWidth
       [label]="args().label"
       [locale]="args().locale"
+      [groupBy]="args().groupBy"
       [hideFlags]="args().hideFlags"
       [size]="args().size"
       [disabled]="args().disabled"

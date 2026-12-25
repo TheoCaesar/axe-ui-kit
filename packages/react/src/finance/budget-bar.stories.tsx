@@ -27,4 +27,8 @@ export const EnoughAlmostAndTooMuch: Story = {
 /** The line shows how much of the month is over. */
 export const ComparedWithTheMonth: Story = { args: { elapsed: 0.75 } };
 export const Compact: Story = { args: { compact: true, label: "Daily limit" } };
+/** €1.8K. Turn `uppercase` off for €1.8k. */
+export const ShortAmounts: Story = {
+  args: { spent: 1800, limit: 2500, shortAmounts: true, uppercase: true },
+};
 export const YourOwnColour: Story = { args: { color: "#7c3aed" } };

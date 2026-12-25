@@ -14,6 +14,7 @@ import { Play } from "../play.ng";
     [color]="args().color"
     [smallCents]="args().smallCents"
     [compact]="args().compact"
+    [uppercase]="args().uppercase"
     [hideAmount]="args().hidden"
     [crossed]="args().crossed"
   />`,

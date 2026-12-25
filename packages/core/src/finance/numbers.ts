@@ -143,7 +143,7 @@ const NETWORKS: Record<CardNetwork, NetworkRule> = {
   unionpay: { name: "UnionPay", starts: [62], lengths: [16, 17, 18, 19] },
   maestro: { name: "Maestro", starts: [50, [56, 58], 63, 67], lengths: [12, 13, 14, 15, 16, 17, 18, 19] },
 };
-export const getCardNetworkName = (network: CardNetwork): string => NETWORKS[network].name;
+export const getCardNetworkName = (network: CardNetwork): string => NETWORKS[network]?.name ?? "";
 
 /** Which network a card belongs to, from its first digits. Works while typing. */
 export function getCardNetwork(number: string): CardNetwork | null {

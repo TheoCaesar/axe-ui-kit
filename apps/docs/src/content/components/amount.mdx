@@ -24,6 +24,14 @@ money out, and a red list looks like something is wrong.
 
 <Example name="amount/in-and-out" />
 
+### Short, for a small place
+
+`compact` writes €1.3M. `uppercase` decides about the letter: K and M, or k and m. Without it you get what is usual in that language.
+Words such as the German "Mio." stay as they are. [AccountCard](../account-card/), [BudgetBar](../budget-bar/) and
+[SpendingBreakdown](../spending-breakdown/) have it too, with `shortAmounts`.
+
+<Example name="amount/short" />
+
 ## Accessibility
 
 - It is read as one text, such as "-€12.50", also when the cents are small.

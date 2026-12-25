@@ -24,6 +24,10 @@ export interface AccountCardProps
   /** Dots in place of the money. */
   hideBalance?: boolean;
   hiddenLabel?: string;
+  /** €1.2K in place of €1,200. */
+  shortAmounts?: boolean;
+  /** Letter of a short amount: K and M, or with `false` k and m. */
+  uppercase?: boolean;
   /** Makes the whole card a button. Other buttons on it keep working. */
   onSelect?: MouseEventHandler<HTMLElement>;
   /** Makes the whole card a link. */
@@ -60,6 +64,8 @@ export function AccountCard({
   action,
   hideBalance,
   hiddenLabel = AMOUNT_HIDDEN_LABEL,
+  shortAmounts,
+  uppercase,
   onSelect,
   href,
   selected,
@@ -121,6 +127,8 @@ export function AccountCard({
             value={account.balance}
             currency={currency}
             locale={locale}
+            compact={shortAmounts}
+            uppercase={uppercase}
             size="lg"
             hidden={hideBalance}
             hiddenLabel={hiddenLabel}
@@ -132,6 +140,8 @@ export function AccountCard({
                 value={available}
                 currency={currency}
                 locale={locale}
+                compact={shortAmounts}
+                uppercase={uppercase}
                 hidden={hideBalance}
                 hiddenLabel={hiddenLabel}
               />

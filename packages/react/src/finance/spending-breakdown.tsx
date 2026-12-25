@@ -28,6 +28,10 @@ export interface SpendingBreakdownProps
   label: string;
   /** A ring with the total, one bar in parts, or only the list. */
   chart?: "donut" | "bar" | "none";
+  /** €1.2K in place of €1,200. */
+  shortAmounts?: boolean;
+  /** Letter of a short amount: K and M, or with `false` k and m. */
+  uppercase?: boolean;
   /** Makes every category a button. */
   onSelect?: (row: SpendingRow) => void;
   /** Category that is chosen. */
@@ -50,6 +54,8 @@ export function SpendingBreakdown({
   currency,
   label,
   chart = "donut",
+  shortAmounts,
+  uppercase,
   onSelect,
   selected,
   renderIcon,
@@ -62,6 +68,7 @@ export function SpendingBreakdown({
   ...rest
 }: SpendingBreakdownProps) {
   const texts = { ...SPENDING_LABELS, ...labels };
+  const short = { compact: shortAmounts, uppercase };
   const { rows, total } = getSpendingRows(items, currency, transactionLabels);
   const percent = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 });
   return (
@@ -90,13 +97,13 @@ export function SpendingBreakdown({
               maxSlices={rows.length}
               data={rows.map((row) => ({ label: row.label, value: row.amount, color: row.color }))}
               format={{ style: "currency", currency }}
-              centerValue={formatMoney(total, { currency, locale, decimals: "auto" })}
+              centerValue={formatMoney(total, { currency, locale, decimals: "auto", ...short })}
               centerLabel={texts.spent}
             />
           ) : (
             <div className="nexa-spending__total">
               <span>{texts.spent}</span>
-              <Amount value={total} currency={currency} locale={locale} size="lg" />
+              <Amount {...short} value={total} currency={currency} locale={locale} size="lg" />
             </div>
           )}
           {chart === "bar" && (
@@ -139,7 +146,7 @@ export function SpendingBreakdown({
                       )}
                     </span>
                   </span>
-                  <Amount value={row.amount} currency={currency} locale={locale} />
+                  <Amount {...short} value={row.amount} currency={currency} locale={locale} />
                 </>
               );
               return (

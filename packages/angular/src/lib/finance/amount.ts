@@ -8,6 +8,8 @@ import {
   type MoneySign,
 } from "@nexa-ui/core";
 
+import { optionalBoolean } from "./finance-base";
+
 /**
  * An amount of money, written the way people do in that language.
  *
@@ -32,6 +34,8 @@ export class NexaAmount {
   readonly decimals = input<MoneyFormat["decimals"]>();
   /** "€1.2M" */
   readonly compact = input(false, { transform: booleanAttribute });
+  /** Letter of a short amount: K and M, or with `false` k and m. Default: as the language writes it. */
+  readonly uppercase = input(undefined, { transform: optionalBoolean });
   readonly currencyDisplay = input<MoneyFormat["currencyDisplay"]>();
   readonly size = input<AmountSize>();
   readonly color = input<AmountColor>();
@@ -53,6 +57,7 @@ export class NexaAmount {
         sign: this.sign(),
         decimals: this.decimals(),
         compact: this.compact(),
+        uppercase: this.uppercase(),
         currencyDisplay: this.currencyDisplay(),
       },
       {

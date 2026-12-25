@@ -9,20 +9,21 @@ export default {
     design: oneOf(BANK_CARD_STYLES, "brand"),
     size: oneOf(BANK_CARD_SIZES, "md"),
     color: color(),
-    network: oneOf(Object.keys(CARD_NETWORKS)),
+    secondaryColor: color(),
+    network: oneOf(CARD_NETWORKS),
     kind: text("Debit"),
     frozen: bool(),
     flippable: bool(true),
+    revealable: bool(true),
     hideChip: bool(),
     hideContactless: bool(),
     bordered: bool(),
   },
-  always: ["flippable"],
+  always: ["flippable", "revealable"],
   render: (props) => (
     <BankCard bank="Nexa Bank" holder="Ada Lovelace" number={TEST_CARD} expiry="0528" {...props} />
   ),
-  react: (a) =>
-    `<BankCard bank="Nexa Bank" holder="Ada Lovelace" number="4242" network="visa" expiry="05/28"${a} />`,
+  react: (a) => `<BankCard bank="Nexa Bank" holder="Ada Lovelace" number={number} expiry="05/28"${a} />`,
   angular: (a) =>
-    `<nexa-bank-card bank="Nexa Bank" holder="Ada Lovelace" number="4242" network="visa" expiry="05/28"${a} />`,
+    `<nexa-bank-card bank="Nexa Bank" holder="Ada Lovelace" [number]="number" expiry="05/28"${a} />`,
 } satisfies PlaygroundSpec;

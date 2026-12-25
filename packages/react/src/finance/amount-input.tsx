@@ -3,6 +3,7 @@ import {
   formatMoney,
   getCurrencyDecimals,
   getCurrencySymbol,
+  type CurrencyGroup,
   type InputSize,
   type InputVariant,
 } from "@nexa-ui/core";
@@ -23,6 +24,8 @@ export interface AmountInputProps extends Omit<
   onCurrencyChange?: (currency: string) => void;
   /** Lets people choose one of these in the field. */
   currencies?: readonly string[];
+  /** Headings in the list. Default: "continent" for more than ten currencies, and else "none". */
+  groupCurrencies?: CurrencyGroup;
   /** What can be spent. Shown below the field, and more than this is an error. */
   available?: number;
   /** Text before that amount. */
@@ -44,6 +47,7 @@ export function AmountInput({
   defaultCurrency = "EUR",
   onCurrencyChange,
   currencies,
+  groupCurrencies,
   available,
   availableLabel = "Available",
   tooMuchText = "This is more than you have.",
@@ -100,6 +104,7 @@ export function AmountInput({
             aria-label={currencyLabel}
             currencies={currencies}
             locale={locale}
+            groupBy={groupCurrencies}
             size={size}
             disabled={disabled}
             readOnly={readOnly}

@@ -13,6 +13,8 @@ import { Play } from "../play.ng";
       [variant]="args().variant"
       [bordered]="args().bordered"
       [hideBalance]="args().hideBalance"
+      [shortAmounts]="args().shortAmounts"
+      [uppercase]="args().uppercase"
       [selected]="args().selected"
     />
   </div>`,

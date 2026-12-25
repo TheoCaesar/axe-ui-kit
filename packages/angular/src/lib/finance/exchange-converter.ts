@@ -6,6 +6,7 @@ import {
   getExchangeRate,
   getFinanceBoxClassName,
   roundMoney,
+  type CurrencyGroup,
   type ExchangeLabels,
   type ExchangeRates,
   type ExchangeResult,
@@ -33,6 +34,7 @@ import { NexaFinanceBox } from "./finance-base";
       [label]="texts().from"
       [locale]="locale()"
       [currencies]="codes()"
+      [groupCurrencies]="groupCurrencies()"
       [currency]="now().from"
       (currencyChange)="setFrom($event)"
       [value]="now().amount"
@@ -54,6 +56,7 @@ import { NexaFinanceBox } from "./finance-base";
       [label]="texts().to"
       [locale]="locale()"
       [currencies]="codes()"
+      [groupCurrencies]="groupCurrencies()"
       [currency]="now().to"
       (currencyChange)="setTo($event)"
       [disabled]="now().rate === null"
@@ -77,6 +80,8 @@ export class NexaExchangeConverter extends NexaFinanceBox {
   readonly rates = input.required<ExchangeRates>();
   /** Which can be chosen. Default: all that have a rate. */
   readonly currencies = input<readonly string[]>();
+  /** Headings in the list. Default: "continent" for more than ten currencies, and else "none". */
+  readonly groupCurrencies = input<CurrencyGroup>();
   /** Supports `[(value)]`. */
   readonly value = model<ExchangeValue>();
   /** The value with the result, the rate and the fee, after every change. */

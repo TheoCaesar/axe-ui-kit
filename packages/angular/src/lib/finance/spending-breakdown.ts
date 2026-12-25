@@ -18,7 +18,7 @@ import { NexaDonutChart } from "../chart/charts";
 import { NexaEmptyState } from "../empty-state/empty-state";
 import { NexaPathIcon } from "../utils/icon";
 import { NexaAmount } from "./amount";
-import { NexaFinanceBox } from "./finance-base";
+import { NexaFinanceBox, optionalBoolean } from "./finance-base";
 import { NexaCategoryIcon } from "./transaction-icon";
 
 /**
@@ -60,7 +60,13 @@ import { NexaCategoryIcon } from "./transaction-icon";
           }
         </span>
       </span>
-      <nexa-amount [value]="row.amount" [currency]="currency()" [locale]="locale()" />
+      <nexa-amount
+        [value]="row.amount"
+        [currency]="currency()"
+        [locale]="locale()"
+        [compact]="shortAmounts()"
+        [uppercase]="uppercase()"
+      />
     </ng-template>
     @if (rows().length === 0) {
       <nexa-empty-state size="sm" [emptyTitle]="texts().empty" />
@@ -82,7 +88,14 @@ import { NexaCategoryIcon } from "./transaction-icon";
       } @else {
         <div class="nexa-spending__total">
           <span>{{ texts().spent }}</span>
-          <nexa-amount size="lg" [value]="spending().total" [currency]="currency()" [locale]="locale()" />
+          <nexa-amount
+            size="lg"
+            [value]="spending().total"
+            [currency]="currency()"
+            [locale]="locale()"
+            [compact]="shortAmounts()"
+            [uppercase]="uppercase()"
+          />
         </div>
       }
       @if (chart() === "bar") {
@@ -123,6 +136,10 @@ export class NexaSpendingBreakdown extends NexaFinanceBox {
   readonly label = input.required<string>();
   /** A ring with the total, one bar in parts, or only the list. */
   readonly chart = input<"donut" | "bar" | "none">("donut");
+  /** €1.2K in place of €1,200. */
+  readonly shortAmounts = input(false, { transform: booleanAttribute });
+  /** Letter of a short amount: K and M, or with `false` k and m. Default: as the language writes it. */
+  readonly uppercase = input(undefined, { transform: optionalBoolean });
   /** Makes every category a button. */
   readonly pressable = input(false, { transform: booleanAttribute });
   /** Category that is chosen. */
@@ -160,6 +177,8 @@ export class NexaSpendingBreakdown extends NexaFinanceBox {
       currency: this.currency(),
       locale: this.locale(),
       decimals: "auto",
+      compact: this.shortAmounts(),
+      uppercase: this.uppercase(),
     }),
   );
   protected readonly className = computed(() =>

@@ -1,6 +1,7 @@
 import { Component, booleanAttribute, computed, input, numberAttribute } from "@angular/core";
 import { createId, cx, getBudget, type BudgetLabels } from "@nexa-ui/core";
 import { optionalNumber } from "../utils/floating";
+import { optionalBoolean } from "./finance-base";
 
 /**
  * How much of a budget or limit is used. It turns orange near the end, and red when it is over.
@@ -52,6 +53,10 @@ export class NexaBudgetBar {
   readonly color = input<string>();
   /** Only the name and the bar. */
   readonly compact = input(false, { transform: booleanAttribute });
+  /** €1.2K in place of €1,200. */
+  readonly shortAmounts = input(false, { transform: booleanAttribute });
+  /** Letter of a short amount: K and M, or with `false` k and m. Default: as the language writes it. */
+  readonly uppercase = input(undefined, { transform: optionalBoolean });
   readonly labels = input<Partial<BudgetLabels>>();
 
   protected readonly labelId = createId("nexa-budget");
@@ -64,6 +69,8 @@ export class NexaBudgetBar {
         warnAt: this.warnAt(),
         elapsed: this.elapsed(),
         locale: this.locale(),
+        shortAmounts: this.shortAmounts(),
+        uppercase: this.uppercase(),
       },
       this.labels(),
     ),

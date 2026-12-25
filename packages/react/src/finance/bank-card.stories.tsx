@@ -15,12 +15,14 @@ const meta = {
     number: TEST_CARD,
     expiry: "0528",
     flippable: true,
+    revealable: true,
   },
   argTypes: {
     design: { control: "select", options: BANK_CARD_STYLES },
     size: { control: "select", options: BANK_CARD_SIZES },
-    network: { control: "select", options: Object.keys(CARD_NETWORKS) },
+    network: { control: "select", options: CARD_NETWORKS },
     color: { control: "color" },
+    secondaryColor: { control: "color" },
   },
 } satisfies Meta<typeof BankCard>;
 export default meta;
@@ -50,6 +52,11 @@ export const Sizes: Story = {
 };
 /** The text becomes black or white by itself. Pick another colour in the controls. */
 export const YourOwnColour: Story = { args: { color: "#0f766e", design: "waves" } };
+/** The second colour is for the other parts of a design. */
+export const TwoColours: Story = {
+  ...Designs,
+  args: { color: "#0f3d3e", secondaryColor: "#f4b942" },
+};
 export const Back: Story = { args: { defaultFlipped: true } };
 export const Freeze: Story = {
   render: function Render(args) {
@@ -64,12 +71,15 @@ export const Freeze: Story = {
     );
   },
 };
-export const ShowTheWholeNumber: Story = {
+/** Point at the number, and press the eye. */
+export const ShowTheWholeNumber: Story = {};
+/** With a switch of your own, outside the card. */
+export const ShowTheNumberFromOutside: Story = {
   render: function Render(args) {
     const [revealed, setRevealed] = useState(false);
     return (
       <div style={{ display: "grid", gap: 16 }}>
-        <BankCard {...args} revealed={revealed} />
+        <BankCard {...args} revealable={false} revealed={revealed} />
         <Switch checked={revealed} onCheckedChange={setRevealed}>
           Show the number
         </Switch>

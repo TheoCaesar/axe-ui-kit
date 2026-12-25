@@ -24,6 +24,8 @@ export interface MoneyFormat {
   decimals?: MoneyDecimals;
   /** Short: €1.2M. */
   compact?: boolean;
+  /** Letter of a short amount: K and M, or with `false` k and m. Default: as the language writes it. */
+  uppercase?: boolean;
   /** "symbol" is €, "code" is EUR. */
   currencyDisplay?: "symbol" | "code";
 }
@@ -95,10 +97,19 @@ function getFormatter(value: number, format: MoneyFormat): Intl.NumberFormat {
   return formatter;
 }
 
+/** Only letters such as K, M or bn. A word, such as the German "Mio.", stays as it is. */
+const changeCase = (text: string, uppercase: boolean | undefined) =>
+  uppercase === undefined || !/^[a-z]{1,2}$/i.test(text)
+    ? text
+    : uppercase
+      ? text.toUpperCase()
+      : text.toLowerCase();
+
 /** The amount in pieces, in the order of the language, so the cents or the symbol can look different. */
 export function getMoneyParts(value: number, format: MoneyFormat): MoneyPart[] {
   const parts: MoneyPart[] = [];
-  for (const { type, value: text } of getFormatter(value, format).formatToParts(value)) {
+  for (const { type, value: written } of getFormatter(value, format).formatToParts(value)) {
+    const text = type === "compact" ? changeCase(written, format.uppercase) : written;
     const kind: MoneyPartType =
       type === "currency" ? "symbol" : type === "decimal" || type === "fraction" ? "fraction" : "whole";
     // A real minus: it is as wide as a plus, and screen readers say "minus".

@@ -2,6 +2,10 @@ import { Directive, booleanAttribute, computed, input } from "@angular/core";
 import type { FinanceVariant } from "@nexa-ui/core";
 import { NexaBoxField } from "../utils/field";
 
+/** A switch with a third state: not given. */
+export const optionalBoolean = (value: unknown): boolean | undefined =>
+  value === undefined || value === null ? undefined : booleanAttribute(value);
+
 /** The box that most of these have around them. */
 @Directive()
 export abstract class NexaFinanceBox {

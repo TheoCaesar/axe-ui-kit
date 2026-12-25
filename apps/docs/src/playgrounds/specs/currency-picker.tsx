@@ -1,3 +1,4 @@
+import { CURRENCY_GROUPS } from "@nexa-ui/core";
 import { CurrencyPicker } from "@nexa-ui/react";
 import { bool, oneOf, text } from "../controls";
 import type { PlaygroundSpec } from "../playground";
@@ -6,6 +7,7 @@ export default {
   controls: {
     label: text("Currency"),
     locale: oneOf(["en", "nl", "de", "fr", "ja"], "en"),
+    groupBy: oneOf(CURRENCY_GROUPS, "continent"),
     hideFlags: bool(),
     size: oneOf(["sm", "md", "lg"], "md"),
     disabled: bool(),

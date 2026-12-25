@@ -1,5 +1,10 @@
 import { Component, booleanAttribute, computed, input, model, viewChild } from "@angular/core";
-import { COMMON_CURRENCIES, getCurrencyOptions } from "@nexa-ui/core";
+import {
+  COMMON_CURRENCIES,
+  getCurrencyOptions,
+  type CurrencyGroup,
+  type CurrencyGroupLabels,
+} from "@nexa-ui/core";
 import { NexaCombobox } from "../combobox/combobox";
 import { NexaOption } from "../listbox/listbox";
 import { INNER_ERROR, INNER_FIELD, NexaWrappedField } from "./finance-base";
@@ -44,6 +49,10 @@ export class NexaCurrencyPicker extends NexaWrappedField {
   readonly currencies = input<readonly string[]>(COMMON_CURRENCIES);
   /** Such as "nl". Default: the language of the browser. */
   readonly locale = input<string>();
+  /** Headings in the list. Default: "continent" for more than ten currencies, and else "none". */
+  readonly groupBy = input<CurrencyGroup>();
+  /** Other words for the headings, such as `{ europe: "Europa" }`. */
+  readonly groupLabels = input<Partial<CurrencyGroupLabels>>();
   /** No flags. */
   readonly hideFlags = input(false, { transform: booleanAttribute });
   readonly clearable = input(false, { transform: booleanAttribute });
@@ -51,7 +60,12 @@ export class NexaCurrencyPicker extends NexaWrappedField {
   readonly value = model<string | null>(null);
 
   private readonly inner = viewChild.required(NexaCombobox);
-  protected readonly options = computed(() => getCurrencyOptions(this.currencies(), this.locale()));
+  protected readonly options = computed(() =>
+    getCurrencyOptions(this.currencies(), this.locale(), {
+      groupBy: this.groupBy(),
+      labels: this.groupLabels(),
+    }),
+  );
   protected readonly chosen = computed(
     () => !this.hideFlags() && this.options().find((one) => one.value === this.value()),
   );

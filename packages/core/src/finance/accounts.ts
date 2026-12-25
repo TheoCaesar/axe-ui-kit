@@ -2,7 +2,15 @@ import type { ListboxOption } from "../listbox/listbox";
 import { cx } from "../utils/cx";
 import { resolveOptions } from "../utils/resolve";
 import { formatMoney } from "./money";
-import { formatCardNumber, formatExpiry, getCardNetwork, getCardNetworkName, maskNumber } from "./numbers";
+import {
+  HIDE_ICON_PATH,
+  SHOW_ICON_PATH,
+  formatCardNumber,
+  formatExpiry,
+  getCardNetwork,
+  getCardNetworkName,
+  maskNumber,
+} from "./numbers";
 import type { CardNetwork } from "./numbers";
 
 /** The look that the boxes of this family share. */
@@ -197,6 +205,8 @@ export interface BankCardOptions {
   size?: BankCardSize;
   /** Another colour for the card, in place of the one of the theme. The text becomes black or white by itself. */
   color?: string;
+  /** For the other parts: the end of the gradient, the glow, the waves, the stripe, the band, or a line below. */
+  secondaryColor?: string;
   /** Blocked for now: grey, with a label. */
   frozen?: boolean;
   /** Shows the back, with the security code. */
@@ -214,6 +224,8 @@ export interface BankCardLabels {
   frozen: string;
   showBack: string;
   showFront: string;
+  showNumber: string;
+  hideNumber: string;
   ending: (end: string) => string;
 }
 export const BANK_CARD_LABELS: BankCardLabels = {
@@ -224,6 +236,8 @@ export const BANK_CARD_LABELS: BankCardLabels = {
   frozen: "Frozen",
   showBack: "Show the back",
   showFront: "Show the front",
+  showNumber: "Show the number",
+  hideNumber: "Hide the number",
   ending: (end) => `ending in ${end}`,
 };
 
@@ -268,6 +282,7 @@ export function getBankCard(
       `${BANK_CARD_CLASS}--${o.design}`,
       `${BANK_CARD_CLASS}--${o.size}`,
       options.color && `${BANK_CARD_CLASS}--custom`,
+      options.secondaryColor && `${BANK_CARD_CLASS}--two-colors`,
       options.frozen && `${BANK_CARD_CLASS}--frozen`,
       options.flipped && `${BANK_CARD_CLASS}--flipped`,
       options.bordered && `${BANK_CARD_CLASS}--bordered`,
@@ -278,6 +293,10 @@ export function getBankCard(
     cvc: content.revealed && content.cvc ? content.cvc : "•".repeat(content.cvc?.length ?? 3),
     network,
     networkName: name,
+    /** With only the last four digits there is nothing more to show. */
+    canReveal: whole,
+    revealLabel: content.revealed ? texts.hideNumber : texts.showNumber,
+    revealIconPath: content.revealed ? HIDE_ICON_PATH : SHOW_ICON_PATH,
     flipLabel: options.flipped ? texts.showFront : texts.showBack,
     labels: texts,
   };

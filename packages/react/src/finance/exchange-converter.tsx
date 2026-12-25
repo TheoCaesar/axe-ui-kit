@@ -6,6 +6,7 @@ import {
   getExchangeRate,
   getFinanceBoxClassName,
   roundMoney,
+  type CurrencyGroup,
   type ExchangeLabels,
   type ExchangeRates,
   type ExchangeResult,
@@ -24,6 +25,8 @@ export interface ExchangeConverterProps
   rates: ExchangeRates;
   /** Which can be chosen. Default: all that have a rate. */
   currencies?: readonly string[];
+  /** Headings in the list. Default: "continent" for more than ten currencies, and else "none". */
+  groupCurrencies?: CurrencyGroup;
   /** Controlled value. */
   value?: ExchangeValue;
   defaultValue?: ExchangeValue;
@@ -46,6 +49,7 @@ export interface ExchangeConverterProps
 export function ExchangeConverter({
   rates,
   currencies = Object.keys(rates),
+  groupCurrencies,
   value: valueProp,
   defaultValue = { amount: 100, from: currencies[0] ?? "EUR", to: currencies[1] ?? "USD" },
   onValueChange,
@@ -84,6 +88,7 @@ export function ExchangeConverter({
         label={texts.from}
         locale={locale}
         currencies={currencies}
+        groupCurrencies={groupCurrencies}
         currency={from}
         onCurrencyChange={(next) => change(next === to ? { from: next, to: from } : { from: next })}
         value={value.amount}
@@ -103,6 +108,7 @@ export function ExchangeConverter({
         label={texts.to}
         locale={locale}
         currencies={currencies}
+        groupCurrencies={groupCurrencies}
         currency={to}
         onCurrencyChange={(next) => change(next === from ? { from: to, to: next } : { to: next })}
         value={now.result}

@@ -9,6 +9,8 @@ export default {
     variant: oneOf(FINANCE_VARIANTS, "filled"),
     bordered: bool(),
     hideBalance: bool(),
+    shortAmounts: bool(),
+    uppercase: bool(true),
     selected: bool(),
   },
   render: (props) => (
